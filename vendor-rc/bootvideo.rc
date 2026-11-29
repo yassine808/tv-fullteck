@@ -1,0 +1,8 @@
+on init
+    start bootvideo
+
+service bootvideo /system/bin/bootvideo
+     class core
+     user root
+     group root system media input
+     oneshot

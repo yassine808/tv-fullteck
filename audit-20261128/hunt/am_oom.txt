@@ -1,0 +1,102 @@
+  OOM levels:
+    -900: SYSTEM_ADJ (   73,728K)
+    -800: PERSISTENT_PROC_ADJ (   73,728K)
+    -700: PERSISTENT_SERVICE_ADJ (   73,728K)
+      0: FOREGROUND_APP_ADJ (   73,728K)
+     100: VISIBLE_APP_ADJ (   92,160K)
+     200: PERCEPTIBLE_APP_ADJ (  110,592K)
+     225: PERCEPTIBLE_MEDIUM_APP_ADJ (  129,024K)
+     250: PERCEPTIBLE_LOW_APP_ADJ (  129,024K)
+     300: BACKUP_APP_ADJ (  147,456K)
+     400: HEAVY_WEIGHT_APP_ADJ (  147,456K)
+     500: SERVICE_ADJ (  147,456K)
+     600: HOME_APP_ADJ (  147,456K)
+     700: PREVIOUS_APP_ADJ (  147,456K)
+     800: SERVICE_B_ADJ (  147,456K)
+     900: CACHED_APP_MIN_ADJ (  147,456K)
+     999: CACHED_APP_MAX_ADJ (  184,320K)
+
+  Process OOM control (19 total, non-act at 0, non-svc at 0):
+    PERS #18: sys    F/ /PER  LCMNFUA  t: 0 2720:system/1000 (fixed)
+        oom: max=-900 curRaw=-900 setRaw=-900 cur=-900 set=-900
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #17: pers   F/ /PER  LCMNFUA  t: 0 3120:com.android.systemui/u0a36 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #16: pers   F/ /PER  LCMNFUA  t: 0 3182:com.android.networkstack.process/1073 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #15: pers   F/S/PER  LCMNFUA  t: 0 3241:com.cvte.tv.globalui/1000 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #14: pers   F/ /PER  LCMNFUA  t: 0 3268:com.huanglong.imstandbyservice/1000 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #13: pers   F/ /PER  LCMNFUA  t: 0 3267:com.vendor.vnaudiomanager/1000 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #12: pers   F/ /PER  LCMNFUA  t: 0 3303:com.cvte.tv.ucservice/1000 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #11: pers   F/ /PER  LCMNFUA  t: 0 3292:com.cvte.tv.api.impl/1000 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 6: pers   b/ /SVC  -------  t: 0 4005:com.maxhub.screenshare.server.tv/u0a3 (service)
+        com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService<=Proc{3802:com.screenshare.platform/1000}
+        oom: max=1001 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=SVC  set=SVC  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 5: pers   b/ /SVC  -------  t: 0 3802:com.screenshare.platform/1000 (started-services)
+        oom: max=1001 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=SVC  set=SVC  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 1: pers   b/ /CEM  -------  t: 0 4019:com.android.providers.tv/u0a14 (cch-empty)
+        oom: max=1001 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=CEM  set=CEM  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=true hasAboveClient=false
+    Proc # 7: psvc   F/ /PER  LCMNFUA  t: 0 3621:com.android.providers.media.module/u0a40 (service)
+        com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl<=Proc{2720:system/1000}
+        oom: max=1001 curRaw=-700 setRaw=-700 cur=-700 set=-700
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc #10: fg     T/A/TOP  LCMNFUA  t: 0 3310:com.cvte.tv.launcher.haumea/u0a16 (top-activity)
+        oom: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+        state: cur=TOP  set=TOP  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 4: vis    b/ /SVC  -------  t: 0 4476:com.cvte.dssshare.dlna/u0a23 (service)
+        com.cvte.dssshare.dlna/.dmr.DssUpnpService<=Proc{3802:com.screenshare.platform/1000}
+        oom: max=1001 curRaw=100 setRaw=100 cur=100 set=100
+        state: cur=SVC  set=SVC  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 0: prcp   b/ /TRNB -------  t: 0 3647:com.google.android.gms.persistent/u0a13 (service)
+        com.google.android.gms/com.google.android.location.network.NetworkLocationService<=Proc{2720:system/1000}
+        oom: max=1001 curRaw=200 setRaw=200 cur=200 set=200
+        state: cur=TRNB set=TRNB lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 8: prev   b/ /LAST -------  t: 0 3694:android.process.media/u0a5 (recent-provider)
+        oom: max=1001 curRaw=700 setRaw=700 cur=700 set=700
+        state: cur=LAST set=LAST lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 3: prev   b/ /LAST -------  t: 0 3721:com.google.process.gservices/u0a13 (recent-provider)
+        oom: max=1001 curRaw=700 setRaw=700 cur=700 set=700
+        state: cur=LAST set=LAST lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 2: prev   b/ /LAST -------  t: 0 3875:com.google.process.gapps/u0a13 (recent-provider)
+        oom: max=1001 curRaw=700 setRaw=700 cur=700 set=700
+        state: cur=LAST set=LAST lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 9: cch+ 5 b/ /CEM  -------  t: 0 4253:com.cvte.tv.media/1000 (cch-empty)
+        oom: max=1001 curRaw=905 setRaw=905 cur=905 set=905
+        state: cur=CEM  set=CEM  lastRss=0,00 lastCachedRss=0,00
+        cached=true empty=true hasAboveClient=false
+
+  mHomeProcess: ProcessRecord{2f82e66 3310:com.cvte.tv.launcher.haumea/u0a16}
+  mPreviousProcess: null

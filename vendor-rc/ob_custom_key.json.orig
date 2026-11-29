@@ -1,0 +1,43 @@
+{
+    "custom_key": [
+        {
+            "name": "back",
+            "key_code": 4,
+            "click_mode": 0
+        },
+        {
+            "name": "show_toolbar",
+            "key_code": 82,
+            "click_mode": 0
+        },
+        {
+            "name": "page_down",
+            "key_code": 167,
+            "click_mode": 0
+        },
+        {
+            "name": "page_up",
+            "key_code": 166,
+            "click_mode": 0
+        },
+        {
+            "name": "refresh",
+            "key_code": 285,
+            "click_mode": 0
+        }
+    ],
+    "ua_custom": [
+        {
+            "url": "https://www.google.com",
+            "ua": "Mozilla/5.0 (Linux; Android 6.0; DROID2 GLOBAL Build/S273) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Mobile Safari/537.36",
+            "type": [0,1,2],
+            "coverable": true
+        },
+        {
+            "url": "https://www.google.com.hk/",
+            "ua": "Mozilla/5.0 (Linux; Android 6.0; DROID2 GLOBAL Build/S273) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Mobile Safari/537.36",
+            "type": [0,1,2],
+            "coverable": true
+        }
+    ]
+}

@@ -1,0 +1,86 @@
+### baseline  18:22:03  uptime=445.25
+Total frames rendered: 1087
+Janky frames: 4 (0.37%)
+50th percentile: 14ms
+90th percentile: 16ms
+95th percentile: 18ms
+99th percentile: 27ms
+Number Slow UI thread: 1
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 3
+Number Frame deadline missed: 4
+Number Frame deadline missed (legacy): 4
+GPU HISTOGRAM: 1ms=5 2ms=12 3ms=0 4ms=13 5ms=601 6ms=419 7ms=20 8ms=8 9ms=1 10ms=2 11ms=2 12ms=4 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=0
+Pipeline=Skia (OpenGL)
+  GPU Context timeout: 10
+GPU Caches:
+Total GPU memory usage:
+gpu devfreq: /sys/class/devfreq/ff500000.gpu cur=600000 gov=bifrost load=
+    activeMode={id=5, hwcId=7, resolution=1920x1080, vsyncRate=60.00 Hz, dpi=159.90x160.42, group=0, vrrConfig=N/A}
+   compositionStrategyPredictionState=DISABLED 
+      hwc: layer=0x081 composition=CLIENT (1) 
+      hwc: layer=0x082 composition=CLIENT (1) 
+  peak-refresh-rate         : 60.00 Hz
+	client(SF) composition: Client
+visible layers:
+   RequestedLayerState{WindowedMagnification:0:31#1 parentId=41}
+   RequestedLayerState{HideDisplayCutout:0:14#2 parentId=1}
+   RequestedLayerState{OneHanded:0:14#3 parentId=2}
+   RequestedLayerState{FullscreenMagnification:0:12#4 parentId=3}
+   RequestedLayerState{Leaf:0:1#5 parentId=4}
+   RequestedLayerState{DefaultTaskDisplayArea#6 parentId=4 z=1}
+   RequestedLayerState{Leaf:3:12#7 parentId=4 z=2}
+   RequestedLayerState{ImePlaceholder:13:14#8 parentId=3 z=1}
+   RequestedLayerState{ImeContainer#9 parentId=8}
+   RequestedLayerState{OneHanded:15:15#10 parentId=1 z=1}
+   RequestedLayerState{FullscreenMagnification:15:15#11 parentId=10}
+   RequestedLayerState{Leaf:15:15#12 parentId=11}
+   RequestedLayerState{HideDisplayCutout:16:16#13 parentId=1 z=2}
+   RequestedLayerState{OneHanded:16:16#14 parentId=13}
+   RequestedLayerState{FullscreenMagnification:16:16#15 parentId=14}
+   RequestedLayerState{Leaf:16:16#16 parentId=15}
+   RequestedLayerState{OneHanded:17:17#17 parentId=1 z=3}
+   RequestedLayerState{FullscreenMagnification:17:17#18 parentId=17}
+   RequestedLayerState{Leaf:17:17#19 parentId=18}
+   RequestedLayerState{HideDisplayCutout:18:23#20 parentId=1 z=4}
+MemAvailable:     610020 kB
+Cached:           562180 kB
+SwapFree:         765692 kB
+Total PSS by process:
+    110,916K: system (pid 2690)
+     98,996K: com.cvte.tv.launcher.haumea (pid 3304 / activities)
+     68,493K: com.maxhub.screenshare.server.tv (pid 3949)
+     56,005K: com.google.android.gms.persistent (pid 3635)
+     36,327K: com.android.systemui (pid 3094)
+     28,766K: com.cvte.dssshare.dlna (pid 4396)
+     20,308K: com.android.providers.media.module (pid 3617)
+     19,957K: com.cvte.tv.api.impl (pid 3292)
+     18,943K: com.screenshare.platform (pid 3638)
+     18,239K: zygote (pid 2212)
+     16,073K: surfaceflinger (pid 2400)
+     15,946K: com.cvte.tv.media (pid 4183)
+     12,006K: com.android.networkstack.process (pid 3188)
+     11,500K: com.cvte.tv.globalui (pid 3244)
+      9,187K: com.huanglong.imstandbyservice (pid 3285)
+      8,754K: vendor.hardware.hwnxmediaplayerhal@1.0-service (pid 2092)
+      8,548K: com.android.providers.tv (pid 3922)
+      8,413K: com.google.process.gservices (pid 3746)
+      8,183K: audioserver (pid 2387)
+      7,909K: com.vendor.vnaudiomanager (pid 3279)
+      7,844K: com.google.process.gapps (pid 3899)
+ Swap:   767996K total,     2304K used,   765692K free,   564024K cached
+600%cpu 120%user   3%nice 144%sys 333%idle   0%iow   0%irq   0%sirq   0%host
+ PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+   1 root         20   0  97M 9.4M 7.2M S 90.7   0.6   7:16.44 init second_stage
+3304 u0_a16       -2   0 1.2G 291M 176M S 58.1  20.4   4:20.91 com.cvte.tv.launcher.haumea
+2400 system       -3  -8 146M  32M  23M S 51.8   2.2   3:53.24 surfaceflinger
+2568 root         20   0  29M 5.2M 4.0M S 15.9   0.3   1:15.22 adbd --root_seclabel=u:r:su:s0
+2356 audioserver  20   0  46M  10M 8.1M S  9.6   0.7   0:43.23 android.hardware.audio.service
+2366 system       -3  -8  93M 9.2M 7.6M S  5.8   0.6   0:27.33 android.hardware.graphics.composer@2.1-service
+3292 system       20   0 1.1G 108M  68M S  4.4   7.6   0:21.50 com.cvte.tv.api.impl
+3279 system       20   0 1.0G  83M  47M S  4.3   5.8   0:19.30 com.vendor.vnaudiomanager
+2690 system       18  -2 2.1G 207M 127M S  4.2  14.5   0:52.97 system_server
+3638 system       20   0 1.0G  94M  56M S  4.0   6.6   0:19.61 com.screenshare.platform
+4183 system       20   0 1.8G  85M  48M S  3.8   5.9   0:16.63 com.cvte.tv.media
+some avg10=13.59 avg60=13.47 avg300=11.66 total=80775587
+13.76 11.35 5.90 4/1103 5109

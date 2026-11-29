@@ -1,0 +1,16 @@
+﻿Filesystem            Size Used Avail Use% Mounted on
+tmpfs                 689M 3.1M  686M   1% /dev
+tmpfs                 689M    0  689M   0% /mnt
+/dev/block/mmcblk0p42 1.9G 1.7G  147M  93% /
+/dev/block/mmcblk0p38 246M  28M  219M  12% /cdata
+/dev/block/mmcblk0p45  51M 5.4M   45M  11% /odm
+/dev/block/mmcblk0p44 375M 112M  263M  30% /product
+/dev/block/mmcblk0p43 728M 647M   81M  89% /vendor
+tmpfs                 689M  12K  689M   1% /apex
+tmpfs                 689M 508K  688M   1% /linkerconfig
+tmpfs                 689M    0  689M   0% /tmp
+/dev/block/mmcblk0p52 3.0G 1.0G  1.9G  36% /data
+/dev/block/mmcblk0p46 4.7M 140K  4.5M   3% /cache
+/dev/block/mmcblk0p47 2.9M  20K  2.9M   1% /sec_storage
+tmpfs                 689M    0  689M   0% /data_mirror
+/dev/fuse             3.0G 1.0G  1.9G  36% /mnt/user/0/emulated

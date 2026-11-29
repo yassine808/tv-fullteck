@@ -1,0 +1,110 @@
+Directory:
+  /data/misc/apexdata/com.android.tethering/netstats
+Configs:
+  netstats_combine_subtype_enabled=false 
+  netstats_store_files_in_apexdata=true 
+  netstats_import_legacy_target_attempts=1 
+  platform legacy stats import attempts count=1 
+  platform legacy stats import successes count=1 
+  platform legacy stats import fallbacks count=0 
+  enable_network_stats_event_logger: true
+  netstats_fastdatainput_target_attempts=0 
+  FastDataInput successes=0 
+  FastDataInput fallbacks=0 
+  trafficstats.cache.alwaysuse=true 
+  trafficstats_cache_expiry_duration_ms=1000 
+  trafficstats_cache_max_entries=400 
+Active interfaces:
+  iface=wlan0 ident=[{type=1, ratType=COMBINED, wifiNetworkKey="TP-Link_Extender"wpa2-psk, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1}] 
+Active UID interfaces:
+  iface=wlan0 ident=[{type=1, ratType=COMBINED, wifiNetworkKey="TP-Link_Extender"wpa2-psk, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1}] 
+All wifi interfaces:
+  wlan0 
+All mobile interfaces:
+  
+Top openSession callers:
+  {uid=1000,package=android}=19
+
+Poll counts per reason:
+  DUMPSYS: 0
+  FORCE_UPDATE: 6
+  GLOBAL_ALERT: 0
+  NETWORK_STATUS_CHANGED: 7
+  OPEN_SESSION: 0
+  PERIODIC: 8
+  RAT_CHANGED: 0
+  REG_CALLBACK: 2
+  REMOVE_UIDS: 0
+  UPSTREAM_CHANGED: 1
+
+Recent poll events:
+  2026-11-28T15:15:18.491343 - Poll(flags=3, PollEvent{reason=PERIODIC})
+  2026-11-28T14:59:15.503148 - Poll(flags=3, PollEvent{reason=PERIODIC})
+  2026-11-28T14:25:58.198191 - Poll(flags=3, PollEvent{reason=PERIODIC})
+  2026-11-28T13:50:54.158261 - Poll(flags=3, PollEvent{reason=PERIODIC})
+  2026-11-28T13:24:02.354720 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-11-28T13:24:02.252115 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-11-28T13:24:01.891324 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-11-28T13:18:23.648926 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-11-28T13:09:38.785824 - Poll(flags=3, PollEvent{reason=PERIODIC})
+  2026-11-28T12:59:15.503190 - Poll(flags=3, PollEvent{reason=PERIODIC})
+  2026-11-28T12:29:15.505470 - Poll(flags=3, PollEvent{reason=PERIODIC})
+  2026-11-28T11:36:47.581617 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-11-28T11:36:47.444418 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-11-28T11:36:46.825859 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-11-28T11:36:42.055089 - Poll(flags=1, PollEvent{reason=UPSTREAM_CHANGED})
+  2026-11-28T11:36:40.747770 - Poll(flags=3, PollEvent{reason=FORCE_UPDATE})
+  2026-11-28T11:36:40.735796 - Poll(flags=3, PollEvent{reason=FORCE_UPDATE})
+  2026-11-28T11:36:40.724657 - Poll(flags=3, PollEvent{reason=FORCE_UPDATE})
+  2026-11-28T11:36:40.668784 - Poll(flags=3, PollEvent{reason=FORCE_UPDATE})
+  2026-11-28T11:36:40.647427 - Poll(flags=3, PollEvent{reason=FORCE_UPDATE})
+  2026-11-28T11:36:40.632934 - Poll(flags=3, PollEvent{reason=FORCE_UPDATE})
+  2026-11-28T11:36:40.548078 - Poll(flags=3, PollEvent{reason=PERIODIC})
+  2026-11-28T11:36:40.505126 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-11-28T11:36:40.490252 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+
+Stats Providers:
+  OffloadController Xt:
+    NetworkStats: elapsedRealtime=0
+  OffloadController Uid:
+    NetworkStats: elapsedRealtime=0
+  BpfCoordinator Xt:
+    NetworkStats: elapsedRealtime=0
+  BpfCoordinator Uid:
+    NetworkStats: elapsedRealtime=0
+
+Stats Observers:
+  RequestInfo from pid/uid:2716/1000(android) for DataUsageRequest [ requestId=1, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[], matchWifiNetworkKeys=[], thresholdInBytes=0 ] accessLevel:3
+  RequestInfo from pid/uid:2716/1000(android) for DataUsageRequest [ requestId=2, networkTemplate=NetworkTemplate: matchRule=WIFI, matchSubscriberIds=[], matchWifiNetworkKeys=[], thresholdInBytes=0 ] accessLevel:3
+
+Dev stats:
+  Pending bytes: 
+  History since boot:
+Xt stats:
+  Pending bytes: 0
+  History since boot:
+UID stats:
+  Pending bytes: 0
+  History since boot:
+UID tag stats:
+  Pending bytes: 0
+  History since boot:
+
+InterfaceMapHelper:
+  BPF map status:
+    IfaceIndexNameMap: NULL(map is not pinned to /sys/fs/bpf/netd_shared/map_netd_iface_index_name_map: No such file or directory)
+  BPF map content:
+    IfaceIndexNameMap:
+
+Exception occurred while dumping:
+java.lang.NullPointerException: Attempt to invoke interface method 'void android.net.connectivity.com.android.net.module.util.IBpfMap.forEach(android.net.connectivity.com.android.net.module.util.IBpfMap$ThrowingBiConsumer)' on a null object reference
+	at android.net.connectivity.com.android.net.module.util.BpfDump.dumpMap(BpfDump.java:121)
+	at android.net.connectivity.com.android.net.module.util.BpfDump.dumpMap(BpfDump.java:108)
+	at android.net.connectivity.com.android.server.net.BpfInterfaceMapHelper.dump(BpfInterfaceMapHelper.java:96)
+	at android.net.connectivity.com.android.server.net.NetworkStatsService.dump(NetworkStatsService.java:3100)
+	at android.os.Binder.doDump(Binder.java:1166)
+	at android.os.Binder.dump(Binder.java:1156)
+	at android.os.Binder.onTransact(Binder.java:1022)
+	at android.net.INetworkStatsService$Stub.onTransact(INetworkStatsService.java:426)
+	at android.os.Binder.execTransactInternal(Binder.java:1505)
+	at android.os.Binder.execTransact(Binder.java:1444)

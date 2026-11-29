@@ -1,0 +1,173 @@
+﻿  Package [com.example.user.myapplication] (52535c4):
+  Package [com.zeasn.services.general] (bbe7d5d):
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      android.permission.INSTALL_PACKAGES: granted=true
+      android.permission.READ_LOGS: granted=true
+      android.permission.DELETE_PACKAGES: granted=true
+  Package [com.google.android.katniss] (f2c16a0):
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.CAPTURE_AUDIO_OUTPUT: granted=true
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT]
+        android.permission.CAMERA: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ GRANTED_BY_DEFAULT]
+  Package [com.cvte.tv.setting] (f24c8d7):
+  Package [com.google.android.onetimeinitializer] (c28fb15):
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE: granted=true
+  Package [com.google.android.ext.shared] (1a219b8):
+  Package [com.cvte.dssshare.dlna] (85b76f7):
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+  Package [com.cvte.factory.service] (6675197):
+  Package [com.cvte.tv.steward] (1662452):
+  Package [com.android.server.deviceconfig.resources] (e2bcace):
+  Package [com.cvte.tv.bluetoothguide] (669fbcf):
+  Package [com.android.htmlviewer] (4b1da0b):
+  Package [com.android.companiondevicemanager] (c4265a6):
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT]
+  Package [com.maxhub.screenshare.server.tv] (6a9ee3d):
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.CAMERA: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+  Package [com.android.providers.downloads] (7f0be2):
+  Package [com.android.providers.tv] (ca90df):
+  Package [com.cvte.tv.launcher.haumea] (1ac60b7):
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      android.permission.INSTALL_PACKAGES: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.DELETE_PACKAGES: granted=true
+  Package [com.spotify.tv.android] (583598a):
+  Package [com.screenshare.platform] (219896c):
+  Package [com.android.vending] (cefbcd7):
+      android.permission.INSTALL_PACKAGES: granted=true
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.MANAGE_USERS: granted=true
+      android.permission.REBOOT: granted=true
+      android.permission.DELETE_PACKAGES: granted=true
+  Package [com.android.networkstack] (e831b73):
+  Package [com.android.connectivity.resources] (e3edaa9):
+  Package [com.android.modulemetadata] (68ddd5c):
+  Package [com.android.certinstaller] (dcd39eb):
+      android.permission.MANAGE_USERS: granted=true
+  Package [com.cvte.factory.at] (33f7416):
+  Package [com.cvte.tv.pictorial] (5a67bf4):
+  Package [net.mbc.shahidTV] (ee4fb63):
+  Package [com.android.wifi.dialog] (6dd98de):
+  Package [android] (5ac3b1d):
+  Package [com.cvte.industries] (1a397f4):
+  Package [com.android.nfc] (3485eb):
+  Package [com.cvte.CleanupStub] (5daca24):
+  Package [com.cvte.tv.media] (2a776bf):
+  Package [com.android.providers.settings] (d66c19):
+  Package [com.android.sharedstoragebackup] (f101af):
+  Package [com.cvte.tv.provision] (9c63192):
+  Package [com.android.frameworkres.overlay] (3a035a8):
+  Package [com.android.webview] (1b977a7):
+  Package [com.android.inputdevices] (491d4de):
+  Package [android.auto_generated_characteristics_rro] (d8a11c0):
+  Package [com.cvte.tv.globalui] (5d395c7):
+  Package [android.ext.shared] (64ed1b5):
+  Package [com.cvte.license.at] (1484e4c):
+  Package [com.cvte.tv.focushelper] (569c763):
+  Package [com.android.keychain] (23e6b06):
+  Package [com.google.android.gms] (8cc42a9):
+  Package [com.google.android.gsf] (6ac61e1):
+  Package [com.android.wifi.resources] (431038f):
+  Package [com.stark.store] (91baffa):
+      android.permission.INSTALL_PACKAGES: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.DELETE_PACKAGES: granted=true
+  Package [com.google.android.partnersetup] (9e52ba1):
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE: granted=true
+  Package [com.android.cameraextensions] (fb33cb4):
+  Package [com.android.packageinstaller] (5364323):
+      android.permission.INSTALL_PACKAGES: granted=true
+      android.permission.INTERACT_ACROSS_USERS_FULL: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.MANAGE_USERS: granted=true
+      android.permission.DELETE_PACKAGES: granted=true
+  Package [com.vendor.vnaudiomanager] (25c3f60):
+  Package [com.android.proxyhandler] (87d6e4c):
+  Package [com.android.intentresolver] (fcef39b):
+      android.permission.INTERACT_ACROSS_USERS_FULL: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.MANAGE_USERS: granted=true
+  Package [com.android.inputmethod.latin] (1eb3876):
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+  Package [com.cvte.tvservice] (167bb4d):
+  Package [com.android.providers.contactkeys] (6d73869):
+  Package [com.google.android.feedback] (dd7756f):
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.READ_LOGS: granted=true
+  Package [com.android.networkstack.tethering] (9808551):
+  Package [com.android.soundpicker] (c169a78):
+  Package [com.cvte.fac.menu] (1fda1b6):
+  Package [com.android.appsearch.apk] (2932514):
+  Package [com.huanglong.miracast] (9077eb7):
+  Package [com.huanglong.imstandbyservice] (bd8d89):
+  Package [com.google.android.youtube.tv] (9b6985f):
+  Package [com.cvte.tv.api.impl] (ccd89a):
+  Package [com.seraphic.openinet.cvte] (1c69d98):
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|GRANTED_BY_ROLE]
+  Package [com.android.shell] (25355cb):
+  Package [com.android.sdksandbox] (27d0d62):
+  Package [com.android.providers.media.module] (81c9629):
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.MANAGE_USERS: granted=true
+  Package [com.android.hotspot2.osulogin] (3856edc):
+  Package [com.android.companiondevicemanager.auto_generated_characteristics_rro] (331196b):
+  Package [com.google.android.gms.location.history] (a4b486):
+  Package [com.android.location.fused] (b687945):
+  Package [com.android.systemui] (cded5bc):
+  Package [com.google.android.apps.youtube.music] (d47ce5e):
+  Package [com.android.permissioncontroller] (a3c1855):
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE: granted=true
+      android.permission.INTERACT_ACROSS_USERS_FULL: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.MANAGE_USERS: granted=true
+  Package [com.huanglong.imdfpservice] (2c98bfd):
+  Package [com.cvte.settings] (b25e0f2):
+  Package [com.android.bluetooth] (9522054):
+  Package [com.stremio.one] (3eb2d3):
+  Package [com.cvte.tv.ucservice] (cdaedc0):
+  Package [com.google.android.apps.restore] (6998b3c):
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+  Package [com.cvte.tv.pictorial] (1fa94b):
+  Package [com.google.android.gms] (9844f1a):
+      android.permission.MANAGE_USERS: granted=true
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT]
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE: granted=true
+      android.permission.MASTER_CLEAR: granted=true
+      android.permission.INTERACT_ACROSS_USERS_FULL: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.CAPTURE_AUDIO_OUTPUT: granted=true
+      android.permission.CAMERA_OPEN_CLOSE_LISTENER: granted=true
+      android.permission.MANAGE_USERS: granted=true
+      android.permission.READ_FRAME_BUFFER: granted=true
+        android.permission.CAMERA: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_UPGRADE_EXEMPT]
+      android.permission.MASTER_CLEAR: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.MANAGE_USERS: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.MANAGE_USERS: granted=true
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT]
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE: granted=true
+      android.permission.MASTER_CLEAR: granted=true
+      android.permission.PACKAGE_USAGE_STATS: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.CAPTURE_AUDIO_OUTPUT: granted=true
+      android.permission.MANAGE_USERS: granted=true
+      android.permission.READ_LOGS: granted=true
+      android.permission.REBOOT: granted=true
+      android.permission.SYSTEM_ALERT_WINDOW: granted=true
+      android.permission.INSTALL_PACKAGES: granted=true
+      android.permission.CHANGE_COMPONENT_ENABLED_STATE: granted=true
+      android.permission.MASTER_CLEAR: granted=true

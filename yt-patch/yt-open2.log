@@ -1,0 +1,1451 @@
+3199  01:28:40.495866 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs", F_OK) = 0
+3193  01:28:40.502106 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/com.google.android.youtube.tv_preferences.xml.bak", F_OK <unfinished ...>
+3198  01:28:40.502945 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK <unfinished ...>
+3193  01:28:40.503126 <... faccessat resumed> ) = -1 ENOENT (No such file or directory)
+3198  01:28:40.503251 <... faccessat resumed> ) = 0
+3193  01:28:40.503648 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/com.google.android.youtube.tv_preferences.xml", F_OK) = -1 ENOENT (No such file or directory)
+3198  01:28:40.504473 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/net/shared/delayed_event.pb.bak", F_OK <unfinished ...>
+3193  01:28:40.504643 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/com.google.android.youtube.tv_preferences.xml",  <unfinished ...>
+3198  01:28:40.504720 <... faccessat resumed> ) = -1 ENOENT (No such file or directory)
+3193  01:28:40.504811 <... fstatat64 resumed> 0xe783a9d8, 0) = -1 ENOENT (No such file or directory)
+3198  01:28:40.511381 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK) = 0
+3198  01:28:40.512320 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/net/shared/delayed_event.pb", O_RDONLY|O_LARGEFILE) = 67
+3198  01:28:40.518666 getsockopt(67, SOL_SOCKET, SO_DOMAIN, 0xe4938114, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3205  01:28:40.525310 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/lib/arm/libnative_crash_handler_jni.so", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3197  01:28:40.525778 openat(AT_FDCWD, "/dev/__properties__/u:object_r:module_sdkextensions_prop:s0", O_RDONLY|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC) = 69
+3205  01:28:40.538421 fstatat64(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/base.apk", {st_mode=S_IFREG|0644, st_size=8262729, ...}, 0) = 0
+3205  01:28:40.538956 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/base.apk", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 69
+3205  01:28:40.550352 fstatat64(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/base.apk", {st_mode=S_IFREG|0644, st_size=8262729, ...}, 0) = 0
+3205  01:28:40.551320 fstatat64(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/split_config.armeabi_v7a.apk", {st_mode=S_IFREG|0644, st_size=43099139, ...}, 0) = 0
+3205  01:28:40.552463 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/split_config.armeabi_v7a.apk", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 72
+3199  01:28:40.554273 openat(AT_FDCWD, "/sys/devices/system/cpu/possible", O_RDONLY|O_LARGEFILE) = 73
+3205  01:28:40.561262 fstatat64(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/split_config.armeabi_v7a.apk", {st_mode=S_IFREG|0644, st_size=43099139, ...}, 0) = 0
+3205  01:28:40.567281 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/split_config.armeabi_v7a.apk", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 74
+3205  01:28:40.567725 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/split_config.armeabi_v7a.apk", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 75
+3205  01:28:40.571655 readlinkat(AT_FDCWD, "/proc/self/fd/74", "/data/app/~~pwti5XfBOjBAjJgitwFr"..., 4096) = 120
+3199  01:28:40.573057 getsockopt(73, SOL_SOCKET, SO_DOMAIN, 0xe482f094, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3199  01:28:40.580853 openat(AT_FDCWD, "/sys/devices/system/cpu/present", O_RDONLY|O_LARGEFILE) = 73
+3199  01:28:40.586721 getsockopt(73, SOL_SOCKET, SO_DOMAIN, 0xe482f094, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3199  01:28:40.588307 openat(AT_FDCWD, "/sys/devices/system/cpu", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_DIRECTORY) = 73
+3197  01:28:40.604135 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv", F_OK) = 0
+3197  01:28:40.604862 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/databases", F_OK) = 0
+3197  01:28:40.605193 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/databases/androidx.work.workdb", F_OK) = -1 ENOENT (No such file or directory)
+3199  01:28:40.609481 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv", F_OK) = 0
+3199  01:28:40.610111 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", F_OK) = 0
+3198  01:28:40.621533 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", F_OK) = 0
+3198  01:28:40.621996 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/javacrash_journals", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)
+3198  01:28:40.622545 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", F_OK) = 0
+3209  01:28:40.629925 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/anr_detection.journal", F_OK) = -1 ENOENT (No such file or directory)
+3197  01:28:40.641664 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv", F_OK) = 0
+3197  01:28:40.642789 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/no_backup", F_OK) = 0
+3197  01:28:40.644108 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", F_OK <unfinished ...>
+3199  01:28:40.644705 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK <unfinished ...>
+3197  01:28:40.644867 <... faccessat resumed> ) = 0
+3199  01:28:40.645056 <... faccessat resumed> ) = 0
+3199  01:28:40.645399 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/innertube/shared/innertube_backedup.pb.bak", F_OK <unfinished ...>
+3197  01:28:40.645542 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/data/user/0/com.google.android.youtube.tv/no_backup", F_OK <unfinished ...>
+3199  01:28:40.645693 <... faccessat resumed> ) = -1 ENOENT (No such file or directory)
+3197  01:28:40.645744 <... faccessat resumed> ) = 0
+3197  01:28:40.646989 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/data/user/0/com.google.android.youtube.tv/no_backup/androidx.work.workdb.lck", O_WRONLY|O_CREAT|O_TRUNC|O_LARGEFILE, 0666) = 73
+3199  01:28:40.650203 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK) = 0
+3199  01:28:40.654928 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/innertube/shared/innertube_backedup.pb", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3197  01:28:40.655395 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/no_backup", {st_mode=S_IFDIR|0771, st_size=4096, ...}, 0) = 0
+3199  01:28:40.656036 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK) = 0
+3197  01:28:40.656341 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/no_backup", F_OK <unfinished ...>
+3199  01:28:40.656526 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/innertube/shared/innertube_backedup.pb", F_OK <unfinished ...>
+3197  01:28:40.656683 <... faccessat resumed> ) = 0
+3199  01:28:40.656752 <... faccessat resumed> ) = -1 ENOENT (No such file or directory)
+3197  01:28:40.656816 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/no_backup", {st_mode=S_IFDIR|0771, st_size=4096, ...}, 0) = 0
+3197  01:28:40.657413 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/no_backup", {st_mode=S_IFDIR|0771, st_size=4096, ...}, 0) = 0
+3200  01:28:40.665710 openat(AT_FDCWD, "/dev/__properties__/u:object_r:timezone_prop:s0", O_RDONLY|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC) = 78
+3210  01:28:40.673836 openat(AT_FDCWD, "/dev/__properties__/u:object_r:servicemanager_prop:s0", O_RDONLY|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC) = 80
+3197  01:28:40.689068 fstatat64(AT_FDCWD, "/data", {st_mode=S_IFDIR|0771, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3210  01:28:40.689540 sendto(82, "llun\0\0\0\0\0\0\0\0\0\0\0\0JA\270\27+\6\0\0\0\0\0\0\0\0\0\0"..., 216, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+3197  01:28:40.689886 fstatat64(AT_FDCWD, "/data/user",  <unfinished ...>
+3210  01:28:40.689976 <... sendto resumed> ) = 216
+3197  01:28:40.690021 <... fstatat64 resumed> {st_mode=S_IFDIR|0751, st_size=60, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3197  01:28:40.690284 fstatat64(AT_FDCWD, "/data/user/0", {st_mode=S_IFLNK|0777, st_size=10, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3197  01:28:40.690527 readlinkat(AT_FDCWD, "/data/user/0", "/data/data", 4096) = 10
+3199  01:28:40.692052 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK <unfinished ...>
+3197  01:28:40.692302 fstatat64(AT_FDCWD, "/data",  <unfinished ...>
+3199  01:28:40.692395 <... faccessat resumed> ) = 0
+3210  01:28:40.692455 recvfrom(81,  <unfinished ...>
+3211  01:28:40.692511 +++ exited with 0 +++
+3197  01:28:40.692547 <... fstatat64 resumed> {st_mode=S_IFDIR|0771, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3210  01:28:40.692622 <... recvfrom resumed> "llun\0\0\0\0\0\0\0\0\0\0\0\0JA\270\27+\6\0\0\0\0\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3199  01:28:40.692783 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/innertube/shared/innertube.pb.bak", F_OK <unfinished ...>
+3210  01:28:40.692852 recvfrom(81,  <unfinished ...>
+3199  01:28:40.692904 <... faccessat resumed> ) = -1 ENOENT (No such file or directory)
+3210  01:28:40.692948 <... recvfrom resumed> 0xe3ed9728, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3197  01:28:40.693002 fstatat64(AT_FDCWD, "/data/data", {st_mode=S_IFDIR|0751, st_size=80, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3197  01:28:40.693364 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv", {st_mode=S_IFDIR|0700, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3197  01:28:40.693672 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup", {st_mode=S_IFDIR|0771, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3199  01:28:40.694999 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK <unfinished ...>
+3197  01:28:40.695098 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb",  <unfinished ...>
+3199  01:28:40.696278 <... faccessat resumed> ) = 0
+3197  01:28:40.696608 <... fstatat64 resumed> {st_mode=S_IFREG|0660, st_size=106496, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3199  01:28:40.697135 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/innertube/shared/innertube.pb", O_RDONLY|O_LARGEFILE <unfinished ...>
+3197  01:28:40.697323 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb", O_RDWR|O_CREAT|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC, 0600 <unfinished ...>
+3199  01:28:40.697420 <... openat resumed> ) = -1 ENOENT (No such file or directory)
+3197  01:28:40.697507 <... openat resumed> ) = 79
+3199  01:28:40.698196 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK <unfinished ...>
+3197  01:28:40.698414 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb", {st_mode=S_IFREG|0660, st_size=106496, ...}, 0) = 0
+3199  01:28:40.702840 <... faccessat resumed> ) = 0
+3199  01:28:40.703256 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/innertube/shared/innertube.pb", F_OK) = -1 ENOENT (No such file or directory)
+3212  01:28:40.707286 +++ exited with 0 +++
+3199  01:28:40.709700 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK) = 0
+3199  01:28:40.710627 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/sync_device_id/shared/sync_device_id.pb.bak", F_OK) = -1 ENOENT (No such file or directory)
+3199  01:28:40.712730 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK) = 0
+3199  01:28:40.715530 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/sync_device_id/shared/sync_device_id.pb", O_RDONLY|O_LARGEFILE) = 80
+3199  01:28:40.719588 getsockopt(80, SOL_SOCKET, SO_DOMAIN, 0xe482f114, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3197  01:28:40.722750 statfs64("/data", 88, 0xe4a40fe0) = 0
+3197  01:28:40.723883 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb-journal", 0xe4a40610, 0) = -1 ENOENT (No such file or directory)
+3197  01:28:40.724298 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb-wal", {st_mode=S_IFREG|0600, st_size=444992, ...}, 0) = 0
+3197  01:28:40.724791 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb", {st_mode=S_IFREG|0660, st_size=106496, ...}, 0) = 0
+3197  01:28:40.725190 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb-wal", O_RDWR|O_CREAT|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC, 0660) = 85
+3197  01:28:40.727026 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb-shm", O_RDWR|O_CREAT|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC, 0660) = 84
+3200  01:28:40.746194 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", F_OK) = 0
+3200  01:28:40.747366 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", {st_mode=S_IFDIR|S_ISGID|0771, st_size=4096, ...}, 0) = 0
+3200  01:28:40.748072 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/com.google.android.youtube.tv", 0xe4725e90, 0) = -1 ENOENT (No such file or directory)
+3200  01:28:40.770181 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/lib/arm/libcronet.134.0.6986.0.so", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3217  01:28:40.771641 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs", F_OK) = 0
+3193  01:28:40.774519 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml.bak", F_OK) = -1 ENOENT (No such file or directory)
+3193  01:28:40.775290 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", F_OK <unfinished ...>
+3200  01:28:40.775441 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/split_config.armeabi_v7a.apk", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 88
+3193  01:28:40.775767 <... faccessat resumed> ) = 0
+3200  01:28:40.775845 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/split_config.armeabi_v7a.apk", O_RDONLY|O_LARGEFILE|O_CLOEXEC <unfinished ...>
+3193  01:28:40.775970 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", R_OK <unfinished ...>
+3200  01:28:40.776061 <... openat resumed> ) = 89
+3193  01:28:40.776138 <... faccessat resumed> ) = 0
+3193  01:28:40.776430 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", {st_mode=S_IFREG|0660, st_size=412, ...}, 0) = 0
+3193  01:28:40.776809 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", R_OK) = 0
+3193  01:28:40.777257 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", O_RDONLY|O_LARGEFILE) = 90
+3200  01:28:40.782894 readlinkat(AT_FDCWD, "/proc/self/fd/88", "/data/app/~~pwti5XfBOjBAjJgitwFr"..., 4096) = 120
+3193  01:28:40.786188 getsockopt(90, SOL_SOCKET, SO_DOMAIN, 0xe783aa04, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3197  01:28:40.807938 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/no_backup/androidx.work.workdb-wal", {st_mode=S_IFREG|0600, st_size=444992, ...}, 0) = 0
+3197  01:28:40.808450 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/no_backup/androidx.work.workdb-wal", {st_mode=S_IFREG|0600, st_size=444992, ...}, 0) = 0
+3197  01:28:40.812441 fchmodat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/no_backup/androidx.work.workdb", 0660) = 0
+3197  01:28:40.814200 fstatat64(AT_FDCWD, "/data", {st_mode=S_IFDIR|0771, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3197  01:28:40.816350 fstatat64(AT_FDCWD, "/data/user", {st_mode=S_IFDIR|0751, st_size=60, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3197  01:28:40.820035 fstatat64(AT_FDCWD, "/data/user/0", {st_mode=S_IFLNK|0777, st_size=10, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3197  01:28:40.820409 readlinkat(AT_FDCWD, "/data/user/0", "/data/data", 4096) = 10
+3197  01:28:40.820741 fstatat64(AT_FDCWD, "/data", {st_mode=S_IFDIR|0771, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3197  01:28:40.820939 fstatat64(AT_FDCWD, "/data/data", {st_mode=S_IFDIR|0751, st_size=80, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3197  01:28:40.821209 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv", {st_mode=S_IFDIR|0700, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3197  01:28:40.821488 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup", {st_mode=S_IFDIR|0771, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3197  01:28:40.821724 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb", {st_mode=S_IFREG|0660, st_size=106496, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3197  01:28:40.822088 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb", {st_mode=S_IFREG|0660, st_size=106496, ...}, 0) = 0
+3197  01:28:40.822921 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb", O_RDWR|O_CREAT|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC, 0600) = 88
+3197  01:28:40.825263 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb", {st_mode=S_IFREG|0660, st_size=106496, ...}, 0) = 0
+3200  01:28:40.825577 openat(AT_FDCWD, "/sys/devices/system/cpu/possible", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 89
+3200  01:28:40.826485 openat(AT_FDCWD, "/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq", O_RDONLY|O_NOCTTY|O_NONBLOCK|O_LARGEFILE|O_CLOEXEC) = 89
+3197  01:28:40.827899 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb-journal", 0xe4a404d0, 0) = -1 ENOENT (No such file or directory)
+3197  01:28:40.828597 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb-wal", {st_mode=S_IFREG|0600, st_size=444992, ...}, 0) = 0
+3197  01:28:40.829257 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb", {st_mode=S_IFREG|0660, st_size=106496, ...}, 0) = 0
+3197  01:28:40.829587 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup/androidx.work.workdb-wal", O_RDWR|O_CREAT|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC, 0660) = 89
+3217  01:28:40.832493 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", F_OK) = 0
+3217  01:28:40.834380 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml.bak", F_OK) = -1 ENOENT (No such file or directory)
+3197  01:28:40.845919 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/no_backup/androidx.work.workdb-wal", {st_mode=S_IFREG|0600, st_size=444992, ...}, 0) = 0
+3197  01:28:40.846826 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/no_backup/androidx.work.workdb-wal", {st_mode=S_IFREG|0600, st_size=444992, ...}, 0) = 0
+3217  01:28:40.851998 renameat2(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml.bak", 0) = 0
+3217  01:28:40.853343 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", O_WRONLY|O_CREAT|O_TRUNC|O_LARGEFILE, 0666) = 96
+3217  01:28:40.864044 getsockopt(96, SOL_SOCKET, SO_DOMAIN, 0xe3ac24b4, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3217  01:28:40.864760 fchmodat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", 0660) = 0
+3217  01:28:40.866092 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", {st_mode=S_IFREG|0660, st_size=412, ...}, 0) = 0
+3217  01:28:40.867671 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml.bak", 0) = 0
+3221  01:28:40.877940 faccessat(AT_FDCWD, "/system/etc/hosts", F_OK) = 0
+3221  01:28:40.878662 fstatat64(AT_FDCWD, "/system/etc/hosts", {st_mode=S_IFREG|0644, st_size=2025, ...}, 0) = 0
+3221  01:28:40.878995 openat(AT_FDCWD, "/system/etc/hosts", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 96
+3197  01:28:40.885601 getsockopt(73, SOL_SOCKET, SO_DOMAIN, 0xe4a412b4, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3197  01:28:40.909767 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/no_backup", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 73
+3222  01:28:40.938460 openat(AT_FDCWD, "/proc/cpuinfo", O_RDONLY|O_LARGEFILE) = 73
+3222  01:28:40.944211 socket(AF_INET6, SOCK_DGRAM, IPPROTO_IP) = 73
+3222  01:28:40.944839 getsockopt(73, SOL_SOCKET, SO_DOMAIN, [10], [4]) = 0
+3222  01:28:40.945080 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 96
+3222  01:28:40.945548 connect(96, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110) = 0
+3222  01:28:40.946178 sendmsg(96, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="\0\0\0\0\0\0\0\0\n\0\1\273\0\0\0\0 \1H`H`\0\0\0\0\0\0\0\0\210\210"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[73]}], msg_controllen=16, msg_flags=0}, 0) = 52
+3222  01:28:40.948258 recvfrom(96, "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3222  01:28:40.949034 connect(73, {sa_family=AF_INET6, sin6_port=htons(443), inet_pton(AF_INET6, "2001:4860:4860::8888", &sin6_addr), sin6_flowinfo=htonl(0), sin6_scope_id=0}, 28) = -1 ENETUNREACH (Network is unreachable)
+3222  01:28:40.949450 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 96
+3222  01:28:40.950344 connect(96, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110) = 0
+3222  01:28:40.951253 sendmsg(96, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="e\0\0\0\0\0\0\0\n\0\1\273\0\0\0\0 \1H`H`\0\0\0\0\0\0\0\0\210\210"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[73]}], msg_controllen=16, msg_flags=0}, 0) = 52
+3222  01:28:40.951750 recvfrom(96, "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3222  01:28:40.953584 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 73
+3222  01:28:40.954861 setsockopt(73, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+3222  01:28:40.955314 getsockopt(73, SOL_SOCKET, SO_DOMAIN, [2], [4]) = 0
+3222  01:28:40.955690 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 96
+3222  01:28:40.956006 connect(96, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110) = 0
+3222  01:28:40.957751 sendmsg(96, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="\0\0\0\0\0\0\0\0\2\0\37\220\177\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[73]}], msg_controllen=16, msg_flags=0}, 0) = 52
+3222  01:28:40.958247 recvfrom(96, "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3222  01:28:40.958786 connect(73, {sa_family=AF_INET, sin_port=htons(8080), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+3222  01:28:40.959927 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 96
+3222  01:28:40.960446 connect(96, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110) = 0
+3222  01:28:40.961384 sendmsg(96, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="s\0\0\0\1\0\0\0\2\0\37\220\177\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[73]}], msg_controllen=16, msg_flags=0}, 0) = 52
+3222  01:28:40.962893 recvfrom(96, "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3222  01:28:40.966322 getsockopt(73, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+3222  01:28:40.967285 getsockopt(73, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+3222  01:28:40.969006 recvfrom(73, 0xe33eb82f, 1, MSG_PEEK, NULL, NULL) = -1 EAGAIN (Try again)
+3222  01:28:40.969423 sendto(73, "CONNECT youtubei.googleapis.com:"..., 253, MSG_NOSIGNAL, NULL, 0) = 253
+3197  01:28:40.974086 openat(AT_FDCWD, "/dev/urandom", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 96
+3237  01:28:40.985552 +++ exited with 0 +++
+3222  01:28:40.986079 recvfrom(73, 0xe33eb667, 1, MSG_PEEK, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:40.992777 --- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_MAPERR, si_addr=NULL} ---
+3222  01:28:41.002360 sendto(73, "\26\3\1\6\300\1\0\6\274\3\3\202\333\375\257X\177\\U\235.<\ne\7\242\347e'rE\211"..., 1733, MSG_NOSIGNAL, NULL, 0) = 1733
+3176  01:28:41.027624 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/lib/arm/libcobalt.so", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3176  01:28:41.031741 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/split_config.armeabi_v7a.apk", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 98
+3176  01:28:41.032123 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/split_config.armeabi_v7a.apk", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 99
+3176  01:28:41.035069 readlinkat(AT_FDCWD, "/proc/self/fd/98", "/data/app/~~pwti5XfBOjBAjJgitwFr"..., 4096) = 120
+3221  01:28:41.073512 openat(AT_FDCWD, "/data/misc/keychain/pubkey_blacklist.txt", O_RDONLY|O_LARGEFILE) = 100
+3221  01:28:41.086973 getsockopt(100, SOL_SOCKET, SO_DOMAIN, 0xe34eb854, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3221  01:28:41.090911 openat(AT_FDCWD, "/data/misc/keychain/pubkey_sha256_blocklist.txt", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3221  01:28:41.092851 openat(AT_FDCWD, "/data/misc/keychain/serial_blacklist.txt", O_RDONLY|O_LARGEFILE) = 100
+3221  01:28:41.095461 getsockopt(100, SOL_SOCKET, SO_DOMAIN, 0xe34eb854, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3221  01:28:41.107709 faccessat(AT_FDCWD, "/apex/com.android.conscrypt/cacerts/c31d7779.0", F_OK) = -1 ENOENT (No such file or directory)
+3221  01:28:41.116308 faccessat(AT_FDCWD, "/apex/com.android.conscrypt/cacerts/ea752baa.0", F_OK) = 0
+3221  01:28:41.116948 faccessat(AT_FDCWD, "/data/misc/user/0/cacerts-removed/ea752baa.0", F_OK) = -1 ENOENT (No such file or directory)
+3221  01:28:41.119126 openat(AT_FDCWD, "/apex/com.android.conscrypt/cacerts/ea752baa.0", O_RDONLY|O_LARGEFILE) = 100
+3221  01:28:41.121725 getsockopt(100, SOL_SOCKET, SO_DOMAIN, 0xe34eb9d4, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3221  01:28:41.147551 faccessat(AT_FDCWD, "/apex/com.android.conscrypt/cacerts/ea752baa.1", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.153645 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/lib/arm/libcobalt.so", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3176  01:28:41.157029 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/lib/arm/libcobalt.so", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3176  01:28:41.157847 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv", F_OK) = 0
+3176  01:28:41.158227 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK) = 0
+3221  01:28:41.159792 faccessat(AT_FDCWD, "/system/etc/security/cacerts/ea752baa.0", F_OK) = 0
+3221  01:28:41.160417 faccessat(AT_FDCWD, "/apex/com.android.conscrypt/cacerts/ea752baa.0", F_OK) = 0
+3221  01:28:41.160861 fstatat64(AT_FDCWD, "/apex/com.android.conscrypt/cacerts/ea752baa.0",  <unfinished ...>
+3176  01:28:41.160944 faccessat(AT_FDCWD, "/storage/emulated/0/Android/obb/com.google.android.youtube.tv", F_OK <unfinished ...>
+3221  01:28:41.161247 <... fstatat64 resumed> {st_mode=S_IFREG|0644, st_size=1147, ...}, 0) = 0
+3176  01:28:41.161346 <... faccessat resumed> ) = 0
+3221  01:28:41.161446 fstatat64(AT_FDCWD, "/apex/com.android.conscrypt/cacerts/ea752baa.0",  <unfinished ...>
+3176  01:28:41.161516 faccessat(AT_FDCWD, "/storage/emulated/0/Android/obb/com.google.android.youtube.tv", W_OK <unfinished ...>
+3221  01:28:41.161696 <... fstatat64 resumed> {st_mode=S_IFREG|0644, st_size=1147, ...}, 0) = 0
+3176  01:28:41.161768 <... faccessat resumed> ) = 0
+3221  01:28:41.161981 openat(AT_FDCWD, "/apex/com.android.conscrypt/cacerts/ea752baa.0", O_RDONLY|O_LARGEFILE) = 100
+3221  01:28:41.164414 getsockopt(100, SOL_SOCKET, SO_DOMAIN,  <unfinished ...>
+3176  01:28:41.164878 faccessat(AT_FDCWD, "/storage/emulated/0/Android/data/com.google.android.youtube.tv/files", F_OK <unfinished ...>
+3221  01:28:41.165094 <... getsockopt resumed> 0xe34ebee4, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3176  01:28:41.165199 <... faccessat resumed> ) = 0
+3176  01:28:41.166460 faccessat(AT_FDCWD, "/storage/emulated/0/Android/data/com.google.android.youtube.tv/files", W_OK) = 0
+3221  01:28:41.168822 fstatat64(AT_FDCWD, "/data/misc/user/0/cacerts-removed/ea752baa.0", 0xe34ebdb0, 0) = -1 ENOENT (No such file or directory)
+3221  01:28:41.169377 faccessat(AT_FDCWD, "/data/misc/user/0/cacerts-removed/ea752baa.0", F_OK) = -1 ENOENT (No such file or directory)
+3222  01:28:41.173084 sendto(73, "\24\3\3\0\1\1\27\3\3\0E\v\5\177\362\2070\n\242\312\364\372s\363\0073\337\321\312{Y0"..., 80, MSG_NOSIGNAL, NULL, 0) = 80
+3222  01:28:41.177206 recvfrom(73, 0xe33eb8b7, 1, MSG_PEEK, NULL, NULL) = -1 EAGAIN (Try again)
+3222  01:28:41.177674 recvfrom(73, 0xe33eb8cf, 1, MSG_PEEK, NULL, NULL) = -1 EAGAIN (Try again)
+3222  01:28:41.178131 recvfrom(73, 0xe33eb887, 1, MSG_PEEK, NULL, NULL) = -1 EAGAIN (Try again)
+3222  01:28:41.180117 sendto(73, "\27\3\3\n#\306\227,\205\24\t\200;\361\325\261\324:+/\255\252\"\304\212_l\252L\346\306f"..., 2600, MSG_NOSIGNAL, NULL, 0) = 2600
+3243  01:28:41.181965 openat(AT_FDCWD, "/apex/com.android.tzdata/etc/tz/tzdata", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 104
+3222  01:28:41.183871 sendto(73, "\27\3\3\1\224[\240\346\256<\320;EZi\226\231\334\361\254\322\37\333m\233\35\341\361N\312\2700"..., 409, MSG_NOSIGNAL, NULL, 0) = 409
+3243  01:28:41.187341 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK) = 0
+3243  01:28:41.188009 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", F_OK) = 0
+3217  01:28:41.259515 faccessat(AT_FDCWD, "/data/user_de/0/com.google.android.youtube.tv", F_OK) = 0
+3217  01:28:41.260129 faccessat(AT_FDCWD, "/data/user_de/0/com.google.android.youtube.tv/app_phenotype_hermetic", F_OK) = 0
+3217  01:28:41.260585 faccessat(AT_FDCWD, "/data/user_de/0/com.google.android.youtube.tv/app_phenotype_hermetic/overrides.txt", F_OK) = -1 ENOENT (No such file or directory)
+3217  01:28:41.269880 faccessat(AT_FDCWD, "/data/user_de/0/com.google.android.youtube.tv", F_OK) = 0
+3217  01:28:41.271765 faccessat(AT_FDCWD, "/data/user_de/0/com.google.android.youtube.tv/files", F_OK) = 0
+3217  01:28:41.272757 openat(AT_FDCWD, "/data/user_de/0/com.google.android.youtube.tv/files/phenotype_storage_info/shared/device-encrypted-storage-info.pb", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3217  01:28:41.287528 faccessat(AT_FDCWD, "/data/user_de/0/com.google.android.youtube.tv", F_OK) = 0
+3217  01:28:41.287927 faccessat(AT_FDCWD, "/data/user_de/0/com.google.android.youtube.tv/files", F_OK) = 0
+3217  01:28:41.289232 openat(AT_FDCWD, "/data/user_de/0/com.google.android.youtube.tv/files/phenotype/shared/com.google.android.libraries.performance.primes#com.google.android.youtube.tv.pb", O_RDONLY|O_LARGEFILE) = 113
+3257  01:28:41.295441 openat(AT_FDCWD, "/dev/__properties__/u:object_r:exported_system_prop:s0", O_RDONLY|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC) = 114
+3217  01:28:41.297108 getsockopt(113, SOL_SOCKET, SO_DOMAIN, 0xe3ac1fb4, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3217  01:28:41.301115 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK) = 0
+3176  01:28:41.302868 recvfrom(116, 0xffb4ebf8, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3217  01:28:41.303135 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/phenotype_storage_info/shared/storage-info.pb", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3217  01:28:41.310550 openat(AT_FDCWD, "/proc/3176/status", O_RDONLY|O_LARGEFILE) = 112
+3217  01:28:41.318619 getsockopt(112, SOL_SOCKET, SO_DOMAIN, 0xe3ac20b4, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3176  01:28:41.325233 recvfrom(116, "nysv\0\0\0\0\0\0\0\0\0\0\0\0K\24\337<+\6\0\0-\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3176  01:28:41.326013 recvfrom(116, 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3217  01:28:41.334736 openat(AT_FDCWD, "/proc/3176/oom_score_adj", O_RDONLY|O_LARGEFILE) = 112
+3217  01:28:41.338646 getsockopt(112, SOL_SOCKET, SO_DOMAIN, 0xe3ac2604, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3176  01:28:41.356229 recvfrom(116, 0xffb4ec08, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:41.426744 openat(AT_FDCWD, "/dev/__properties__/u:object_r:vendor_default_prop:s0", O_RDONLY|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC) = 112
+3176  01:28:41.428744 openat(AT_FDCWD, "/vendor/etc/mali_platform.config", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3176  01:28:41.429874 openat(AT_FDCWD, "/data/data/com.mali.testjava/mali_debug.config", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3176  01:28:41.431596 openat(AT_FDCWD, "/sys/kernel/debug/mali_modulepropsdma_buf_map_on_demand", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3176  01:28:41.432594 openat(AT_FDCWD, "/sys/kernel/debug/mali_modulepropsdma_buf_legacy_compat", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3176  01:28:41.433003 openat(AT_FDCWD, "/sys/module/mali_kbase/parameters/large_page_conf", O_RDONLY|O_LARGEFILE) = 112
+3176  01:28:41.437895 faccessat(AT_FDCWD, "/dev/mali0", F_OK) = 0
+3176  01:28:41.438288 faccessat(AT_FDCWD, "/dev/mali1", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.438551 faccessat(AT_FDCWD, "/dev/mali2", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.438786 faccessat(AT_FDCWD, "/dev/mali3", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.439032 faccessat(AT_FDCWD, "/dev/mali4", F_OK <unfinished ...>
+3243  01:28:41.439109 openat(AT_FDCWD, "/sys/devices/system/cpu/online", O_RDONLY|O_LARGEFILE|O_CLOEXEC <unfinished ...>
+3176  01:28:41.439238 <... faccessat resumed> ) = -1 ENOENT (No such file or directory)
+3176  01:28:41.439340 faccessat(AT_FDCWD, "/dev/mali5", F_OK <unfinished ...>
+3243  01:28:41.439412 <... openat resumed> ) = 112
+3176  01:28:41.439462 <... faccessat resumed> ) = -1 ENOENT (No such file or directory)
+3176  01:28:41.439545 faccessat(AT_FDCWD, "/dev/mali6", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.439728 faccessat(AT_FDCWD, "/dev/mali7", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.440003 faccessat(AT_FDCWD, "/dev/mali8", F_OK <unfinished ...>
+3243  01:28:41.440243 openat(AT_FDCWD, "/sys/devices/system/cpu/online", O_RDONLY|O_LARGEFILE|O_CLOEXEC <unfinished ...>
+3176  01:28:41.440906 <... faccessat resumed> ) = -1 ENOENT (No such file or directory)
+3243  01:28:41.440967 <... openat resumed> ) = 112
+3176  01:28:41.441024 faccessat(AT_FDCWD, "/dev/mali9", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.441418 faccessat(AT_FDCWD, "/dev/mali0", F_OK) = 0
+3176  01:28:41.441750 faccessat(AT_FDCWD, "/dev/mali1", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.442048 faccessat(AT_FDCWD, "/dev/mali2", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.442469 faccessat(AT_FDCWD, "/dev/mali3", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.442833 faccessat(AT_FDCWD, "/dev/mali4", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.443588 faccessat(AT_FDCWD, "/dev/mali5", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.444127 faccessat(AT_FDCWD, "/dev/mali6", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.444424 faccessat(AT_FDCWD, "/dev/mali7", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.444716 faccessat(AT_FDCWD, "/dev/mali8", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.445349 faccessat(AT_FDCWD, "/dev/mali9", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.445685 faccessat(AT_FDCWD, "/dev/mali0", F_OK) = 0
+3176  01:28:41.446084 openat(AT_FDCWD, "/dev/mali0", O_RDWR|O_NONBLOCK|O_LARGEFILE|O_CLOEXEC) = 73
+3176  01:28:41.453144 openat(AT_FDCWD, "/vendor/etc/mali_platform.config", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3176  01:28:41.456883 openat(AT_FDCWD, "/data/data/com.mali.testjava/mali_debug.config", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3176  01:28:41.457832 openat(AT_FDCWD, "/dev/mali0", O_RDWR|O_NONBLOCK|O_LARGEFILE|O_CLOEXEC) = 73
+3176  01:28:41.462784 openat(AT_FDCWD, "/sys/devices/system/cpu/possible", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 112
+3243  01:28:41.469279 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", 0700) = -1 EEXIST (File exists)
+3243  01:28:41.471987 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/asset_tmp", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3243  01:28:41.472422 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/asset_tmp", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_DIRECTORY) = 118
+3243  01:28:41.473650 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/asset_tmp", 0) = -1 EISDIR (Is a directory)
+3243  01:28:41.474401 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/asset_tmp", AT_REMOVEDIR) = 0
+3243  01:28:41.475110 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/asset_tmp", 0700) = 0
+3243  01:28:41.481556 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", 0700) = -1 EEXIST (File exists)
+3243  01:28:41.485019 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", 0700) = -1 EEXIST (File exists)
+3281  01:28:41.502331 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/settings.json", O_RDONLY|O_LARGEFILE) = 120
+3281  01:28:41.505204 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3281  01:28:41.505745 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/settings.json", {st_mode=S_IFREG|0600, st_size=757, ...}, 0) = 0
+3281  01:28:41.506088 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/settings.json", 0) = 0
+3176  01:28:41.510886 faccessat(AT_FDCWD, "/dev/hwbinder", R_OK|W_OK) = 0
+3176  01:28:41.511399 faccessat(AT_FDCWD, "/system_ext/bin/hwservicemanager", F_OK) = 0
+3176  01:28:41.511736 openat(AT_FDCWD, "/dev/__properties__/u:object_r:hwservicemanager_prop:s0", O_RDONLY|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC) = 120
+3176  01:28:41.512857 openat(AT_FDCWD, "/dev/hwbinder", O_RDWR|O_LARGEFILE|O_CLOEXEC) = 120
+3258  01:28:41.523031 openat(AT_FDCWD, "/proc/3176/oom_score_adj", O_RDONLY|O_LARGEFILE) = 121
+3258  01:28:41.524640 getsockopt(121, SOL_SOCKET, SO_DOMAIN, 0xe0420514, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3276  01:28:41.581695 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", F_OK) = 0
+3276  01:28:41.583026 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml.bak", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:41.589295 faccessat(AT_FDCWD, "/system_ext/bin/hwservicemanager", F_OK) = 0
+3176  01:28:41.589799 openat(AT_FDCWD, "/odm/lib/hw/", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)
+3176  01:28:41.590088 openat(AT_FDCWD, "/vendor/lib/hw/", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_DIRECTORY) = 126
+3176  01:28:41.592967 openat(AT_FDCWD, "/vendor/lib/hw/android.hardware.graphics.mapper@2.0-impl.so", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 126
+3176  01:28:41.593472 readlinkat(AT_FDCWD, "/proc/self/fd/126", "/vendor/lib/hw/android.hardware."..., 4096) = 59
+3296  01:28:41.594517 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", 0700) = -1 EEXIST (File exists)
+3296  01:28:41.594937 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", 0700) = -1 EEXIST (File exists)
+3176  01:28:41.596692 openat(AT_FDCWD, "/odm/lib/hw/gralloc.huanglong.so", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_PATH) = -1 ENOENT (No such file or directory)
+3176  01:28:41.597095 openat(AT_FDCWD, "/vendor/lib/hw/gralloc.huanglong.so", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_PATH) = 126
+3176  01:28:41.597726 readlinkat(AT_FDCWD, "/proc/self/fd/126", "/vendor/lib/hw/gralloc.huanglong"..., 4095) = 35
+3176  01:28:41.598120 fstatat64(AT_FDCWD, "/vendor/lib/hw/gralloc.huanglong.so", {st_mode=S_IFREG|0644, st_size=78412, ...}, 0) = 0
+3176  01:28:41.598795 openat(AT_FDCWD, "/vendor/lib/hw", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_PATH) = 126
+3176  01:28:41.599544 readlinkat(AT_FDCWD, "/proc/self/fd/126", "/vendor/lib/hw", 4095) = 14
+3176  01:28:41.599980 fstatat64(AT_FDCWD, "/vendor/lib/hw",  <unfinished ...>
+3296  01:28:41.600132 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", 0700 <unfinished ...>
+3176  01:28:41.600362 <... fstatat64 resumed> {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3296  01:28:41.600506 <... mkdirat resumed> ) = -1 EEXIST (File exists)
+3296  01:28:41.600656 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", 0700) = -1 EEXIST (File exists)
+3176  01:28:41.600886 faccessat(AT_FDCWD, "/vendor/lib/hw/gralloc.huanglong.so", R_OK) = 0
+3176  01:28:41.603081 openat(AT_FDCWD, "/vendor/lib/hw/gralloc.huanglong.so", O_RDONLY|O_LARGEFILE|O_CLOEXEC <unfinished ...>
+3276  01:28:41.603384 renameat2(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml.bak", 0 <unfinished ...>
+3176  01:28:41.603551 <... openat resumed> ) = 126
+3176  01:28:41.603668 readlinkat(AT_FDCWD, "/proc/self/fd/126", "/vendor/lib/hw/gralloc.huanglong"..., 4096) = 35
+3276  01:28:41.604300 <... renameat2 resumed> ) = 0
+3276  01:28:41.604659 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", O_WRONLY|O_CREAT|O_TRUNC|O_LARGEFILE, 0666) = 127
+3176  01:28:41.607229 openat(AT_FDCWD, "/odm/lib/libion.so", O_RDONLY|O_LARGEFILE|O_CLOEXEC <unfinished ...>
+3276  01:28:41.614674 getsockopt(127, SOL_SOCKET, SO_DOMAIN, 0xdfc08974, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3276  01:28:41.615242 fchmodat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", 0660) = 0
+3276  01:28:41.615640 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", {st_mode=S_IFREG|0660, st_size=7384, ...}, 0) = 0
+3276  01:28:41.615984 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml.bak", 0 <unfinished ...>
+3176  01:28:41.616308 <... openat resumed> ) = -1 ENOENT (No such file or directory)
+3176  01:28:41.616452 openat(AT_FDCWD, "/vendor/lib/libion.so", O_RDONLY|O_LARGEFILE|O_CLOEXEC <unfinished ...>
+3276  01:28:41.616625 <... unlinkat resumed> ) = 0
+3176  01:28:41.616691 <... openat resumed> ) = 127
+3176  01:28:41.616829 readlinkat(AT_FDCWD, "/proc/self/fd/127", "/vendor/lib/libion.so", 4096) = 21
+3298  01:28:41.618537 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/cache_settings.json", O_RDONLY|O_LARGEFILE) = 128
+3298  01:28:41.624020 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3298  01:28:41.624967 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/cache_settings.json", {st_mode=S_IFREG|0600, st_size=150, ...}, 0) = 0
+3298  01:28:41.625457 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/cache_settings.json", 0) = 0
+3176  01:28:41.638245 faccessat(AT_FDCWD, "/dev/dma_heap", R_OK) = 0
+3176  01:28:41.639055 openat(AT_FDCWD, "/dev/dma_heap/system", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 130
+3296  01:28:41.642368 openat(AT_FDCWD, "/dev/urandom", O_RDONLY|O_LARGEFILE) = 126
+3300  01:28:41.702056 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", 0700) = -1 EEXIST (File exists)
+3300  01:28:41.704105 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", 0700) = -1 EEXIST (File exists)
+3176  01:28:41.720367 recvfrom(116, "nysv\0\0\0\0\0\0\0\0\0\0\0\0\207\2\332?+\6\0\0000\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3176  01:28:41.720940 recvfrom(116,  <unfinished ...>
+3305  01:28:41.722119 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/.starboard.aHR0cHM6Ly93d3cueW91dHViZS5jb20vdHY=.storage", O_RDWR|O_CREAT|O_LARGEFILE, 0600 <unfinished ...>
+3176  01:28:41.722843 <... recvfrom resumed> 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3305  01:28:41.722980 <... openat resumed> ) = 134
+3308  01:28:41.729939 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/service_worker_settings.json", O_RDONLY|O_LARGEFILE) = 135
+3308  01:28:41.732848 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3308  01:28:41.737371 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/service_worker_settings.json", {st_mode=S_IFREG|0600, st_size=2, ...}, 0) = 0
+3308  01:28:41.741321 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/service_worker_settings.json", 0) = 0
+3176  01:28:41.745291 recvfrom(116, 0xffb4ec78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3243  01:28:41.750264 openat(AT_FDCWD, "/data/user_de/0/com.google.android.youtube.tv/cache/com.android.opengl.shaders_cache", O_RDONLY|O_LARGEFILE) = 135
+3176  01:28:41.759505 recvfrom(116, "nysv\0\0\0\0\0\0\0\0\0\0\0\0\311n\263V+\6\0\0A\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3272  01:28:41.762141 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/service_worker_settings.json", 0xdfe0a8e8, 0) = -1 ENOENT (No such file or directory)
+3272  01:28:41.762681 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/service_worker_settings.json.temp", O_RDWR|O_CREAT|O_TRUNC|O_LARGEFILE, 0600 <unfinished ...>
+3176  01:28:41.762917 recvfrom(116, 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3272  01:28:41.767936 <... openat resumed> ) = 136
+3272  01:28:41.788707 renameat2(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/service_worker_settings.json.temp", AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/service_worker_settings.json", 0) = 0
+3176  01:28:41.794324 recvfrom(114, "\3\0\0\0\370\0\0\0wK\226{\1\0\0\0", 2472, MSG_DONTWAIT, NULL, NULL) = 16
+3176  01:28:41.797952 sendto(114, "\2\0\0\0\370\0\0\0\1\0\0\0\0\0\0\0\375#\252Y+\6\0\0", 24, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 24
+3176  01:28:41.800837 recvfrom(114, 0xed9fba30, 2472, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3264  01:28:41.930498 +++ exited with 0 +++
+3260  01:28:41.942883 +++ exited with 0 +++
+3362  01:28:42.043756 +++ exited with 0 +++
+3357  01:28:42.063134 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/asset_tmp/1", O_RDWR|O_CREAT|O_TRUNC|O_LARGEFILE, 071704) = 111
+3357  01:28:42.085676 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/asset_tmp/1", 0) = 0
+3357  01:28:42.086891 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/asset_tmp/2", O_RDWR|O_CREAT|O_TRUNC|O_LARGEFILE, 071704) = 111
+3357  01:28:42.101744 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/asset_tmp/2", 0) = 0
+3357  01:28:42.102711 openat(AT_FDCWD, "/system/fonts/Roboto-Thin.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.105964 openat(AT_FDCWD, "/system/fonts/Roboto-ThinItalic.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.108058 openat(AT_FDCWD, "/system/fonts/Roboto-Light.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.110399 openat(AT_FDCWD, "/system/fonts/Roboto-LightItalic.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.114717 openat(AT_FDCWD, "/system/fonts/Roboto-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.116675 openat(AT_FDCWD, "/system/fonts/Roboto-Italic.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.119731 openat(AT_FDCWD, "/system/fonts/Roboto-Medium.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.122194 openat(AT_FDCWD, "/system/fonts/Roboto-MediumItalic.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.124130 openat(AT_FDCWD, "/system/fonts/Roboto-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.126004 openat(AT_FDCWD, "/system/fonts/Roboto-BoldItalic.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.128187 openat(AT_FDCWD, "/system/fonts/Roboto-Black.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.130377 openat(AT_FDCWD, "/system/fonts/Roboto-BlackItalic.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.133732 openat(AT_FDCWD, "/system/fonts/Roboto-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.136592 openat(AT_FDCWD, "/system/fonts/Roboto-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.150501 openat(AT_FDCWD, "/system/fonts/Roboto-Regular-Subsetted.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.153746 openat(AT_FDCWD, "/system/fonts/RobotoCondensed-Light.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.155942 openat(AT_FDCWD, "/system/fonts/RobotoCondensed-LightItalic.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.159676 openat(AT_FDCWD, "/system/fonts/RobotoCondensed-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.161784 openat(AT_FDCWD, "/system/fonts/RobotoCondensed-Italic.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.164327 openat(AT_FDCWD, "/system/fonts/RobotoCondensed-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.168053 openat(AT_FDCWD, "/system/fonts/RobotoCondensed-BoldItalic.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.170139 openat(AT_FDCWD, "/system/fonts/NotoSerif-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.172427 openat(AT_FDCWD, "/system/fonts/NotoSerif-Italic.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.174072 openat(AT_FDCWD, "/system/fonts/NotoSerif-Bold.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.175028 openat(AT_FDCWD, "/system/fonts/NotoSerif-BoldItalic.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.176527 openat(AT_FDCWD, "/system/fonts/DroidSansMono.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.177627 openat(AT_FDCWD, "/system/fonts/CutiveMono.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.179994 openat(AT_FDCWD, "/system/fonts/ComingSoon.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.181040 openat(AT_FDCWD, "/system/fonts/DancingScript-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.181886 openat(AT_FDCWD, "/system/fonts/DancingScript-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.185334 openat(AT_FDCWD, "/system/fonts/CarroisGothicSC-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.186086 openat(AT_FDCWD, "/system/fonts/NotoNaskhArabicUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.186673 openat(AT_FDCWD, "/system/fonts/NotoNaskhArabicUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.187622 openat(AT_FDCWD, "/system/fonts/NotoSansEthiopic-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.189935 openat(AT_FDCWD, "/system/fonts/NotoSansEthiopic-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.192200 openat(AT_FDCWD, "/system/fonts/NotoSansEthiopic-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.192958 openat(AT_FDCWD, "/system/fonts/NotoSansEthiopic-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.195330 openat(AT_FDCWD, "/system/fonts/NotoSansHebrew-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.195995 openat(AT_FDCWD, "/system/fonts/NotoSansHebrew-Bold.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.196520 openat(AT_FDCWD, "/system/fonts/NotoSansThaiUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.197065 openat(AT_FDCWD, "/system/fonts/NotoSansThaiUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.197744 openat(AT_FDCWD, "/system/fonts/NotoSansArmenian-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.199374 openat(AT_FDCWD, "/system/fonts/NotoSansArmenian-Regular.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.201605 openat(AT_FDCWD, "/system/fonts/NotoSansArmenian-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.203566 openat(AT_FDCWD, "/system/fonts/NotoSansArmenian-Bold.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.205302 openat(AT_FDCWD, "/system/fonts/NotoSansArmenian-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.205887 openat(AT_FDCWD, "/system/fonts/NotoSansArmenian-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.207655 openat(AT_FDCWD, "/system/fonts/NotoSansGeorgian-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.210466 openat(AT_FDCWD, "/system/fonts/NotoSansGeorgian-Regular.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.213739 openat(AT_FDCWD, "/system/fonts/NotoSansGeorgian-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.216100 openat(AT_FDCWD, "/system/fonts/NotoSansGeorgian-Bold.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.218260 openat(AT_FDCWD, "/system/fonts/NotoSansGeorgian-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.219018 openat(AT_FDCWD, "/system/fonts/NotoSansGeorgian-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.222117 openat(AT_FDCWD, "/system/fonts/NotoSansDevanagariUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.224371 openat(AT_FDCWD, "/system/fonts/NotoSansDevanagariUI-Regular.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.228797 openat(AT_FDCWD, "/system/fonts/NotoSansDevanagariUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.233906 openat(AT_FDCWD, "/system/fonts/NotoSansDevanagariUI-Bold.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.236537 openat(AT_FDCWD, "/system/fonts/NotoSansDevanagariUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.237457 openat(AT_FDCWD, "/system/fonts/NotoSansDevanagariUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.245237 openat(AT_FDCWD, "/system/fonts/NotoSansGujaratiUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.245891 openat(AT_FDCWD, "/system/fonts/NotoSansGujaratiUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.247276 openat(AT_FDCWD, "/system/fonts/NotoSansGurmukhiUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.249268 openat(AT_FDCWD, "/system/fonts/NotoSansGurmukhiUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.252228 openat(AT_FDCWD, "/system/fonts/NotoSansGurmukhiUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.252990 openat(AT_FDCWD, "/system/fonts/NotoSansGurmukhiUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.254656 openat(AT_FDCWD, "/system/fonts/NotoSansTamilUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.256368 openat(AT_FDCWD, "/system/fonts/NotoSansTamilUI-Regular.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.258052 openat(AT_FDCWD, "/system/fonts/NotoSansTamilUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.259912 openat(AT_FDCWD, "/system/fonts/NotoSansTamilUI-Bold.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.261850 openat(AT_FDCWD, "/system/fonts/NotoSansTamilUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.262439 openat(AT_FDCWD, "/system/fonts/NotoSansTamilUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.265096 openat(AT_FDCWD, "/system/fonts/NotoSansMalayalamUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.266842 openat(AT_FDCWD, "/system/fonts/NotoSansMalayalamUI-Regular.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.269061 openat(AT_FDCWD, "/system/fonts/NotoSansMalayalamUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.271207 openat(AT_FDCWD, "/system/fonts/NotoSansMalayalamUI-Bold.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.272992 openat(AT_FDCWD, "/system/fonts/NotoSansMalayalamUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.273651 openat(AT_FDCWD, "/system/fonts/NotoSansMalayalamUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.276068 openat(AT_FDCWD, "/system/fonts/NotoSansBengaliUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.278892 openat(AT_FDCWD, "/system/fonts/NotoSansBengaliUI-Regular.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.282008 openat(AT_FDCWD, "/system/fonts/NotoSansBengaliUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.284236 openat(AT_FDCWD, "/system/fonts/NotoSansBengaliUI-Bold.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.285941 openat(AT_FDCWD, "/system/fonts/NotoSansBengaliUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.286461 openat(AT_FDCWD, "/system/fonts/NotoSansBengaliUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.288900 openat(AT_FDCWD, "/system/fonts/NotoSansTeluguUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.290548 openat(AT_FDCWD, "/system/fonts/NotoSansTeluguUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.292184 openat(AT_FDCWD, "/system/fonts/NotoSansTeluguUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.292713 openat(AT_FDCWD, "/system/fonts/NotoSansTeluguUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.294680 openat(AT_FDCWD, "/system/fonts/NotoSansKannadaUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.296686 openat(AT_FDCWD, "/system/fonts/NotoSansKannadaUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.298471 openat(AT_FDCWD, "/system/fonts/NotoSansKannadaUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.299028 openat(AT_FDCWD, "/system/fonts/NotoSansKannadaUI-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.302144 openat(AT_FDCWD, "/system/fonts/NotoSansOriyaUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.303047 openat(AT_FDCWD, "/system/fonts/NotoSansOriyaUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.303657 openat(AT_FDCWD, "/system/fonts/NotoSansSinhala-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.305279 openat(AT_FDCWD, "/system/fonts/NotoSansSinhala-Regular.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.307560 openat(AT_FDCWD, "/system/fonts/NotoSansSinhala-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.309264 openat(AT_FDCWD, "/system/fonts/NotoSansSinhala-Bold.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.310868 openat(AT_FDCWD, "/system/fonts/NotoSansSinhala-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.311437 openat(AT_FDCWD, "/system/fonts/NotoSansSinhala-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.314845 openat(AT_FDCWD, "/system/fonts/NotoSansKhmerUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3257  01:28:42.315302 openat(AT_FDCWD, "/dev/__properties__/u:object_r:media_config_prop:s0", O_RDONLY|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC) = 135
+3357  01:28:42.315724 openat(AT_FDCWD, "/system/fonts/NotoSansKhmerUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.316130 openat(AT_FDCWD, "/system/fonts/NotoSansLaoUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.316581 openat(AT_FDCWD, "/system/fonts/NotoSansLaoUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.317001 openat(AT_FDCWD, "/system/fonts/NotoSansMyanmarUI-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.318731 openat(AT_FDCWD, "/system/fonts/NotoSansMyanmarUI-Regular.otf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.320376 openat(AT_FDCWD, "/system/fonts/NotoSansMyanmarUI-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.323450 openat(AT_FDCWD, "/system/fonts/NotoSansMyanmarUI-Bold.otf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.324589 openat(AT_FDCWD, "/system/fonts/NotoSansThaana-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.325263 openat(AT_FDCWD, "/system/fonts/NotoSansThaana-Bold.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.326140 openat(AT_FDCWD, "/system/fonts/NotoSansCham-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.326999 openat(AT_FDCWD, "/system/fonts/NotoSansCham-Bold.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.328024 openat(AT_FDCWD, "/system/fonts/NotoSansAdlam-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.330833 openat(AT_FDCWD, "/system/fonts/NotoSansAdlam-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.331509 openat(AT_FDCWD, "/system/fonts/NotoSansAdlam-VF.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.333348 openat(AT_FDCWD, "/system/fonts/NotoSansAvestan-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.333920 openat(AT_FDCWD, "/system/fonts/NotoSansBalinese-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.335340 openat(AT_FDCWD, "/system/fonts/NotoSansBamum-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.335992 openat(AT_FDCWD, "/system/fonts/NotoSansBatak-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.336621 openat(AT_FDCWD, "/system/fonts/NotoSansBrahmi-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.337327 openat(AT_FDCWD, "/system/fonts/NotoSansBuginese-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.338128 openat(AT_FDCWD, "/system/fonts/NotoSansBuhid-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.338934 openat(AT_FDCWD, "/system/fonts/NotoSansCanadianAboriginal-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.339961 openat(AT_FDCWD, "/system/fonts/NotoSansCarian-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.341142 openat(AT_FDCWD, "/system/fonts/NotoSansCherokee-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.342377 openat(AT_FDCWD, "/system/fonts/NotoSansCoptic-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.342991 openat(AT_FDCWD, "/system/fonts/NotoSansCuneiform-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.343453 openat(AT_FDCWD, "/system/fonts/NotoSansCypriot-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.343918 openat(AT_FDCWD, "/system/fonts/NotoSansDeseret-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.344420 openat(AT_FDCWD, "/system/fonts/NotoSansEgyptianHieroglyphs-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.344886 openat(AT_FDCWD, "/system/fonts/NotoSansGlagolitic-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.345417 openat(AT_FDCWD, "/system/fonts/NotoSansGothic-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.345920 openat(AT_FDCWD, "/system/fonts/NotoSansHanunoo-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.346377 openat(AT_FDCWD, "/system/fonts/NotoSansImperialAramaic-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.346852 openat(AT_FDCWD, "/system/fonts/NotoSansInscriptionalPahlavi-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.347314 openat(AT_FDCWD, "/system/fonts/NotoSansInscriptionalParthian-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.347772 openat(AT_FDCWD, "/system/fonts/NotoSansJavanese-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.350176 openat(AT_FDCWD, "/system/fonts/NotoSansKaithi-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.351884 openat(AT_FDCWD, "/system/fonts/NotoSansKayahLi-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.352719 openat(AT_FDCWD, "/system/fonts/NotoSansKharoshthi-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.353328 openat(AT_FDCWD, "/system/fonts/NotoSansLepcha-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.353830 openat(AT_FDCWD, "/system/fonts/NotoSansLimbu-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.354389 openat(AT_FDCWD, "/system/fonts/NotoSansLinearB-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.354961 openat(AT_FDCWD, "/system/fonts/NotoSansLisu-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.355496 openat(AT_FDCWD, "/system/fonts/NotoSansLycian-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.356193 openat(AT_FDCWD, "/system/fonts/NotoSansLydian-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.356753 openat(AT_FDCWD, "/system/fonts/NotoSansMandaic-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.357538 openat(AT_FDCWD, "/system/fonts/NotoSansMeeteiMayek-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.359010 openat(AT_FDCWD, "/system/fonts/NotoSansNewTaiLue-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.360477 openat(AT_FDCWD, "/system/fonts/NotoSansNKo-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.361323 openat(AT_FDCWD, "/system/fonts/NotoSansOgham-Regular.ttf", O_RDONLY|O_LARGEFILE) = 135
+3357  01:28:42.361886 openat(AT_FDCWD, "/system/fonts/NotoSansOlChiki-Regular.ttf", O_RDONLY|O_LARGEFILE) = 136
+3357  01:28:42.362476 openat(AT_FDCWD, "/system/fonts/NotoSansOldItalic-Regular.ttf", O_RDONLY|O_LARGEFILE) = 136
+3357  01:28:42.362942 openat(AT_FDCWD, "/system/fonts/NotoSansOldPersian-Regular.ttf", O_RDONLY|O_LARGEFILE) = 136
+3357  01:28:42.363537 openat(AT_FDCWD, "/system/fonts/NotoSansOldSouthArabian-Regular.ttf", O_RDONLY|O_LARGEFILE) = 136
+3357  01:28:42.363993 openat(AT_FDCWD, "/system/fonts/NotoSansOldTurkic-Regular.ttf", O_RDONLY|O_LARGEFILE) = 136
+3357  01:28:42.364432 openat(AT_FDCWD, "/system/fonts/NotoSansOsmanya-Regular.ttf", O_RDONLY|O_LARGEFILE) = 136
+3357  01:28:42.364869 openat(AT_FDCWD, "/system/fonts/NotoSansPhoenician-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.365793 openat(AT_FDCWD, "/system/fonts/NotoSansRejang-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.367129 openat(AT_FDCWD, "/system/fonts/NotoSansRunic-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.367836 openat(AT_FDCWD, "/system/fonts/NotoSansSamaritan-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.368700 openat(AT_FDCWD, "/system/fonts/NotoSansSaurashtra-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.369549 openat(AT_FDCWD, "/system/fonts/NotoSansShavian-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.370221 openat(AT_FDCWD, "/system/fonts/NotoSansSundanese-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.370763 openat(AT_FDCWD, "/system/fonts/NotoSansSylotiNagri-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.371292 openat(AT_FDCWD, "/system/fonts/NotoSansSyriacEstrangela-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.371898 openat(AT_FDCWD, "/system/fonts/NotoSansSyriacEastern-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.372438 openat(AT_FDCWD, "/system/fonts/NotoSansSyriacWestern-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.372869 openat(AT_FDCWD, "/system/fonts/NotoSansTagalog-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.373293 openat(AT_FDCWD, "/system/fonts/NotoSansTagbanwa-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.373709 openat(AT_FDCWD, "/system/fonts/NotoSansTaiTham-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.374342 openat(AT_FDCWD, "/system/fonts/NotoSansTaiViet-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.374817 openat(AT_FDCWD, "/system/fonts/NotoSansTibetan-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.376370 openat(AT_FDCWD, "/system/fonts/NotoSansTibetan-Bold.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.377979 openat(AT_FDCWD, "/system/fonts/NotoSansTifinagh-Regular.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.380364 openat(AT_FDCWD, "/system/fonts/NotoSansUgaritic-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.381343 openat(AT_FDCWD, "/system/fonts/NotoSansVai-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.382268 openat(AT_FDCWD, "/system/fonts/NotoSansSymbols-Regular-Subsetted.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.382769 openat(AT_FDCWD, "/system/fonts/NotoSansCJK-Regular.ttc", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.383262 openat(AT_FDCWD, "/system/fonts/NotoSansCJK-Regular.ttc", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.384363 openat(AT_FDCWD, "/system/fonts/NotoSansTC-Regular.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.386530 openat(AT_FDCWD, "/system/fonts/NotoSansHant-Regular.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.388170 openat(AT_FDCWD, "/system/fonts/NotoSansCJK-Regular.ttc", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.388720 openat(AT_FDCWD, "/system/fonts/NotoSansJP-Regular.otf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.390396 openat(AT_FDCWD, "/system/fonts/NotoSansCJK-Regular.ttc", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.390995 openat(AT_FDCWD, "/system/fonts/NotoColorEmoji.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.391466 openat(AT_FDCWD, "/system/fonts/NotoSansSymbols-Regular-Subsetted2.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.391948 openat(AT_FDCWD, "/system/fonts/DroidSansFallback.ttf", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3357  01:28:42.393575 openat(AT_FDCWD, "/system/fonts/NotoSansTaiLe-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.394273 openat(AT_FDCWD, "/system/fonts/NotoSansYi-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.395275 openat(AT_FDCWD, "/system/fonts/NotoSansMongolian-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.395875 openat(AT_FDCWD, "/system/fonts/NotoSansPhagsPa-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3357  01:28:42.397519 openat(AT_FDCWD, "/system/fonts/Roboto-Regular.ttf", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.414454 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", 0700) = -1 EEXIST (File exists)
+3243  01:28:42.414918 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", 0700) = -1 EEXIST (File exists)
+3243  01:28:42.415254 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/watchdog.json", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.416873 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", 0700) = -1 EEXIST (File exists)
+3243  01:28:42.417206 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", 0700) = -1 EEXIST (File exists)
+3243  01:28:42.417476 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", 0700) = -1 EEXIST (File exists)
+3243  01:28:42.417800 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", 0700) = -1 EEXIST (File exists)
+3243  01:28:42.418038 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/splash_screen/aHR0cHM6Ly93d3cueW91dHViZS5jb20vdHY=/splash.html", {st_mode=S_IFREG|0600, st_size=23800, ...}, 0) = 0
+3243  01:28:42.418428 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", 0700) = -1 EEXIST (File exists)
+3243  01:28:42.418664 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", 0700) = -1 EEXIST (File exists)
+3373  01:28:42.424220 openat(AT_FDCWD, "/sys/devices/system/cpu/online", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 111
+3243  01:28:42.430399 openat(AT_FDCWD, "/proc/uptime", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.433060 openat(AT_FDCWD, "/proc/self/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.435852 openat(AT_FDCWD, "/proc/self/task", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_DIRECTORY) = 111
+3373  01:28:42.437019 openat(AT_FDCWD, "/proc/cpuinfo", O_RDONLY|O_LARGEFILE <unfinished ...>
+3243  01:28:42.437224 fstatat64(AT_FDCWD, "/proc/self/task/.",  <unfinished ...>
+3373  01:28:42.437394 <... openat resumed> ) = 136
+3243  01:28:42.437549 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.437719 fstatat64(AT_FDCWD, "/proc/self/task/..", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.438003 fstatat64(AT_FDCWD, "/proc/self/task/3176", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.438283 fstatat64(AT_FDCWD, "/proc/self/task/3178", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.438604 fstatat64(AT_FDCWD, "/proc/self/task/3179", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.438792 fstatat64(AT_FDCWD, "/proc/self/task/3180", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.439024 fstatat64(AT_FDCWD, "/proc/self/task/3181", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.439358 fstatat64(AT_FDCWD, "/proc/self/task/3182", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.439817 fstatat64(AT_FDCWD, "/proc/self/task/3183", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.440203 fstatat64(AT_FDCWD, "/proc/self/task/3184", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.440662 fstatat64(AT_FDCWD, "/proc/self/task/3185",  <unfinished ...>
+3373  01:28:42.440746 openat(AT_FDCWD, "/proc/cpuinfo", O_RDONLY|O_LARGEFILE <unfinished ...>
+3243  01:28:42.440850 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3373  01:28:42.440937 <... openat resumed> ) = 136
+3243  01:28:42.441205 fstatat64(AT_FDCWD, "/proc/self/task/3186", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.441463 fstatat64(AT_FDCWD, "/proc/self/task/3187",  <unfinished ...>
+3373  01:28:42.441552 openat(AT_FDCWD, "/sys/devices/system/cpu/cpu0/cache/index0/size", O_RDONLY|O_LARGEFILE|O_CLOEXEC <unfinished ...>
+3243  01:28:42.441644 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3373  01:28:42.441736 <... openat resumed> ) = -1 ENOENT (No such file or directory)
+3243  01:28:42.441803 fstatat64(AT_FDCWD, "/proc/self/task/3189", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.442109 fstatat64(AT_FDCWD, "/proc/self/task/3190", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.442499 fstatat64(AT_FDCWD, "/proc/self/task/3193", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.442738 fstatat64(AT_FDCWD, "/proc/self/task/3194", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.443032 fstatat64(AT_FDCWD, "/proc/self/task/3195", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.443373 fstatat64(AT_FDCWD, "/proc/self/task/3196", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.443644 fstatat64(AT_FDCWD, "/proc/self/task/3197", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.443943 fstatat64(AT_FDCWD, "/proc/self/task/3198", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.444228 fstatat64(AT_FDCWD, "/proc/self/task/3199", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.444527 fstatat64(AT_FDCWD, "/proc/self/task/3200", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.444792 fstatat64(AT_FDCWD, "/proc/self/task/3201", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.445043 fstatat64(AT_FDCWD, "/proc/self/task/3202", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.445385 fstatat64(AT_FDCWD, "/proc/self/task/3204", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.445653 fstatat64(AT_FDCWD, "/proc/self/task/3205", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.445896 fstatat64(AT_FDCWD, "/proc/self/task/3207", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.446244 fstatat64(AT_FDCWD, "/proc/self/task/3208", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.446444 fstatat64(AT_FDCWD, "/proc/self/task/3209", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.446656 fstatat64(AT_FDCWD, "/proc/self/task/3210", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.446900 fstatat64(AT_FDCWD, "/proc/self/task/3213", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.447173 fstatat64(AT_FDCWD, "/proc/self/task/3214", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.447434 fstatat64(AT_FDCWD, "/proc/self/task/3215", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.447710 fstatat64(AT_FDCWD, "/proc/self/task/3217", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.448027 fstatat64(AT_FDCWD, "/proc/self/task/3220", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.448420 fstatat64(AT_FDCWD, "/proc/self/task/3221", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.448725 fstatat64(AT_FDCWD, "/proc/self/task/3222", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.448975 fstatat64(AT_FDCWD, "/proc/self/task/3223", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.449365 fstatat64(AT_FDCWD, "/proc/self/task/3224", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.449606 fstatat64(AT_FDCWD, "/proc/self/task/3229", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.449838 fstatat64(AT_FDCWD, "/proc/self/task/3236", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.450188 fstatat64(AT_FDCWD, "/proc/self/task/3238", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.450521 fstatat64(AT_FDCWD, "/proc/self/task/3240", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.451383 fstatat64(AT_FDCWD, "/proc/self/task/3241", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.451665 fstatat64(AT_FDCWD, "/proc/self/task/3243", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.451891 fstatat64(AT_FDCWD, "/proc/self/task/3246", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.452106 fstatat64(AT_FDCWD, "/proc/self/task/3257", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.452324 fstatat64(AT_FDCWD, "/proc/self/task/3258", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.452589 fstatat64(AT_FDCWD, "/proc/self/task/3261", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.452780 fstatat64(AT_FDCWD, "/proc/self/task/3268", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.453070 fstatat64(AT_FDCWD, "/proc/self/task/3270", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.453478 fstatat64(AT_FDCWD, "/proc/self/task/3272", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.453781 fstatat64(AT_FDCWD, "/proc/self/task/3273", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.454234 fstatat64(AT_FDCWD, "/proc/self/task/3276", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.454607 fstatat64(AT_FDCWD, "/proc/self/task/3277", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.454891 fstatat64(AT_FDCWD, "/proc/self/task/3278", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.455184 fstatat64(AT_FDCWD, "/proc/self/task/3281", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.455486 fstatat64(AT_FDCWD, "/proc/self/task/3289", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.455702 fstatat64(AT_FDCWD, "/proc/self/task/3290", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.455928 fstatat64(AT_FDCWD, "/proc/self/task/3291", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.456127 fstatat64(AT_FDCWD, "/proc/self/task/3292", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.456419 fstatat64(AT_FDCWD, "/proc/self/task/3293", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.456668 fstatat64(AT_FDCWD, "/proc/self/task/3294", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.456891 fstatat64(AT_FDCWD, "/proc/self/task/3296", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.457402 fstatat64(AT_FDCWD, "/proc/self/task/3298", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.457696 fstatat64(AT_FDCWD, "/proc/self/task/3299", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.457955 fstatat64(AT_FDCWD, "/proc/self/task/3300", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.458319 fstatat64(AT_FDCWD, "/proc/self/task/3305", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.458518 fstatat64(AT_FDCWD, "/proc/self/task/3306", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.458785 fstatat64(AT_FDCWD, "/proc/self/task/3308", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.458976 fstatat64(AT_FDCWD, "/proc/self/task/3311", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.459257 fstatat64(AT_FDCWD, "/proc/self/task/3326", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.459588 fstatat64(AT_FDCWD, "/proc/self/task/3330", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.459851 fstatat64(AT_FDCWD, "/proc/self/task/3357", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.460125 fstatat64(AT_FDCWD, "/proc/self/task/3363", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.460422 fstatat64(AT_FDCWD, "/proc/self/task/3371", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.460674 fstatat64(AT_FDCWD, "/proc/self/task/3372", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.460888 fstatat64(AT_FDCWD, "/proc/self/task/3373", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.461122 fstatat64(AT_FDCWD, "/proc/self/task/3374", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.461785 fstatat64(AT_FDCWD, "/proc/self/task/3375", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.462073 fstatat64(AT_FDCWD, "/proc/self/task/3377", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.462371 fstatat64(AT_FDCWD, "/proc/self/task/3382", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.462660 fstatat64(AT_FDCWD, "/proc/self/task/3390", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.462925 fstatat64(AT_FDCWD, "/proc/self/task/3391", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.463230 fstatat64(AT_FDCWD, "/proc/self/task/3393", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.463514 fstatat64(AT_FDCWD, "/proc/self/task/3395", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.463763 fstatat64(AT_FDCWD, "/proc/self/task/3396", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.464181 fstatat64(AT_FDCWD, "/proc/self/task/3397", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.465454 openat(AT_FDCWD, "/proc/self/task/3176/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.466319 openat(AT_FDCWD, "/proc/self/task/3178/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.467993 openat(AT_FDCWD, "/proc/self/task/3179/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.469327 openat(AT_FDCWD, "/proc/self/task/3180/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.470551 openat(AT_FDCWD, "/proc/self/task/3181/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.471660 openat(AT_FDCWD, "/proc/self/task/3182/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.472517 openat(AT_FDCWD, "/proc/self/task/3183/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.473380 openat(AT_FDCWD, "/proc/self/task/3184/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.474402 openat(AT_FDCWD, "/proc/self/task/3185/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.475248 openat(AT_FDCWD, "/proc/self/task/3186/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.476074 openat(AT_FDCWD, "/proc/self/task/3187/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.476911 openat(AT_FDCWD, "/proc/self/task/3189/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.477823 openat(AT_FDCWD, "/proc/self/task/3190/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.478850 openat(AT_FDCWD, "/proc/self/task/3193/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.479922 openat(AT_FDCWD, "/proc/self/task/3194/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.480930 openat(AT_FDCWD, "/proc/self/task/3195/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.483783 openat(AT_FDCWD, "/proc/self/task/3196/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.485498 openat(AT_FDCWD, "/proc/self/task/3197/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.486427 openat(AT_FDCWD, "/proc/self/task/3198/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.487313 openat(AT_FDCWD, "/proc/self/task/3199/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.488227 openat(AT_FDCWD, "/proc/self/task/3200/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.489984 openat(AT_FDCWD, "/proc/self/task/3201/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.492334 openat(AT_FDCWD, "/proc/self/task/3202/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.494029 openat(AT_FDCWD, "/proc/self/task/3204/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.495572 openat(AT_FDCWD, "/proc/self/task/3205/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.496662 openat(AT_FDCWD, "/proc/self/task/3207/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.497558 openat(AT_FDCWD, "/proc/self/task/3208/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.498452 openat(AT_FDCWD, "/proc/self/task/3209/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.499270 openat(AT_FDCWD, "/proc/self/task/3210/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.500100 openat(AT_FDCWD, "/proc/self/task/3213/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.501819 openat(AT_FDCWD, "/proc/self/task/3214/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.503013 openat(AT_FDCWD, "/proc/self/task/3215/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.503968 openat(AT_FDCWD, "/proc/self/task/3217/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.504898 openat(AT_FDCWD, "/proc/self/task/3220/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.505878 openat(AT_FDCWD, "/proc/self/task/3221/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.506736 openat(AT_FDCWD, "/proc/self/task/3222/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.507727 openat(AT_FDCWD, "/proc/self/task/3223/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.508571 openat(AT_FDCWD, "/proc/self/task/3224/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.509440 openat(AT_FDCWD, "/proc/self/task/3229/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.510638 openat(AT_FDCWD, "/proc/self/task/3236/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.511530 openat(AT_FDCWD, "/proc/self/task/3238/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.512552 openat(AT_FDCWD, "/proc/self/task/3240/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.513520 openat(AT_FDCWD, "/proc/self/task/3241/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.514360 openat(AT_FDCWD, "/proc/self/task/3243/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.515143 openat(AT_FDCWD, "/proc/self/task/3246/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.515939 openat(AT_FDCWD, "/proc/self/task/3257/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.516740 openat(AT_FDCWD, "/proc/self/task/3258/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.517809 openat(AT_FDCWD, "/proc/self/task/3261/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.519012 openat(AT_FDCWD, "/proc/self/task/3268/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.520707 openat(AT_FDCWD, "/proc/self/task/3270/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.522421 openat(AT_FDCWD, "/proc/self/task/3272/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.524213 openat(AT_FDCWD, "/proc/self/task/3273/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.526006 openat(AT_FDCWD, "/proc/self/task/3276/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.527495 openat(AT_FDCWD, "/proc/self/task/3277/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.528777 openat(AT_FDCWD, "/proc/self/task/3278/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.530090 openat(AT_FDCWD, "/proc/self/task/3281/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.532887 openat(AT_FDCWD, "/proc/self/task/3289/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.535265 openat(AT_FDCWD, "/proc/self/task/3290/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.536581 openat(AT_FDCWD, "/proc/self/task/3291/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.538252 openat(AT_FDCWD, "/proc/self/task/3292/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.539329 openat(AT_FDCWD, "/proc/self/task/3293/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.540569 openat(AT_FDCWD, "/proc/self/task/3294/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.542512 openat(AT_FDCWD, "/proc/self/task/3296/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.544031 openat(AT_FDCWD, "/proc/self/task/3298/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.546053 openat(AT_FDCWD, "/proc/self/task/3299/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.547415 openat(AT_FDCWD, "/proc/self/task/3300/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.548898 openat(AT_FDCWD, "/proc/self/task/3305/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.550347 openat(AT_FDCWD, "/proc/self/task/3306/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.551607 openat(AT_FDCWD, "/proc/self/task/3308/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.552656 openat(AT_FDCWD, "/proc/self/task/3311/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.553626 openat(AT_FDCWD, "/proc/self/task/3326/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.554584 openat(AT_FDCWD, "/proc/self/task/3330/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.555477 openat(AT_FDCWD, "/proc/self/task/3357/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.556586 openat(AT_FDCWD, "/proc/self/task/3363/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.557581 openat(AT_FDCWD, "/proc/self/task/3371/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.558578 openat(AT_FDCWD, "/proc/self/task/3372/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.560002 openat(AT_FDCWD, "/proc/self/task/3373/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.560904 openat(AT_FDCWD, "/proc/self/task/3374/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.562180 openat(AT_FDCWD, "/proc/self/task/3375/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.563086 openat(AT_FDCWD, "/proc/self/task/3377/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.563992 openat(AT_FDCWD, "/proc/self/task/3382/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.565290 openat(AT_FDCWD, "/proc/self/task/3390/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.566811 openat(AT_FDCWD, "/proc/self/task/3391/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.568689 openat(AT_FDCWD, "/proc/self/task/3393/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.569751 openat(AT_FDCWD, "/proc/self/task/3395/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.570631 openat(AT_FDCWD, "/proc/self/task/3396/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.571406 openat(AT_FDCWD, "/proc/self/task/3397/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.572346 openat(AT_FDCWD, "/proc/self/task", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_DIRECTORY) = 111
+3243  01:28:42.573126 fstatat64(AT_FDCWD, "/proc/self/task/.", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.573584 fstatat64(AT_FDCWD, "/proc/self/task/..", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.573845 fstatat64(AT_FDCWD, "/proc/self/task/3176", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.574100 fstatat64(AT_FDCWD, "/proc/self/task/3178", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.574390 fstatat64(AT_FDCWD, "/proc/self/task/3179", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.574644 fstatat64(AT_FDCWD, "/proc/self/task/3180", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.574947 fstatat64(AT_FDCWD, "/proc/self/task/3181", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.575336 fstatat64(AT_FDCWD, "/proc/self/task/3182", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.575580 fstatat64(AT_FDCWD, "/proc/self/task/3183", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.579589 fstatat64(AT_FDCWD, "/proc/self/task/3184", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.579966 fstatat64(AT_FDCWD, "/proc/self/task/3185", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.580260 fstatat64(AT_FDCWD, "/proc/self/task/3186", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.580588 fstatat64(AT_FDCWD, "/proc/self/task/3187", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.580843 fstatat64(AT_FDCWD, "/proc/self/task/3189", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.581081 fstatat64(AT_FDCWD, "/proc/self/task/3190", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.581317 fstatat64(AT_FDCWD, "/proc/self/task/3193", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.581619 fstatat64(AT_FDCWD, "/proc/self/task/3194", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.581859 fstatat64(AT_FDCWD, "/proc/self/task/3195", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.582109 fstatat64(AT_FDCWD, "/proc/self/task/3196", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.582429 fstatat64(AT_FDCWD, "/proc/self/task/3197", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.582653 fstatat64(AT_FDCWD, "/proc/self/task/3198", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.582891 fstatat64(AT_FDCWD, "/proc/self/task/3199", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.583215 fstatat64(AT_FDCWD, "/proc/self/task/3200", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.583520 fstatat64(AT_FDCWD, "/proc/self/task/3201", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.583781 fstatat64(AT_FDCWD, "/proc/self/task/3202", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.584010 fstatat64(AT_FDCWD, "/proc/self/task/3204", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.584286 fstatat64(AT_FDCWD, "/proc/self/task/3205", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.584516 fstatat64(AT_FDCWD, "/proc/self/task/3207", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.584745 fstatat64(AT_FDCWD, "/proc/self/task/3208", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.584975 fstatat64(AT_FDCWD, "/proc/self/task/3209", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.585205 fstatat64(AT_FDCWD, "/proc/self/task/3210", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.585454 fstatat64(AT_FDCWD, "/proc/self/task/3213", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.585669 fstatat64(AT_FDCWD, "/proc/self/task/3214", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.585920 fstatat64(AT_FDCWD, "/proc/self/task/3215", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.586250 fstatat64(AT_FDCWD, "/proc/self/task/3217", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.586524 fstatat64(AT_FDCWD, "/proc/self/task/3220", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.586740 fstatat64(AT_FDCWD, "/proc/self/task/3221", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.586955 fstatat64(AT_FDCWD, "/proc/self/task/3222", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.587214 fstatat64(AT_FDCWD, "/proc/self/task/3223", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.587581 fstatat64(AT_FDCWD, "/proc/self/task/3224", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.587790 fstatat64(AT_FDCWD, "/proc/self/task/3229", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.587980 fstatat64(AT_FDCWD, "/proc/self/task/3236", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.588296 fstatat64(AT_FDCWD, "/proc/self/task/3238", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.588531 fstatat64(AT_FDCWD, "/proc/self/task/3240", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.588807 fstatat64(AT_FDCWD, "/proc/self/task/3241", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.589041 fstatat64(AT_FDCWD, "/proc/self/task/3243", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.589378 fstatat64(AT_FDCWD, "/proc/self/task/3246", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.589683 fstatat64(AT_FDCWD, "/proc/self/task/3257", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.589997 fstatat64(AT_FDCWD, "/proc/self/task/3258", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.590326 fstatat64(AT_FDCWD, "/proc/self/task/3261", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.590591 fstatat64(AT_FDCWD, "/proc/self/task/3268", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.590863 fstatat64(AT_FDCWD, "/proc/self/task/3270", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.591332 fstatat64(AT_FDCWD, "/proc/self/task/3272", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.591718 fstatat64(AT_FDCWD, "/proc/self/task/3273", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.592013 fstatat64(AT_FDCWD, "/proc/self/task/3276", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.592346 fstatat64(AT_FDCWD, "/proc/self/task/3277", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.592608 fstatat64(AT_FDCWD, "/proc/self/task/3278", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.592857 fstatat64(AT_FDCWD, "/proc/self/task/3281", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.593105 fstatat64(AT_FDCWD, "/proc/self/task/3289", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.593389 fstatat64(AT_FDCWD, "/proc/self/task/3290", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.593628 fstatat64(AT_FDCWD, "/proc/self/task/3291", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.593866 fstatat64(AT_FDCWD, "/proc/self/task/3292", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.594103 fstatat64(AT_FDCWD, "/proc/self/task/3293", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.594376 fstatat64(AT_FDCWD, "/proc/self/task/3294", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.594675 fstatat64(AT_FDCWD, "/proc/self/task/3296", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.594941 fstatat64(AT_FDCWD, "/proc/self/task/3298", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.595224 fstatat64(AT_FDCWD, "/proc/self/task/3299", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.595604 fstatat64(AT_FDCWD, "/proc/self/task/3300", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.595852 fstatat64(AT_FDCWD, "/proc/self/task/3305", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.596071 fstatat64(AT_FDCWD, "/proc/self/task/3306", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.596414 fstatat64(AT_FDCWD, "/proc/self/task/3308", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.596705 fstatat64(AT_FDCWD, "/proc/self/task/3311", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.596959 fstatat64(AT_FDCWD, "/proc/self/task/3326", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.597216 fstatat64(AT_FDCWD, "/proc/self/task/3330", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.597480 fstatat64(AT_FDCWD, "/proc/self/task/3357", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.597723 fstatat64(AT_FDCWD, "/proc/self/task/3363", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.597967 fstatat64(AT_FDCWD, "/proc/self/task/3371", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.598198 fstatat64(AT_FDCWD, "/proc/self/task/3372", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.598478 fstatat64(AT_FDCWD, "/proc/self/task/3373", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.598726 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", 0700 <unfinished ...>
+3243  01:28:42.598804 fstatat64(AT_FDCWD, "/proc/self/task/3374",  <unfinished ...>
+3382  01:28:42.598877 <... mkdirat resumed> ) = -1 EEXIST (File exists)
+3243  01:28:42.598930 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.599044 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", 0700 <unfinished ...>
+3243  01:28:42.599117 fstatat64(AT_FDCWD, "/proc/self/task/3375",  <unfinished ...>
+3382  01:28:42.599202 <... mkdirat resumed> ) = -1 EEXIST (File exists)
+3243  01:28:42.599268 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.599334 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js", 0700 <unfinished ...>
+3243  01:28:42.599406 fstatat64(AT_FDCWD, "/proc/self/task/3377",  <unfinished ...>
+3382  01:28:42.599468 <... mkdirat resumed> ) = -1 EEXIST (File exists)
+3243  01:28:42.599518 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.599583 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js",  <unfinished ...>
+3243  01:28:42.599651 fstatat64(AT_FDCWD, "/proc/self/task/3382",  <unfinished ...>
+3382  01:28:42.599710 <... fstatat64 resumed> {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3243  01:28:42.599779 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.599843 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_DIRECTORY <unfinished ...>
+3243  01:28:42.599918 fstatat64(AT_FDCWD, "/proc/self/task/3390",  <unfinished ...>
+3382  01:28:42.599977 <... openat resumed> ) = 136
+3243  01:28:42.600027 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.600123 fstatat64(AT_FDCWD, "/proc/self/task/3391", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.600321 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/2042036727",  <unfinished ...>
+3243  01:28:42.600390 fstatat64(AT_FDCWD, "/proc/self/task/3393",  <unfinished ...>
+3382  01:28:42.600450 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=119228, ...}, 0) = 0
+3243  01:28:42.600518 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.600582 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/518892739",  <unfinished ...>
+3243  01:28:42.600648 fstatat64(AT_FDCWD, "/proc/self/task/3395", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.600876 fstatat64(AT_FDCWD, "/proc/self/task/3396", {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3243  01:28:42.601114 fstatat64(AT_FDCWD, "/proc/self/task/3397",  <unfinished ...>
+3382  01:28:42.601357 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=8248, ...}, 0) = 0
+3243  01:28:42.601453 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.601521 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/4090243196",  <unfinished ...>
+3243  01:28:42.601589 fstatat64(AT_FDCWD, "/proc/self/task/3398",  <unfinished ...>
+3382  01:28:42.601649 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=28096, ...}, 0) = 0
+3243  01:28:42.601719 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.601787 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/727965807",  <unfinished ...>
+3243  01:28:42.601853 fstatat64(AT_FDCWD, "/proc/self/task/3402",  <unfinished ...>
+3382  01:28:42.601912 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=28096, ...}, 0) = 0
+3243  01:28:42.601980 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.602048 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/1143928946",  <unfinished ...>
+3243  01:28:42.602114 fstatat64(AT_FDCWD, "/proc/self/task/3403",  <unfinished ...>
+3382  01:28:42.602201 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=10716, ...}, 0) = 0
+3243  01:28:42.602285 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.602349 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/..",  <unfinished ...>
+3243  01:28:42.602464 fstatat64(AT_FDCWD, "/proc/self/task/3405",  <unfinished ...>
+3382  01:28:42.602525 <... fstatat64 resumed> {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3243  01:28:42.602593 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.602657 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/543000888",  <unfinished ...>
+3243  01:28:42.602723 fstatat64(AT_FDCWD, "/proc/self/task/3406",  <unfinished ...>
+3382  01:28:42.602783 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=201976, ...}, 0) = 0
+3243  01:28:42.602849 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.602913 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/3530992739",  <unfinished ...>
+3243  01:28:42.602978 fstatat64(AT_FDCWD, "/proc/self/task/3408",  <unfinished ...>
+3382  01:28:42.603038 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=10160, ...}, 0) = 0
+3243  01:28:42.603104 <... fstatat64 resumed> {st_mode=S_IFDIR|0555, st_size=0, ...}, 0) = 0
+3382  01:28:42.603195 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/3579687651", {st_mode=S_IFREG|0600, st_size=21004, ...}, 0) = 0
+3382  01:28:42.603477 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/1749951942", {st_mode=S_IFREG|0600, st_size=47916, ...}, 0) = 0
+3382  01:28:42.603721 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/3653944166", {st_mode=S_IFREG|0600, st_size=6080, ...}, 0) = 0
+3382  01:28:42.603954 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/2043618413",  <unfinished ...>
+3243  01:28:42.604059 openat(AT_FDCWD, "/proc/self/task/3176/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3382  01:28:42.604130 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=1215564, ...}, 0) = 0
+3243  01:28:42.604232 <... openat resumed> ) = 111
+3382  01:28:42.604277 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/3068471653", {st_mode=S_IFREG|0600, st_size=8032, ...}, 0) = 0
+3382  01:28:42.604520 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/1828088266", {st_mode=S_IFREG|0600, st_size=1215556, ...}, 0) = 0
+3382  01:28:42.604728 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/733425433", {st_mode=S_IFREG|0600, st_size=196508, ...}, 0) = 0
+3382  01:28:42.604970 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/4057949337", {st_mode=S_IFREG|0600, st_size=8040, ...}, 0) = 0
+3382  01:28:42.605223 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/1142321208",  <unfinished ...>
+3243  01:28:42.605313 openat(AT_FDCWD, "/proc/self/task/3178/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3382  01:28:42.605380 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=59224, ...}, 0) = 0
+3243  01:28:42.605447 <... openat resumed> ) = 111
+3382  01:28:42.605492 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/1871657580", {st_mode=S_IFREG|0600, st_size=28096, ...}, 0) = 0
+3382  01:28:42.605726 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/1946534008", {st_mode=S_IFREG|0600, st_size=64284, ...}, 0) = 0
+3382  01:28:42.605930 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/.", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3382  01:28:42.606167 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/959019095", {st_mode=S_IFREG|0600, st_size=501188, ...}, 0) = 0
+3382  01:28:42.606386 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/2203653884", {st_mode=S_IFREG|0600, st_size=758120, ...}, 0) = 0
+3243  01:28:42.606563 openat(AT_FDCWD, "/proc/self/task/3179/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3382  01:28:42.606674 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/3977958994",  <unfinished ...>
+3243  01:28:42.606739 <... openat resumed> ) = 111
+3382  01:28:42.606783 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=21012, ...}, 0) = 0
+3382  01:28:42.606873 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/263617837", {st_mode=S_IFREG|0600, st_size=1203156, ...}, 0) = 0
+3382  01:28:42.607066 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/4065855238", {st_mode=S_IFREG|0600, st_size=59216, ...}, 0) = 0
+3382  01:28:42.607331 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/990091306", {st_mode=S_IFREG|0600, st_size=47912, ...}, 0) = 0
+3382  01:28:42.607537 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/767571608", {st_mode=S_IFREG|0600, st_size=10168, ...}, 0) = 0
+3382  01:28:42.607741 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/1331338647", {st_mode=S_IFREG|0600, st_size=7816, ...}, 0) = 0
+3243  01:28:42.607911 openat(AT_FDCWD, "/proc/self/task/3180/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3382  01:28:42.607978 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/398532784",  <unfinished ...>
+3243  01:28:42.608043 <... openat resumed> ) = 111
+3382  01:28:42.608087 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=59216, ...}, 0) = 0
+3243  01:28:42.608755 openat(AT_FDCWD, "/proc/self/task/3181/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.609696 openat(AT_FDCWD, "/proc/self/task/3182/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.610541 openat(AT_FDCWD, "/proc/self/task/3183/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.611875 openat(AT_FDCWD, "/proc/self/task/3184/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.612790 openat(AT_FDCWD, "/proc/self/task/3185/stat", O_RDONLY|O_LARGEFILE) = 111
+3382  01:28:42.613078 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/1331338647", {st_mode=S_IFREG|0600, st_size=7816, ...}, 0) = 0
+3382  01:28:42.613389 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/1331338647", O_RDONLY|O_LARGEFILE) = 136
+3243  01:28:42.613880 openat(AT_FDCWD, "/proc/self/task/3186/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.614719 openat(AT_FDCWD, "/proc/self/task/3187/stat", O_RDONLY|O_LARGEFILE) = 111
+3373  01:28:42.615026 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/1331338647", {st_mode=S_IFREG|0600, st_size=7816, ...}, 0) = 0
+3373  01:28:42.615319 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/1331338647", O_RDONLY|O_LARGEFILE) = 136
+3243  01:28:42.615727 openat(AT_FDCWD, "/proc/self/task/3189/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3382  01:28:42.615797 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/518892739",  <unfinished ...>
+3243  01:28:42.615863 <... openat resumed> ) = 111
+3382  01:28:42.615914 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=8248, ...}, 0) = 0
+3382  01:28:42.616058 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/518892739", O_RDONLY|O_LARGEFILE) = 136
+3243  01:28:42.616668 openat(AT_FDCWD, "/proc/self/task/3190/stat", O_RDONLY|O_LARGEFILE) = 111
+3373  01:28:42.617984 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/518892739", {st_mode=S_IFREG|0600, st_size=8248, ...}, 0) = 0
+3243  01:28:42.618270 openat(AT_FDCWD, "/proc/self/task/3193/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3373  01:28:42.618352 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/compiled_js/518892739", O_RDONLY|O_LARGEFILE <unfinished ...>
+3243  01:28:42.618422 <... openat resumed> ) = 111
+3373  01:28:42.618516 <... openat resumed> ) = 136
+3243  01:28:42.619670 openat(AT_FDCWD, "/proc/self/task/3194/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.623981 openat(AT_FDCWD, "/proc/self/task/3195/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.625123 openat(AT_FDCWD, "/proc/self/task/3196/stat", O_RDONLY|O_LARGEFILE) = 111
+3373  01:28:42.625581 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache", 0700) = -1 EEXIST (File exists)
+3373  01:28:42.625895 mkdirat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache", 0700) = -1 EEXIST (File exists)
+3373  01:28:42.626183 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/splash_screen/aHR0cHM6Ly93d3cueW91dHViZS5jb20vdHY=/splash.html", {st_mode=S_IFREG|0600, st_size=23800, ...}, 0) = 0
+3373  01:28:42.626910 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/splash_screen/aHR0cHM6Ly93d3cueW91dHViZS5jb20vdHY=/splash.html", O_RDONLY|O_LARGEFILE <unfinished ...>
+3243  01:28:42.627028 openat(AT_FDCWD, "/proc/self/task/3197/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3373  01:28:42.627123 <... openat resumed> ) = 111
+3243  01:28:42.627277 <... openat resumed> ) = 136
+3243  01:28:42.628605 openat(AT_FDCWD, "/proc/self/task/3198/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.630296 openat(AT_FDCWD, "/proc/self/task/3199/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.631593 openat(AT_FDCWD, "/proc/self/task/3200/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.632930 openat(AT_FDCWD, "/proc/self/task/3201/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.635105 openat(AT_FDCWD, "/proc/self/task/3202/stat", O_RDONLY|O_LARGEFILE) = 111
+3272  01:28:42.636444 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/other",  <unfinished ...>
+3243  01:28:42.636602 openat(AT_FDCWD, "/proc/self/task/3204/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3272  01:28:42.636739 <... fstatat64 resumed> {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3243  01:28:42.636851 <... openat resumed> ) = 111
+3272  01:28:42.636924 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/other/index", O_RDONLY|O_LARGEFILE) = 136
+3272  01:28:42.638264 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/other", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3272  01:28:42.638681 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/html", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3272  01:28:42.638980 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/html/index", O_RDONLY|O_LARGEFILE) = 136
+3326  01:28:42.639314 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/css", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3373  01:28:42.639700 openat(AT_FDCWD, "/proc/cpuinfo", O_RDONLY|O_LARGEFILE <unfinished ...>
+3326  01:28:42.639799 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/css/index", O_RDONLY|O_LARGEFILE <unfinished ...>
+3373  01:28:42.639901 <... openat resumed> ) = 137
+3326  01:28:42.640132 <... openat resumed> ) = 138
+3373  01:28:42.640683 openat(AT_FDCWD, "/proc/cpuinfo", O_RDONLY|O_LARGEFILE) = 137
+3410  01:28:42.641907 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/image",  <unfinished ...>
+3326  01:28:42.642046 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/css",  <unfinished ...>
+3410  01:28:42.642118 <... fstatat64 resumed> {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3326  01:28:42.642240 <... fstatat64 resumed> {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3410  01:28:42.642321 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/image/index", O_RDONLY|O_LARGEFILE <unfinished ...>
+3326  01:28:42.642397 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/font",  <unfinished ...>
+3410  01:28:42.642461 <... openat resumed> ) = 111
+3326  01:28:42.642526 <... fstatat64 resumed> {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3326  01:28:42.642701 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/font/index", O_RDONLY|O_LARGEFILE) = 137
+3410  01:28:42.643277 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/image", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3326  01:28:42.643612 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/font", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3326  01:28:42.643882 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/splash", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3326  01:28:42.644169 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/splash/index", O_RDONLY|O_LARGEFILE) = 111
+3410  01:28:42.644639 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/uncompiled_js", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3410  01:28:42.645127 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/uncompiled_js/index", O_RDONLY|O_LARGEFILE) = 136
+3410  01:28:42.645874 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/uncompiled_js", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3326  01:28:42.646666 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/splash", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3272  01:28:42.646904 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/html", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3243  01:28:42.647418 openat(AT_FDCWD, "/proc/self/task/3205/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3272  01:28:42.647557 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/other/index-dir/the-real-index", O_RDONLY|O_LARGEFILE) = 136
+3243  01:28:42.648281 <... openat resumed> ) = 111
+3326  01:28:42.648695 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/css/index-dir/the-real-index", O_RDONLY|O_LARGEFILE) = 137
+3410  01:28:42.649181 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/image/index-dir/the-real-index", O_RDONLY|O_LARGEFILE) = 136
+3326  01:28:42.649824 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/css/index-dir/the-real-index",  <unfinished ...>
+3272  01:28:42.649952 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/other/index-dir/the-real-index", {st_mode=S_IFREG|0600, st_size=48, ...}, 0) = 0
+3272  01:28:42.650463 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/other",  <unfinished ...>
+3410  01:28:42.650584 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/image/index-dir/the-real-index", {st_mode=S_IFREG|0600, st_size=48, ...}, 0) = 0
+3410  01:28:42.651551 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/image",  <unfinished ...>
+3409  01:28:42.651652 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/font/index-dir/the-real-index", O_RDONLY|O_LARGEFILE <unfinished ...>
+3410  01:28:42.651723 <... fstatat64 resumed> {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3409  01:28:42.651802 <... openat resumed> ) = 136
+3410  01:28:42.651846 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/image/index-dir/the-real-index",  <unfinished ...>
+3326  01:28:42.651930 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=48, ...}, 0) = 0
+3410  01:28:42.652001 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=48, ...}, 0) = 0
+3326  01:28:42.652077 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/css", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3326  01:28:42.652334 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/css/index-dir/the-real-index", {st_mode=S_IFREG|0600, st_size=48, ...}, 0) = 0
+3272  01:28:42.653998 <... fstatat64 resumed> {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3409  01:28:42.654116 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/font/index-dir/the-real-index",  <unfinished ...>
+3272  01:28:42.654306 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/other/index-dir/the-real-index",  <unfinished ...>
+3409  01:28:42.654371 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=48, ...}, 0) = 0
+3409  01:28:42.654465 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/font", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3409  01:28:42.654638 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/font/index-dir/the-real-index", {st_mode=S_IFREG|0600, st_size=48, ...}, 0) = 0
+3409  01:28:42.654880 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/uncompiled_js/index-dir/the-real-index", O_RDONLY|O_LARGEFILE) = 136
+3272  01:28:42.655395 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=48, ...}, 0) = 0
+3243  01:28:42.656285 openat(AT_FDCWD, "/proc/self/task/3207/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3326  01:28:42.656413 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/splash/index-dir/the-real-index", O_RDONLY|O_LARGEFILE <unfinished ...>
+3243  01:28:42.656537 <... openat resumed> ) = 111
+3326  01:28:42.656598 <... openat resumed> ) = 137
+3409  01:28:42.656950 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/uncompiled_js/index-dir/the-real-index",  <unfinished ...>
+3272  01:28:42.657106 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/html/index-dir/the-real-index", O_RDONLY|O_LARGEFILE <unfinished ...>
+3409  01:28:42.657200 <... fstatat64 resumed> {st_mode=S_IFREG|0600, st_size=1248, ...}, 0) = 0
+3409  01:28:42.657326 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/uncompiled_js",  <unfinished ...>
+3272  01:28:42.657554 <... openat resumed> ) = 136
+3409  01:28:42.657598 <... fstatat64 resumed> {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3409  01:28:42.657690 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/uncompiled_js/index-dir/the-real-index", {st_mode=S_IFREG|0600, st_size=1248, ...}, 0) = 0
+3326  01:28:42.657888 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/splash/index-dir/the-real-index", {st_mode=S_IFREG|0600, st_size=48, ...}, 0) = 0
+3326  01:28:42.658100 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/splash", {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3326  01:28:42.658347 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/splash/index-dir/the-real-index", {st_mode=S_IFREG|0600, st_size=48, ...}, 0) = 0
+3272  01:28:42.659116 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/html/index-dir/the-real-index", {st_mode=S_IFREG|0600, st_size=48, ...}, 0) = 0
+3272  01:28:42.659463 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/html",  <unfinished ...>
+3243  01:28:42.659566 openat(AT_FDCWD, "/proc/self/task/3208/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3272  01:28:42.659709 <... fstatat64 resumed> {st_mode=S_IFDIR|S_ISGID|0700, st_size=4096, ...}, 0) = 0
+3243  01:28:42.659806 <... openat resumed> ) = 111
+3272  01:28:42.659874 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/cache/cache/html/index-dir/the-real-index", {st_mode=S_IFREG|0600, st_size=48, ...}, 0) = 0
+3296  01:28:42.660174 socket(AF_INET6, SOCK_DGRAM, IPPROTO_UDP) = 136
+3296  01:28:42.660670 getsockopt(136, SOL_SOCKET, SO_DOMAIN,  <unfinished ...>
+3243  01:28:42.660749 openat(AT_FDCWD, "/proc/self/task/3209/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.660821 <... getsockopt resumed> [10], [4]) = 0
+3243  01:28:42.660907 <... openat resumed> ) = 111
+3296  01:28:42.660954 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 137
+3296  01:28:42.661240 connect(137, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110) = 0
+3296  01:28:42.661578 sendmsg(137, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="\0\0\0\0\0\0\0\0\n\0\0005\0\0\0\0 \1H`H`\0\0\0\0\0\0\0\0\210\210"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[136]}], msg_controllen=16, msg_flags=0}, 0) = 52
+3296  01:28:42.661969 recvfrom(137,  <unfinished ...>
+3243  01:28:42.662096 openat(AT_FDCWD, "/proc/self/task/3210/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.662195 <... recvfrom resumed> "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3243  01:28:42.662531 <... openat resumed> ) = 111
+3296  01:28:42.662621 connect(136, {sa_family=AF_INET6, sin6_port=htons(53), inet_pton(AF_INET6, "2001:4860:4860::8888", &sin6_addr), sin6_flowinfo=htonl(0), sin6_scope_id=0}, 28) = -1 ENETUNREACH (Network is unreachable)
+3296  01:28:42.662876 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 137
+3296  01:28:42.663087 connect(137, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110) = 0
+3296  01:28:42.663361 sendmsg(137, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="e\0\0\0\0\0\0\0\n\0\0005\0\0\0\0 \1H`H`\0\0\0\0\0\0\0\0\210\210"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[136]}], msg_controllen=16, msg_flags=0}, 0) = 52
+3296  01:28:42.663639 recvfrom(137,  <unfinished ...>
+3243  01:28:42.663690 openat(AT_FDCWD, "/proc/self/task/3213/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.663763 <... recvfrom resumed> "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3243  01:28:42.663890 <... openat resumed> ) = 111
+3272  01:28:42.664674 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0 <unfinished ...>
+3243  01:28:42.664814 openat(AT_FDCWD, "/proc/self/task/3214/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3272  01:28:42.664915 <... socket resumed> ) = 111
+3272  01:28:42.665027 setsockopt(111, SOL_SOCKET, SO_REUSEADDR, [1], 4 <unfinished ...>
+3243  01:28:42.665114 <... openat resumed> ) = 136
+3272  01:28:42.665223 <... setsockopt resumed> ) = 0
+3272  01:28:42.665316 connect(111, {sa_family=AF_UNIX, sun_path="/dev/socket/dnsproxyd"}, 110) = 0
+3243  01:28:42.666354 openat(AT_FDCWD, "/proc/self/task/3215/stat", O_RDONLY|O_LARGEFILE) = 136
+3243  01:28:42.667217 openat(AT_FDCWD, "/proc/self/task/3217/stat", O_RDONLY|O_LARGEFILE) = 136
+3243  01:28:42.668658 openat(AT_FDCWD, "/proc/self/task/3220/stat", O_RDONLY|O_LARGEFILE) = 136
+3243  01:28:42.669606 openat(AT_FDCWD, "/proc/self/task/3221/stat", O_RDONLY|O_LARGEFILE) = 136
+3243  01:28:42.671443 openat(AT_FDCWD, "/proc/self/task/3222/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.672595 openat(AT_FDCWD, "/proc/self/task/3223/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.674000 openat(AT_FDCWD, "/proc/self/task/3224/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.674838 openat(AT_FDCWD, "/proc/self/task/3229/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.675653 openat(AT_FDCWD, "/proc/self/task/3236/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.676510 openat(AT_FDCWD, "/proc/self/task/3238/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.676636 socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP <unfinished ...>
+3243  01:28:42.676693 <... openat resumed> ) = 111
+3296  01:28:42.676780 <... socket resumed> ) = 136
+3296  01:28:42.677036 getsockopt(136, SOL_SOCKET, SO_DOMAIN, [2], [4]) = 0
+3296  01:28:42.677240 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 111
+3296  01:28:42.677423 connect(111, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110 <unfinished ...>
+3243  01:28:42.677564 openat(AT_FDCWD, "/proc/self/task/3240/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.677640 <... connect resumed> ) = 0
+3243  01:28:42.677695 <... openat resumed> ) = 137
+3296  01:28:42.677741 sendmsg(111, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="\0\0\0\0\0\0\0\0\2\0\1\273\216\373\235\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[136]}], msg_controllen=16, msg_flags=0}, 0) = 52
+3296  01:28:42.678062 recvfrom(111, "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3296  01:28:42.678698 connect(136, {sa_family=AF_INET, sin_port=htons(443), sin_addr=inet_addr("142.251.157.4")}, 16 <unfinished ...>
+3243  01:28:42.678777 openat(AT_FDCWD, "/proc/self/task/3241/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.678845 <... connect resumed> ) = 0
+3243  01:28:42.678898 <... openat resumed> ) = 111
+3296  01:28:42.678944 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 137
+3296  01:28:42.679136 connect(137, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110) = 0
+3296  01:28:42.679387 sendmsg(137, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="\0\0\0\0\0\0\0\0\2\0\1\273\216\373\235\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[136]}], msg_controllen=16, msg_flags=0}, 0) = 52
+3296  01:28:42.679637 recvfrom(137, "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3243  01:28:42.679930 openat(AT_FDCWD, "/proc/self/task/3243/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.680001 setsockopt(136, SOL_SOCKET, SO_RCVBUF, [1048576], 4 <unfinished ...>
+3243  01:28:42.680073 <... openat resumed> ) = 111
+3296  01:28:42.680118 <... setsockopt resumed> ) = 0
+3296  01:28:42.680207 setsockopt(136, SOL_SOCKET, SO_SNDBUF, [29040], 4) = 0
+3296  01:28:42.680431 getsockname(136, {sa_family=AF_INET, sin_port=htons(47368), sin_addr=inet_addr("192.168.1.45")}, [128->16]) = 0
+3243  01:28:42.680807 openat(AT_FDCWD, "/proc/self/task/3246/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.681674 openat(AT_FDCWD, "/proc/self/task/3257/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.682667 openat(AT_FDCWD, "/proc/self/task/3258/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.684139 openat(AT_FDCWD, "/proc/self/task/3261/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.685299 openat(AT_FDCWD, "/proc/self/task/3268/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.686348 openat(AT_FDCWD, "/proc/self/task/3270/stat", O_RDONLY|O_LARGEFILE) = 111
+3243  01:28:42.687279 openat(AT_FDCWD, "/proc/self/task/3272/stat", O_RDONLY|O_LARGEFILE) = 111
+3373  01:28:42.688135 openat(AT_FDCWD, "/system/fonts/Roboto-Regular.ttf", O_RDONLY|O_LARGEFILE <unfinished ...>
+3243  01:28:42.688277 openat(AT_FDCWD, "/proc/self/task/3273/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3373  01:28:42.688346 <... openat resumed> ) = 111
+3243  01:28:42.688452 <... openat resumed> ) = 137
+3296  01:28:42.688665 recvmmsg(136, 0xebdb9dd8, 64, MSG_DONTWAIT, NULL) = -1 EAGAIN (Try again)
+3243  01:28:42.689692 openat(AT_FDCWD, "/proc/self/task/3276/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.690673 openat(AT_FDCWD, "/proc/self/task/3277/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.691406 openat(AT_FDCWD, "/proc/self/task/3278/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.692123 openat(AT_FDCWD, "/proc/self/task/3281/stat", O_RDONLY|O_LARGEFILE) = 137
+3296  01:28:42.692840 sendto(136, "\305\0\0\0\1\10\n\24\\&A\340\211\366\0\0D\320\241\261\252'\375V\240\256\35@\245G,\252"..., 1250, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+3243  01:28:42.693059 openat(AT_FDCWD, "/proc/self/task/3289/stat", O_RDONLY|O_LARGEFILE) = 137
+3296  01:28:42.693305 <... sendto resumed> ) = 1250
+3243  01:28:42.693873 openat(AT_FDCWD, "/proc/self/task/3290/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.694660 openat(AT_FDCWD, "/proc/self/task/3291/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.695753 openat(AT_FDCWD, "/proc/self/task/3292/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.696830 openat(AT_FDCWD, "/proc/self/task/3293/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.696925 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP <unfinished ...>
+3243  01:28:42.696986 <... openat resumed> ) = 137
+3296  01:28:42.697164 <... socket resumed> ) = 138
+3296  01:28:42.697390 setsockopt(138, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+3296  01:28:42.697587 setsockopt(138, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+3243  01:28:42.697736 openat(AT_FDCWD, "/proc/self/task/3294/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.697805 setsockopt(138, SOL_TCP, TCP_KEEPIDLE, [45], 4 <unfinished ...>
+3243  01:28:42.697874 <... openat resumed> ) = 137
+3296  01:28:42.697921 <... setsockopt resumed> ) = 0
+3296  01:28:42.697990 setsockopt(138, SOL_TCP, TCP_KEEPINTVL, [45], 4) = 0
+3296  01:28:42.698143 getsockopt(138, SOL_SOCKET, SO_DOMAIN, [2], [4]) = 0
+3296  01:28:42.698348 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 139
+3296  01:28:42.698539 connect(139, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110) = 0
+3296  01:28:42.698744 sendmsg(139, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="\0\0\0\0\0\0\0\0\2\0\1\273\216\373\235\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[138]}], msg_controllen=16, msg_flags=0}, 0 <unfinished ...>
+3243  01:28:42.698882 openat(AT_FDCWD, "/proc/self/task/3296/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.698948 <... sendmsg resumed> ) = 52
+3296  01:28:42.699014 recvfrom(139,  <unfinished ...>
+3243  01:28:42.699063 <... openat resumed> ) = 137
+3296  01:28:42.699160 <... recvfrom resumed> "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3296  01:28:42.699482 connect(138, {sa_family=AF_INET, sin_port=htons(443), sin_addr=inet_addr("142.251.157.4")}, 16 <unfinished ...>
+3243  01:28:42.699907 openat(AT_FDCWD, "/proc/self/task/3298/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.700055 <... connect resumed> ) = -1 EINPROGRESS (Operation now in progress)
+3243  01:28:42.700107 <... openat resumed> ) = 137
+3296  01:28:42.700173 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 139
+3296  01:28:42.700424 connect(139, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110) = 0
+3296  01:28:42.700640 sendmsg(139, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="s\0\0\0\0\0\0\0\2\0\1\273\216\373\235\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[138]}], msg_controllen=16, msg_flags=0}, 0 <unfinished ...>
+3243  01:28:42.701306 openat(AT_FDCWD, "/proc/self/task/3299/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.701429 <... sendmsg resumed> ) = 52
+3296  01:28:42.701554 recvfrom(139,  <unfinished ...>
+3243  01:28:42.701623 <... openat resumed> ) = 137
+3296  01:28:42.701793 <... recvfrom resumed> "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3296  01:28:42.702452 recvfrom(138, 0xdf0f8ac3, 1, MSG_PEEK, NULL, NULL) = -1 EAGAIN (Try again)
+3243  01:28:42.702685 openat(AT_FDCWD, "/proc/self/task/3300/stat", O_RDONLY|O_LARGEFILE) = 137
+3296  01:28:42.702979 recvfrom(138, 0xdf0f898b, 1, MSG_PEEK, NULL, NULL) = -1 EAGAIN (Try again)
+3243  01:28:42.703603 openat(AT_FDCWD, "/proc/self/task/3305/stat", O_RDONLY|O_LARGEFILE) = 137
+3296  01:28:42.703863 recvfrom(138, 0xdf0f874b, 1, MSG_PEEK, NULL, NULL) = -1 EAGAIN (Try again)
+3243  01:28:42.704423 openat(AT_FDCWD, "/proc/self/task/3306/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.705235 openat(AT_FDCWD, "/proc/self/task/3308/stat", O_RDONLY|O_LARGEFILE) = 137
+3296  01:28:42.705591 sendto(138, "\26\3\1\2\0\1\0\1\374\3\3;h\316i\33\35\241\353\315\225\372\322\v\352N\212X\5\247\275z"..., 517, MSG_NOSIGNAL, NULL, 0) = 517
+3296  01:28:42.706211 recvfrom(138,  <unfinished ...>
+3243  01:28:42.706279 openat(AT_FDCWD, "/proc/self/task/3311/stat", O_RDONLY|O_LARGEFILE <unfinished ...>
+3296  01:28:42.706350 <... recvfrom resumed> 0xeda7e2c0, 17408, 0, NULL, NULL) = -1 EAGAIN (Try again)
+3243  01:28:42.706411 <... openat resumed> ) = 137
+3243  01:28:42.707455 openat(AT_FDCWD, "/proc/self/task/3326/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.708311 openat(AT_FDCWD, "/proc/self/task/3330/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.709117 openat(AT_FDCWD, "/proc/self/task/3357/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.709920 openat(AT_FDCWD, "/proc/self/task/3363/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.710857 openat(AT_FDCWD, "/proc/self/task/3371/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.711685 openat(AT_FDCWD, "/proc/self/task/3372/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.712587 openat(AT_FDCWD, "/proc/self/task/3373/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.713720 openat(AT_FDCWD, "/proc/self/task/3374/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.715027 openat(AT_FDCWD, "/proc/self/task/3375/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.717983 openat(AT_FDCWD, "/proc/self/task/3377/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.719212 openat(AT_FDCWD, "/proc/self/task/3382/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.720407 openat(AT_FDCWD, "/proc/self/task/3390/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.721349 openat(AT_FDCWD, "/proc/self/task/3391/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.722210 openat(AT_FDCWD, "/proc/self/task/3393/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.723040 openat(AT_FDCWD, "/proc/self/task/3395/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.723854 openat(AT_FDCWD, "/proc/self/task/3396/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.724803 openat(AT_FDCWD, "/proc/self/task/3397/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.725709 openat(AT_FDCWD, "/proc/self/task/3398/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.726616 openat(AT_FDCWD, "/proc/self/task/3402/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.727517 openat(AT_FDCWD, "/proc/self/task/3403/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.728383 openat(AT_FDCWD, "/proc/self/task/3405/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.729323 openat(AT_FDCWD, "/proc/self/task/3406/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.730181 openat(AT_FDCWD, "/proc/self/task/3408/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.731256 openat(AT_FDCWD, "/proc/self/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.732305 openat(AT_FDCWD, "/proc/self/stat", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:42.735402 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 137
+3296  01:28:42.990458 sendto(136, "\305\0\0\0\1\10\n\24\\&A\340\211\366\0\0D\320\270\35:=\210d\246\312\0\213T\177\337>"..., 1250, MSG_NOSIGNAL, NULL, 0) = 1250
+3305  01:28:43.138818 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/.starboard.aHR0cHM6Ly93d3cueW91dHViZS5jb20vdHY=.storage.temp", O_RDWR|O_CREAT|O_TRUNC|O_LARGEFILE, 0600) = 161
+3305  01:28:43.145707 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/.starboard.aHR0cHM6Ly93d3cueW91dHViZS5jb20vdHY=.storage", 0) = 0
+3305  01:28:43.146386 renameat2(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/.starboard.aHR0cHM6Ly93d3cueW91dHViZS5jb20vdHY=.storage.temp", AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/.starboard.aHR0cHM6Ly93d3cueW91dHViZS5jb20vdHY=.storage", 0) = 0
+3372  01:28:43.180074 +++ exited with 0 +++
+3371  01:28:43.185694 +++ exited with 0 +++
+3257  01:28:43.188654 +++ exited with 0 +++
+3296  01:28:43.457910 recvfrom(138, "\26\3\3\0z\2\0\0v\3\3\242pN@\202\257=\264\231 a\317\2771\321\6i\377\343|\222"..., 17408, 0, NULL, NULL) = 127
+3296  01:28:43.459460 recvfrom(138, 0xeda7e2c0, 17408, 0, NULL, NULL) = -1 EAGAIN (Try again)
+3296  01:28:43.595572 sendto(136, "\302\0\0\0\1\10\n\24\\&A\340\211\366\0\0D\320S\350\300\271 \2740\233\273\341\352\375\220\326"..., 1250, MSG_NOSIGNAL, NULL, 0) = 1250
+3296  01:28:43.698845 recvfrom(138, "\24\3\3\0\1\1\27\3\3\0A#TDgK\376\321\277\215e\313`\v\355\t\2349\304|\26\7"..., 17408, 0, NULL, NULL) = 1507
+3243  01:28:43.736930 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 155
+3296  01:28:43.802752 sendto(138, "\24\3\3\0\1\1\27\3\3\0\23\32\7K\nV\311%\242\26S\n\20\357x,\32\370\247\5", 30, MSG_NOSIGNAL, NULL, 0) = 30
+3176  01:28:43.900960 getsockopt(145, SOL_SOCKET, SO_DOMAIN, 0xffb54024, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3176  01:28:43.903218 recvfrom(116, 0xffb4ecb8, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:43.915820 recvfrom(116, "nysv\0\0\0\0\0\0\0\0\0\0\0\0U\200\327\327+\6\0\0]\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3176  01:28:43.916374 recvfrom(116, 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:43.922433 recvfrom(116, 0xffb4eb28, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3210  01:28:44.059917 openat(AT_FDCWD, "/data/user_de/0/com.google.android.youtube.tv/cache/com.android.skia.shaders_cache", O_RDONLY|O_LARGEFILE) = 151
+3426  01:28:44.135558 +++ exited with 0 +++
+3176  01:28:44.245274 recvfrom(116, "nysv\0\0\0\0\0\0\0\0\0\0\0\0Y\346\325\330+\6\0\0^\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3176  01:28:44.248781 recvfrom(116, 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.250846 recvfrom(114, "\3\0\0\0\371\0\0\0\331c\35N\0\0\0\0", 2472, MSG_DONTWAIT, NULL, NULL) = 16
+3176  01:28:44.252477 sendto(114, "\2\0\0\0\371\0\0\0\1\0\0\0\0\0\0\0\356b\25\354+\6\0\0", 24, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 24
+3176  01:28:44.253696 recvfrom(114, 0xed9fba30, 2472, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.258073 recvfrom(116, 0xffb4ef18, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.274234 recvfrom(116, "nysv\0\0\0\0\0\0\0\0\0\0\0\0>\224\264\354+\6\0\0`\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3176  01:28:44.274877 recvfrom(116, 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3258  01:28:44.277275 openat(AT_FDCWD, "/proc/3176/cmdline", O_RDONLY|O_LARGEFILE) = 155
+3258  01:28:44.286941 getsockopt(155, SOL_SOCKET, SO_DOMAIN, 0xe041fb34, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3176  01:28:44.294958 recvfrom(116, 0xffb4eb08, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3258  01:28:44.295883 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv", F_OK) = 0
+3258  01:28:44.296542 statfs64("/data/user/0/com.google.android.youtube.tv", 88, 0xe041ffa8) = 0
+3217  01:28:44.296977 statfs64("/data/user/0/com.google.android.youtube.tv", 88,  <unfinished ...>
+3258  01:28:44.297206 statfs64("/data/user/0/com.google.android.youtube.tv", 88,  <unfinished ...>
+3217  01:28:44.297329 <... statfs64 resumed> 0xe3ac1fa8) = 0
+3258  01:28:44.297446 <... statfs64 resumed> 0xe041fe18) = 0
+3258  01:28:44.311003 openat(AT_FDCWD, "/sys/devices/system/cpu/possible", O_RDONLY|O_LARGEFILE|O_CLOEXEC <unfinished ...>
+3217  01:28:44.311259 openat(AT_FDCWD, "/sys/devices/system/cpu/possible", O_RDONLY|O_LARGEFILE|O_CLOEXEC <unfinished ...>
+3258  01:28:44.311457 <... openat resumed> ) = 150
+3217  01:28:44.311671 <... openat resumed> ) = 169
+3217  01:28:44.315715 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK) = 0
+3217  01:28:44.316502 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/phenotype/shared/com.google.android.gms.device_performance#com.google.android.youtube.tv.pb", O_RDONLY|O_LARGEFILE) = 184
+3217  01:28:44.319889 getsockopt(184, SOL_SOCKET, SO_DOMAIN, 0xe3ac1874, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3176  01:28:44.326448 recvfrom(142, "\3\0\0\0\372\0\0\0\246\26\312c\1\0\0\0", 2472, MSG_DONTWAIT, NULL, NULL) = 16
+3176  01:28:44.327013 sendto(142, "\2\0\0\0\372\0\0\0\1\0\0\0\0\0\0\0&f\207\360+\6\0\0", 24, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 24
+3176  01:28:44.328063 recvfrom(142, 0xed087830, 2472, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3258  01:28:44.335387 statfs64("/data/user/0/com.google.android.youtube.tv", 88, 0xe04205a8) = 0
+3176  01:28:44.341340 recvfrom(116, "nysv\0\0\0\0\0\0\0\0\0\0\0\0\266<\261\356+\6\0\0b\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3176  01:28:44.343266 recvfrom(116, 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.345498 recvfrom(116,  <unfinished ...>
+3258  01:28:44.346208 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK) = 0
+3176  01:28:44.346730 <... recvfrom resumed> 0xffb4eb08, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3258  01:28:44.347040 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/primes/crash/com.google.android.youtube.tv_crash_counter_storage.pb", O_RDONLY|O_LARGEFILE) = -1 ENOENT (No such file or directory)
+3258  01:28:44.347851 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/primes/crash/com.google.android.youtube.tv_crash_counter_storage.pb", 0) = -1 ENOENT (No such file or directory)
+3217  01:28:44.355343 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK) = 0
+3217  01:28:44.355814 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/flight_records", F_OK <unfinished ...>
+3258  01:28:44.355941 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files", F_OK <unfinished ...>
+3217  01:28:44.356041 <... faccessat resumed> ) = 0
+3258  01:28:44.356095 <... faccessat resumed> ) = 0
+3258  01:28:44.356255 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/flight_records", F_OK <unfinished ...>
+3217  01:28:44.356428 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/flight_records", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_DIRECTORY <unfinished ...>
+3258  01:28:44.356504 <... faccessat resumed> ) = 0
+3217  01:28:44.356654 <... openat resumed> ) = 172
+3258  01:28:44.356897 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/flight_records/3176_1795915724", O_RDWR|O_CREAT|O_EXCL|O_LARGEFILE, 0666) = 182
+3258  01:28:44.358139 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/flight_records/3176_1795915724", O_WRONLY|O_CREAT|O_TRUNC|O_LARGEFILE, 0666) = 182
+3258  01:28:44.360344 getsockopt(182, SOL_SOCKET, SO_DOMAIN, 0xe04204d4, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3217  01:28:44.360651 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/files/flight_records/2358_1795915671", O_RDONLY|O_LARGEFILE) = 182
+3217  01:28:44.366517 getsockopt(182, SOL_SOCKET, SO_DOMAIN, 0xe3ac25d4, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3217  01:28:44.378695 statfs64("/data/user/0/com.google.android.youtube.tv", 88, 0xe3ac25a8) = 0
+3217  01:28:44.386189 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", F_OK) = 0
+3217  01:28:44.386851 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml.bak", F_OK) = -1 ENOENT (No such file or directory)
+3217  01:28:44.387652 renameat2(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml.bak", 0) = 0
+3176  01:28:44.388187 recvfrom(116,  <unfinished ...>
+3217  01:28:44.388290 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", O_WRONLY|O_CREAT|O_TRUNC|O_LARGEFILE, 0666 <unfinished ...>
+3176  01:28:44.388475 <... recvfrom resumed> "nysv\0\0\0\0\0\0\0\0\0\0\0\0\16\205\252\362+\6\0\0d\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3217  01:28:44.388660 <... openat resumed> ) = 172
+3176  01:28:44.389014 recvfrom(116, 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3217  01:28:44.396876 getsockopt(172, SOL_SOCKET, SO_DOMAIN, 0xe3ac2634, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3217  01:28:44.397871 fchmodat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", 0660) = 0
+3217  01:28:44.399336 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml", {st_mode=S_IFREG|0660, st_size=412, ...}, 0) = 0
+3217  01:28:44.400315 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/primes.xml.bak", 0) = 0
+3176  01:28:44.406373 recvfrom(116, 0xffb4e4f8, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.414664 recvfrom(116, "nysv\0\0\0\0\0\0\0\0\0\0\0\0\201s\245\365+\6\0\0f\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3176  01:28:44.415430 recvfrom(116, 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.418661 recvfrom(116, 0xffb4ef18, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.431572 recvfrom(116, "nysv\0\0\0\0\0\0\0\0\0\0\0\0\316\264\243\366+\6\0\0g\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3176  01:28:44.432302 recvfrom(116, 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.433093 recvfrom(116, 0xffb4eb08, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.446615 recvfrom(116, "nysv\0\0\0\0\0\0\0\0\0\0\0\0\326\5\242\367+\6\0\0h\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3176  01:28:44.447030 recvfrom(116, 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.447520 recvfrom(116, 0xffb4eb08, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.471860 recvfrom(116, "nysv\0\0\0\0\0\0\0\0\0\0\0\0R=\240\370+\6\0\0i\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3176  01:28:44.472281 recvfrom(116, 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.472634 recvfrom(116, 0xffb4eb08, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3176  01:28:44.520718 recvfrom(116, "nysv\0\0\0\0\0\0\0\0\0\0\0\0\247\321\234\372+\6\0\0k\325\0\0\0\0\0\0"..., 21600, MSG_DONTWAIT, NULL, NULL) = 216
+3176  01:28:44.521145 recvfrom(116, 0xffb4ef78, 21600, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Try again)
+3243  01:28:44.737703 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 205
+3296  01:28:44.799027 sendto(136, "\304\0\0\0\1\10\n\24\\&A\340\211\366\0\0D\320\210\3406)iL\311\261M\202-\36\271\336"..., 1250, MSG_NOSIGNAL, NULL, 0) = 1250
+3189  01:28:45.257967 openat(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/base.apk", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_PATH) = 139
+3189  01:28:45.258543 readlinkat(AT_FDCWD, "/proc/self/fd/139", "/data/app/~~pwti5XfBOjBAjJgitwFr"..., 4095) = 100
+3189  01:28:45.258959 fstatat64(AT_FDCWD, "/data/app/~~pwti5XfBOjBAjJgitwFroA==/com.google.android.youtube.tv-3CDQ5tapWPDksfTqaR1HbQ==/base.apk", {st_mode=S_IFREG|0644, st_size=8262729, ...}, 0) = 0
+3189  01:28:45.259463 openat(AT_FDCWD, "base.apk", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_PATH) = -1 ENOENT (No such file or directory)
+3243  01:28:45.738467 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 183
+3296  01:28:46.690205 sendto(136, "\306\0\0\0\1\10\n\24\\&A\340\211\366\0\0D\320\261\3222t\250\23\216!t\332\222s\367\322"..., 1250, MSG_NOSIGNAL, NULL, 0) = 1250
+3243  01:28:46.740047 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 136
+3243  01:28:47.741543 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 136
+3200  01:28:48.187033 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/databases", F_OK) = 0
+3200  01:28:48.187675 fstatat64(AT_FDCWD, "/data", {st_mode=S_IFDIR|0771, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3200  01:28:48.187966 fstatat64(AT_FDCWD, "/data/user", {st_mode=S_IFDIR|0751, st_size=60, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3200  01:28:48.188205 fstatat64(AT_FDCWD, "/data/user/0", {st_mode=S_IFLNK|0777, st_size=10, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3200  01:28:48.188415 readlinkat(AT_FDCWD, "/data/user/0", "/data/data", 4096) = 10
+3200  01:28:48.188636 fstatat64(AT_FDCWD, "/data", {st_mode=S_IFDIR|0771, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3200  01:28:48.188814 fstatat64(AT_FDCWD, "/data/data", {st_mode=S_IFDIR|0751, st_size=80, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3200  01:28:48.188993 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv", {st_mode=S_IFDIR|0700, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3200  01:28:48.189189 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases", {st_mode=S_IFDIR|0771, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3200  01:28:48.189410 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore", {st_mode=S_IFREG|0660, st_size=20480, ...}, AT_SYMLINK_NOFOLLOW) = 0
+3200  01:28:48.189651 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore", {st_mode=S_IFREG|0660, st_size=20480, ...}, 0) = 0
+3200  01:28:48.189833 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore", O_RDWR|O_CREAT|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC, 0600) = 136
+3200  01:28:48.190297 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore", {st_mode=S_IFREG|0660, st_size=20480, ...}, 0) = 0
+3200  01:28:48.192056 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-journal", {st_mode=S_IFREG|0660, st_size=0, ...}, 0) = 0
+3200  01:28:48.192375 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-wal", 0xe47251a0, 0) = -1 ENOENT (No such file or directory)
+3200  01:28:48.194206 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-journal", {st_mode=S_IFREG|0660, st_size=0, ...}, 0) = 0
+3200  01:28:48.194646 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-wal", 0xe47257c0, 0) = -1 ENOENT (No such file or directory)
+3200  01:28:48.195755 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-journal", {st_mode=S_IFREG|0660, st_size=0, ...}, 0) = 0
+3200  01:28:48.196122 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-wal", 0xe47257c8, 0) = -1 ENOENT (No such file or directory)
+3200  01:28:48.196806 fchmodat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore", 0660) = 0
+3200  01:28:48.197685 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-journal", {st_mode=S_IFREG|0660, st_size=0, ...}, 0) = 0
+3200  01:28:48.198043 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-wal", 0xe47258b8, 0) = -1 ENOENT (No such file or directory)
+3200  01:28:48.198971 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-journal", {st_mode=S_IFREG|0660, st_size=0, ...}, 0) = 0
+3200  01:28:48.199355 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-wal", 0xe47259b0, 0) = -1 ENOENT (No such file or directory)
+3200  01:28:48.202925 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore", {st_mode=S_IFREG|0660, st_size=20480, ...}, 0) = 0
+3200  01:28:48.203299 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore", {st_mode=S_IFREG|0660, st_size=20480, ...}, 0) = 0
+3200  01:28:48.203550 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-journal", O_RDWR|O_CREAT|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC, 0660) = 137
+3200  01:28:48.213215 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 181
+3200  01:28:48.224647 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-journal", {st_mode=S_IFREG|0660, st_size=0, ...}, 0) = 0
+3200  01:28:48.225180 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-wal", 0xe47257d0, 0) = -1 ENOENT (No such file or directory)
+3200  01:28:48.229596 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-journal", {st_mode=S_IFREG|0660, st_size=0, ...}, 0) = 0
+3200  01:28:48.230056 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-wal", 0xe47259e0, 0) = -1 ENOENT (No such file or directory)
+3200  01:28:48.231053 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore", {st_mode=S_IFREG|0660, st_size=28672, ...}, 0) = 0
+3200  01:28:48.231358 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore", {st_mode=S_IFREG|0660, st_size=28672, ...}, 0) = 0
+3200  01:28:48.231586 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-journal", O_RDWR|O_CREAT|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC, 0660) = 137
+3200  01:28:48.238582 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 181
+3176  01:28:48.272443 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", F_OK) = 0
+3176  01:28:48.272896 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml.bak", F_OK) = -1 ENOENT (No such file or directory)
+3176  01:28:48.273449 renameat2(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml.bak", 0) = 0
+3176  01:28:48.274444 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", O_WRONLY|O_CREAT|O_TRUNC|O_LARGEFILE, 0666) = 137
+3222  01:28:48.275077 socket(AF_INET6, SOCK_DGRAM, IPPROTO_IP) = 181
+3222  01:28:48.275668 getsockopt(181, SOL_SOCKET, SO_DOMAIN, [10], [4]) = 0
+3222  01:28:48.275881 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 192
+3222  01:28:48.276138 connect(192, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110) = 0
+3222  01:28:48.276499 sendmsg(192, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="\0\0\0\0\0\0\0\0\n\0\1\273\0\0\0\0 \1H`H`\0\0\0\0\0\0\0\0\210\210"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[181]}], msg_controllen=16, msg_flags=0}, 0) = 52
+3222  01:28:48.276777 recvfrom(192, "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3222  01:28:48.277409 connect(181, {sa_family=AF_INET6, sin6_port=htons(443), inet_pton(AF_INET6, "2001:4860:4860::8888", &sin6_addr), sin6_flowinfo=htonl(0), sin6_scope_id=0}, 28) = -1 ENETUNREACH (Network is unreachable)
+3222  01:28:48.277783 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 192
+3222  01:28:48.278117 connect(192, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110) = 0
+3222  01:28:48.278694 sendmsg(192, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="e\0\0\0\0\0\0\0\n\0\1\273\0\0\0\0 \1H`H`\0\0\0\0\0\0\0\0\210\210"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[181]}], msg_controllen=16, msg_flags=0}, 0) = 52
+3222  01:28:48.279052 recvfrom(192, "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3222  01:28:48.279945 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 181
+3222  01:28:48.281441 setsockopt(181, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+3222  01:28:48.281780 getsockopt(181, SOL_SOCKET, SO_DOMAIN, [2], [4]) = 0
+3222  01:28:48.282026 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 192
+3222  01:28:48.282388 connect(192, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110) = 0
+3222  01:28:48.282794 sendmsg(192, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="\0\0\0\0\0\0\0\0\2\0\37\220\177\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[181]}], msg_controllen=16, msg_flags=0}, 0) = 52
+3222  01:28:48.283288 recvfrom(192, "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3176  01:28:48.283684 getsockopt(137, SOL_SOCKET, SO_DOMAIN,  <unfinished ...>
+3222  01:28:48.283829 connect(181, {sa_family=AF_INET, sin_port=htons(8080), sin_addr=inet_addr("127.0.0.1")}, 16 <unfinished ...>
+3176  01:28:48.283972 <... getsockopt resumed> 0xffb543c4, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3176  01:28:48.284364 fchmodat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", 0660 <unfinished ...>
+3222  01:28:48.284515 <... connect resumed> ) = -1 EINPROGRESS (Operation now in progress)
+3222  01:28:48.284642 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0 <unfinished ...>
+3176  01:28:48.284729 <... fchmodat resumed> ) = 0
+3222  01:28:48.284802 <... socket resumed> ) = 137
+3176  01:28:48.284874 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml",  <unfinished ...>
+3222  01:28:48.284974 connect(137, {sa_family=AF_UNIX, sun_path="/dev/socket/fwmarkd"}, 110 <unfinished ...>
+3176  01:28:48.285081 <... fstatat64 resumed> {st_mode=S_IFREG|0660, st_size=7384, ...}, 0) = 0
+3222  01:28:48.285213 <... connect resumed> ) = 0
+3176  01:28:48.285318 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml.bak", 0 <unfinished ...>
+3222  01:28:48.285418 sendmsg(137, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\6\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", iov_len=16}, {iov_base="s\0\0\0\0\0\0\0\2\0\37\220\177\0\0\1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"..., iov_len=36}], msg_iovlen=2, msg_control=[{cmsg_len=16, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[181]}], msg_controllen=16, msg_flags=0}, 0) = 52
+3222  01:28:48.285846 recvfrom(137,  <unfinished ...>
+3176  01:28:48.285960 <... unlinkat resumed> ) = 0
+3222  01:28:48.286478 <... recvfrom resumed> "\0\0\0\0", 4, 0, NULL, NULL) = 4
+3222  01:28:48.287081 getsockopt(181, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+3222  01:28:48.288801 getsockopt(181, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+3222  01:28:48.289380 recvfrom(181, 0xe33eb82f, 1, MSG_PEEK, NULL, NULL) = -1 EAGAIN (Try again)
+3222  01:28:48.289663 sendto(181, "CONNECT youtubei.googleapis.com:"..., 253, MSG_NOSIGNAL, NULL, 0) = 253
+3222  01:28:48.307273 sendto(181, "\26\3\1\f<\1\0\f8\3\3\246\351\32q9=\354\"\t\206\276\237\312BHk\375p\311\f\244"..., 3137, MSG_NOSIGNAL, NULL, 0) = 3137
+3222  01:28:48.323964 sendto(181, "\24\3\3\0\1\1\27\3\3\0E\344\262Gw\35Ba\253\313]\271\35?E?\304\236\333\340\377W"..., 80, MSG_NOSIGNAL, NULL, 0) = 80
+3222  01:28:48.325798 recvfrom(181, 0xe33eb8b7, 1, MSG_PEEK, NULL, NULL) = -1 EAGAIN (Try again)
+3222  01:28:48.326093 recvfrom(181, 0xe33eb8cf, 1, MSG_PEEK, NULL, NULL) = -1 EAGAIN (Try again)
+3222  01:28:48.326425 recvfrom(181, 0xe33eb887, 1, MSG_PEEK, NULL, NULL) = -1 EAGAIN (Try again)
+3222  01:28:48.326715 sendto(181, "\27\3\3\n'\203\223\235\306\350\274\274p&\4]f@g\311\"\2342\\Dr\2aE\27\266i"..., 2604, MSG_NOSIGNAL, NULL, 0) = 2604
+3222  01:28:48.327678 sendto(181, "\27\3\3\7\"+\31T\327k\201\343\302\312;\217\237\353`-`\227(C&\332\336\222\320,\0\343"..., 1831, MSG_NOSIGNAL, NULL, 0) = 1831
+3258  01:28:48.473173 openat(AT_FDCWD, "/proc/3176/oom_score_adj", O_RDONLY|O_LARGEFILE) = 137
+3258  01:28:48.474358 getsockopt(137, SOL_SOCKET, SO_DOMAIN, 0xe0420514, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3276  01:28:48.571261 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", F_OK) = 0
+3276  01:28:48.571683 faccessat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml.bak", F_OK) = -1 ENOENT (No such file or directory)
+3276  01:28:48.572305 renameat2(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml.bak", 0) = 0
+3276  01:28:48.572738 openat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", O_WRONLY|O_CREAT|O_TRUNC|O_LARGEFILE, 0666) = 137
+3276  01:28:48.577996 getsockopt(137, SOL_SOCKET, SO_DOMAIN, 0xdfc08974, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3276  01:28:48.578509 fchmodat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", 0660) = 0
+3276  01:28:48.578831 fstatat64(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml", {st_mode=S_IFREG|0660, st_size=7384, ...}, 0) = 0
+3276  01:28:48.579181 unlinkat(AT_FDCWD, "/data/user/0/com.google.android.youtube.tv/shared_prefs/youtube.xml.bak", 0) = 0
+3243  01:28:48.743261 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:49.744557 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 137
+3243  01:28:50.745627 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 137
+3193  01:28:50.789120 +++ exited with 0 +++
+3258  01:28:51.247589 openat(AT_FDCWD, "/proc/3176/status", O_RDONLY|O_LARGEFILE) = 137
+3258  01:28:51.249689 getsockopt(137, SOL_SOCKET, SO_DOMAIN, 0xe0420514, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3258  01:28:51.253430 openat(AT_FDCWD, "/proc/3176/oom_score_adj", O_RDONLY|O_LARGEFILE) = 137
+3258  01:28:51.254462 getsockopt(137, SOL_SOCKET, SO_DOMAIN, 0xe0420604, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3258  01:28:51.256462 statfs64("/data/user/0/com.google.android.youtube.tv", 88, 0xe04205a8) = 0
+3181  01:28:51.352281 --- SIGBUS {si_signo=SIGBUS, si_code=BUS_ADRERR, si_addr=0xa9238db0} ---
+3181  01:28:51.352993 --- SIGBUS {si_signo=SIGBUS, si_code=BUS_ADRERR, si_addr=0x1404d998} ---
+3183  01:28:51.384799 getsockopt(53, SOL_SOCKET, SO_DOMAIN, 0xa31fba84, [4]) = -1 ENOTSOCK (Socket operation on non-socket)
+3243  01:28:51.747429 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 53
+3243  01:28:52.748390 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 53
+3243  01:28:53.749593 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 53
+3243  01:28:54.751530 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 53
+3243  01:28:55.752812 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 53
+3243  01:28:56.754799 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 53
+3243  01:28:57.756469 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 53
+3243  01:28:58.758205 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 53
+3243  01:28:59.759951 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 53
+3243  01:29:00.761762 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 53
+3197  01:29:01.265885 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-journal", {st_mode=S_IFREG|0660, st_size=0, ...}, 0) = 0
+3197  01:29:01.266530 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-wal", 0xe4a410c0, 0) = -1 ENOENT (No such file or directory)
+3197  01:29:01.268480 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore", {st_mode=S_IFREG|0660, st_size=20480, ...}, 0) = 0
+3197  01:29:01.268844 fstatat64(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore", {st_mode=S_IFREG|0660, st_size=20480, ...}, 0) = 0
+3197  01:29:01.269187 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases/com.google.android.libraries.youtube.net.delayedevents.DelayedEventStore-journal", O_RDWR|O_CREAT|O_LARGEFILE|O_NOFOLLOW|O_CLOEXEC, 0660) = 53
+3197  01:29:01.294428 openat(AT_FDCWD, "/data/data/com.google.android.youtube.tv/databases", O_RDONLY|O_LARGEFILE|O_CLOEXEC) = 137
+3243  01:29:01.763184 openat(AT_FDCWD, "/proc/self/status", O_RDONLY|O_LARGEFILE) = 53

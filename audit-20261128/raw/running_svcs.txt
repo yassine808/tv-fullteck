@@ -1,0 +1,81 @@
+﻿  * ServiceRecord{43e3cc8 u0 com.screenshare.platform/com.cvte.screenshare.support.server.TouchEventService c:com.maxhub.screenshare.server.tv}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{aa11e80 u0 com.screenshare.platform/com.cvte.screenshare.support.server.AppManagerService c:com.maxhub.screenshare.server.tv}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{1cd3f9b u0 com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl c:android}
+    app=ProcessRecord{aa77f38 3641:com.android.providers.media.module/u0a40}
+  * ServiceRecord{d2c514 u0 com.screenshare.platform/com.cvte.screenshare.support.server.NotificationService c:com.maxhub.screenshare.server.tv}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{8e2def3 u0 com.screenshare.platform/com.cvte.screenshare.support.server.ScreenShareService c:com.maxhub.screenshare.server.tv}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{197c866 u0 com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService c:com.screenshare.platform}
+    app=ProcessRecord{84dbffd 1355:com.maxhub.screenshare.server.tv/u0a3}
+  * ServiceRecord{7797a96 u0 com.screenshare.platform/com.cvte.screenshare.support.keeplive.KeepLiveServer c:com.cvte.tv.api.impl}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{5e62db6 u0 com.google.android.gms/com.google.android.location.geocode.GeocodeService c:android}
+    app=ProcessRecord{13ddd8c 1002:com.google.android.gms.persistent/u0a13}
+  * ServiceRecord{364e39e u0 com.huanglong.imstandbyservice/.ImStandbyService c:com.huanglong.imstandbyservice}
+    app=ProcessRecord{120454e 3287:com.huanglong.imstandbyservice/1000}
+  * ServiceRecord{c9f4cee u0 com.google.android.gms/.gcm.GcmService c:com.google.android.gms}
+    app=ProcessRecord{13ddd8c 1002:com.google.android.gms.persistent/u0a13}
+  * ServiceRecord{1852587 u0 com.cvte.tv.globalui/.OptionService c:com.cvte.tv.globalui}
+    app=ProcessRecord{7917b02 3230:com.cvte.tv.globalui/1000}
+  * ServiceRecord{843748d u0 com.android.systemui/.wallpapers.ImageWallpaper c:android}
+    app=ProcessRecord{1261b90 3124:com.android.systemui/u0a36}
+  * ServiceRecord{793e204 u0 com.android.inputmethod.latin/.LatinIME c:android}
+    app=ProcessRecord{4023222 3720:com.android.inputmethod.latin/u0a35}
+  * ServiceRecord{a4cecdf u0 com.google.android.gms/.tron.CollectionService c:com.google.android.gms}
+    app=ProcessRecord{13ddd8c 1002:com.google.android.gms.persistent/u0a13}
+  * ServiceRecord{686f545 u0 com.google.android.gms/com.google.android.location.fused.FusedLocationService c:android}
+    app=ProcessRecord{13ddd8c 1002:com.google.android.gms.persistent/u0a13}
+  * ServiceRecord{cbf8348 u0 com.cvte.tv.api.impl/com.cvte.tv.api.HotkeyService c:android}
+    app=ProcessRecord{82f766f 3310:com.cvte.tv.api.impl/1000}
+  * ServiceRecord{3596de5 u0 com.android.networkstack/com.android.server.NetworkStackService c:android}
+    app=ProcessRecord{adc0ba 3179:com.android.networkstack.process/1073}
+  * ServiceRecord{33470a u0 com.screenshare.platform/com.cvte.screenshare.support.server.CrossSystemService c:com.maxhub.screenshare.server.tv}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{336db4d u0 com.screenshare.platform/com.cvte.screenshare.support.server.ApService c:com.maxhub.screenshare.server.tv}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{2152ff3 u0 com.android.systemui/.SystemUIService c:android}
+    app=ProcessRecord{1261b90 3124:com.android.systemui/u0a36}
+  * ServiceRecord{2e34534 u0 com.google.android.gms/.chimera.PersistentDirectBootAwareApiService c:com.google.android.gms}
+    app=ProcessRecord{13ddd8c 1002:com.google.android.gms.persistent/u0a13}
+  * ServiceRecord{42d956f u0 com.screenshare.platform/com.cvte.screenshare.support.server.WifiService c:com.maxhub.screenshare.server.tv}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{7f43535 u0 com.cvte.tv.ucservice/.TvUcBlockService c:com.cvte.tv.ucservice}
+    app=ProcessRecord{b256f7c 3338:com.cvte.tv.ucservice/1000}
+  * ServiceRecord{352143c u0 com.cvte.dssshare.dlna/.dmr.DssUpnpService c:com.screenshare.platform}
+    app=ProcessRecord{e8515c5 1750:com.cvte.dssshare.dlna/u0a23}
+  * ServiceRecord{9bcabaa u0 com.screenshare.platform/com.cvte.screenshare.support.BinderPoolService c:com.maxhub.screenshare.server.tv}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{7cd3dae u0 com.screenshare.platform/com.cvte.screenshare.support.server.ScreenRecordService c:com.maxhub.screenshare.server.tv}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{8fcd9c7 u0 com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService c:com.cvte.tv.globalui}
+    app=ProcessRecord{82f766f 3310:com.cvte.tv.api.impl/1000}
+  * ServiceRecord{48ce562 u0 com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService c:com.google.android.gms}
+  * ServiceRecord{21caa13 u0 com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService c:com.google.android.gms}
+    app=ProcessRecord{13ddd8c 1002:com.google.android.gms.persistent/u0a13}
+  * ServiceRecord{ecb2354 u0 com.android.systemui/.dump.SystemUIAuxiliaryDumpService c:com.android.systemui}
+    app=ProcessRecord{1261b90 3124:com.android.systemui/u0a36}
+  * ServiceRecord{f0a1fa7 u0 com.google.android.gms/com.google.android.location.network.NetworkLocationService c:android}
+    app=ProcessRecord{13ddd8c 1002:com.google.android.gms.persistent/u0a13}
+  * ServiceRecord{26b3932 u0 com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService c:com.google.android.gms}
+    app=ProcessRecord{13ddd8c 1002:com.google.android.gms.persistent/u0a13}
+  * ServiceRecord{83fd347 u0 com.android.networkstack.tethering/.TetheringService c:android}
+    app=ProcessRecord{adc0ba 3179:com.android.networkstack.process/1073}
+  * ServiceRecord{be0991e u0 com.cvte.tv.ucservice/.TvAuthService c:com.cvte.tv.globalui}
+    app=ProcessRecord{b256f7c 3338:com.cvte.tv.ucservice/1000}
+  * ServiceRecord{352b9f1 u0 com.screenshare.platform/com.cvte.screenshare.support.server.InputSourceService c:com.maxhub.screenshare.server.tv}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{1d4b85f u0 com.screenshare.platform/com.cvte.screenshare.support.server.PowerService c:com.maxhub.screenshare.server.tv}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{67d6b60 u0 com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService c:android}
+    app=ProcessRecord{13ddd8c 1002:com.google.android.gms.persistent/u0a13}
+  * ServiceRecord{711d876 u0 com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService c:com.maxhub.screenshare.server.tv}
+    app=ProcessRecord{8171617 1186:com.screenshare.platform/1000}
+  * ServiceRecord{1b0012d u0 com.cvte.industries/.contents.MessengerService c:com.cvte.industries}
+    app=ProcessRecord{280eebd 4241:com.cvte.industries/1000}
+  * ServiceRecord{47fe87d u0 com.cvte.tv.api.impl/com.cvte.tv.api.customer.CustomerService c:com.cvte.tv.api.impl}
+    app=ProcessRecord{82f766f 3310:com.cvte.tv.api.impl/1000}
+  * ServiceRecord{4ed8bf4 u0 com.vendor.vnaudiomanager/.VnAudioStartupService c:com.vendor.vnaudiomanager}
+    app=ProcessRecord{1f82c13 3277:com.vendor.vnaudiomanager/1000}

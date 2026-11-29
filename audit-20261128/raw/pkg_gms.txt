@@ -1,0 +1,6 @@
+﻿    versionName=21.48.57 (150300-424705839)
+    lastUpdateTime=2026-11-12 16:13:58
+      firstInstallTime=1970-01-01 01:00:16
+    versionName=20.18.17 (140408-311416286)
+    lastUpdateTime=1970-01-01 00:59:59
+      firstInstallTime=1970-01-01 00:59:59

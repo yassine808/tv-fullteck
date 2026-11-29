@@ -1,0 +1,10 @@
+# [2026-11-28] see /system/bin/tv_idle.sh
+service tv_idle /system/bin/sh /system/bin/tv_idle.sh
+    class late_start
+    user root
+    group root input
+    seclabel u:r:shell:s0
+    disabled
+
+on property:sys.boot_completed=1
+    start tv_idle

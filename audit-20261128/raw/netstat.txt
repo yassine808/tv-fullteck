@@ -1,0 +1,39 @@
+﻿Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program Name
+tcp        0      0 0.0.0.0:8008            0.0.0.0:*               LISTEN      1355/com.maxhub.screenshare.server.tv
+tcp        0      0 0.0.0.0:8009            0.0.0.0:*               LISTEN      1355/com.maxhub.screenshare.server.tv
+tcp        0      0 0.0.0.0:51623           0.0.0.0:*               LISTEN      1355/com.maxhub.screenshare.server.tv
+tcp        0      0 0.0.0.0:4321            0.0.0.0:*               LISTEN      2409/vendor.huanglong.hardware.hwtvmw@1.0-service
+tcp        0      0 0.0.0.0:7382            0.0.0.0:*               LISTEN      1355/com.maxhub.screenshare.server.tv
+tcp        0      1 192.168.1.22:35482      212.217.90.15:443       FIN_WAIT1   -
+tcp        0      1 192.168.1.22:54714      142.251.156.119:443     FIN_WAIT1   -
+tcp        0      1 192.168.1.22:44730      142.251.153.120:443     FIN_WAIT1   -
+tcp        0      1 192.168.1.22:35594      212.217.90.17:443       FIN_WAIT1   -
+tcp        0      1 192.168.1.22:60264      212.217.90.16:443       FIN_WAIT1   -
+tcp        0      1 192.168.1.22:44752      142.251.153.120:443     FIN_WAIT1   -
+tcp        0      1 192.168.1.22:51284      154.144.235.13:443      FIN_WAIT1   -
+tcp        0      1 192.168.1.22:58998      172.217.20.97:443       FIN_WAIT1   -
+tcp        0      1 192.168.1.22:55322      172.217.113.4:443       FIN_WAIT1   -
+tcp        0      1 192.168.1.22:41952      212.217.90.16:443       FIN_WAIT1   -
+tcp        0      1 192.168.1.22:59512      192.178.40.6:443        FIN_WAIT1   -
+tcp        0      1 192.168.1.22:45734      142.251.154.4:443       FIN_WAIT1   -
+tcp        0      1 192.168.1.22:57940      142.250.74.78:443       FIN_WAIT1   -
+tcp        0      1 192.168.1.22:35222      212.217.90.12:443       FIN_WAIT1   -
+tcp        0      1 192.168.1.22:53092      212.217.90.17:443       FIN_WAIT1   -
+tcp        0      1 192.168.1.22:48824      142.251.36.134:443      FIN_WAIT1   -
+tcp6       0      0 [::]:8888               [::]:*                  LISTEN      1355/com.maxhub.screenshare.server.tv
+tcp6       0      0 [::]:7433               [::]:*                  LISTEN      1355/com.maxhub.screenshare.server.tv
+tcp6       0      0 [::]:7434               [::]:*                  LISTEN      1355/com.maxhub.screenshare.server.tv
+tcp6       0      0 ::ffff:192.168.1.:39161 [::]:*                  LISTEN      1750/com.cvte.dssshare.dlna
+tcp6       0      0 [::]:5555               [::]:*                  LISTEN      4861/adbd
+tcp6       0      0 ::ffff:192.168.1.:39161 ::ffff:192.168.1.:53256 TIME_WAIT   -
+tcp6       0      0 ::ffff:192.168.1.2:5555 ::ffff:192.168.1.:57500 ESTABLISHED 4861/adbd
+tcp6       0      0 ::ffff:192.168.1.:39161 ::ffff:192.168.1.:53188 TIME_WAIT   -
+tcp6       0      0 ::ffff:192.168.1.:39161 ::ffff:192.168.1.:53212 TIME_WAIT   -
+tcp6       0      0 ::ffff:192.168.1.:58874 ::ffff:108.177.15.:5228 ESTABLISHED 1002/com.google.android.gms.persistent
+tcp6       0      0 ::ffff:192.168.1.:39161 ::ffff:192.168.1.:53232 TIME_WAIT   -
+udp     1280      0 192.168.1.22:68         192.168.1.1:67          ESTABLISHED 3179/com.android.networkstack.process
+udp6       0      0 [::]:1900               [::]:*                              1750/com.cvte.dssshare.dlna
+udp6       0      0 [::]:5228               [::]:*                              1002/com.google.android.gms.persistent
+udp6       0      0 [::]:5353               [::]:*                              2716/system_server
+udp6       0      0 ::ffff:192.168.1.:37158 [::]:*                              1750/com.cvte.dssshare.dlna

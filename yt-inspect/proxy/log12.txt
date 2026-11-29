@@ -1,0 +1,31 @@
+01:15:39.062  listening 127.0.0.1:8080  rewrite=false
+01:15:41.334  PROXY CONNECT i9.ytimg.com  from /127.0.0.1:54299
+01:15:41.348  PROXY CONNECT i.ytimg.com  from /127.0.0.1:54302
+01:15:41.350  PROXY CONNECT i.ytimg.com  from /127.0.0.1:54301
+01:15:41.351  PROXY CONNECT music.youtube.com  from /127.0.0.1:54300
+01:15:41.671  PROXY CONNECT i9.ytimg.com  from /127.0.0.1:54307
+01:15:41.679  PROXY CONNECT i9.ytimg.com  from /127.0.0.1:54308
+01:15:41.778  PROXY CONNECT i9.ytimg.com  from /127.0.0.1:54311
+01:15:44.465  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:54313
+01:15:45.779  ERR /127.0.0.1:54313: javax.net.ssl.SSLHandshakeException: (certificate_unknown) Received fatal alert: certificate_unknown
+01:15:47.082  TRANS www.youtube.com  from /127.0.0.1:54316  (517B hello)
+01:15:47.942  ERR /127.0.0.1:54316: javax.net.ssl.SSLHandshakeException: (certificate_unknown) Received fatal alert: certificate_unknown
+01:15:55.147  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:54319
+01:15:55.212  ERR /127.0.0.1:54319: javax.net.ssl.SSLHandshakeException: (certificate_unknown) Received fatal alert: certificate_unknown
+01:16:19.016  PROXY CONNECT i9.ytimg.com  from /127.0.0.1:54339
+01:16:19.016  PROXY CONNECT i9.ytimg.com  from /127.0.0.1:54341
+01:16:19.017  PROXY CONNECT i9.ytimg.com  from /127.0.0.1:54340
+01:16:21.296  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:54345
+01:16:21.678  ERR /127.0.0.1:54345: javax.net.ssl.SSLHandshakeException: (certificate_unknown) Received fatal alert: certificate_unknown
+01:16:22.083  TRANS www.youtube.com  from /127.0.0.1:54348  (517B hello)
+01:16:22.133  ERR /127.0.0.1:54348: javax.net.ssl.SSLHandshakeException: (certificate_unknown) Received fatal alert: certificate_unknown
+01:16:31.347  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:54354
+01:16:31.423  ERR /127.0.0.1:54354: javax.net.ssl.SSLHandshakeException: (certificate_unknown) Received fatal alert: certificate_unknown
+01:17:40.019  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:54380
+01:17:40.160    -> youtubei.googleapis.com  POST /youtubei/v1/config?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 387B)
+01:17:40.491    <- HTTP/1.1 200 OK  application/x-protobuf  1813B
+01:17:40.651  TRANS www.youtube.com  from /127.0.0.1:54384  (517B hello)
+01:17:40.730  ERR /127.0.0.1:54384: javax.net.ssl.SSLHandshakeException: (certificate_unknown) Received fatal alert: certificate_unknown
+01:17:50.258  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:54387
+01:17:50.294    -> youtubei.googleapis.com  POST /youtubei/v1/log_event?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 2171B)
+01:17:50.419    <- HTTP/1.1 200 OK  application/x-protobuf  40B

@@ -1,0 +1,47 @@
+ACCESSIBILITY MANAGER (dumpsys accessibility)
+
+currentUserId=0
+hasMagnificationConnection=false
+Magnifier on display#0
+    MagnificationConfig[mode: 1, activated: false, scale: 1.0, centerX: 0.0, centerY: 0.0] 
+    Magnification region=SkRegion((0,0,1920,1080))
+    IdOfLastServiceToMagnify=-1
+    SupportWindowMagnification=true
+    WindowMagnificationConnectionState=DISCONNECTED
+User state[
+     attributes:{id=0, touchExplorationEnabled=false, serviceHandlesDoubleTap=false, requestMultiFingerGestures=false, requestTwoFingerPassthrough=false, sendMotionEventsEnabledfalse, displayMagnificationEnabled=false, autoclickEnabled=false, nonInteractiveUiTimeout=0, interactiveUiTimeout=0, installedServiceCount=1, magnificationModes={0=1}, magnificationCapabilities=3, audioDescriptionByDefaultEnabled=false, magnificationFollowTypingEnabled=true, alwaysOnMagnificationEnabled=true}
+     shortcut key:{}
+     button:{}
+     button target:{null}
+     qs shortcut targets:{}
+     a11y tiles in QS panel:{}
+     Bound services:{}
+     Enabled services:{}
+     Binding services:{}
+     Crashed services:{}
+     Client list info:{
+          Client list callbacks: 1
+          Client list killed: false
+          Client list broadcasts count: -1
+          Registered clients:{
+[com.cvte.tv.launcher.haumea]}]
+Global Info [ Top focused display Id = 0
+     Active Window Id = -1
+     Top Focused Window Id = -1
+     Accessibility Focused Window Id = -1 ]
+
+
+Window attributes:[{}]
+Global client list info:{
+    Client list callbacks: 5
+    Client list killed: false
+    Client list broadcasts count: -1
+    Registered clients:{
+[com.cvte.tv.media, com.vendor.vnaudiomanager, com.android.keychain, com.android.providers.settings, com.huanglong.imstandbyservice, android, com.cvte.tv.bluetoothguide, com.android.location.fused, com.cvte.tv.provision, com.cvte.settings, com.android.inputdevices, com.screenshare.platform, com.huanglong.miracast, com.example.user.myapplication, com.cvte.tv.setting, com.huanglong.imdfpservice, com.cvte.tv.ucservice, com.cvte.tv.focushelper, com.cvte.fac.menu, com.cvte.tv.api.impl, com.cvte.tv.globalui][com.huanglong.imdfpservice, com.android.providers.settings, com.cvte.tv.ucservice, com.huanglong.miracast, com.cvte.tv.globalui, com.android.keychain, com.cvte.tv.api.impl, com.huanglong.imstandbyservice, com.vendor.vnaudiomanager, com.cvte.tv.bluetoothguide, com.cvte.tv.media, com.cvte.tv.setting, com.cvte.settings, com.cvte.tv.focushelper, com.android.inputdevices, android, com.example.user.myapplication, com.screenshare.platform, com.cvte.fac.menu, com.android.location.fused, com.cvte.tv.provision][com.android.systemui][com.cvte.tv.media, com.vendor.vnaudiomanager, com.android.keychain, com.android.providers.settings, com.huanglong.imstandbyservice, android, com.cvte.tv.bluetoothguide, com.android.location.fused, com.cvte.tv.provision, com.cvte.settings, com.android.inputdevices, com.screenshare.platform, com.huanglong.miracast, com.example.user.myapplication, com.cvte.tv.setting, com.huanglong.imdfpservice, com.cvte.tv.ucservice, com.cvte.tv.focushelper, com.cvte.fac.menu, com.cvte.tv.api.impl, com.cvte.tv.globalui][com.cvte.tv.media, com.vendor.vnaudiomanager, com.android.keychain, com.android.providers.settings, com.huanglong.imstandbyservice, android, com.cvte.tv.bluetoothguide, com.android.location.fused, com.cvte.tv.provision, com.cvte.settings, com.android.inputdevices, com.screenshare.platform, com.huanglong.miracast, com.example.user.myapplication, com.cvte.tv.setting, com.huanglong.imdfpservice, com.cvte.tv.ucservice, com.cvte.tv.focushelper, com.cvte.fac.menu, com.cvte.tv.api.impl, com.cvte.tv.globalui]
+
+Proxy manager state:
+    Number of proxy connections: 0
+    Registered proxy connections:
+Accessibility Display Listener:
+    SystemUI uid: 10036
+    1 valid display: 0

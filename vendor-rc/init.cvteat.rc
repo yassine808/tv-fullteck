@@ -1,0 +1,126 @@
+service ctl_sys /system/bin/cvte_ctl_sys
+    class main
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service ctl_eth /system/bin/cvte_ctl_eth
+    class main
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service ctl_wifi /system/bin/cvte_ctl_wifi
+    class main
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service at_sudo /system/bin/at_sudo
+    class AT_SUDO_START
+    user root
+    group root
+    seclabel u:r:su:s0
+
+service ctl_reset /system/bin/cvte_ctl_reset
+    class main
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service ctl_factorydata /system/bin/cvte_ctl_factorydata
+    class main
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service at_logger /system/bin/at_logger
+    class AT_START
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service at_bt_test /system/bin/bt_scan_tool
+    class AT_START
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service at_keypad_test /system/bin/at_keypad_test
+    class AT_START
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service at_wifi_test /system/bin/at_wifi_test
+    class AT_START
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service at_ip_test /system/bin/at_eth_ip
+    class AT_START
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service at_eth_speed_test /system/bin/at_eth_speed
+    class AT_START
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service at_cpu_temp_test /system/bin/at_cpu_temp_test
+    class AT_START
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service at_usb_storage /system/bin/at_usb_storage
+    class AT_START
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+service at_script /system/bin/at_script
+    disabled
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+on property:ro.boot.AT_K=1
+    start at_logger
+    setprop persist.sys.disable_rescue 1
+
+on late-fs
+    chmod 777 /dev/block/mmcblk0p50
+    chmod 777 /dev/block/by-name/factorydata
+    start at_v10
+
+service at_v10 /system/bin/at_v10
+    user root
+    group root system shell
+    oneshot
+    seclabel u:r:su:s0
+
+on property:ro.boot.AT_F=1
+    class_start AT_START
+    setprop persist.sys.disable_rescue 1
+
+on property:persist.sys.at_sudo=1
+    class_start AT_SUDO_START
+    setprop persist.sys.at_sudo 0

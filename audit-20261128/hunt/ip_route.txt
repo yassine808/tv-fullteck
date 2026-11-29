@@ -1,0 +1,16 @@
+192.168.1.0/24 dev wlan0 table wlan0_local proto static scope link 
+224.0.0.0/24 dev wlan0 table wlan0_local proto static scope link 
+default via 192.168.1.1 dev wlan0 table wlan0 proto static 
+192.168.1.0/24 dev wlan0 table wlan0 proto static scope link 
+192.168.1.0/24 dev wlan0 proto kernel scope link src 192.168.1.22 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+local 192.168.1.22 dev wlan0 table local proto kernel scope host src 192.168.1.22 
+broadcast 192.168.1.255 dev wlan0 table local proto kernel scope link src 192.168.1.22 
+fe80::/64 dev wlan0 table wlan0_local proto static metric 1024 pref medium
+fe80::/64 dev wlan0 table wlan0 proto kernel metric 256 pref medium
+fe80::/64 dev wlan0 table wlan0 proto static metric 1024 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local fe80::4c31:a6ad:ceb3:88fa dev wlan0 table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev wlan0 table local proto kernel metric 256 pref medium

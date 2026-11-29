@@ -1,0 +1,105 @@
+﻿  *APP* UID 10013 ProcessRecord{13ddd8c 1002:com.google.android.gms.persistent/u0a13}
+      - ServiceRecord{2e34534 u0 com.google.android.gms/.chimera.PersistentDirectBootAwareApiService c:com.google.android.gms}
+      - ConnectionRecord{f9606cc u0 CR WACT CAPS com.google.android.gms/.chimera.PersistentDirectBootAwareApiService:@c5198ff flags=0x1081}
+      - 3e348fc/com.android.providers.settings/.SettingsProvider->1002:com.google.android.gms.persistent/u0a13 s1/1 u0/0 +2h16m45s255ms
+      - ReceiverList{15d01c 1002 com.google.android.gms.persistent/10013/u0 remote:758758f}
+      - ReceiverList{3844e0 1002 com.google.android.gms.persistent/10013/u0 remote:fc472e3}
+      - ReceiverList{3b4d5a 1002 com.google.android.gms.persistent/10013/u0 remote:5e8c905}
+      - ReceiverList{5b5376 1002 com.google.android.gms.persistent/10013/u0 remote:a62e611}
+      - ReceiverList{6e27c4 1002 com.google.android.gms.persistent/10013/u0 remote:b1242d7}
+      - ReceiverList{114b97d 1002 com.google.android.gms.persistent/10013/u0 remote:13f93d4}
+      - ReceiverList{1463111 1002 com.google.android.gms.persistent/10013/u0 remote:f7c9d38}
+      - ReceiverList{25693ef 1002 com.google.android.gms.persistent/10013/u0 remote:c2368ce}
+      - ReceiverList{2b1f081 1002 com.google.android.gms.persistent/10013/u0 remote:faaf468}
+      - ReceiverList{2bdd208 1002 com.google.android.gms.persistent/10013/u0 remote:8f0dbab}
+      - ReceiverList{35ada1b 1002 com.google.android.gms.persistent/10013/u0 remote:d097c2a}
+      - ReceiverList{36854f0 1002 com.google.android.gms.persistent/10013/u0 remote:c097933}
+      - ReceiverList{37f0218 1002 com.google.android.gms.persistent/10013/u0 remote:7d781fb}
+      - ReceiverList{4360ee8 1002 com.google.android.gms.persistent/10013/u0 remote:b22800b}
+      - ReceiverList{4c16682 1002 com.google.android.gms.persistent/10013/u0 remote:5d06dcd}
+      - ReceiverList{5810b50 1002 com.google.android.gms.persistent/10013/u0 remote:a938d13}
+      - ReceiverList{6011e52 1002 com.google.android.gms.persistent/10013/u0 remote:6ffe2dd}
+      - ReceiverList{6819095 1002 com.google.android.gms.persistent/10013/u0 remote:efb784c}
+      - ReceiverList{7879579 1002 com.google.android.gms.persistent/10013/u0 remote:d9cb240}
+      - ReceiverList{8384acc 1002 com.google.android.gms.persistent/10013/u0 remote:cc26cff}
+      - ReceiverList{83df76a 1002 com.google.android.gms.persistent/10013/u0 remote:6a29155}
+      - ReceiverList{855ef05 1002 com.google.android.gms.persistent/10013/u0 remote:9658a7c}
+      - ReceiverList{898e583 1002 com.google.android.gms.persistent/10013/u0 remote:1247432}
+      - ReceiverList{8d13194 1002 com.google.android.gms.persistent/10013/u0 remote:b7711e7}
+      - ReceiverList{9179b22 1002 com.google.android.gms.persistent/10013/u0 remote:5c210ed}
+      - ReceiverList{9d1bc2c 1002 com.google.android.gms.persistent/10013/u0 remote:7bf47df}
+      - ReceiverList{9f9fe29 1002 com.google.android.gms.persistent/10013/u0 remote:2098fb0}
+      - ReceiverList{a412728 1002 com.google.android.gms.persistent/10013/u0 remote:305d14b}
+      - ReceiverList{a5c2b7d 1002 com.google.android.gms.persistent/10013/u0 remote:2158dd4}
+      - ReceiverList{a6cfcb3 1002 com.google.android.gms.persistent/10013/u0 remote:ccaaa22}
+      - ReceiverList{a6eef14 1002 com.google.android.gms.persistent/10013/u0 remote:d275567}
+      - ReceiverList{b5f8787 1002 com.google.android.gms.persistent/10013/u0 remote:d200bc6}
+      - ReceiverList{cb99b8b 1002 com.google.android.gms.persistent/10013/u0 remote:4ed9d5a}
+      - ReceiverList{d755b4e 1002 com.google.android.gms.persistent/10013/u0 remote:5f34649}
+      - ReceiverList{d808d7f 1002 com.google.android.gms.persistent/10013/u0 remote:4da0e9e}
+      - ReceiverList{e4f84a0 1002 com.google.android.gms.persistent/10013/u0 remote:835d9a3}
+      - ReceiverList{e70007a 1002 com.google.android.gms.persistent/10013/u0 remote:341d4a5}
+  *PERS* UID 1000 ProcessRecord{2488394 2716:system/1000}
+    persistent=true removed=false
+      - ConnectionRecord{af71124 u0 CR FGSA UI CAPS com.android.systemui/.wallpapers.ImageWallpaper:@7b175b7 flags=0x22001001}
+      - ConnectionRecord{b087116 u0 CR FGSA UI CAPS com.android.systemui/.wallpapers.ImageWallpaper:@3817631 flags=0x22001001}
+  *PERS* UID 1000 ProcessRecord{280eebd 4241:com.cvte.industries/1000}
+    persistent=true removed=false
+  *PERS* UID 1073 ProcessRecord{adc0ba 3179:com.android.networkstack.process/1073}
+    persistent=true removed=false
+  *PERS* UID 1000 ProcessRecord{7917b02 3230:com.cvte.tv.globalui/1000}
+    persistent=true removed=false
+  *PERS* UID 1000 ProcessRecord{1f82c13 3277:com.vendor.vnaudiomanager/1000}
+    persistent=true removed=false
+  *PERS* UID 1000 ProcessRecord{120454e 3287:com.huanglong.imstandbyservice/1000}
+    persistent=true removed=false
+  *PERS* UID 1000 ProcessRecord{82f766f 3310:com.cvte.tv.api.impl/1000}
+    persistent=true removed=false
+  *PERS* UID 10036 ProcessRecord{1261b90 3124:com.android.systemui/u0a36}
+    persistent=true removed=false
+      - ServiceRecord{843748d u0 com.android.systemui/.wallpapers.ImageWallpaper c:android}
+  *PERS* UID 1000 ProcessRecord{b256f7c 3338:com.cvte.tv.ucservice/1000}
+    persistent=true removed=false
+    -800: PERSISTENT_PROC_ADJ (   73,728K)
+    -700: PERSISTENT_SERVICE_ADJ (   73,728K)
+    PERS #18: sys    F/ /PER  LCMNFUA  t: 0 2716:system/1000 (fixed)
+    PERS #17: pers   F/ /PER  LCMNFUA  t: 0 3124:com.android.systemui/u0a36 (fixed)
+    PERS #16: pers   F/ /PER  LCMNFUA  t: 0 3179:com.android.networkstack.process/1073 (fixed)
+    PERS #15: pers   F/S/PER  LCMNFUA  t: 0 3230:com.cvte.tv.globalui/1000 (fixed)
+    PERS #14: pers   F/ /PER  LCMNFUA  t: 0 3287:com.huanglong.imstandbyservice/1000 (fixed)
+    PERS #13: pers   F/ /PER  LCMNFUA  t: 0 3277:com.vendor.vnaudiomanager/1000 (fixed)
+    PERS #12: pers   F/ /PER  LCMNFUA  t: 0 3310:com.cvte.tv.api.impl/1000 (fixed)
+    PERS #11: pers   F/ /PER  LCMNFUA  t: 0 3338:com.cvte.tv.ucservice/1000 (fixed)
+    PERS #10: pers   F/S/PER  LCMNFUA  t: 0 4241:com.cvte.industries/1000 (fixed)
+    Proc # 7: pers   b/ /SVC  -------  t: 0 1355:com.maxhub.screenshare.server.tv/u0a3 (service)
+    Proc # 6: pers   b/ /SVC  -------  t: 0 1186:com.screenshare.platform/1000 (cch-started-services)
+    Proc # 8: pers   b/ /CEM  -------  t: 0 4021:com.android.providers.tv/u0a14 (cch-empty)
+    Proc # 2: prcp   b/ /TRNB -------  t: 0 1002:com.google.android.gms.persistent/u0a13 (service)
+      proc=ProcessRecord{13ddd8c 1002:com.google.android.gms.persistent/u0a13}
+    #16: prcp   TRNB ------- 1002:com.google.android.gms.persistent/u0a13
+    #12: pers   SVC  ------- 1186:com.screenshare.platform/1000
+    #11: pers   SVC  ------- 1355:com.maxhub.screenshare.server.tv/u0a3
+    #10: pers   CEM  ------- 4021:com.android.providers.tv/u0a14
+    # 8: pers   PER  LCMNFUA 4241:com.cvte.industries/1000
+    # 7: pers   PER  LCMNFUA 3338:com.cvte.tv.ucservice/1000 act:client
+    # 6: pers   PER  LCMNFUA 3310:com.cvte.tv.api.impl/1000 act:client
+    # 5: pers   PER  LCMNFUA 3277:com.vendor.vnaudiomanager/1000
+    # 4: pers   PER  LCMNFUA 3287:com.huanglong.imstandbyservice/1000
+    # 3: pers   PER  LCMNFUA 3230:com.cvte.tv.globalui/1000
+    # 2: pers   PER  LCMNFUA 3179:com.android.networkstack.process/1073
+    # 1: pers   PER  LCMNFUA 3124:com.android.systemui/u0a36
+    PERS #18: sys    F/ /PER  LCMNFUA  t: 0 2716:system/1000 (fixed)
+    PERS #17: pers   F/ /PER  LCMNFUA  t: 0 3124:com.android.systemui/u0a36 (fixed)
+    PERS #16: pers   F/ /PER  LCMNFUA  t: 0 3179:com.android.networkstack.process/1073 (fixed)
+    PERS #15: pers   F/S/PER  LCMNFUA  t: 0 3230:com.cvte.tv.globalui/1000 (fixed)
+    PERS #14: pers   F/ /PER  LCMNFUA  t: 0 3287:com.huanglong.imstandbyservice/1000 (fixed)
+    PERS #13: pers   F/ /PER  LCMNFUA  t: 0 3277:com.vendor.vnaudiomanager/1000 (fixed)
+    PERS #12: pers   F/ /PER  LCMNFUA  t: 0 3310:com.cvte.tv.api.impl/1000 (fixed)
+    PERS #11: pers   F/ /PER  LCMNFUA  t: 0 3338:com.cvte.tv.ucservice/1000 (fixed)
+    PERS #10: pers   F/S/PER  LCMNFUA  t: 0 4241:com.cvte.industries/1000 (fixed)
+    Proc # 7: pers   b/ /SVC  -------  t: 0 1355:com.maxhub.screenshare.server.tv/u0a3 (service)
+    Proc # 6: pers   b/ /SVC  -------  t: 0 1186:com.screenshare.platform/1000 (cch-started-services)
+    Proc # 8: pers   b/ /CEM  -------  t: 0 4021:com.android.providers.tv/u0a14 (cch-empty)
+    Proc # 2: prcp   b/ /TRNB -------  t: 0 1002:com.google.android.gms.persistent/u0a13 (service)
+    PID #1002: ProcessRecord{13ddd8c 1002:com.google.android.gms.persistent/u0a13}
+  Total persistent processes: 9

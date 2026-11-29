@@ -1,0 +1,4 @@
+﻿    versionName=33.9.15-23 [8] [PR] 498467920
+    lastUpdateTime=1970-01-01 01:00:15
+    User 0: ceDataInode=16322 deDataInode=72851 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      enabledComponents:

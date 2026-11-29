@@ -1,0 +1,8 @@
+﻿workingset_nodes 8681
+workingset_refault_anon 7305
+workingset_refault_file 169482
+workingset_activate_anon 3191
+workingset_activate_file 44135
+workingset_restore_anon 3088
+workingset_restore_file 35716
+workingset_nodereclaim 0

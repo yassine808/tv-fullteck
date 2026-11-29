@@ -1,0 +1,169 @@
+11:08:43.457  listening 127.0.0.1:8080  rewrite=true
+11:08:43.729  TRANS rr5---sn-4g5lzns7.googlevideo.com  from /127.0.0.1:56903  (517B hello)
+11:08:43.741  TRANS www.youtube.com  from /127.0.0.1:56902  (1597B hello)
+11:08:43.742  TRANS www.youtube.com  from /127.0.0.1:56905  (1597B hello)
+11:08:43.742  TRANS www.google.com  from /127.0.0.1:56904  (517B hello)
+11:08:43.933    -> www.youtube.com  GET /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=29f7e8d3-7fee-42b8-ba12-96f1676123c4&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixjSmItR3BuQ3NISnFoMEZ4bFBrZEZmc1hPa0dMMFMwSmJVclhDTEg2R1BBPRILCLKMsNgGEMCdpEs%3D&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4sg1YaJnIeg4wt_xrBmFF6lenheoXNQ4tmFvff2-_pgb_MZW8_mhOs76E3-RxVAE_iyflzy4beXYozVarOx7l4D-hqVQgIk242EngVR-bRHcHBG7byVfMh1e12lbYS2x_XlguXlbnQKI2PZLciXHrnIin7zhTi72SnR94GoTDPfZypxQRY&VER=8&v=2&RID=rpc&SID=291E85F2E2F4CFC&CI=1&AID=4&gsessionid=9VgHtsuRHBJFFBW79hgckvuM_3pipcjoEz9I_pdtu5Y&TYPE=xmlhttp&zx=r4063vayq14k&t=2 HTTP/1.1  (body 0B)
+11:08:43.937    -> www.youtube.com  POST /api/stats/watchtime?ns=yt&el=adunit&cpn=1UFAbU5sQ4O5Y8We&ver=2&cmt=10.321&fmt=248&fs=0&rt=13.074&adformat=15_2_1&content_v=9bZkp7q19f0&euri=https%3A%2F%2Fwww.youtube.com%2Ftv%23%2Fwatch%3Fv%3D9bZkp7q19f0&lact=16201&cl=1027832176&state=playing&volume=100&caoe=2&capsv=214857033&cbrand=huanglong&cbr=Cobalt&cbrver=25.lts.30.1034943-gold&ccrv=13&c=TVHTML5&cver=7.20261123.19.00&ctheme=CLASSIC&cplayer=UNIPLAYER&cmodel=SMART_TV&cos=Android&cosver=15&cplatform=TV&autoplay=1&delay=28&hl=fr_FR&cr=MA&len=30.101&rtn=23&afmt=251&idpj=0&ldpj=-7&rti=13&st=0&et=10.321&muted=0&au=ar.4&docid=65R8kHE9mgA&ei=rgcMa4mwKvzQp-oP9uvsoQg&plid=AAZhaFA5ew6i-XV9&referrer=https%3A%2F%2Fwww.youtube.com%2Ftv%23%2Fwatch%3Fv%3D9bZkp7q19f0&aqi=rgcMa7WNIcbuhcIPoP-UyAU&host_cpn=CAnRPYsvunw-PPwG&is_ad=1&of=BxxvRzYmLqFg7zqpbtdwaw&vm=CAEQABgEOjJBSHFpSlRJMXdBdDNXSElXZ0V0RUZnaU1EdmY3ZktuXzl1czNJd3ZuWFpEMjF1LXB0Z2JcQUJjV25zUVFFa28wQlplRmVYNHNfMjNQQUc3SGQ0TXRkZUNLQWxLcXVOM1oyczJwekNIeTd6eV9ZbkNFWmVGc3RWaUZGRjctallCQmFNMlA3VDRqR1k4TDhOTFo HTTP/1.1  (body 0B)
+11:08:44.010  TRANS rr1---sn-apn7en7e.googlevideo.com  from /127.0.0.1:56914  (517B hello)
+11:08:44.018  TRANS rr6---sn-p5h-gc5y.googlevideo.com  from /127.0.0.1:56916  (517B hello)
+11:08:44.179    <- HTTP/1.1 204 No Content  text/html; charset=UTF-8  0B
+11:08:46.752  TRANS connectivitycheck.gstatic.com  from /127.0.0.1:56921  (517B hello)
+11:08:49.524  TRANS youtubei.googleapis.com  from /127.0.0.1:56926  (1797B hello)
+11:08:49.608    -> youtubei.googleapis.com  POST /youtubei/v1/visitor_id?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 283B)
+11:08:49.807    <- HTTP/1.1 200 OK  application/x-protobuf  132B
+11:08:49.843  TRANS youtubei.googleapis.com  from /127.0.0.1:56930  (3137B hello)
+11:08:49.850    -> youtubei.googleapis.com  POST /youtubei/v1/config?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 291B)
+11:08:50.031    <- HTTP/1.1 200 OK  application/x-protobuf  6264B
+11:08:50.604  TRANS www.youtube.com  from /127.0.0.1:56934  (517B hello)
+11:08:50.644    -> www.youtube.com  GET /tv HTTP/1.1  (body 0B)
+11:08:50.964    <- HTTP/1.1 200 OK  text/html; charset=utf-8  218689B
+11:08:51.220  TRANS www.youtube.com  from /127.0.0.1:56938  (1613B hello)
+11:08:51.244    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/excm=main/rs=ANjRhVlawZO78-DqC7rR7j-YFb124gkO2w/m=base HTTP/1.1  (body 0B)
+11:08:51.587    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  1067929B
+11:08:52.997  TRANS www.youtube.com  from /127.0.0.1:56942  (1597B hello)
+11:08:53.012    -> www.youtube.com  GET /tv_config?action_get_config=true&client=lb4&theme=cl&ifa=2f30a1a8-2036-45a2-8635-b5513081ab28 HTTP/1.1  (body 0B)
+11:08:53.038  TRANS www.gstatic.com  from /127.0.0.1:56946  (517B hello)
+11:08:53.044  TRANS www.youtube.com  from /127.0.0.1:56948  (1597B hello)
+11:08:53.053    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/exm=base/excm=main/ed=1/rs=ANjRhVnQ5DaViE6F114uxXqtUYIEm15AVQ/m=main HTTP/1.1  (body 0B)
+11:08:53.261    <- HTTP/1.1 200 OK  application/json; charset=utf-8  84282B
+11:08:53.390    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  783851B
+11:08:54.802  TRANS www.youtube.com  from /127.0.0.1:56958  (1597B hello)
+11:08:54.810  TRANS www.gstatic.com  from /127.0.0.1:56957  (517B hello)
+11:08:55.044    -> www.youtube.com  GET /s/_/kabuki/_/ss/k=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/rs=ANjRhVnpE_wUHz6o_6H-juy7pgn-HzHmBQ/m=main HTTP/1.1  (body 0B)
+11:08:55.273    <- HTTP/1.1 200 OK  text/css; charset=UTF-8  224763B
+11:08:56.028  TRANS www.youtube.com  from /127.0.0.1:56965  (1597B hello)
+11:08:56.063  TRANS www.youtube.com  from /127.0.0.1:56968  (517B hello)
+11:08:56.063  TRANS www.youtube.com  from /127.0.0.1:56969  (517B hello)
+11:08:56.068    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/exm=base,main/excm=main/ed=1/rs=ANjRhVnQ5DaViE6F114uxXqtUYIEm15AVQ/m=OoTvYc HTTP/1.1  (body 0B)
+11:08:56.084  TRANS i.ytimg.com  from /127.0.0.1:56974  (517B hello)
+11:08:56.091    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/exm=OoTvYc,base,main/excm=main/ed=1/rs=ANjRhVnQ5DaViE6F114uxXqtUYIEm15AVQ/m=HZgGtc HTTP/1.1  (body 0B)
+11:08:56.091    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/exm=HZgGtc,OoTvYc,base,main/excm=main/ed=1/rs=ANjRhVnQ5DaViE6F114uxXqtUYIEm15AVQ/m=ZgFIpc HTTP/1.1  (body 0B)
+11:08:56.220    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  87B
+11:08:56.236    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  32489B
+11:08:56.306    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  287720B
+11:08:56.369  TRANS www.youtube.com  from /127.0.0.1:56979  (1613B hello)
+11:08:56.432    -> www.youtube.com  POST /youtubei/v1/guide?prettyPrint=false&t=ejy-BbGtbxPhkK7I HTTP/1.1  (body 3286B)
+11:08:56.569    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  5702B
+11:08:56.636  TRANS www.youtube.com  from /127.0.0.1:56983  (1597B hello)
+11:08:56.648    -> www.youtube.com  POST /o/oauth2/device/code HTTP/1.1  (body 235B)
+11:08:56.954    <- HTTP/1.1 200 OK  application/json; charset=utf-8  233B
+11:08:56.981  TRANS www.youtube.com  from /127.0.0.1:56987  (1597B hello)
+11:08:56.995    -> www.youtube.com  POST /youtubei/v1/mdx/handoff?prettyPrint=false&t=c7AwS6IMFAe_0bkG HTTP/1.1  (body 3479B)
+11:08:57.005  TRANS eligibility-panelresearch.googlevideo.com  from /127.0.0.1:56991  (517B hello)
+11:08:57.038  TRANS www.youtube.com  from /127.0.0.1:56993  (1597B hello)
+11:08:57.054    -> www.youtube.com  GET /s/player/b485e332/tv-player-es6-tcl.vflset/tv-player-es6-tcl.js HTTP/1.1  (body 0B)
+11:08:57.207    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  38708B
+11:08:57.447    <- HTTP/1.1 200 OK  text/javascript  2492928B
+11:08:59.734  TRANS redirector.googlevideo.com  from /127.0.0.1:56998  (517B hello)
+11:08:59.749    -> redirector.googlevideo.com  GET /initplayback?source=youtube&oeis=1&ip=196.75.76.15&c=TVHTML5&oad=3200&ovd=3200&oaad=3200&oavd=3200&ocs=700&oewis=1&oputc=1&msp=1&odepv=1&epbp=1&alr=yes&id=66797 HTTP/1.1  (body 0B)
+11:08:59.929    <- HTTP/1.1 200 OK  text/plain; charset=UTF-8  317B
+11:09:00.027  TRANS www.youtube.com  from /127.0.0.1:57002  (1597B hello)
+11:09:00.045    -> www.youtube.com  GET /s/player/b485e332/cc.wasm HTTP/1.1  (body 0B)
+11:09:00.070  TRANS static.doubleclick.net  from /127.0.0.1:57006  (517B hello)
+11:09:00.075    ** BLOCKED static.doubleclick.net
+11:09:00.083  TRANS static.doubleclick.net  from /127.0.0.1:57007  (517B hello)
+11:09:00.083    ** BLOCKED static.doubleclick.net
+11:09:00.113  TRANS rr5---sn-h5qzen7d.googlevideo.com  from /127.0.0.1:57008  (517B hello)
+11:09:00.188  TRANS www.youtube.com  from /127.0.0.1:57010  (1597B hello)
+11:09:00.204    <- HTTP/1.1 200 OK  application/wasm  47991B
+11:09:00.239    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/exm=HZgGtc,OoTvYc,ZgFIpc,base,main/excm=main/ed=1/rs=ANjRhVnQ5DaViE6F114uxXqtUYIEm15AVQ/m=dxoPbf HTTP/1.1  (body 0B)
+11:09:00.416    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  60326B
+11:09:00.531  TRANS www.google.com  from /127.0.0.1:57014  (517B hello)
+11:09:00.593  TRANS www.youtube.com  from /127.0.0.1:57016  (1597B hello)
+11:09:00.609    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/exm=HZgGtc,OoTvYc,ZgFIpc,base,dxoPbf,main/excm=main/ed=1/rs=ANjRhVnQ5DaViE6F114uxXqtUYIEm15AVQ/m=ld1uBb,x7x0Ac,aqohWb,g3Teq,TCNhee,H4yxTb,JFqBjd,jjTYge,QihACe,NcwsS,VPMWWc,Khs5Tb,iGSLje,YIRiad,ExM27,HpJhd,SXZxU,LIz9J,z1bKr,MBIy0b,ueuEUd,tPoMT,fBP14d,dWGIDd,sLflkd,yErUp,hfnUMe,mTWISc,DYEaYc HTTP/1.1  (body 0B)
+11:09:00.691  TRANS www.youtube.com  from /127.0.0.1:57020  (1597B hello)
+11:09:00.691    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/exm=DYEaYc,ExM27,H4yxTb,HZgGtc,HpJhd,JFqBjd,Khs5Tb,LIz9J,MBIy0b,NcwsS,OoTvYc,QihACe,SXZxU,TCNhee,VPMWWc,YIRiad,ZgFIpc,aqohWb,base,dWGIDd,dxoPbf,fBP14d,g3Teq,hfnUMe,iGSLje,jjTYge,ld1uBb,mTWISc,main,sLflkd,tPoMT,ueuEUd,x7x0Ac,yErUp,z1bKr/excm=main/ed=1/rs=ANjRhVnQ5DaViE6F114uxXqtUYIEm15AVQ/m=s8cxdd HTTP/1.1  (body 0B)
+11:09:00.857    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  13924B
+11:09:00.979    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  1467184B
+11:09:02.587  TRANS www.youtube.com  from /127.0.0.1:57028  (1597B hello)
+11:09:02.645  TRANS www.youtube.com  from /127.0.0.1:57031  (1613B hello)
+11:09:02.659    -> www.youtube.com  GET /generate_204?853c2w HTTP/1.1  (body 0B)
+11:09:02.659    -> www.youtube.com  GET /api/lounge/pairing/generate_screen_id?enable_screen_id_secret_generation=true HTTP/1.1  (body 0B)
+11:09:02.914    <- HTTP/1.1 200 OK  application/json  179B
+11:09:02.924  TRANS www.youtube.com  from /127.0.0.1:57037  (1597B hello)
+11:09:02.927  TRANS www.youtube.com  from /127.0.0.1:57036  (1597B hello)
+11:09:02.984    -> www.youtube.com  POST /api/jnn/v1/GenerateIT HTTP/1.1  (body 1439B)
+11:09:02.984    <- HTTP/1.1 204 No Content  ?  0B
+11:09:02.984    ** ad request answered locally: 204
+11:09:02.992  TRANS www.youtube.com  from /127.0.0.1:57042  (517B hello)
+11:09:02.992    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 281B)
+11:09:03.055    -> www.youtube.com  POST /api/lounge/pairing/get_lounge_token_batch HTTP/1.1  (body 75B)
+11:09:03.195  TRANS www.youtube.com  from /127.0.0.1:57047  (1613B hello)
+11:09:03.254    -> www.youtube.com  POST /youtubei/v1/log_event?prettyPrint=false&t=952p2FG8aEiumaMN HTTP/1.1  (body 23665B)
+11:09:03.266  TRANS www.youtube.com  from /127.0.0.1:57051  (1597B hello)
+11:09:03.274    -> www.youtube.com  GET /complete/search?nonce=1795950544521&q&client=youtube-lr&ds=yt&xhr=t&oe=utf-8&hl=fr&gl=ma&w=320&h=180&ytvs=1&xssi=t HTTP/1.1  (body 0B)
+11:09:03.330    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  499B
+11:09:03.330  TRANS www.youtube.com  from /127.0.0.1:57055  (1597B hello)
+11:09:03.330    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+11:09:03.348    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/exm=DYEaYc,ExM27,H4yxTb,HZgGtc,HpJhd,JFqBjd,Khs5Tb,LIz9J,MBIy0b,NcwsS,OoTvYc,QihACe,SXZxU,TCNhee,VPMWWc,YIRiad,ZgFIpc,aqohWb,base,dWGIDd,dxoPbf,fBP14d,g3Teq,hfnUMe,iGSLje,jjTYge,ld1uBb,mTWISc,main,s8cxdd,sLflkd,tPoMT,ueuEUd,x7x0Ac,yErUp,z1bKr/excm=main/ed=1/rs=ANjRhVnQ5DaViE6F114uxXqtUYIEm15AVQ/m=GJjy7d HTTP/1.1  (body 0B)
+11:09:03.404  TRANS www.youtube.com  from /127.0.0.1:57059  (1597B hello)
+11:09:03.413    -> www.youtube.com  GET /api/lounge/bc/test?device=LOUNGE_SCREEN&id=53a827d0-faae-4b8f-9aaf-5e8018d7308e&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixpR1ZZWUJWLVBUZTVvOS1MbXhSQTJoYlhGXzJSQ0ljMnpjQzJRT0M3MzFNPRILCNCPsNgGEOjHiWU%3D&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4v-fEomRtHZ9y9UwHYVirfHoVp5lY6siQNiTjPug5GE4U45h7VrtnJ3-5phfgX7Wjy9D2ONdBGos-pq79-tfIChBXKKIdtavMUAgDdSSzOuLsyqvwXGtAvWXhMyOm84XPScdc18a0OaCCgBYgs5nIO2vNkKHRaF8JmAPCEyDFeXXfAd4PI&VER=8&v=2&MODE=init&zx=f4ob3f9bh7pa&t=1 HTTP/1.1  (body 0B)
+11:09:03.537    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  22B
+11:09:03.538    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  50B
+11:09:03.583    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  2139B
+11:09:03.711    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  4B
+11:09:03.730  TRANS www.youtube.com  from /127.0.0.1:57063  (1597B hello)
+11:09:03.742    -> www.youtube.com  GET /api/lounge/bc/test?device=LOUNGE_SCREEN&id=53a827d0-faae-4b8f-9aaf-5e8018d7308e&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixpR1ZZWUJWLVBUZTVvOS1MbXhSQTJoYlhGXzJSQ0ljMnpjQzJRT0M3MzFNPRILCNCPsNgGEOjHiWU%3D&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4v-fEomRtHZ9y9UwHYVirfHoVp5lY6siQNiTjPug5GE4U45h7VrtnJ3-5phfgX7Wjy9D2ONdBGos-pq79-tfIChBXKKIdtavMUAgDdSSzOuLsyqvwXGtAvWXhMyOm84XPScdc18a0OaCCgBYgs5nIO2vNkKHRaF8JmAPCEyDFeXXfAd4PI&VER=8&v=2&TYPE=xmlhttp&zx=6klbmpewusfi&t=1 HTTP/1.1  (body 0B)
+11:09:04.022  TRANS www.youtube.com  from /127.0.0.1:57067  (1597B hello)
+11:09:04.085    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/exm=DYEaYc,ExM27,GJjy7d,H4yxTb,HZgGtc,HpJhd,JFqBjd,Khs5Tb,LIz9J,MBIy0b,NcwsS,OoTvYc,QihACe,SXZxU,TCNhee,VPMWWc,YIRiad,ZgFIpc,aqohWb,base,dWGIDd,dxoPbf,fBP14d,g3Teq,hfnUMe,iGSLje,jjTYge,ld1uBb,mTWISc,main,s8cxdd,sLflkd,tPoMT,ueuEUd,x7x0Ac,yErUp,z1bKr/excm=main/ed=1/rs=ANjRhVnQ5DaViE6F114uxXqtUYIEm15AVQ/m=O1dTS HTTP/1.1  (body 0B)
+11:09:04.147  TRANS www.youtube.com  from /127.0.0.1:57071  (1597B hello)
+11:09:04.163    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/exm=DYEaYc,ExM27,GJjy7d,H4yxTb,HZgGtc,HpJhd,JFqBjd,Khs5Tb,LIz9J,MBIy0b,NcwsS,O1dTS,OoTvYc,QihACe,SXZxU,TCNhee,VPMWWc,YIRiad,ZgFIpc,aqohWb,base,dWGIDd,dxoPbf,fBP14d,g3Teq,hfnUMe,iGSLje,jjTYge,ld1uBb,mTWISc,main,s8cxdd,sLflkd,tPoMT,ueuEUd,x7x0Ac,yErUp,z1bKr/excm=main/ed=1/rs=ANjRhVnQ5DaViE6F114uxXqtUYIEm15AVQ/m=IbZ89 HTTP/1.1  (body 0B)
+11:09:04.294  TRANS www.youtube.com  from /127.0.0.1:57075  (1597B hello)
+11:09:04.364    -> www.youtube.com  POST /youtubei/v1/att/get?prettyPrint=false&t=EAho0dMjTIlugvox HTTP/1.1  (body 3598B)
+11:09:04.368    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  3137B
+11:09:04.422    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  1652B
+11:09:04.652    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  32601B
+11:09:05.044    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  6B
+11:09:05.577  TRANS www.youtube.com  from /127.0.0.1:57079  (1597B hello)
+11:09:05.604    -> www.youtube.com  GET /generate_204?vG5buw HTTP/1.1  (body 0B)
+11:09:05.788  TRANS www.youtube.com  from /127.0.0.1:57083  (1597B hello)
+11:09:05.792  TRANS www.youtube.com  from /127.0.0.1:57084  (1597B hello)
+11:09:05.800    -> www.youtube.com  POST /api/jnn/v1/GenerateIT HTTP/1.1  (body 1396B)
+11:09:05.802    ** ad request answered locally: 204
+11:09:05.804    -> www.youtube.com  POST /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=53a827d0-faae-4b8f-9aaf-5e8018d7308e&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixpR1ZZWUJWLVBUZTVvOS1MbXhSQTJoYlhGXzJSQ0ljMnpjQzJRT0M3MzFNPRILCNCPsNgGEOjHiWU%3D&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4v-fEomRtHZ9y9UwHYVirfHoVp5lY6siQNiTjPug5GE4U45h7VrtnJ3-5phfgX7Wjy9D2ONdBGos-pq79-tfIChBXKKIdtavMUAgDdSSzOuLsyqvwXGtAvWXhMyOm84XPScdc18a0OaCCgBYgs5nIO2vNkKHRaF8JmAPCEyDFeXXfAd4PI&VER=8&v=2&RID=13506&CVER=1&deviceInfo=%7B%22brand%22%3A%22huanglong%22%2C%22model%22%3A%22SMART_TV%22%2C%22year%22%3A0%2C%22os%22%3A%22Android%22%2C%22osVersion%22%3A%2215%22%2C%22chipset%22%3A%22huanglong_0%22%2C%22clientName%22%3A%22TVHTML5%22%2C%22clientVersion%22%3A%227.20261123.19.00%22%2C%22dialAdditionalDataSupportLevel%22%3A%22unsupported%22%2C%22mdxDialServerType%22%3A%22MDX_DIAL_SERVER_TYPE_UNKNOWN%22%7D&zx=5w3c648587jo&t=1 HTTP/1.1  (body 7B)
+11:09:05.815    <- HTTP/1.1 204 No Content  ?  0B
+11:09:06.177    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  999B
+11:09:06.269  TRANS www.youtube.com  from /127.0.0.1:57090  (1597B hello)
+11:09:06.273  TRANS www.youtube.com  from /127.0.0.1:57092  (1597B hello)
+11:09:06.283    -> www.youtube.com  GET /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=53a827d0-faae-4b8f-9aaf-5e8018d7308e&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixpR1ZZWUJWLVBUZTVvOS1MbXhSQTJoYlhGXzJSQ0ljMnpjQzJRT0M3MzFNPRILCNCPsNgGEOjHiWU%3D&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4v-fEomRtHZ9y9UwHYVirfHoVp5lY6siQNiTjPug5GE4U45h7VrtnJ3-5phfgX7Wjy9D2ONdBGos-pq79-tfIChBXKKIdtavMUAgDdSSzOuLsyqvwXGtAvWXhMyOm84XPScdc18a0OaCCgBYgs5nIO2vNkKHRaF8JmAPCEyDFeXXfAd4PI&VER=8&v=2&RID=rpc&SID=7D4A5A04D2822718&CI=1&AID=4&gsessionid=SRLxi1PFtHnu8LXXCEFvwCsdxV37Kgx6ybnClsQBlTg&TYPE=xmlhttp&zx=w2d7eiep2dbt&t=1 HTTP/1.1  (body 0B)
+11:09:06.324    -> www.youtube.com  POST /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=53a827d0-faae-4b8f-9aaf-5e8018d7308e&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixpR1ZZWUJWLVBUZTVvOS1MbXhSQTJoYlhGXzJSQ0ljMnpjQzJRT0M3MzFNPRILCNCPsNgGEOjHiWU%3D&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4v-fEomRtHZ9y9UwHYVirfHoVp5lY6siQNiTjPug5GE4U45h7VrtnJ3-5phfgX7Wjy9D2ONdBGos-pq79-tfIChBXKKIdtavMUAgDdSSzOuLsyqvwXGtAvWXhMyOm84XPScdc18a0OaCCgBYgs5nIO2vNkKHRaF8JmAPCEyDFeXXfAd4PI&VER=8&v=2&SID=7D4A5A04D2822718&RID=13507&AID=4&gsessionid=SRLxi1PFtHnu8LXXCEFvwCsdxV37Kgx6ybnClsQBlTg&zx=20p5yqnezt9c&t=1 HTTP/1.1  (body 59B)
+11:09:06.648    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  10B
+11:09:07.900  TRANS www.youtube.com  from /127.0.0.1:57098  (1597B hello)
+11:09:07.916    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 281B)
+11:09:08.164    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+11:09:12.574    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  38B
+11:09:12.587  ERR /127.0.0.1:56902: java.net.SocketException: An established connection was aborted by the software in your host machine
+11:09:12.904  TRANS www.youtube.com  from /127.0.0.1:57110  (1597B hello)
+11:09:12.929    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 281B)
+11:09:13.197    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+11:09:17.900  TRANS www.youtube.com  from /127.0.0.1:57119  (1597B hello)
+11:09:17.913    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 281B)
+11:09:18.191    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+11:09:21.277  TRANS www.youtube.com  from /127.0.0.1:57126  (1597B hello)
+11:09:21.302    -> www.youtube.com  POST /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=53a827d0-faae-4b8f-9aaf-5e8018d7308e&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixpR1ZZWUJWLVBUZTVvOS1MbXhSQTJoYlhGXzJSQ0ljMnpjQzJRT0M3MzFNPRILCNCPsNgGEOjHiWU%3D&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4v-fEomRtHZ9y9UwHYVirfHoVp5lY6siQNiTjPug5GE4U45h7VrtnJ3-5phfgX7Wjy9D2ONdBGos-pq79-tfIChBXKKIdtavMUAgDdSSzOuLsyqvwXGtAvWXhMyOm84XPScdc18a0OaCCgBYgs5nIO2vNkKHRaF8JmAPCEyDFeXXfAd4PI&VER=8&v=2&SID=7D4A5A04D2822718&RID=13508&AID=4&gsessionid=SRLxi1PFtHnu8LXXCEFvwCsdxV37Kgx6ybnClsQBlTg&zx=aj24oal1gv6e&t=1 HTTP/1.1  (body 124B)
+11:09:21.546    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  10B
+11:09:21.546    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  56B
+11:09:21.570  TRANS www.youtube.com  from /127.0.0.1:57130  (1597B hello)
+11:09:21.584    -> www.youtube.com  GET /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=53a827d0-faae-4b8f-9aaf-5e8018d7308e&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixpR1ZZWUJWLVBUZTVvOS1MbXhSQTJoYlhGXzJSQ0ljMnpjQzJRT0M3MzFNPRILCNCPsNgGEOjHiWU%3D&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4v-fEomRtHZ9y9UwHYVirfHoVp5lY6siQNiTjPug5GE4U45h7VrtnJ3-5phfgX7Wjy9D2ONdBGos-pq79-tfIChBXKKIdtavMUAgDdSSzOuLsyqvwXGtAvWXhMyOm84XPScdc18a0OaCCgBYgs5nIO2vNkKHRaF8JmAPCEyDFeXXfAd4PI&VER=8&v=2&RID=rpc&SID=7D4A5A04D2822718&CI=1&AID=6&gsessionid=SRLxi1PFtHnu8LXXCEFvwCsdxV37Kgx6ybnClsQBlTg&TYPE=xmlhttp&zx=6p01415sk7mj&t=1 HTTP/1.1  (body 0B)
+11:09:22.900  TRANS www.youtube.com  from /127.0.0.1:57134  (1597B hello)
+11:09:22.900    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 281B)
+11:09:23.155    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+11:09:27.897  TRANS www.youtube.com  from /127.0.0.1:57141  (1597B hello)
+11:09:27.923    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 281B)
+11:09:28.187    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+11:09:33.301  TRANS www.youtube.com  from /127.0.0.1:57153  (1597B hello)
+11:09:33.375    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 281B)
+11:09:33.621    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+11:09:37.898  TRANS www.youtube.com  from /127.0.0.1:57161  (1597B hello)
+11:09:37.916    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 281B)
+11:09:38.165    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+11:09:42.902  TRANS www.youtube.com  from /127.0.0.1:57177  (1597B hello)
+11:09:42.924    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 281B)
+11:09:43.203    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+11:09:47.085    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  38B
+11:09:47.134  TRANS www.youtube.com  from /127.0.0.1:57185  (1597B hello)
+11:09:47.156    -> www.youtube.com  GET /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=53a827d0-faae-4b8f-9aaf-5e8018d7308e&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixpR1ZZWUJWLVBUZTVvOS1MbXhSQTJoYlhGXzJSQ0ljMnpjQzJRT0M3MzFNPRILCNCPsNgGEOjHiWU%3D&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4v-fEomRtHZ9y9UwHYVirfHoVp5lY6siQNiTjPug5GE4U45h7VrtnJ3-5phfgX7Wjy9D2ONdBGos-pq79-tfIChBXKKIdtavMUAgDdSSzOuLsyqvwXGtAvWXhMyOm84XPScdc18a0OaCCgBYgs5nIO2vNkKHRaF8JmAPCEyDFeXXfAd4PI&VER=8&v=2&RID=rpc&SID=7D4A5A04D2822718&CI=1&AID=8&gsessionid=SRLxi1PFtHnu8LXXCEFvwCsdxV37Kgx6ybnClsQBlTg&TYPE=xmlhttp&zx=m0lu17bnxv4v&t=1 HTTP/1.1  (body 0B)
+11:09:47.896  TRANS www.youtube.com  from /127.0.0.1:57189  (1597B hello)
+11:09:47.917    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 281B)
+11:09:48.185    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B

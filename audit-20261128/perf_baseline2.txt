@@ -1,0 +1,66 @@
+### baseline2  18:36:40  uptime=119.06
+Total frames rendered: 1072
+Janky frames: 4 (0.37%)
+50th percentile: 14ms
+90th percentile: 21ms
+95th percentile: 22ms
+99th percentile: 27ms
+Number Slow UI thread: 1
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 3
+Number Frame deadline missed: 4
+Number Frame deadline missed (legacy): 4
+GPU HISTOGRAM: 1ms=0 2ms=0 3ms=0 4ms=15 5ms=750 6ms=266 7ms=23 8ms=13 9ms=2 10ms=1 11ms=0 12ms=0 13ms=2 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=0
+Pipeline=Skia (OpenGL)
+  GPU Context timeout: 10
+GPU Caches:
+Total GPU memory usage:
+gpu devfreq: /sys/class/devfreq/ff500000.gpu cur=600000 gov=bifrost load=
+    activeMode={id=5, hwcId=7, resolution=1920x1080, vsyncRate=60.00 Hz, dpi=159.90x160.42, group=0, vrrConfig=N/A}
+   compositionStrategyPredictionState=DISABLED 
+      hwc: layer=0x081 composition=CLIENT (1) 
+      hwc: layer=0x082 composition=CLIENT (1) 
+  peak-refresh-rate         : 60.00 Hz
+	client(SF) composition: Client
+visible layers:
+MemAvailable:     615796 kB
+Cached:           589164 kB
+SwapFree:         766716 kB
+Total PSS by process:
+    112,835K: system (pid 2722)
+    108,133K: com.cvte.tv.launcher.haumea (pid 3300 / activities)
+     67,913K: com.maxhub.screenshare.server.tv (pid 3984)
+     58,655K: com.google.android.gms.persistent (pid 3631)
+     35,482K: com.android.systemui (pid 3124)
+     29,505K: com.cvte.dssshare.dlna (pid 4537)
+     21,825K: com.cvte.tv.api.impl (pid 3296)
+     19,816K: com.android.providers.media.module (pid 3608)
+     19,532K: zygote (pid 2210)
+     19,095K: com.screenshare.platform (pid 3630)
+     16,339K: surfaceflinger (pid 2394)
+     12,559K: com.android.networkstack.process (pid 3173)
+     11,754K: com.cvte.tv.globalui (pid 3241)
+      9,511K: com.huanglong.imstandbyservice (pid 3274)
+      8,937K: audioserver (pid 2384)
+      8,708K: com.google.process.gservices (pid 3751)
+      8,593K: com.android.providers.tv (pid 3932)
+      8,215K: com.vendor.vnaudiomanager (pid 3270)
+      8,056K: vendor.hardware.hwnxmediaplayerhal@1.0-service (pid 2091)
+      8,022K: com.google.process.gapps (pid 3903)
+      7,184K: android.process.media (pid 3704)
+ Swap:   767996K total,     1280K used,   766716K free,   591892K cached
+600%cpu  77%user   3%nice  75%sys 445%idle   0%iow   0%irq   0%sirq   0%host
+ PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+3300 u0_a16       -2   0 1.2G 289M 175M S 54.5  20.3   1:25.59 com.cvte.tv.launcher.haumea
+2394 system       -3  -8 146M  33M  24M S 48.3   2.3   1:07.04 surfaceflinger
+2349 audioserver  20   0  48M  11M 8.7M S  8.9   0.7   0:12.67 android.hardware.audio.service
+2364 system       -3  -8  93M  10M 8.2M S  5.7   0.6   0:08.19 android.hardware.graphics.composer@2.1-service
+2722 system       18  -2 2.1G 210M 131M S  5.4  14.7   0:37.72 system_server
+3296 system       20   0 1.1G 109M  68M S  4.7   7.6   0:08.05 com.cvte.tv.api.impl
+3270 system       20   0 1.0G  84M  48M S  4.5   5.8   0:06.09 com.vendor.vnaudiomanager
+3630 system       20   0 1.0G  95M  57M S  4.3   6.6   0:06.81 com.screenshare.platform
+  66 root         RT -20    0    0    0 I  4.2   0.0   0:03.14 [kworker/u17:0-mali_jd]
+3241 system       20   0 1.0G  86M  48M S  4.1   6.0   0:05.60 com.cvte.tv.globalui
+3274 system       20   0 1.0G  80M  45M S  4.0   5.6   0:05.34 com.huanglong.imstandbyservice
+some avg10=7.24 avg60=9.16 avg300=6.07 total=26695859
+11.08 5.53 2.17 3/1109 5159

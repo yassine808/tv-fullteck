@@ -1,0 +1,48 @@
+﻿null
+ACCESSIBILITY MANAGER (dumpsys accessibility)
+
+currentUserId=0
+hasMagnificationConnection=false
+Magnifier on display#0
+    MagnificationConfig[mode: 1, activated: false, scale: 1.0, centerX: 0.0, centerY: 0.0] 
+    Magnification region=SkRegion((0,0,1920,1080))
+    IdOfLastServiceToMagnify=-1
+    SupportWindowMagnification=true
+    WindowMagnificationConnectionState=DISCONNECTED
+User state[
+     attributes:{id=0, touchExplorationEnabled=false, serviceHandlesDoubleTap=false, requestMultiFingerGestures=false, requestTwoFingerPassthrough=false, sendMotionEventsEnabledfalse, displayMagnificationEnabled=false, autoclickEnabled=false, nonInteractiveUiTimeout=0, interactiveUiTimeout=0, installedServiceCount=1, magnificationModes={0=1}, magnificationCapabilities=3, audioDescriptionByDefaultEnabled=false, magnificationFollowTypingEnabled=true, alwaysOnMagnificationEnabled=true}
+     shortcut key:{}
+     button:{}
+     button target:{null}
+     qs shortcut targets:{}
+     a11y tiles in QS panel:{}
+     Bound services:{}
+     Enabled services:{}
+     Binding services:{}
+     Crashed services:{}
+     Client list info:{
+          Client list callbacks: 3
+          Client list killed: false
+          Client list broadcasts count: -1
+          Registered clients:{
+[com.cvte.tv.pictorial][com.cvte.tv.launcher.haumea][com.android.inputmethod.latin]}]
+Global Info [ Top focused display Id = 0
+     Active Window Id = -1
+     Top Focused Window Id = -1
+     Accessibility Focused Window Id = -1 ]
+
+
+Window attributes:[{}]
+Global client list info:{
+    Client list callbacks: 5
+    Client list killed: false
+    Client list broadcasts count: -1
+    Registered clients:{
+[com.huanglong.imstandbyservice, com.cvte.tv.api.impl, com.android.providers.settings, com.cvte.industries, com.cvte.fac.menu, com.screenshare.platform, com.android.keychain, com.vendor.vnaudiomanager, com.cvte.tv.media, com.huanglong.imdfpservice, com.cvte.factory.at, com.android.inputdevices, com.example.user.myapplication, com.cvte.tv.focushelper, android, com.cvte.tv.globalui, com.cvte.factory.service, com.cvte.tv.bluetoothguide, com.huanglong.miracast, com.cvte.tv.provision, com.cvte.settings, com.android.location.fused, com.cvte.tv.ucservice, com.cvte.tv.setting][com.cvte.tv.ucservice, com.cvte.industries, com.cvte.fac.menu, com.cvte.tv.provision, com.cvte.tv.bluetoothguide, com.android.inputdevices, com.android.providers.settings, com.screenshare.platform, com.cvte.tv.globalui, com.cvte.settings, com.android.location.fused, com.huanglong.imstandbyservice, com.cvte.tv.setting, com.example.user.myapplication, com.cvte.factory.service, android, com.cvte.factory.at, com.android.keychain, com.cvte.tv.api.impl, com.cvte.tv.media, com.cvte.tv.focushelper, com.vendor.vnaudiomanager, com.huanglong.imdfpservice, com.huanglong.miracast][com.cvte.tv.ucservice, com.cvte.industries, com.cvte.fac.menu, com.cvte.tv.provision, com.cvte.tv.bluetoothguide, com.android.inputdevices, com.android.providers.settings, com.screenshare.platform, com.cvte.tv.globalui, com.cvte.settings, com.android.location.fused, com.huanglong.imstandbyservice, com.cvte.tv.setting, com.example.user.myapplication, com.cvte.factory.service, android, com.cvte.factory.at, com.android.keychain, com.cvte.tv.api.impl, com.cvte.tv.media, com.cvte.tv.focushelper, com.vendor.vnaudiomanager, com.huanglong.imdfpservice, com.huanglong.miracast][com.android.systemui][com.cvte.tv.ucservice, com.cvte.industries, com.cvte.fac.menu, com.cvte.tv.provision, com.cvte.tv.bluetoothguide, com.android.inputdevices, com.android.providers.settings, com.screenshare.platform, com.cvte.tv.globalui, com.cvte.settings, com.android.location.fused, com.huanglong.imstandbyservice, com.cvte.tv.setting, com.example.user.myapplication, com.cvte.factory.service, android, com.cvte.factory.at, com.android.keychain, com.cvte.tv.api.impl, com.cvte.tv.media, com.cvte.tv.focushelper, com.vendor.vnaudiomanager, com.huanglong.imdfpservice, com.huanglong.miracast]
+
+Proxy manager state:
+    Number of proxy connections: 0
+    Registered proxy connections:
+Accessibility Display Listener:
+    SystemUI uid: 10036
+    1 valid display: 0

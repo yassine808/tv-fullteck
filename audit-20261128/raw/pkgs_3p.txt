@@ -1,0 +1,5 @@
+﻿package:com.spotify.tv.android
+package:com.stremio.one
+package:net.mbc.shahidTV
+package:com.google.android.apps.youtube.music
+package:com.google.android.youtube.tv

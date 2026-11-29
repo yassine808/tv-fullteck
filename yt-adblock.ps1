@@ -1,0 +1,136 @@
+<#
+    yt-adblock.ps1 - control the YouTube TV ad blocker that runs ON THE TV.
+
+    Since 2026-11-29 the PC is not involved at runtime. The TV runs:
+        /data/local/yt-adblock/yt_adblock.sh   supervisor + fail-open watchdog
+        /data/local/yt-adblock/mitm.dex        the Mitm proxy (app_process, 127.0.0.1:8080)
+        /data/local/yt-adblock/base-labca.apk  CA-patched YouTube base.apk (bind-mounted)
+    and only the YouTube TV uid is redirected (uid policy routing + realm match),
+    so no other app can ever lose network because of the blocker.
+
+    Usage:
+        .\yt-adblock.ps1 deploy        # build dex, push all files, (re)start the service
+        .\yt-adblock.ps1 start         # turn the blocker on (starts service if needed)
+        .\yt-adblock.ps1 stop          # turn it off: rules removed, proxy stopped, apk unmounted
+        .\yt-adblock.ps1 status
+        .\yt-adblock.ps1 install-boot  # copy service into /system so it starts at every boot
+#>
+
+param(
+    [Parameter(Position = 0)]
+    [ValidateSet('deploy', 'start', 'stop', 'status', 'install-boot')]
+    [string]$Action = 'status'
+)
+
+$ErrorActionPreference = 'Stop'
+
+$Adb      = 'C:\Tools\android-re\sdk\platform-tools\adb.exe'
+$Serial   = '192.168.1.45:5555'
+$JavaHome = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot'
+$D8       = 'C:\Tools\android-re\sdk\build-tools\35.0.0\d8.bat'
+$ProxyDir = 'D:\projects\tv-backup\yt-inspect\proxy'
+$DevDir   = 'D:\projects\tv-backup\yt-inspect\device'
+$Remote   = '/data/local/yt-adblock'
+
+function Sh([string]$Cmd) {
+    $prev = $ErrorActionPreference; $ErrorActionPreference = 'SilentlyContinue'
+    try { $o = & $Adb -s $Serial shell $Cmd 2>&1 } finally { $ErrorActionPreference = $prev }
+    return (@($o | Where-Object { $_ -isnot [System.Management.Automation.ErrorRecord] }) | Out-String).Trim()
+}
+
+function Push([string]$Local, [string]$Dest) {
+    $prev = $ErrorActionPreference; $ErrorActionPreference = 'SilentlyContinue'
+    try { & $Adb -s $Serial push $Local $Dest 2>&1 | Out-Null } finally { $ErrorActionPreference = $prev }
+    if ($LASTEXITCODE -ne 0) { throw "push failed: $Local" }
+}
+
+function Connect-Device {
+    & $Adb connect $Serial | Out-Null
+    $id = Sh 'id'
+    if ($id -notmatch 'uid=0') { throw "adb root shell not available on $Serial ($id)" }
+}
+
+function Service-Running {
+    $r = Sh "p=`$(cat $Remote/service.pid 2>/dev/null); grep -q yt_adblock /proc/`$p/cmdline 2>/dev/null && echo yes"
+    return ($r -eq 'yes')
+}
+
+function Stop-Supervisor {
+    Sh "p=`$(cat $Remote/service.pid 2>/dev/null); grep -q yt_adblock /proc/`$p/cmdline 2>/dev/null && kill `$p; rm -f $Remote/service.pid" | Out-Null
+    Sh "for p in `$(pidof app_process); do grep -q Mitm /proc/`$p/cmdline && kill `$p; done" | Out-Null
+    Start-Sleep -Seconds 1
+}
+
+function Start-Service {
+    if (Service-Running) { Write-Host 'service: already running'; Start-Sleep -Seconds 10; return }
+    $script = if ((Sh 'ls /system/bin/yt_adblock.sh 2>/dev/null')) { '/system/bin/yt_adblock.sh' } else { "$Remote/yt_adblock.sh" }
+    Sh "nohup setsid /system/bin/sh $script >/dev/null 2>&1 < /dev/null &" | Out-Null
+    Start-Sleep -Seconds 10
+    Write-Host "service: started ($script)"
+}
+
+function Do-Status { Write-Host (Sh "sh $Remote/yt_adblock.sh status") }
+
+function Do-Deploy {
+    Connect-Device
+    $env:JAVA_HOME = $JavaHome
+    $env:PATH = "$JavaHome\bin;$env:PATH"
+    New-Item -ItemType Directory -Force "$ProxyDir\ac2", "$ProxyDir\ao2" | Out-Null
+    & javac --release 8 -nowarn -d "$ProxyDir\ac2" "$ProxyDir\src\Mitm.java"
+    if ($LASTEXITCODE -ne 0) { throw 'javac failed' }
+    $cls = (Get-ChildItem "$ProxyDir\ac2\*.class").FullName
+    $prev = $ErrorActionPreference; $ErrorActionPreference = 'SilentlyContinue'
+    & $D8 --min-api 26 --output "$ProxyDir\ao2" $cls
+    $ErrorActionPreference = $prev
+    if ($LASTEXITCODE -ne 0) { throw 'd8 failed' }
+
+    Sh "touch $Remote/disabled" | Out-Null          # let the running service stand down
+    Start-Sleep -Seconds 7
+    Sh "mkdir -p $Remote/certs $Remote/dump" | Out-Null
+    Push "$ProxyDir\ao2\classes.dex" "$Remote/mitm.dex"
+    Push "$ProxyDir\certs3\chain.pem" "$Remote/certs/chain.pem"
+    Push "$ProxyDir\certs3\leaf.key" "$Remote/certs/leaf.key"
+    Push "$DevDir\yt_adblock.sh" "$Remote/yt_adblock.sh"
+    if (-not (Sh "ls $Remote/base-labca.apk 2>/dev/null")) {
+        Sh "cp /data/local/tmp/base-labca.apk $Remote/base-labca.apk" | Out-Null
+    }
+    Sh "chmod 755 $Remote/yt_adblock.sh; chown system:system $Remote/base-labca.apk; chmod 644 $Remote/base-labca.apk; chcon u:object_r:apk_data_file:s0 $Remote/base-labca.apk" | Out-Null
+    # restart the supervisor so it runs the new script and the new dex
+    Stop-Supervisor
+    Sh "rm -f $Remote/disabled" | Out-Null
+    Start-Service
+    Do-Status
+}
+
+function Do-Start {
+    Connect-Device
+    Sh "rm -f $Remote/disabled" | Out-Null
+    Start-Service
+    Do-Status
+}
+
+function Do-Stop {
+    Connect-Device
+    Sh "touch $Remote/disabled" | Out-Null
+    Start-Sleep -Seconds 7
+    Write-Host 'blocker off - YouTube runs stock'
+    Do-Status
+}
+
+function Do-InstallBoot {
+    Connect-Device
+    Sh 'true' | Out-Null; $prev = $ErrorActionPreference; $ErrorActionPreference = 'SilentlyContinue'; & $Adb -s $Serial remount 2>&1 | Out-Null; $ErrorActionPreference = $prev
+    Push "$DevDir\yt_adblock.sh" /system/bin/yt_adblock.sh
+    Push "$DevDir\yt_adblock.rc" /system/etc/init/yt_adblock.rc
+    Sh 'chown root:shell /system/bin/yt_adblock.sh; chmod 755 /system/bin/yt_adblock.sh; chmod 644 /system/etc/init/yt_adblock.rc; chcon u:object_r:system_file:s0 /system/bin/yt_adblock.sh /system/etc/init/yt_adblock.rc' | Out-Null
+    Write-Host (Sh 'ls -laZ /system/bin/yt_adblock.sh /system/etc/init/yt_adblock.rc')
+    Write-Host 'installed: starts at every boot (on sys.boot_completed=1). Remove both files to undo.'
+}
+
+switch ($Action) {
+    'deploy'       { Do-Deploy }
+    'start'        { Do-Start }
+    'stop'         { Do-Stop }
+    'status'       { Do-Status }
+    'install-boot' { Do-InstallBoot }
+}

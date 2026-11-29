@@ -1,0 +1,12 @@
+﻿[init.svc.mdnsd]: [stopped]
+[init.svc_debug_pid.mdnsd]: []
+[net.bt.name]: [Android]
+[net.dns1]: [192.168.1.1]
+[net.dns2]: [8.8.8.8]
+[net.tcp_def_init_rwnd]: [60]
+[persist.ethernet.wifidisguise]: [false]
+[ro.boottime.mdnsd]: [10303939212]
+[ro.sys_im.net.bpf_disabled]: [true]
+[ro.sys_im.net.mdnsd_disabled]: [true]
+null
+null

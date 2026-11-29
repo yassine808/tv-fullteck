@@ -1,0 +1,23 @@
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program Name
+tcp        0      0 0.0.0.0:7382            0.0.0.0:*               LISTEN      4005/com.maxhub.screenshare.server.tv
+tcp        0      0 0.0.0.0:4321            0.0.0.0:*               LISTEN      2407/vendor.huanglong.hardware.hwtvmw@1.0-service
+tcp        0      0 0.0.0.0:40297           0.0.0.0:*               LISTEN      4005/com.maxhub.screenshare.server.tv
+tcp        0      0 0.0.0.0:8008            0.0.0.0:*               LISTEN      4005/com.maxhub.screenshare.server.tv
+tcp        0      0 0.0.0.0:8009            0.0.0.0:*               LISTEN      4005/com.maxhub.screenshare.server.tv
+tcp6       0      0 ::ffff:192.168.1.:44419 [::]:*                  LISTEN      4476/com.cvte.dssshare.dlna
+tcp6       0      0 [::]:7434               [::]:*                  LISTEN      4005/com.maxhub.screenshare.server.tv
+tcp6       0      0 [::]:7433               [::]:*                  LISTEN      4005/com.maxhub.screenshare.server.tv
+tcp6       0      0 [::]:5555               [::]:*                  LISTEN      2601/adbd
+tcp6       0      0 [::]:8888               [::]:*                  LISTEN      4005/com.maxhub.screenshare.server.tv
+tcp6       0      0 ::ffff:192.168.1.:44419 ::ffff:192.168.1.:48582 TIME_WAIT   -
+tcp6       0      0 ::ffff:192.168.1.:44419 ::ffff:192.168.1.:48594 TIME_WAIT   -
+tcp6       0      0 ::ffff:192.168.1.2:5555 ::ffff:192.168.1.:55494 ESTABLISHED 2601/adbd
+tcp6       0      0 ::ffff:192.168.1.:44419 ::ffff:192.168.1.:48646 TIME_WAIT   -
+tcp6       0      0 ::ffff:192.168.1.:47320 ::ffff:173.194.76.:5228 ESTABLISHED 3647/com.google.android.gms.persistent
+tcp6       0      0 ::ffff:192.168.1.:44419 ::ffff:192.168.1.:48608 TIME_WAIT   -
+udp     1280      0 192.168.1.22:68         192.168.1.1:67          ESTABLISHED 3182/com.android.networkstack.process
+udp6       0      0 [::]:1900               [::]:*                              4476/com.cvte.dssshare.dlna
+udp6       0      0 ::ffff:192.168.1.:60300 [::]:*                              4476/com.cvte.dssshare.dlna
+udp6       0      0 [::]:5228               [::]:*                              3647/com.google.android.gms.persistent
+udp6       0      0 [::]:5353               [::]:*                              2720/system_server

@@ -1,0 +1,79 @@
+-1000 cpuset:/  1 /system/bin/init second_stage 
+-1000 cpuset:/  1422 /system/bin/init subcontext u:r:vendor_init:s0 16 
+-1000 cpuset:/  1435 /system/bin/ueventd 
+-1000 cpuset:/system-background  2067 /system/bin/logd 
+-1000 cpuset:/system-background  2072 /system/bin/lmkd 
+-1000 cpuset:/foreground  2073 /system/bin/servicemanager 
+-1000 cpuset:/system-background  2075 /system/system_ext/bin/hwservicemanager 
+-1000 cpuset:/system-background  2076 /vendor/bin/vndservicemanager /dev/vndbinder 
+-1000 cpuset:/  2077 /system/bin/sh 
+-1000 cpuset:/  2089 /vendor/bin/android_ir_user 
+-1000 cpuset:/  2090 /vendor/bin/hw/vendor.hardware.hwnxmediaplayerhal@1.0-service 
+-1000 cpuset:/  2091 /vendor/bin/hw/vendor.huanglong.hardware.hwdisplay@2.0-service 
+-1000 cpuset:/foreground  2100 /system/bin/vold --blkid_context=u:r:blkid:s0 --blkid_untrusted_contex
+-1000 cpuset:/foreground  2222 zygote                                                                
+-1000 cpuset:/  2235 /vendor/bin/teecd 
+-1000 cpuset:/  2253 /system/bin/hw/android.system.suspend-service 
+-1000 cpuset:/foreground  2254 /system/bin/keystore2 /data/misc/keystore 
+-1000 cpuset:/  2255 /vendor/bin/hw/android.hardware.keymaster@3.0-service 
+-1000 cpuset:/  2257 /vendor/bin/hw/vendor.huanglong.hardware.libteec@3.0-service 
+-1000 cpuset:/system-background  2356 /system/bin/tombstoned 
+-1000 cpuset:/  2358 /system/bin/netd 
+-1000 cpuset:/  2367 /system/system_ext/bin/hw/android.hidl.allocator@1.0-service 
+-1000 cpuset:/foreground  2369 /vendor/bin/hw/android.hardware.audio.service 
+-1000 cpuset:/  2370 /vendor/bin/hw/android.hardware.bluetooth@1.0-service 
+-1000 cpuset:/  2371 /system/bin/iptables-restore --noflush -w -v 
+-1000 cpuset:/  2373 /system/bin/ip6tables-restore --noflush -w -v 
+-1000 cpuset:/foreground  2375 /vendor/bin/hw/android.hardware.drm@1.0-service 
+-1000 cpuset:/foreground  2376 /vendor/bin/hw/android.hardware.drm@1.3-service.widevine 
+-1000 cpuset:/  2380 /vendor/bin/hw/android.hardware.graphics.allocator@2.0-service 
+-1000 cpuset:/system-background  2385 /vendor/bin/hw/android.hardware.graphics.composer@2.1-service 
+-1000 cpuset:/  2386 /vendor/bin/hw/android.hardware.wifi-service 
+-1000 cpuset:/  2393 /vendor/bin/hw/vendor.huanglong.hardware.hwdfp@1.0-service 
+-1000 cpuset:/  2394 /vendor/bin/hw/vendor.huanglong.hardware.hwdtv@1.0-service 
+-1000 cpuset:/  2397 /vendor/bin/hw/vendor.huanglong.hardware.hwgraphics@1.2-service 
+-1000 cpuset:/  2398 /vendor/bin/hw/vendor.huanglong.hardware.hwperfmanager@1.0-service 
+-1000 cpuset:/  2407 /vendor/bin/hw/vendor.huanglong.hardware.hwtvmw@1.0-service 
+-1000 cpuset:/foreground  2415 /system/bin/audioserver 
+-1000 cpuset:/system-background  2428 /system/bin/surfaceflinger 
+-1000 cpuset:/  2486 /system/bin/cvte-central-control-native 
+-1000 cpuset:/  2502 /system/bin/installd 
+-1000 cpuset:/foreground  2505 media.metrics diametrics 
+-1000 cpuset:/foreground  2511 /system/bin/mediaserver 
+-1000 cpuset:/system-background  2514 /system/bin/storaged 
+-1000 cpuset:/  2515 /system/bin/wificond 
+-1000 cpuset:/foreground  2516 media.codec hw/android.hardware.media.omx@1.0-service 
+-1000 cpuset:/  2518 /vendor/bin/virtualkeypad 
+-1000 cpuset:/system-background  2520 /system/bin/gatekeeperd /data/misc/gatekeeper 
+-1000 cpuset:/  2521 /system/bin/sh /system/bin/playstore_guard.sh 
+-1000 cpuset:/  2557 /vendor/bin/pq_alg_server 
+-1000 cpuset:/  2601 /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0 
+-1000 cpuset:/  2604 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service 
+-1000 cpuset:/foreground  2609 /system/bin/drmserver 
+-1000 cpuset:/foreground  2662 /system/bin/traced_probes 
+-1000 cpuset:/foreground  2665 /system/bin/traced 
+-900 cpuset:/foreground  2720 system_server                                                         
+-1000 cpuset:/  2791 /vendor/bin/hw/android.hardware.power@1.0-service 
+-800 cpuset:/foreground  3120 com.android.systemui                                                  
+-1000 cpuset:/foreground  3141 media.extractor aextractor 
+-1000 cpuset:/  3149 /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@an
+-800 cpuset:/foreground  3182 com.android.networkstack.process                                      
+-800 cpuset:/foreground  3241 com.cvte.tv.globalui                                                  
+-800 cpuset:/foreground  3267 com.vendor.vnaudiomanager                                             
+-800 cpuset:/foreground  3268 com.huanglong.imstandbyservice                                        
+-800 cpuset:/foreground  3292 com.cvte.tv.api.impl                                                  
+-800 cpuset:/foreground  3303 com.cvte.tv.ucservice                                                 
+0 cpuset:/top-app  3310 com.cvte.tv.launcher.haumea                                           
+-700 cpuset:/foreground  3621 com.android.providers.media.module                                    
+200 cpuset:/background  3647 com.google.android.gms.persistent                                     
+700 cpuset:/background  3694 android.process.media                                                 
+700 cpuset:/background  3721 com.google.process.gservices                                          
+-800 cpuset:/background  3802 com.screenshare.platform                                              
+700 cpuset:/background  3875 com.google.process.gapps                                              
+-800 cpuset:/background  4005 com.maxhub.screenshare.server.tv                                      
+-800 cpuset:/background  4019 com.android.providers.tv                                              
+905 cpuset:/background  4253 com.cvte.tv.media                                                     
+100 cpuset:/background  4476 com.cvte.dssshare.dlna                                                
+-1000 cpuset:/  4853 sleep 180 
+-950 cpuset:/  4900 /system/bin/sh -c sh /data/local/tmp/hunt.sh; ls /data/local/tmp/hunt 
+-950 cpuset:/  4902 sh /data/local/tmp/hunt.sh 

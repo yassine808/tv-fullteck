@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu écran de veille</title>
+<style>
+  @font-face { font-family: Inter; src: url(data:font/ttf;base64,{{INTER}}) format('truetype'); font-weight: 100 900; }
+  @font-face { font-family: Kufi;  src: url(data:font/ttf;base64,{{KUFI}})  format('truetype'); font-weight: 100 900; }
+  html, body { margin: 0; height: 100%; overflow: hidden; cursor: none; }
+  body { background: radial-gradient(120% 90% at 50% 0%, #101216 0%, #07080A 60%); color: #F2F3F5;
+         display: flex; align-items: center; justify-content: center;
+         opacity: 0; animation: in 1.6s ease-out .2s forwards; }
+  @keyframes in { to { opacity: 1; } }
+  .wrap { text-align: center; }
+  #time { font: 250 15vw/0.9 Inter, sans-serif; font-variation-settings: 'opsz' 32;
+          letter-spacing: -0.045em; font-feature-settings: 'tnum' 1, 'cv11' 1; transition: opacity .6s ease; }
+  #fr   { font: 500 1.5vw/1 Inter, sans-serif; text-transform: uppercase; letter-spacing: .28em;
+          color: #9AA1AC; margin-top: 2vw; transition: opacity .6s ease; }
+  #hijri{ font: 300 1.75vw/1.5 Kufi, sans-serif; color: #C9A86A; direction: rtl; margin-top: 1vw; transition: opacity .6s ease; }
+  .rule { width: 4vw; height: 1px; background: rgba(255,255,255,.16); margin: 2.4vw auto 2.2vw; }
+  #prayers { display: flex; align-items: flex-end; justify-content: center; gap: 3.2vw; direction: rtl; }
+  .p { display: flex; flex-direction: column; align-items: center; color: #6E7581;
+       transition: color .8s ease, transform .8s ease; transform-origin: 50% 100%; }
+  .p .n { font: 400 1.45vw/1.3 Kufi, sans-serif; }
+  .p .t { font: 400 1.6vw/1.2 Inter, sans-serif; font-feature-settings: 'tnum' 1; letter-spacing: .02em; direction: ltr; }
+  .p.next { color: #F2F3F5; transform: scale(1.45); }
+  .p.next .n { color: #C9A86A; }
+  .p.next .t { font-weight: 500; }
+  #place { font: 500 .95vw/1 Inter, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #4C525C; margin-top: 2.6vw; }
+  .fade { opacity: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="time"></div>
+  <div id="fr"></div>
+  <div id="hijri"></div>
+  <div class="rule"></div>
+  <div id="prayers"></div>
+  <div id="place">Rabat · Salé</div>
+</div>
+<script>
+  // Same rules as ClockDream.java / PrayerTimes.java.
+  const HIJRI_OFFSET_DAYS = -1;
+  const LAT = 34.02, LNG = -6.83;                 // Rabat-Salé
+  const FAJR_ANGLE = 19, ISHA_ANGLE = 17;         // Moroccan Ministry of Habous
+  const ADJ = { fajr: 0, dhuhr: 5, asr: 0, maghrib: 5, isha: 0 };  // minutes of precaution
+  const NAMES = [['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+  const NOW_WINDOW_MIN = 15;  // a prayer stays highlighted this long after it starts
+
+  const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+  const fix = (a, b) => { a = a - b * Math.floor(a / b); return a < 0 ? a + b : a; };
+  function sun(jd) {
+    const D = jd - 2451545.0, g = fix(357.529 + 0.98560028 * D, 360), q = fix(280.459 + 0.98564736 * D, 360);
+    const L = fix(q + 1.915 * Math.sin(rad(g)) + 0.020 * Math.sin(rad(2 * g)), 360), e = 23.439 - 0.00000036 * D;
+    const RA = fix(deg(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(L)), Math.cos(rad(L)))) / 15, 24);
+    return { decl: deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(L)))), eqt: q / 15 - RA };
+  }
+  function prayerTimes(date) {
+    const y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+    const tz = -new Date(y, m - 1, d, 12).getTimezoneOffset() / 60;
+    const A = Math.floor((m <= 2 ? y - 1 : y) / 100), B = 2 - A + Math.floor(A / 4);
+    const jd = Math.floor(365.25 * ((m <= 2 ? y - 1 : y) + 4716)) + Math.floor(30.6001 * ((m <= 2 ? m + 12 : m) + 1)) + d + B - 1524.5 - LNG / 360;
+    const noon = t => fix(12 - sun(jd + t).eqt, 24);
+    const angleTime = (angle, t, ccw) => {
+      const dec = sun(jd + t).decl;
+      const T = deg(Math.acos((-Math.sin(rad(angle)) - Math.sin(rad(dec)) * Math.sin(rad(LAT))) / (Math.cos(rad(dec)) * Math.cos(rad(LAT))))) / 15;
+      return noon(t) + (ccw ? -T : T);
+    };
+    const asr = t => { const dec = sun(jd + t).decl; return angleTime(-deg(Math.atan(1 / (1 + Math.tan(rad(Math.abs(LAT - dec)))))), t, false); };
+    const raw = { fajr: angleTime(FAJR_ANGLE, 5/24, true), dhuhr: noon(12/24), asr: asr(13/24),
+                  maghrib: angleTime(0.833, 18/24, false), isha: angleTime(ISHA_ANGLE, 18/24, false) };
+    const out = {};
+    for (const k in raw) {
+      const h = raw[k] + tz - LNG / 15 + ADJ[k] / 60;
+      const mins = Math.round(h * 60);
+      out[k] = new Date(y, m - 1, d, 0, mins);
+    }
+    return out;
+  }
+
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  const hm = dt => pad(dt.getHours()) + ':' + pad(dt.getMinutes());
+  function set(el, txt) {
+    if (el.textContent === txt) return;
+    if (!el.textContent) { el.textContent = txt; return; }
+    el.classList.add('fade');
+    setTimeout(() => { el.textContent = txt; el.classList.remove('fade'); }, 600);
+  }
+  // build prayer cells once
+  for (const [k, ar] of NAMES) {
+    const c = document.createElement('div'); c.className = 'p'; c.id = 'p-' + k;
+    c.innerHTML = `<div class="n">${ar}</div><div class="t"></div>`;
+    $('prayers').appendChild(c);
+  }
+  function update() {
+    const now = new Date();
+    set($('time'), hm(now));
+    set($('fr'), now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+    const h = new Date(now.getTime() + HIJRI_OFFSET_DAYS * 86400000);
+    set($('hijri'), h.toLocaleDateString('ar-MA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'latn' }).replace(/\s*هـ\s*$/, '') + ' هـ');
+
+    const pt = prayerTimes(now);
+    // highlighted = current prayer for its first minutes, else the next one (tomorrow's Fajr after Isha)
+    let hi = null;
+    for (const [k] of NAMES) if (now >= pt[k] && now - pt[k] < NOW_WINDOW_MIN * 60000) hi = k;
+    if (!hi) hi = (NAMES.find(([k]) => pt[k] > now) || ['fajr'])[0];
+    const show = (hi === 'fajr' && now > pt.isha) ? prayerTimes(new Date(now.getTime() + 86400000)) : pt;
+    for (const [k] of NAMES) {
+      const c = $('p-' + k);
+      c.querySelector('.t').textContent = hm(k === 'fajr' ? show.fajr : pt[k]);
+      c.classList.toggle('next', k === hi);
+    }
+  }
+  update();
+  setTimeout(() => { update(); setInterval(update, 60000); }, 60000 - Date.now() % 60000 + 50);
+</script>
+</body>
+</html>

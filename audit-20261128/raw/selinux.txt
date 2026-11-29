@@ -1,0 +1,4 @@
+﻿Permissive
+ls: /system/bin/su: No such file or directory
+ls: /system/xbin/su: No such file or directory
+ls: /debug_ramdisk/su: No such file or directory

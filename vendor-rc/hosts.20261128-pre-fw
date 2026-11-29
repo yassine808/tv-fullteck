@@ -1,0 +1,39 @@
+127.0.0.1 localhost
+::1 localhost
+
+# Launcher / Stark fake-update sources (keeps the fake YouTube APK from being
+# re-downloaded).
+127.0.0.1 myou.cvte.com
+127.0.0.1 friday-tx-sgp.cvtapi.com
+127.0.0.1 appstore.cvtapi.com
+
+# Vendor ad and SSP endpoints embedded in com.cvte.tv.pictorial (screensaver):
+# Seraphic, Zeasn SSP, Metax, Huawei Ads, SpringServe, Aniview, Sensors.
+# Blocking these keeps the clock/picture screensaver but stops ad delivery and
+# its tracking calls. Google ad hosts are deliberately not blocked so YouTube
+# and Play Store behave exactly as before.
+127.0.0.1 adserver.srafcloud.com
+127.0.0.1 shortx.srafx.com
+127.0.0.1 media.systemadsolution.net
+127.0.0.1 ssp.zeasn.tv
+127.0.0.1 ssp-acc.zeasn.tv
+127.0.0.1 staticssp.zeasn.tv
+127.0.0.1 data-ads.metaxplay.com
+127.0.0.1 policy.metaxplay.tv
+127.0.0.1 metaxsoft.com
+127.0.0.1 on-euads-o.api.leiniao.com
+127.0.0.1 hwads-o.api.leiniao.com
+127.0.0.1 hwads-t.api.my7v.com
+127.0.0.1 tiles.springserve.com
+127.0.0.1 tv.springserve.com
+127.0.0.1 track1.aniview.com
+127.0.0.1 aniview.com
+127.0.0.1 manual.sensorsdata.cn
+
+# Ad kits found in other vendor apps:
+#   com.cvte.tv.launcher.haumea -> com.cvte.kit.leiniao (Huawei Ads SSP)
+#   com.zeasn.services.general  -> SpotX
+#   com.maxhub.screenshare.server.tv -> Aralego
+127.0.0.1 euads-o.api.leiniao.com
+127.0.0.1 tv.ads.spotx.tv
+127.0.0.1 ads.aralego.com

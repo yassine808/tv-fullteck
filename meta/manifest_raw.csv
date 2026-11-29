@@ -1,0 +1,5 @@
+﻿"partition","node","bytes","actual","sha256","verify"
+"disk_tail_33sectors","","16896","16896","f57511198cd295e9187ab5e6153bd837c4ee91d0217ea593d6b767ca37fa74c2","local"
+"disk_head_34sectors","","17408","17408","000f53dad5fc5b58f26954d60f62e526b16800bedd0a75401d132ede0c50292d","local"
+"mmcblk0boot0","","4194304","4194304","bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8","local"
+"mmcblk0boot1","","4194304","4194304","bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8","local"

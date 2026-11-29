@@ -1,0 +1,655 @@
+  Package [com.example.user.myapplication] (d7da9b0):
+    codePath=/system/app/direc-tboot
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.zeasn.services.general] (50b5277):
+    codePath=/vendor/priv-app/zean-service
+    lastUpdateTime=2026-11-27 22:49:56
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=2026-11-27 22:49:56
+  Package [com.google.android.katniss] (cafda02):
+    codePath=/system/priv-app/katniss
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.cvte.tv.setting] (6551029):
+    codePath=/vendor/app/LiteTvSettings
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.google.android.onetimeinitializer] (bf8d67c):
+    codePath=/system/priv-app/google-android-onetimeinitializer
+    lastUpdateTime=1970-01-01 01:00:14
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:14
+  Package [com.google.android.ext.shared] (602dd8b):
+    codePath=/system/app/google-android-ext-shared
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.cvte.dssshare.dlna] (e9bdf26):
+    codePath=/system/app/dss-share-dlna
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.cvte.factory.service] (15cf5):
+    codePath=/system/app/cvte-fac-v7-service
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.cvte.tv.steward] (98eec94):
+    codePath=/system/app/LiteTvAssistant
+    lastUpdateTime=2026-11-28 09:31:39
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=2026-11-28 09:31:39
+  Package [com.android.server.deviceconfig.resources] (5f010b9):
+    codePath=/apex/com.android.configinfrastructure/app/DeviceConfigServiceResources@AP3A.240905.015.A2
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.cvte.tv.bluetoothguide] (5da8fae):
+    codePath=/vendor/app/LiteTvBluetoothGuide
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.android.htmlviewer] (3eb9b0a):
+    codePath=/system/app/HTMLViewer
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.android.companiondevicemanager] (9305dd6):
+    codePath=/system/app/CompanionDeviceManager
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.maxhub.screenshare.server.tv] (c9da82d):
+    codePath=/system/priv-app/maxhub-screenshare
+    lastUpdateTime=1970-01-01 01:00:14
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:14
+  Package [com.android.providers.downloads] (46a614f):
+    codePath=/system/priv-app/DownloadProvider
+    lastUpdateTime=1970-01-01 01:00:15
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:15
+  Package [com.android.providers.tv] (94afb4f):
+    codePath=/system/priv-app/TvProvider
+    lastUpdateTime=1970-01-01 01:00:15
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:15
+  Package [com.cvte.tv.launcher.haumea] (f28daba):
+    codePath=/system/priv-app/LauncherHaumea
+    lastUpdateTime=1970-01-01 01:00:15
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:15
+  Package [com.spotify.tv.android] (c596561):
+    codePath=/data/app/~~IHIw54zGNrxvdPv3ORL30A==/com.spotify.tv.android-_wcdGp2EmYMxvi7kdrEfHA==
+    lastUpdateTime=2026-11-27 22:52:44
+    installerPackageName=com.android.vending
+    initiatingPackageName=com.android.vending
+    originatingPackageName=null
+      firstInstallTime=2026-11-25 12:56:57
+  Package [com.screenshare.platform] (e10fec8):
+    codePath=/vendor/app/screenshare-platform
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.android.vending] (7c0712):
+    codePath=/system/priv-app/google-play-store
+    lastUpdateTime=1970-01-01 01:00:15
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:15
+  Package [com.android.networkstack] (c9b3f74):
+    codePath=/system/priv-app/NetworkStack
+    lastUpdateTime=1970-01-01 01:00:15
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:15
+  Package [com.android.connectivity.resources] (41e5c55):
+    codePath=/apex/com.android.tethering/priv-app/ServiceConnectivityResources@AP3A.240905.015.A2
+    lastUpdateTime=1970-01-01 01:00:18
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:18
+  Package [com.android.modulemetadata] (1cadbf8):
+    codePath=/product/app/ModuleMetadata
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.android.certinstaller] (d13ce37):
+    codePath=/system/app/CertInstaller
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.cvte.factory.at] (590a2c4):
+    codePath=/system/app/cvte-fac-v7-at
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.cvte.tv.pictorial] (af93210):
+    codePath=/data/app/~~azqule2W2XE54NTHxLPdwg==/com.cvte.tv.pictorial-GH-cBwLD5_gds8hjHzy8lw==
+    lastUpdateTime=2026-11-14 10:55:26
+    installerPackageName=null
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [net.mbc.shahidTV] (bc84d2f):
+    codePath=/data/app/~~-yp_UGzkGbGbCcuarlY1cA==/net.mbc.shahidTV-NYlQe4YyF6zS0lz_Ju2Agw==
+    lastUpdateTime=2026-11-26 16:59:44
+    installerPackageName=com.android.vending
+    initiatingPackageName=com.android.vending
+    originatingPackageName=null
+      firstInstallTime=2026-11-26 16:59:44
+  Package [com.android.wifi.dialog] (4443e1a):
+    codePath=/apex/com.android.wifi/app/WifiDialog@AP3A.240905.015.A2
+    lastUpdateTime=1970-01-01 01:00:18
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:18
+  Package [android] (c8b090c):
+    codePath=/system/framework/framework-res.apk
+    lastUpdateTime=1970-01-01 01:00:14
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:14
+  Package [com.cvte.industries] (f9759fc):
+    codePath=/system/app/StarkIndustries
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.android.nfc] (dec046a):
+    codePath=/apex/com.android.nfcservices/priv-app/NfcNciApex@AP3A.240905.015.A2
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.cvte.CleanupStub] (c019e79):
+    codePath=/system/priv-app/CleanupStub
+    lastUpdateTime=2026-11-27 23:39:28
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=2026-11-27 23:39:28
+  Package [com.cvte.tv.media] (5e4b6c2):
+    codePath=/vendor/app/LiteMediaPlayer
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.android.providers.settings] (1a9d70d):
+    codePath=/system/priv-app/SettingsProvider
+    lastUpdateTime=1970-01-01 01:00:15
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:15
+  Package [com.android.sharedstoragebackup] (7d3a3b1):
+    codePath=/system/priv-app/SharedStorageBackup
+    lastUpdateTime=1970-01-01 01:00:14
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:14
+  Package [com.cvte.tv.provision] (fbdfd36):
+    codePath=/vendor/priv-app/LiteTvProvision
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.android.frameworkres.overlay] (e736022):
+    codePath=/product/overlay/TVFrameworkResOverlay
+    lastUpdateTime=1970-01-01 01:00:14
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:14
+  Package [com.android.webview] (9ca17e9):
+    codePath=/product/app/webview
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.android.inputdevices] (b476da4):
+    codePath=/system/priv-app/InputDevices
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [android.auto_generated_characteristics_rro] (614d17a):
+    codePath=/product/overlay/framework-res__tv__auto_generated_characteristics_rro.apk
+    lastUpdateTime=1970-01-01 01:00:14
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:14
+  Package [com.cvte.tv.globalui] (365a9f8):
+    codePath=/vendor/app/LiteTvGlobalUI
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [android.ext.shared] (2675234):
+    codePath=/system/app/ExtShared
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.cvte.license.at] (e8996da):
+    codePath=/system/app/cvte-license-info-menu
+    lastUpdateTime=2026-11-27 23:39:28
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=2026-11-27 23:39:28
+  Package [com.cvte.tv.focushelper] (9e31ed1):
+    codePath=/system/app/FocusHelper
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.android.keychain] (4cf7437):
+    codePath=/system/app/KeyChain
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.google.android.gms] (ad25d5b):
+    codePath=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==
+    lastUpdateTime=2026-11-12 16:13:58
+    installerPackageName=null
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.google.android.gsf] (4a9d709):
+    codePath=/system/priv-app/google-android-gsf
+    lastUpdateTime=1970-01-01 01:00:15
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:15
+  Package [com.android.wifi.resources] (7b651f6):
+    codePath=/apex/com.android.wifi/priv-app/ServiceWifiResources@AP3A.240905.015.A2
+    lastUpdateTime=1970-01-01 01:00:18
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:18
+  Package [com.stark.store] (43ac2cd):
+    codePath=/system/priv-app/LiteStarkAppStore
+    lastUpdateTime=1970-01-01 01:00:15
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:15
+  Package [com.google.android.partnersetup] (bbdbec9):
+    codePath=/system/priv-app/google-android-partnersetup
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.android.cameraextensions] (46ca7fc):
+    codePath=/system/app/CameraExtensionsProxy
+    lastUpdateTime=2026-11-27 23:39:28
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=2026-11-27 23:39:28
+  Package [com.android.packageinstaller] (93ffd0b):
+    codePath=/system/priv-app/PackageInstaller
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.vendor.vnaudiomanager] (5cb7d0e):
+    codePath=/system/app/VnAudioManager
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.android.proxyhandler] (dfffa94):
+    codePath=/system/priv-app/ProxyHandler
+    lastUpdateTime=1970-01-01 01:00:14
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:14
+  Package [com.android.intentresolver] (3490283):
+    codePath=/system/priv-app/IntentResolver
+    lastUpdateTime=1970-01-01 01:00:14
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:14
+  Package [com.android.inputmethod.latin] (172227e):
+    codePath=/product/app/LatinIME
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.cvte.tvservice] (59112f5):
+    codePath=/vendor/priv-app/CBD2
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.android.providers.contactkeys] (1e47aef):
+    codePath=/system/priv-app/E2eeContactKeysProvider
+    lastUpdateTime=2026-11-27 23:39:28
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=2026-11-27 23:39:28
+  Package [com.google.android.feedback] (337cfd7):
+    codePath=/system/priv-app/google-android-feedback
+    lastUpdateTime=2026-11-27 23:39:28
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=2026-11-27 23:39:28
+  Package [com.android.networkstack.tethering] (a21534b):
+    codePath=/apex/com.android.tethering/priv-app/TetheringNext@AP3A.240905.015.A2
+    lastUpdateTime=1970-01-01 01:00:18
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:18
+  Package [com.android.soundpicker] (e465c1a):
+    codePath=/system/priv-app/SoundPicker
+    lastUpdateTime=1970-01-01 01:00:14
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:14
+  Package [com.cvte.fac.menu] (e938128):
+    codePath=/system/app/FactoryMenu
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.android.appsearch.apk] (c8da365):
+    codePath=/apex/com.android.appsearch/priv-app/com.android.appsearch.apk@AP3A.240905.015.A2
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.tvhome.modern] (377da48):
+    codePath=/data/app/~~XlL5f0xg_hM9MS7Pzh-M9A==/com.tvhome.modern-UfoxV1DA6Ky1vl4S_a8a8w==
+    lastUpdateTime=2026-11-28 16:24:06
+    installerPackageName=null
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+      firstInstallTime=2026-11-28 16:11:29
+  Package [com.huanglong.miracast] (3185e41):
+    codePath=/system/priv-app/Miracast
+    lastUpdateTime=1970-01-01 01:00:15
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:15
+  Package [com.huanglong.imstandbyservice] (55e1fe6):
+    codePath=/system/app/ImStandbyService
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.google.android.youtube.tv] (4b1fe63):
+    codePath=/data/app/~~cj_Ld75svzL6joxLXjpdPw==/com.google.android.youtube.tv-0DJmzxYTiw51xJTgNlkLNA==
+    lastUpdateTime=2026-11-27 20:54:02
+    installerPackageName=com.android.vending
+    initiatingPackageName=com.android.vending
+    originatingPackageName=null
+      firstInstallTime=2026-11-27 20:54:02
+  Package [com.cvte.tv.api.impl] (54b9d7d):
+    codePath=/system/app/cvte-api-service
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.seraphic.openinet.cvte] (8e30c8c):
+    codePath=/system/priv-app/seraphic-open-browser
+    lastUpdateTime=2026-11-27 22:37:21
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=2026-11-27 22:37:21
+  Package [com.android.shell] (6dc5472):
+    codePath=/system/priv-app/Shell
+    lastUpdateTime=1970-01-01 01:00:15
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:15
+  Package [com.android.sdksandbox] (52a05b7):
+    codePath=/apex/com.android.adservices/app/SdkSandbox@AP3A.240905.015.A2
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.android.providers.media.module] (4479642):
+    codePath=/apex/com.android.mediaprovider/priv-app/MediaProvider@AP3A.240905.015.A2
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.android.hotspot2.osulogin] (e33dc89):
+    codePath=/apex/com.android.wifi/app/OsuLogin@AP3A.240905.015.A2
+    lastUpdateTime=1970-01-01 01:00:18
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:18
+  Package [com.android.companiondevicemanager.auto_generated_characteristics_rro] (688b0bc):
+    codePath=/product/overlay/CompanionDeviceManager__tv__auto_generated_characteristics_rro.apk
+    lastUpdateTime=1970-01-01 01:00:14
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:14
+  Package [com.google.android.gms.location.history] (33f2ccb):
+    codePath=/system/app/google-android-gms-location-history
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.android.location.fused] (f9745be):
+    codePath=/system/priv-app/FusedLocation
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.android.systemui] (a799479):
+    codePath=/system/system_ext/priv-app/TvSystemUI
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.google.android.apps.youtube.music] (866a43):
+    codePath=/data/app/~~r3QW5wdPawDCyI99Rm31YA==/com.google.android.apps.youtube.music-MngoLIUKzY3ni73c6LIBXw==
+    lastUpdateTime=2026-11-26 18:27:07
+    installerPackageName=com.stark.store
+    initiatingPackageName=com.stark.store
+    originatingPackageName=null
+      firstInstallTime=2026-11-26 18:27:07
+  Package [com.android.permissioncontroller] (59b679f):
+    codePath=/apex/com.android.permission/priv-app/PermissionController@AP3A.240905.015.A2
+    lastUpdateTime=1970-01-01 01:00:18
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:18
+  Package [com.huanglong.imdfpservice] (17dffca):
+    codePath=/system/app/ImDfpService
+    lastUpdateTime=1970-01-01 01:00:16
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:16
+  Package [com.cvte.settings] (6d1a53b):
+    codePath=/vendor/app/LiteSettings
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.android.bluetooth] (e3d8458):
+    codePath=/apex/com.android.btservices/app/Bluetooth@AP3A.240905.015.A2
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.stremio.one] (7754d6d):
+    codePath=/data/app/~~b9kzLaQWOwzvUZf4Ljnf9w==/com.stremio.one-kNCMIOzfrcdcab9LxMpnFA==
+    lastUpdateTime=2026-11-23 20:30:06
+    installerPackageName=com.android.vending
+    initiatingPackageName=com.android.vending
+    originatingPackageName=null
+      firstInstallTime=2026-11-23 20:30:06
+  Package [com.cvte.tv.ucservice] (29459b1):
+    codePath=/vendor/app/UCService2
+    lastUpdateTime=1970-01-01 01:00:17
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 01:00:17
+  Package [com.google.android.apps.restore] (2f1b1ee):
+    codePath=/system/priv-app/gms-core-backup-store
+    lastUpdateTime=2026-11-28 09:31:39
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=2026-11-28 09:31:39
+  Package [com.cvte.tv.pictorial] (bc7bd25):
+    codePath=/system/app/Pictorial3
+    lastUpdateTime=1970-01-01 00:59:59
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 00:59:59
+  Package [com.google.android.gms] (49407ab):
+    codePath=/system/priv-app/google-android-gms
+    lastUpdateTime=1970-01-01 00:59:59
+    installerPackageName=null
+    initiatingPackageName=null
+    originatingPackageName=null
+      firstInstallTime=1970-01-01 00:59:59
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.cvte.tv.launcher.haumea installInitiatingPackageName=com.cvte.tv.launcher.haumea 
+    autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=false forceQueryable=false 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false 
+    installerPackageName=com.cvte.tv.launcher.haumea installInitiatingPackageName=com.cvte.tv.launcher.haumea 
+    installerPackageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 

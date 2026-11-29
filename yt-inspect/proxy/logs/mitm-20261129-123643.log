@@ -1,0 +1,2 @@
+12:36:43.584  listening 127.0.0.1:8080  rewrite=true
+12:36:48.342  TRANS connectivitycheck.gstatic.com  from /127.0.0.1:56489  (517B hello)

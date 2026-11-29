@@ -1,0 +1,24 @@
+﻿  JOB #1000/808: 57579f7 android/com.android.server.MountServiceIdler
+  JOB #1000/765123: 4525c87 android/com.android.server.PruneInstantAppsJobService
+  JOB #1000/882313: 5317f0f android/com.android.server.net.watchlist.ReportWatchlistJobService
+  JOB #1000/2030028: 2d09aa1 android/com.android.server.pm.DynamicCodeLoggingService
+  JOB #1000/13254266: 6a2d47e android/com.android.server.camera.CameraStatsJobService
+  JOB #1000/27873780: 3bea4f6 android/com.android.server.art.BackgroundDexoptJobService
+  JOB #1000/52417896: 778206b android/com.android.server.backup.KeyValueBackupJob
+  JOB #1000/191934935: d002f3e android/com.android.server.blob.BlobStoreIdleJobService
+  JOB #1000/203142925: b7514c6 android/com.android.server.pm.DynamicCodeLoggingService
+  JOB #1000/204561367: f769c51 android/com.android.server.people.data.DataMaintenanceService
+  JOB #1000/237039804: 4c2ba38 android/com.android.server.notification.NotificationHistoryJobService
+  JOB #1000/1145656139: 5faa4e1 android/com.android.server.storage.DiskStatsLoggingService
+  JOB #1000/1740526926: faea982 android/com.android.server.BinaryTransparencyService$UpdateMeasurementsJobService
+  JOB #1073/3345678: fc64e07 com.android.networkstack/.ipmemorystore.RegularMaintenanceJobService
+  JOB #u0a5/-100: e5f30ae com.android.providers.downloads/.DownloadIdleService
+  JOB #u0a17/12: fb0e45c com.google.android.katniss/com.google.android.apps.tvsearch.providers.launcher.WidgetInfoUpdateJobService
+  JOB #u0a17/46: 6916cf com.google.android.katniss/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+  JOB #u0a17/108: 1244c3a com.google.android.katniss/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+  JOB #u0a17/126: 8244d1e com.google.android.katniss/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+  JOB #u0a17/180: 4cbf85c com.google.android.katniss/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+  JOB #u0a41/3: beb98d9 com.android.permissioncontroller/.permission.service.PermissionEventCleanupJobService
+  JOB #u0a53/0: e0aa623 com.google.android.apps.youtube.music/androidx.work.impl.background.systemjob.SystemJobService
+  JOB #u0a53/1: 65148d9 com.google.android.apps.youtube.music/androidx.work.impl.background.systemjob.SystemJobService
+  Current work counts: Config={tot=12 mins={1=4, 2=2, 4=1, 8=1, 16=0, 32=0, 64=0} maxs={1=12, 2=12, 4=12, 8=12, 16=6, 32=3, 64=2}}, act res={1=0, 2=0, 4=0, 8=0, 16=0, 32=0, 64=0}, Pending={16=0}, Running={16=0}, Staged={}, # unspecialized remaining=12

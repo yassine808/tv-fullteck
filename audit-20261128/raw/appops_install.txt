@@ -1,0 +1,83 @@
+﻿adb.exe : /system/bin/sh: [: mode:: unexpected operator/operand
+At C:\Users\halah\AppData\Local\Temp\claude\8d4b169dc6c0fd90\19aac5aa-8c2c-47c2-8d19-30293e64d75e\scratchpad\collect.ps
+1:11 char:3
++   & $adb -s $s shell $cmd 2>&1 | Out-File -Encoding utf8 (Join-Path $ ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/system/bin/sh:...perator/operand:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: allow: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: deny: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand
+/system/bin/sh: [: mode:: unexpected operator/operand

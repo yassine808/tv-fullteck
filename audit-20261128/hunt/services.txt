@@ -1,0 +1,1780 @@
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{9069f00 u0 com.screenshare.platform/com.cvte.screenshare.support.server.TouchEventService c:com.maxhub.screenshare.server.tv}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.TouchEventService}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=ACTIVITY_STARTER
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=ACTIVITY_STARTER
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=ACTIVITY_STARTER
+    getFgsAllowWiu_forCapabilities=ACTIVITY_STARTER
+    allowUiJobScheduling=false
+    recentCallingPackage=com.maxhub.screenshare.server.tv
+    recentCallingUid=10003
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=ACTIVITY_STARTER
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=ACTIVITY_STARTER
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=ACTIVITY_STARTER
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.maxhub.screenshare.server.tv; callingUid: 10003; uidState: SVC ; uidBFSL: n/a; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.server.TouchEventService }; code:ACTIVITY_STARTER; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m2s21ms startingBgTimeout=--
+    lastActivity=-5m2s18ms restartTime=-5m2s18ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{c8e10ee CREATE}:
+      intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.TouchEventService}
+      binder=android.os.BinderProxy@7b9e98f
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{2ec341c ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{7096183 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.TouchEventService:@1596032 flags=0x1}
+    All Connections:
+      ConnectionRecord{7096183 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.TouchEventService:@1596032 flags=0x1}
+
+  * ServiceRecord{bb855a3 u0 com.screenshare.platform/com.cvte.screenshare.support.server.AppManagerService c:com.maxhub.screenshare.server.tv}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.AppManagerService}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=ACTIVITY_STARTER
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=ACTIVITY_STARTER
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=ACTIVITY_STARTER
+    getFgsAllowWiu_forCapabilities=ACTIVITY_STARTER
+    allowUiJobScheduling=false
+    recentCallingPackage=com.maxhub.screenshare.server.tv
+    recentCallingUid=10003
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=ACTIVITY_STARTER
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=ACTIVITY_STARTER
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=ACTIVITY_STARTER
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.maxhub.screenshare.server.tv; callingUid: 10003; uidState: SVC ; uidBFSL: n/a; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.server.AppManagerService }; code:ACTIVITY_STARTER; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m2s177ms startingBgTimeout=--
+    lastActivity=-5m2s172ms restartTime=-5m2s172ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{1ae825 CREATE}:
+      intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.AppManagerService}
+      binder=android.os.BinderProxy@fce4dfa
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{ff58fab ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{f9910d2 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.AppManagerService:@a0e0f5d flags=0x1}
+    All Connections:
+      ConnectionRecord{f9910d2 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.AppManagerService:@a0e0f5d flags=0x1}
+
+  * ServiceRecord{794e239 u0 com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl c:android}
+    intent={cmp=com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl}
+    packageName=com.android.providers.media.module
+    processName=com.android.providers.media.module
+    targetSdkVersion=35
+    permission=android.permission.BIND_EXTERNAL_STORAGE_SERVICE
+    baseDir=/apex/com.android.mediaprovider/priv-app/MediaProvider@AP3A.240905.015.A2/MediaProvider.apk
+    dataDir=/data/user/0/com.android.providers.media.module
+    app=ProcessRecord{a939f71 3621:com.android.providers.media.module/u0a40}
+    useNewWiuLogic_forCapabilities()=true
+    useNewWiuLogic_forStart()=true
+    useNewBfslLogic()=true
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=SYSTEM_UID
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=SYSTEM_UID
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=DENIED
+    getFgsAllowWiu_forCapabilities=DENIED
+    allowUiJobScheduling=false
+    recentCallingPackage=android
+    recentCallingUid=0
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=SYSTEM_UID
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=SYSTEM_UID
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=DENIED
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: android; callingUid: 0; uidState: NONE; uidBFSL: n/a; intent: Intent { cmp=com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl }; code:SYSTEM_UID; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m14s378ms startingBgTimeout=--
+    lastActivity=-5m12s384ms restartTime=-5m12s384ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{6967608 CREATE}:
+      intent={cmp=com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl}
+      binder=android.os.BinderProxy@836e1a1
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{ba34fc6 ProcessRecord{c98009d 2720:system/1000}}
+        Per-process Connections:
+          ConnectionRecord{ab4c332 u0 CR IMP com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl:@198f3d flags=0x41}
+    All Connections:
+      ConnectionRecord{ab4c332 u0 CR IMP com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl:@198f3d flags=0x41}
+
+  * ServiceRecord{c531534 u0 com.screenshare.platform/com.cvte.screenshare.support.server.NotificationService c:com.maxhub.screenshare.server.tv}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.NotificationService}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=ACTIVITY_STARTER
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=ACTIVITY_STARTER
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=ACTIVITY_STARTER
+    getFgsAllowWiu_forCapabilities=ACTIVITY_STARTER
+    allowUiJobScheduling=false
+    recentCallingPackage=com.maxhub.screenshare.server.tv
+    recentCallingUid=10003
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=ACTIVITY_STARTER
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=ACTIVITY_STARTER
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=ACTIVITY_STARTER
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.maxhub.screenshare.server.tv; callingUid: 10003; uidState: SVC ; uidBFSL: n/a; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.server.NotificationService }; code:ACTIVITY_STARTER; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m2s195ms startingBgTimeout=--
+    lastActivity=-5m2s194ms restartTime=-5m2s194ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{ffb7b87 CREATE}:
+      intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.NotificationService}
+      binder=android.os.BinderProxy@f20eab4
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{3bef6dd ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{849c007 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.NotificationService:@be5d646 flags=0x1}
+    All Connections:
+      ConnectionRecord{849c007 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.NotificationService:@be5d646 flags=0x1}
+
+  * ServiceRecord{a882585 u0 com.screenshare.platform/com.cvte.screenshare.support.server.ScreenShareService c:com.maxhub.screenshare.server.tv}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.ScreenShareService}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=ACTIVITY_STARTER
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=ACTIVITY_STARTER
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=ACTIVITY_STARTER
+    getFgsAllowWiu_forCapabilities=ACTIVITY_STARTER
+    allowUiJobScheduling=false
+    recentCallingPackage=com.maxhub.screenshare.server.tv
+    recentCallingUid=10003
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=ACTIVITY_STARTER
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=ACTIVITY_STARTER
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=ACTIVITY_STARTER
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.maxhub.screenshare.server.tv; callingUid: 10003; uidState: SVC ; uidBFSL: n/a; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.server.ScreenShareService }; code:ACTIVITY_STARTER; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m2s83ms startingBgTimeout=--
+    lastActivity=-5m2s71ms restartTime=-5m2s71ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{374a252 CREATE}:
+      intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.ScreenShareService}
+      binder=android.os.BinderProxy@f8a4923
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{43bfe20 ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{1bc8afc u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.ScreenShareService:@78bcfef flags=0x1}
+    All Connections:
+      ConnectionRecord{1bc8afc u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.ScreenShareService:@78bcfef flags=0x1}
+
+  * ServiceRecord{a53e365 u0 com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService c:com.screenshare.platform}
+    intent={cmp=com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService}
+    packageName=com.maxhub.screenshare.server.tv
+    processName=com.maxhub.screenshare.server.tv
+    targetSdkVersion=29
+    baseDir=/system/priv-app/maxhub-screenshare/maxhub-screenshare.apk
+    dataDir=/data/user/0/com.maxhub.screenshare.server.tv
+    app=ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=PROC_STATE_PERSISTENT
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=com.screenshare.platform
+    recentCallingUid=1000
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=PROC_STATE_PERSISTENT
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.screenshare.platform; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m5s443ms startingBgTimeout=--
+    lastActivity=-5m2s353ms restartTime=-5m2s456ms createdFromFg=false
+    Bindings:
+    * IntentBindRecord{1b923d9 CREATE}:
+      intent={cmp=com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService}
+      binder=android.os.BinderProxy@796919e
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{9ae547f ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}}
+        Per-process Connections:
+          ConnectionRecord{2bf9579 u0 CR com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService:@b4322cf flags=0x1}
+          ConnectionRecord{b4b145c u0 CR com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService:@b4322cf flags=0x1}
+    All Connections:
+      ConnectionRecord{b4b145c u0 CR com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService:@b4322cf flags=0x1}
+      ConnectionRecord{2bf9579 u0 CR com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService:@b4322cf flags=0x1}
+
+  * ServiceRecord{8db9f59 u0 com.screenshare.platform/com.cvte.screenshare.support.keeplive.KeepLiveServer c:com.screenshare.platform}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.keeplive.KeepLiveServer}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=PROC_STATE_PERSISTENT
+    mAllowWiu_inBindService=DENIED
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=com.screenshare.platform
+    recentCallingUid=1000
+    mAllowStart_noBinding=PROC_STATE_PERSISTENT
+    mAllowStart_inBindService=DENIED
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=PROC_STATE_PERSISTENT
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.screenshare.platform; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.keeplive.KeepLiveServer }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<a528985 android.intent.action.TIME_SET/u-1,reasonCode:TIME_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    createTime=-5m9s342ms startingBgTimeout=--
+    lastActivity=-5m9s12ms restartTime=-5m9s156ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=2
+ startCommandResult=1
+
+  * ServiceRecord{26853ba u0 com.google.android.gms/com.google.android.location.geocode.GeocodeService c:android}
+    intent={act=com.android.location.service.GeocodeProvider cmp=com.google.android.gms/com.google.android.location.geocode.GeocodeService}
+    packageName=com.google.android.gms
+    processName=com.google.android.gms.persistent
+    targetSdkVersion=31
+    permission=android.permission.WRITE_SECURE_SETTINGS
+    baseDir=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk
+    dataDir=/data/user/0/com.google.android.gms
+    app=ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=PROC_STATE_PERSISTENT
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=android
+    recentCallingUid=1000
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=PROC_STATE_PERSISTENT
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=com.android.location.service.GeocodeProvider cmp=com.google.android.gms/com.google.android.location.geocode.GeocodeService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:31; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m14s50ms startingBgTimeout=--
+    lastActivity=-5m10s515ms restartTime=-5m10s515ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{632dc4c CREATE}:
+      intent={act=com.android.location.service.GeocodeProvider cmp=com.google.android.gms/com.google.android.location.geocode.GeocodeService}
+      binder=android.os.BinderProxy@18f2495
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{75629aa ProcessRecord{c98009d 2720:system/1000}}
+        Per-process Connections:
+          ConnectionRecord{1e66ce5 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.geocode.GeocodeService:@9d3d3dc flags=0x40000005}
+    All Connections:
+      ConnectionRecord{1e66ce5 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.geocode.GeocodeService:@9d3d3dc flags=0x40000005}
+
+  * ServiceRecord{514b9d7 u0 com.huanglong.imstandbyservice/.ImStandbyService c:com.huanglong.imstandbyservice}
+    intent={cmp=com.huanglong.imstandbyservice/.ImStandbyService}
+    packageName=com.huanglong.imstandbyservice
+    processName=com.huanglong.imstandbyservice
+    targetSdkVersion=35
+    baseDir=/system/app/ImStandbyService/ImStandbyService.apk
+    dataDir=/data/user/0/com.huanglong.imstandbyservice
+    app=ProcessRecord{ade17c7 3268:com.huanglong.imstandbyservice/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=PROC_STATE_PERSISTENT
+    mAllowWiu_inBindService=DENIED
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=com.huanglong.imstandbyservice
+    recentCallingUid=1000
+    mAllowStart_noBinding=PROC_STATE_PERSISTENT
+    mAllowStart_inBindService=DENIED
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=PROC_STATE_PERSISTENT
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.huanglong.imstandbyservice; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.huanglong.imstandbyservice/.ImStandbyService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<333fde8 android.intent.action.LOCALE_CHANGED/u-1,reasonCode:LOCALE_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    createTime=-5m16s922ms startingBgTimeout=--
+    lastActivity=-5m16s909ms restartTime=-5m16s909ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
+
+  * ServiceRecord{fb5010d u0 com.google.android.gms/.gcm.GcmService c:com.google.android.gms}
+    intent={pkg=com.google.android.gms cmp=com.google.android.gms/.gcm.GcmService}
+    packageName=com.google.android.gms
+    processName=com.google.android.gms.persistent
+    targetSdkVersion=31
+    permission=com.google.android.gtalkservice.permission.GTALK_SERVICE
+    baseDir=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk
+    dataDir=/data/user/0/com.google.android.gms
+    app=ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=BACKGROUND_ACTIVITY_PERMISSION
+    mAllowWiu_inBindService=DENIED
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_new=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_forStart=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_forCapabilities=BACKGROUND_ACTIVITY_PERMISSION
+    allowUiJobScheduling=false
+    recentCallingPackage=com.google.android.gms
+    recentCallingUid=10013
+    mAllowStart_noBinding=BACKGROUND_ACTIVITY_PERMISSION
+    mAllowStart_inBindService=DENIED
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowStart_new=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowStart=BACKGROUND_ACTIVITY_PERMISSION
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.google.android.gms; callingUid: 10013; uidState: IMPF; uidBFSL: n/a; intent: Intent { flg=0x89000010 pkg=com.google.android.gms cmp=com.google.android.gms/.gcm.GcmService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    createTime=-5m6s251ms startingBgTimeout=--
+    lastActivity=-5m3s716ms restartTime=-5m6s240ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=2
+ startCommandResult=1
+
+  * ServiceRecord{3b80e37 u0 com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService c:com.google.android.gms}
+    intent={cmp=com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService}
+    packageName=com.google.android.gms
+    processName=com.google.android.gms.persistent
+    targetSdkVersion=31
+    baseDir=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk
+    dataDir=/data/user/0/com.google.android.gms
+    app=ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=BACKGROUND_ACTIVITY_PERMISSION
+    mAllowWiu_inBindService=DENIED
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_new=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_forStart=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_forCapabilities=BACKGROUND_ACTIVITY_PERMISSION
+    allowUiJobScheduling=false
+    recentCallingPackage=com.google.android.gms
+    recentCallingUid=10013
+    mAllowStart_noBinding=BACKGROUND_ACTIVITY_PERMISSION
+    mAllowStart_inBindService=DENIED
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowStart_new=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowStart=BACKGROUND_ACTIVITY_PERMISSION
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.google.android.gms; callingUid: 10013; uidState: IMPF; uidBFSL: n/a; intent: Intent { cmp=com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    createTime=-5m6s287ms startingBgTimeout=--
+    lastActivity=-5m6s279ms restartTime=-5m6s279ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
+
+  * ServiceRecord{52070e2 u0 com.cvte.tv.globalui/.OptionService c:com.cvte.tv.globalui}
+    intent={cmp=com.cvte.tv.globalui/.OptionService}
+    packageName=com.cvte.tv.globalui
+    processName=com.cvte.tv.globalui
+    targetSdkVersion=23
+    baseDir=/vendor/app/LiteTvGlobalUI/LiteTvGlobalUI.apk
+    dataDir=/data/user/0/com.cvte.tv.globalui
+    app=ProcessRecord{1df935c 3241:com.cvte.tv.globalui/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=PROC_STATE_PERSISTENT
+    mAllowWiu_inBindService=DENIED
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=com.cvte.tv.globalui
+    recentCallingUid=1000
+    mAllowStart_noBinding=PROC_STATE_PERSISTENT
+    mAllowStart_inBindService=DENIED
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=PROC_STATE_PERSISTENT
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=1
+    infoAllowStartForeground=[callingPackage: com.cvte.tv.globalui; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.cvte.tv.globalui/.OptionService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<333fde8 android.intent.action.LOCALE_CHANGED/u-1,reasonCode:LOCALE_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:23; callerTargetSdkVersion:23; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    isForeground=true foregroundId=17 types=0x00000000 foregroundNoti=Notification(channel=null shortcut=null contentView=com.cvte.tv.globalui/0x10900ba vibrate=null sound=null defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE|CAN_COLORIZE color=0x00000000 vis=PRIVATE)
+    createTime=-5m16s906ms startingBgTimeout=--
+    lastActivity=-5m16s875ms restartTime=-5m16s875ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
+
+  * ServiceRecord{e223904 u0 com.android.systemui/.wallpapers.ImageWallpaper c:android}
+    intent={act=android.service.wallpaper.WallpaperService cmp=com.android.systemui/.wallpapers.ImageWallpaper}
+    packageName=com.android.systemui
+    processName=com.android.systemui
+    targetSdkVersion=35
+    permission=android.permission.BIND_WALLPAPER
+    baseDir=/system/system_ext/priv-app/TvSystemUI/TvSystemUI.apk
+    dataDir=/data/user_de/0/com.android.systemui
+    app=ProcessRecord{2b9e122 3120:com.android.systemui/u0a36}
+    useNewWiuLogic_forCapabilities()=true
+    useNewWiuLogic_forStart()=true
+    useNewBfslLogic()=true
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=PROC_STATE_PERSISTENT
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=DENIED
+    getFgsAllowWiu_forCapabilities=DENIED
+    allowUiJobScheduling=false
+    recentCallingPackage=android
+    recentCallingUid=1000
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=PROC_STATE_PERSISTENT
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=DENIED
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=android.service.wallpaper.WallpaperService cmp=com.android.systemui/.wallpapers.ImageWallpaper }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<333fde8 android.intent.action.LOCALE_CHANGED/u-1,reasonCode:LOCALE_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m18s352ms startingBgTimeout=--
+    lastActivity=-5m17s37ms restartTime=-5m17s37ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{cd77138 CREATE}:
+      intent={act=android.service.wallpaper.WallpaperService cmp=com.android.systemui/.wallpapers.ImageWallpaper}
+      binder=android.os.BinderProxy@58a7511
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{7c53676 ProcessRecord{c98009d 2720:system/1000}}
+        Per-process Connections:
+          ConnectionRecord{632d117 u0 CR FGSA UI CAPS com.android.systemui/.wallpapers.ImageWallpaper:@134196 flags=0x22001001}
+          ConnectionRecord{d05631b u0 CR FGSA UI CAPS com.android.systemui/.wallpapers.ImageWallpaper:@a14892a flags=0x22001001}
+    All Connections:
+      ConnectionRecord{632d117 u0 CR FGSA UI CAPS com.android.systemui/.wallpapers.ImageWallpaper:@134196 flags=0x22001001}
+      ConnectionRecord{d05631b u0 CR FGSA UI CAPS com.android.systemui/.wallpapers.ImageWallpaper:@a14892a flags=0x22001001}
+
+  * ServiceRecord{8ea26d6 u0 com.google.android.gms/com.google.android.location.fused.FusedLocationService c:android}
+    intent={act=com.android.location.service.FusedLocationProvider cmp=com.google.android.gms/com.google.android.location.fused.FusedLocationService}
+    packageName=com.google.android.gms
+    processName=com.google.android.gms.persistent
+    targetSdkVersion=31
+    permission=android.permission.WRITE_SECURE_SETTINGS
+    baseDir=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk
+    dataDir=/data/user/0/com.google.android.gms
+    app=ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=PROC_STATE_PERSISTENT
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=android
+    recentCallingUid=1000
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=PROC_STATE_PERSISTENT
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=com.android.location.service.FusedLocationProvider cmp=com.google.android.gms/com.google.android.location.fused.FusedLocationService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:31; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m14s75ms startingBgTimeout=--
+    lastActivity=-5m10s530ms restartTime=-5m10s530ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{ad45477 CREATE}:
+      intent={act=com.android.location.service.FusedLocationProvider cmp=com.google.android.gms/com.google.android.location.fused.FusedLocationService}
+      binder=android.os.BinderProxy@92e68e4
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{110514d ProcessRecord{c98009d 2720:system/1000}}
+        Per-process Connections:
+          ConnectionRecord{7256af1 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.fused.FusedLocationService:@d8f1298 flags=0x40000005}
+    All Connections:
+      ConnectionRecord{7256af1 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.fused.FusedLocationService:@d8f1298 flags=0x40000005}
+
+  * ServiceRecord{71b6872 u0 com.cvte.tv.api.impl/com.cvte.tv.api.HotkeyService c:android}
+    intent={act=android.intent.action.HOTKEYSERVICE pkg=com.cvte.tv.api.impl}
+    packageName=com.cvte.tv.api.impl
+    processName=com.cvte.tv.api.impl
+    targetSdkVersion=34
+    baseDir=/system/app/cvte-api-service/cvte-api-service.apk
+    dataDir=/data/user/0/com.cvte.tv.api.impl
+    app=ProcessRecord{d2f8d1d 3292:com.cvte.tv.api.impl/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=PROC_STATE_PERSISTENT
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=android
+    recentCallingUid=1000
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=PROC_STATE_PERSISTENT
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=android.intent.action.HOTKEYSERVICE pkg=com.cvte.tv.api.impl }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<333fde8 android.intent.action.LOCALE_CHANGED/u-1,reasonCode:LOCALE_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:34; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m17s150ms startingBgTimeout=--
+    lastActivity=-5m16s676ms restartTime=-5m16s676ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{b464402 CREATE}:
+      intent={act=android.intent.action.HOTKEYSERVICE pkg=com.cvte.tv.api.impl}
+      binder=android.os.BinderProxy@12fc113
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{5db2f50 ProcessRecord{c98009d 2720:system/1000}}
+        Per-process Connections:
+          ConnectionRecord{98a817d u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.HotkeyService:@e4f7bd4 flags=0x1}
+    All Connections:
+      ConnectionRecord{98a817d u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.HotkeyService:@e4f7bd4 flags=0x1}
+
+  * ServiceRecord{e168889 u0 com.android.networkstack/com.android.server.NetworkStackService c:android}
+    intent={act=android.net.INetworkStackConnector cmp=com.android.networkstack/com.android.server.NetworkStackService}
+    packageName=com.android.networkstack
+    processName=com.android.networkstack.process
+    targetSdkVersion=35
+    permission=android.permission.MAINLINE_NETWORK_STACK
+    baseDir=/system/priv-app/NetworkStack/NetworkStack.apk
+    dataDir=/data/user_de/0/com.android.networkstack
+    app=ProcessRecord{28108e 3182:com.android.networkstack.process/1073}
+    useNewWiuLogic_forCapabilities()=true
+    useNewWiuLogic_forStart()=true
+    useNewBfslLogic()=true
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=PROC_STATE_PERSISTENT
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=DENIED
+    getFgsAllowWiu_forCapabilities=DENIED
+    allowUiJobScheduling=false
+    recentCallingPackage=android
+    recentCallingUid=1000
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=PROC_STATE_PERSISTENT
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=DENIED
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=android.net.INetworkStackConnector cmp=com.android.networkstack/com.android.server.NetworkStackService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<333fde8 android.intent.action.LOCALE_CHANGED/u-1,reasonCode:LOCALE_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m17s985ms startingBgTimeout=--
+    lastActivity=-5m17s644ms restartTime=-5m17s644ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{e9db549 CREATE}:
+      intent={act=android.net.INetworkStackConnector cmp=com.android.networkstack/com.android.server.NetworkStackService}
+      binder=android.os.BinderProxy@5d89e4e
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{bcb5b6f ProcessRecord{c98009d 2720:system/1000}}
+        Per-process Connections:
+          ConnectionRecord{8f1253 u0 CR IMP com.android.networkstack/com.android.server.NetworkStackService:@2b71242 flags=0x41}
+    All Connections:
+      ConnectionRecord{8f1253 u0 CR IMP com.android.networkstack/com.android.server.NetworkStackService:@2b71242 flags=0x41}
+
+  * ServiceRecord{e803364 u0 com.screenshare.platform/com.cvte.screenshare.support.server.CrossSystemService c:com.maxhub.screenshare.server.tv}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.CrossSystemService}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=ACTIVITY_STARTER
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=ACTIVITY_STARTER
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=ACTIVITY_STARTER
+    getFgsAllowWiu_forCapabilities=ACTIVITY_STARTER
+    allowUiJobScheduling=false
+    recentCallingPackage=com.maxhub.screenshare.server.tv
+    recentCallingUid=10003
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=ACTIVITY_STARTER
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=ACTIVITY_STARTER
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=ACTIVITY_STARTER
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.maxhub.screenshare.server.tv; callingUid: 10003; uidState: SVC ; uidBFSL: n/a; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.server.CrossSystemService }; code:ACTIVITY_STARTER; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m2s142ms startingBgTimeout=--
+    lastActivity=-5m2s133ms restartTime=-5m2s133ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{24bf07c CREATE}:
+      intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.CrossSystemService}
+      binder=android.os.BinderProxy@9835d05
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{a24515a ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{f7cb8f7 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.CrossSystemService:@2f65cf6 flags=0x1}
+    All Connections:
+      ConnectionRecord{f7cb8f7 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.CrossSystemService:@2f65cf6 flags=0x1}
+
+  * ServiceRecord{f3cffa4 u0 com.google.android.gms/.gcm.nts.SchedulerService c:com.google.android.gms}
+    intent={pkg=com.google.android.gms cmp=com.google.android.gms/.gcm.nts.SchedulerService}
+    packageName=com.google.android.gms
+    processName=com.google.android.gms.persistent
+    targetSdkVersion=31
+    baseDir=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk
+    dataDir=/data/user/0/com.google.android.gms
+    app=ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=BACKGROUND_ACTIVITY_PERMISSION
+    mAllowWiu_inBindService=DENIED
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_new=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_forStart=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_forCapabilities=BACKGROUND_ACTIVITY_PERMISSION
+    allowUiJobScheduling=false
+    recentCallingPackage=com.google.android.gms
+    recentCallingUid=10013
+    mAllowStart_noBinding=BACKGROUND_ACTIVITY_PERMISSION
+    mAllowStart_inBindService=DENIED
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowStart_new=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowStart=BACKGROUND_ACTIVITY_PERMISSION
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.google.android.gms; callingUid: 10013; uidState: IMPF; uidBFSL: n/a; intent: Intent { flg=0x89000010 pkg=com.google.android.gms cmp=com.google.android.gms/.gcm.nts.SchedulerService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    createTime=-5m6s275ms startingBgTimeout=--
+    lastActivity=-5m6s269ms restartTime=-5m6s269ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
+
+  * ServiceRecord{eee8958 u0 com.screenshare.platform/com.cvte.screenshare.support.server.ApService c:com.maxhub.screenshare.server.tv}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.ApService}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=ACTIVITY_STARTER
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=ACTIVITY_STARTER
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=ACTIVITY_STARTER
+    getFgsAllowWiu_forCapabilities=ACTIVITY_STARTER
+    allowUiJobScheduling=false
+    recentCallingPackage=com.maxhub.screenshare.server.tv
+    recentCallingUid=10003
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=ACTIVITY_STARTER
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=ACTIVITY_STARTER
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=ACTIVITY_STARTER
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.maxhub.screenshare.server.tv; callingUid: 10003; uidState: SVC ; uidBFSL: n/a; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.server.ApService }; code:ACTIVITY_STARTER; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m2s339ms startingBgTimeout=--
+    lastActivity=-5m2s330ms restartTime=-5m2s330ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{7dc3f8b CREATE}:
+      intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.ApService}
+      binder=android.os.BinderProxy@4a59868
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{761c481 ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{93f9e3b u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.ApService:@b743cca flags=0x1}
+    All Connections:
+      ConnectionRecord{93f9e3b u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.ApService:@b743cca flags=0x1}
+
+  * ServiceRecord{f32b7cb u0 com.android.systemui/.SystemUIService c:android}
+    intent={cmp=com.android.systemui/.SystemUIService}
+    packageName=com.android.systemui
+    processName=com.android.systemui
+    targetSdkVersion=35
+    baseDir=/system/system_ext/priv-app/TvSystemUI/TvSystemUI.apk
+    dataDir=/data/user_de/0/com.android.systemui
+    app=ProcessRecord{2b9e122 3120:com.android.systemui/u0a36}
+    useNewWiuLogic_forCapabilities()=true
+    useNewWiuLogic_forStart()=true
+    useNewBfslLogic()=true
+    mAllowWiu_noBinding=PROC_STATE_PERSISTENT
+    mAllowWiu_inBindService=DENIED
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=android
+    recentCallingUid=1000
+    mAllowStart_noBinding=PROC_STATE_PERSISTENT
+    mAllowStart_inBindService=DENIED
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=PROC_STATE_PERSISTENT
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { flg=0x100 cmp=com.android.systemui/.SystemUIService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<333fde8 android.intent.action.LOCALE_CHANGED/u-1,reasonCode:LOCALE_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    createTime=-5m17s645ms startingBgTimeout=--
+    lastActivity=-5m17s38ms restartTime=-5m17s38ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
+
+  * ServiceRecord{1c62dcc u0 com.google.android.gms/.chimera.PersistentDirectBootAwareApiService c:com.google.android.gms}
+    intent={act=com.google.android.gms.clearcut.service.START cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService}
+    packageName=com.google.android.gms
+    processName=com.google.android.gms.persistent
+    targetSdkVersion=31
+    baseDir=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk
+    dataDir=/data/user/0/com.google.android.gms
+    app=ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=BACKGROUND_ACTIVITY_PERMISSION
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_forCapabilities=BACKGROUND_ACTIVITY_PERMISSION
+    allowUiJobScheduling=false
+    recentCallingPackage=com.google.android.gms
+    recentCallingUid=10013
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=BACKGROUND_ACTIVITY_PERMISSION
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=BACKGROUND_ACTIVITY_PERMISSION
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.google.android.gms; callingUid: 10013; uidState: IMPF; uidBFSL: n/a; intent: Intent { act=com.google.android.gms.clearcut.service.START cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m9s326ms startingBgTimeout=--
+    lastActivity=-4m3s502ms restartTime=-5m9s324ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{b462926}:
+      intent={act=com.google.android.gms.clearcut.service.START cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService}
+      binder=android.os.BinderProxy@6cd4967
+      requested=true received=true hasBound=false doRebind=false
+    * IntentBindRecord{e6fd314 CREATE}:
+      intent={act=com.google.android.gms.usagereporting.service.START cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService}
+      binder=android.os.BinderProxy@d6527bd
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{f5bb1b2 ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}}
+        Per-process Connections:
+          ConnectionRecord{831cc44 u0 CR WACT CAPS com.google.android.gms/.chimera.PersistentDirectBootAwareApiService:@3c3a957 flags=0x1081}
+    All Connections:
+      ConnectionRecord{831cc44 u0 CR WACT CAPS com.google.android.gms/.chimera.PersistentDirectBootAwareApiService:@3c3a957 flags=0x1081}
+
+  * ServiceRecord{a461e0f u0 com.screenshare.platform/com.cvte.screenshare.support.server.WifiService c:com.maxhub.screenshare.server.tv}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.WifiService}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=ACTIVITY_STARTER
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=ACTIVITY_STARTER
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=ACTIVITY_STARTER
+    getFgsAllowWiu_forCapabilities=ACTIVITY_STARTER
+    allowUiJobScheduling=false
+    recentCallingPackage=com.maxhub.screenshare.server.tv
+    recentCallingUid=10003
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=ACTIVITY_STARTER
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=ACTIVITY_STARTER
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=ACTIVITY_STARTER
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.maxhub.screenshare.server.tv; callingUid: 10003; uidState: SVC ; uidBFSL: n/a; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.server.WifiService }; code:ACTIVITY_STARTER; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m2s249ms startingBgTimeout=--
+    lastActivity=-5m2s246ms restartTime=-5m2s246ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{bdb1503 CREATE}:
+      intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.WifiService}
+      binder=android.os.BinderProxy@10c80
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{d4182b9 ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{290476e u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.WifiService:@373cee9 flags=0x1}
+    All Connections:
+      ConnectionRecord{290476e u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.WifiService:@373cee9 flags=0x1}
+
+  * ServiceRecord{fdc733d u0 com.cvte.tv.ucservice/.TvUcBlockService c:com.cvte.tv.ucservice}
+    intent={cmp=com.cvte.tv.ucservice/.TvUcBlockService}
+    packageName=com.cvte.tv.ucservice
+    processName=com.cvte.tv.ucservice
+    targetSdkVersion=28
+    baseDir=/vendor/app/UCService2/UCService2.apk
+    dataDir=/data/user/0/com.cvte.tv.ucservice
+    app=ProcessRecord{bac1b92 3303:com.cvte.tv.ucservice/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=PROC_STATE_PERSISTENT
+    mAllowWiu_inBindService=PROC_STATE_TOP
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=com.cvte.tv.launcher.haumea
+    recentCallingUid=10016
+    mAllowStart_noBinding=PROC_STATE_PERSISTENT
+    mAllowStart_inBindService=PROC_STATE_TOP
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=PROC_STATE_PERSISTENT
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.cvte.tv.launcher.haumea; callingUid: 10016; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.cvte.tv.ucservice.api.ITvUCService pkg=com.cvte.tv.ucservice }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:28; callerTargetSdkVersion:32; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m16s995ms startingBgTimeout=--
+    lastActivity=-5m16s177ms restartTime=-5m16s954ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
+    Bindings:
+    * IntentBindRecord{ecf36fe CREATE}:
+      intent={act=com.cvte.tv.ucservice.api.ITvUCService pkg=com.cvte.tv.ucservice}
+      binder=android.os.BinderProxy@76ffe5f
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{6aa70ac ProcessRecord{2f82e66 3310:com.cvte.tv.launcher.haumea/u0a16}}
+        Per-process Connections:
+          ConnectionRecord{737b7e5 u0 CR com.cvte.tv.ucservice/.TvUcBlockService:@5bf6adc flags=0x1}
+    All Connections:
+      ConnectionRecord{737b7e5 u0 CR com.cvte.tv.ucservice/.TvUcBlockService:@5bf6adc flags=0x1}
+
+  * ServiceRecord{8e9b262 u0 com.cvte.dssshare.dlna/.dmr.DssUpnpService c:com.screenshare.platform}
+    intent={cmp=com.cvte.dssshare.dlna/.dmr.DssUpnpService}
+    packageName=com.cvte.dssshare.dlna
+    processName=com.cvte.dssshare.dlna
+    targetSdkVersion=30
+    baseDir=/system/app/dss-share-dlna/dss-share-dlna.apk
+    dataDir=/data/user/0/com.cvte.dssshare.dlna
+    app=ProcessRecord{70934b0 4476:com.cvte.dssshare.dlna/u0a23}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=PROC_STATE_PERSISTENT
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=com.screenshare.platform
+    recentCallingUid=1000
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=PROC_STATE_PERSISTENT
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.screenshare.platform; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.cvte.dssshare.dlna/.dmr.DssUpnpService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:30; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-4m56s303ms startingBgTimeout=--
+    lastActivity=-4m55s382ms restartTime=-4m55s382ms createdFromFg=false
+    Bindings:
+    * IntentBindRecord{5ee9175 CREATE}:
+      intent={cmp=com.cvte.dssshare.dlna/.dmr.DssUpnpService}
+      binder=android.os.BinderProxy@c63c50a
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{c40217b ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}}
+        Per-process Connections:
+          ConnectionRecord{c3cfd2d u0 CR com.cvte.dssshare.dlna/.dmr.DssUpnpService:@7a04f0f flags=0x1}
+    All Connections:
+      ConnectionRecord{c3cfd2d u0 CR com.cvte.dssshare.dlna/.dmr.DssUpnpService:@7a04f0f flags=0x1}
+
+  * ServiceRecord{3838e7d u0 com.screenshare.platform/com.cvte.screenshare.support.BinderPoolService c:com.maxhub.screenshare.server.tv}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.BinderPoolService}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=ACTIVITY_STARTER
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=ACTIVITY_STARTER
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=ACTIVITY_STARTER
+    getFgsAllowWiu_forCapabilities=ACTIVITY_STARTER
+    allowUiJobScheduling=false
+    recentCallingPackage=com.maxhub.screenshare.server.tv
+    recentCallingUid=10003
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=ACTIVITY_STARTER
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=ACTIVITY_STARTER
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=ACTIVITY_STARTER
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.maxhub.screenshare.server.tv; callingUid: 10003; uidState: SVC ; uidBFSL: n/a; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.BinderPoolService }; code:ACTIVITY_STARTER; tempAllowListReason:<a528985 android.intent.action.TIME_SET/u-1,reasonCode:TIME_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m2s444ms startingBgTimeout=--
+    lastActivity=-5m2s422ms restartTime=-5m2s422ms createdFromFg=false
+    Bindings:
+    * IntentBindRecord{1a3eb98 CREATE}:
+      intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.BinderPoolService}
+      binder=android.os.BinderProxy@423cff1
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{20127d6 ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{1809cd4 u0 CR com.screenshare.platform/com.cvte.screenshare.support.BinderPoolService:@1602227 flags=0x1}
+    All Connections:
+      ConnectionRecord{1809cd4 u0 CR com.screenshare.platform/com.cvte.screenshare.support.BinderPoolService:@1602227 flags=0x1}
+
+  * ServiceRecord{3093d94 u0 com.screenshare.platform/com.cvte.screenshare.support.server.ScreenRecordService c:com.maxhub.screenshare.server.tv}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.ScreenRecordService}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=ACTIVITY_STARTER
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=ACTIVITY_STARTER
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=ACTIVITY_STARTER
+    getFgsAllowWiu_forCapabilities=ACTIVITY_STARTER
+    allowUiJobScheduling=false
+    recentCallingPackage=com.maxhub.screenshare.server.tv
+    recentCallingUid=10003
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=ACTIVITY_STARTER
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=ACTIVITY_STARTER
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=ACTIVITY_STARTER
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.maxhub.screenshare.server.tv; callingUid: 10003; uidState: SVC ; uidBFSL: n/a; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.server.ScreenRecordService }; code:ACTIVITY_STARTER; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m2s60ms startingBgTimeout=--
+    lastActivity=-5m2s57ms restartTime=-5m2s57ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{a255a57 CREATE}:
+      intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.ScreenRecordService}
+      binder=android.os.BinderProxy@9b82944
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{e947a2d ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{297cde7 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.ScreenRecordService:@a4defa6 flags=0x1}
+    All Connections:
+      ConnectionRecord{297cde7 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.ScreenRecordService:@a4defa6 flags=0x1}
+
+  * ServiceRecord{6ddc8e7 u0 com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService c:com.cvte.tv.globalui}
+    intent={act=com.cvte.tv.api.TV_API_SERVICE pkg=com.cvte.tv.api.impl}
+    packageName=com.cvte.tv.api.impl
+    processName=com.cvte.tv.api.impl
+    targetSdkVersion=34
+    baseDir=/system/app/cvte-api-service/cvte-api-service.apk
+    dataDir=/data/user/0/com.cvte.tv.api.impl
+    app=ProcessRecord{d2f8d1d 3292:com.cvte.tv.api.impl/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=PROC_STATE_PERSISTENT
+    mAllowWiu_inBindService=PROC_STATE_PERSISTENT
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=com.cvte.tv.media
+    recentCallingUid=1000
+    mAllowStart_noBinding=PROC_STATE_PERSISTENT
+    mAllowStart_inBindService=PROC_STATE_PERSISTENT
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=PROC_STATE_PERSISTENT
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.cvte.tv.globalui; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=com.cvte.tv.api.TV_API_SERVICE pkg=com.cvte.tv.api.impl }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<333fde8 android.intent.action.LOCALE_CHANGED/u-1,reasonCode:LOCALE_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:34; callerTargetSdkVersion:23; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m17s5ms startingBgTimeout=--
+    lastActivity=-4m59s454ms restartTime=-5m16s682ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=15
+ startCommandResult=1
+    Bindings:
+    * IntentBindRecord{e3feb62 CREATE}:
+      intent={act=com.cvte.tv.api.TV_API_SERVICE pkg=com.cvte.tv.api.impl}
+      binder=android.os.BinderProxy@abb44f3
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{7b095b0 ProcessRecord{1df935c 3241:com.cvte.tv.globalui/1000}}
+        Per-process Connections:
+          ConnectionRecord{4143157 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@9340c83 flags=0x1}
+          ConnectionRecord{74b6e00 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@9340c83 flags=0x1}
+          ConnectionRecord{d1b4381 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@9340c83 flags=0x1}
+      * Client AppBindRecord{9eb8c29 ProcessRecord{2f82e66 3310:com.cvte.tv.launcher.haumea/u0a16}}
+        Per-process Connections:
+          ConnectionRecord{2439bac u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+          ConnectionRecord{607bcf8 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+          ConnectionRecord{6682229 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+          ConnectionRecord{6a383c3 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+          ConnectionRecord{734dc5b u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+      * Client AppBindRecord{eb55bae ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{590e11d u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@6686d48 flags=0x1}
+          ConnectionRecord{972a7e1 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@6686d48 flags=0x1}
+      * Client AppBindRecord{bbb3d4f ProcessRecord{d2f8d1d 3292:com.cvte.tv.api.impl/1000}}
+        Per-process Connections:
+          ConnectionRecord{46e4b3a u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@3f39265 flags=0x1}
+          ConnectionRecord{71f866b u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@84ad0e5 flags=0x1}
+          ConnectionRecord{9ef0792 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@83aa91d flags=0x1}
+          ConnectionRecord{d0dd548 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@6bde3eb flags=0x1}
+          ConnectionRecord{fd80560 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@c00e563 flags=0x1}
+      * Client AppBindRecord{5815cdc ProcessRecord{e8633d6 4253:com.cvte.tv.media/1000}}
+        Per-process Connections:
+          ConnectionRecord{14abb0b u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@20f4a3 flags=0x1}
+          ConnectionRecord{1a403a0 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@20f4a3 flags=0x1}
+          ConnectionRecord{2e11eef u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@20f4a3 flags=0x1}
+    All Connections:
+      ConnectionRecord{1a403a0 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@20f4a3 flags=0x1}
+      ConnectionRecord{2e11eef u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@20f4a3 flags=0x1}
+      ConnectionRecord{14abb0b u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@20f4a3 flags=0x1}
+      ConnectionRecord{46e4b3a u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@3f39265 flags=0x1}
+      ConnectionRecord{972a7e1 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@6686d48 flags=0x1}
+      ConnectionRecord{590e11d u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@6686d48 flags=0x1}
+      ConnectionRecord{d0dd548 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@6bde3eb flags=0x1}
+      ConnectionRecord{9ef0792 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@83aa91d flags=0x1}
+      ConnectionRecord{71f866b u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@84ad0e5 flags=0x1}
+      ConnectionRecord{2439bac u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+      ConnectionRecord{6a383c3 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+      ConnectionRecord{6682229 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+      ConnectionRecord{734dc5b u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+      ConnectionRecord{607bcf8 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+      ConnectionRecord{74b6e00 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@9340c83 flags=0x1}
+      ConnectionRecord{d1b4381 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@9340c83 flags=0x1}
+      ConnectionRecord{4143157 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@9340c83 flags=0x1}
+      ConnectionRecord{fd80560 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@c00e563 flags=0x1}
+
+  * ServiceRecord{87c1e5 u0 com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService c:com.google.android.gms}
+    intent={act=com.google.android.location.internal.GMS_NLP pkg=com.google.android.gms}
+    packageName=com.google.android.gms
+    processName=com.google.android.gms.persistent
+    targetSdkVersion=31
+    permission=android.permission.ACCESS_COARSE_LOCATION
+    baseDir=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk
+    dataDir=/data/user/0/com.google.android.gms
+    app=null
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=DENIED
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=DENIED
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=DENIED
+    getFgsAllowWiu_forCapabilities=DENIED
+    allowUiJobScheduling=false
+    recentCallingPackage=com.google.android.gms
+    recentCallingUid=10013
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=DENIED
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=DENIED
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=DENIED
+    startForegroundCount=0
+    infoAllowStartForeground=null
+    createTime=-5m9s80ms startingBgTimeout=--
+    lastActivity=-5m9s80ms restartTime=-- createdFromFg=true
+
+  * ServiceRecord{3be2db6 u0 com.android.systemui/.dump.SystemUIAuxiliaryDumpService c:com.android.systemui}
+    intent={cmp=com.android.systemui/.dump.SystemUIAuxiliaryDumpService}
+    packageName=com.android.systemui
+    processName=com.android.systemui
+    targetSdkVersion=35
+    permission=com.android.systemui.permission.SELF
+    baseDir=/system/system_ext/priv-app/TvSystemUI/TvSystemUI.apk
+    dataDir=/data/user_de/0/com.android.systemui
+    app=ProcessRecord{2b9e122 3120:com.android.systemui/u0a36}
+    useNewWiuLogic_forCapabilities()=true
+    useNewWiuLogic_forStart()=true
+    useNewBfslLogic()=true
+    mAllowWiu_noBinding=PROC_STATE_PERSISTENT
+    mAllowWiu_inBindService=DENIED
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=com.android.systemui
+    recentCallingUid=10036
+    mAllowStart_noBinding=PROC_STATE_PERSISTENT
+    mAllowStart_inBindService=DENIED
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=PROC_STATE_PERSISTENT
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.android.systemui; callingUid: 10036; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.android.systemui/.dump.SystemUIAuxiliaryDumpService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<cb940f7 android.intent.action.LOCKED_BOOT_COMPLETED/u0,reasonCode:LOCKED_BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    createTime=-5m13s845ms startingBgTimeout=--
+    lastActivity=-5m13s842ms restartTime=-5m13s842ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
+
+  * ServiceRecord{becb2bd u0 com.google.android.gms/com.google.android.location.network.NetworkLocationService c:android}
+    intent={act=com.android.location.service.v3.NetworkLocationProvider cmp=com.google.android.gms/com.google.android.location.network.NetworkLocationService}
+    packageName=com.google.android.gms
+    processName=com.google.android.gms.persistent
+    targetSdkVersion=31
+    permission=android.permission.WRITE_SECURE_SETTINGS
+    baseDir=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk
+    dataDir=/data/user/0/com.google.android.gms
+    app=ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=PROC_STATE_PERSISTENT
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=android
+    recentCallingUid=1000
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=PROC_STATE_PERSISTENT
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=com.android.location.service.v3.NetworkLocationProvider cmp=com.google.android.gms/com.google.android.location.network.NetworkLocationService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:31; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m14s114ms startingBgTimeout=--
+    lastActivity=-5m10s556ms restartTime=-5m10s556ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{2ff84ba CREATE}:
+      intent={act=com.android.location.service.v3.NetworkLocationProvider cmp=com.google.android.gms/com.google.android.location.network.NetworkLocationService}
+      binder=android.os.BinderProxy@3185f6b
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{6356ac8 ProcessRecord{c98009d 2720:system/1000}}
+        Per-process Connections:
+          ConnectionRecord{982aa14 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.network.NetworkLocationService:@f991c67 flags=0x40000005}
+    All Connections:
+      ConnectionRecord{982aa14 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.network.NetworkLocationService:@f991c67 flags=0x40000005}
+
+  * ServiceRecord{4f79eeb u0 com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService c:com.google.android.gms}
+    intent={act=com.google.android.location.internal.GoogleLocationManagerService.START pkg=com.google.android.gms}
+    packageName=com.google.android.gms
+    processName=com.google.android.gms.persistent
+    targetSdkVersion=31
+    baseDir=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk
+    dataDir=/data/user/0/com.google.android.gms
+    app=ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=BACKGROUND_ACTIVITY_PERMISSION
+    mAllowWiu_inBindService=BACKGROUND_ACTIVITY_PERMISSION
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_new=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_forStart=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowWiu_forCapabilities=BACKGROUND_ACTIVITY_PERMISSION
+    allowUiJobScheduling=false
+    recentCallingPackage=com.google.android.gms
+    recentCallingUid=10013
+    mAllowStart_noBinding=BACKGROUND_ACTIVITY_PERMISSION
+    mAllowStart_inBindService=BACKGROUND_ACTIVITY_PERMISSION
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowStart_new=BACKGROUND_ACTIVITY_PERMISSION
+    getFgsAllowStart=BACKGROUND_ACTIVITY_PERMISSION
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.google.android.gms; callingUid: 10013; uidState: IMPF; uidBFSL: n/a; intent: Intent { cmp=com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    createTime=-5m8s861ms startingBgTimeout=--
+    lastActivity=-5m6s133ms restartTime=-5m8s851ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=3
+ startCommandResult=1
+    Bindings:
+    * IntentBindRecord{9f79761}:
+      intent={act=com.google.android.location.internal.GoogleLocationManagerService.START pkg=com.google.android.gms}
+      binder=android.os.BinderProxy@4913286
+      requested=true received=true hasBound=false doRebind=false
+
+  * ServiceRecord{f2c78cb u0 com.android.networkstack.tethering/.TetheringService c:android}
+    intent={act=android.net.ITetheringConnector cmp=com.android.networkstack.tethering/.TetheringService}
+    packageName=com.android.networkstack.tethering
+    processName=com.android.networkstack.process
+    targetSdkVersion=35
+    permission=android.permission.MAINLINE_NETWORK_STACK
+    baseDir=/apex/com.android.tethering/priv-app/TetheringNext@AP3A.240905.015.A2/TetheringNext.apk
+    dataDir=/data/user_de/0/com.android.networkstack.tethering
+    app=ProcessRecord{28108e 3182:com.android.networkstack.process/1073}
+    useNewWiuLogic_forCapabilities()=true
+    useNewWiuLogic_forStart()=true
+    useNewBfslLogic()=true
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=PROC_STATE_PERSISTENT
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=DENIED
+    getFgsAllowWiu_forCapabilities=DENIED
+    allowUiJobScheduling=false
+    recentCallingPackage=android
+    recentCallingUid=1000
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=PROC_STATE_PERSISTENT
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=DENIED
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=android.net.ITetheringConnector cmp=com.android.networkstack.tethering/.TetheringService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<333fde8 android.intent.action.LOCALE_CHANGED/u-1,reasonCode:LOCALE_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m17s986ms startingBgTimeout=--
+    lastActivity=-5m17s653ms restartTime=-5m17s653ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{8db8747 CREATE}:
+      intent={act=android.net.ITetheringConnector cmp=com.android.networkstack.tethering/.TetheringService}
+      binder=android.os.BinderProxy@9a6b74
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{e35489d ProcessRecord{c98009d 2720:system/1000}}
+        Per-process Connections:
+          ConnectionRecord{98a79a u0 CR IMP com.android.networkstack.tethering/.TetheringService:@4d62445 flags=0x41}
+    All Connections:
+      ConnectionRecord{98a79a u0 CR IMP com.android.networkstack.tethering/.TetheringService:@4d62445 flags=0x41}
+
+  * ServiceRecord{44bab77 u0 com.cvte.tv.ucservice/.TvAuthService c:com.cvte.tv.launcher.haumea}
+    intent={cmp=com.cvte.tv.ucservice/.TvAuthService}
+    packageName=com.cvte.tv.ucservice
+    processName=com.cvte.tv.ucservice
+    targetSdkVersion=28
+    baseDir=/vendor/app/UCService2/UCService2.apk
+    dataDir=/data/user/0/com.cvte.tv.ucservice
+    app=ProcessRecord{bac1b92 3303:com.cvte.tv.ucservice/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=PROC_STATE_TOP
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_TOP
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=PROC_STATE_TOP
+    getFgsAllowWiu_forCapabilities=PROC_STATE_TOP
+    allowUiJobScheduling=false
+    recentCallingPackage=com.cvte.tv.globalui
+    recentCallingUid=1000
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=PROC_STATE_TOP
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_TOP
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=PROC_STATE_TOP
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.cvte.tv.launcher.haumea; callingUid: 10016; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.cvte.tv.ucservice/.TvAuthService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:28; callerTargetSdkVersion:32; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m16s715ms startingBgTimeout=--
+    lastActivity=-5m16s638ms restartTime=-5m16s711ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{f3df112 CREATE}:
+      intent={cmp=com.cvte.tv.ucservice/.TvAuthService}
+      binder=android.os.BinderProxy@2bf50e3
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{8accae0 ProcessRecord{1df935c 3241:com.cvte.tv.globalui/1000}}
+        Per-process Connections:
+          ConnectionRecord{ce0a92d u0 CR com.cvte.tv.ucservice/.TvAuthService:@3ebb444 flags=0x1}
+      * Client AppBindRecord{a2d199 ProcessRecord{2f82e66 3310:com.cvte.tv.launcher.haumea/u0a16}}
+        Per-process Connections:
+          ConnectionRecord{fb78976 u0 CR com.cvte.tv.ucservice/.TvAuthService:@5563411 flags=0x1}
+    All Connections:
+      ConnectionRecord{ce0a92d u0 CR com.cvte.tv.ucservice/.TvAuthService:@3ebb444 flags=0x1}
+      ConnectionRecord{fb78976 u0 CR com.cvte.tv.ucservice/.TvAuthService:@5563411 flags=0x1}
+
+  * ServiceRecord{539ed93 u0 com.screenshare.platform/com.cvte.screenshare.support.server.InputSourceService c:com.maxhub.screenshare.server.tv}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.InputSourceService}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=ACTIVITY_STARTER
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=ACTIVITY_STARTER
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=ACTIVITY_STARTER
+    getFgsAllowWiu_forCapabilities=ACTIVITY_STARTER
+    allowUiJobScheduling=false
+    recentCallingPackage=com.maxhub.screenshare.server.tv
+    recentCallingUid=10003
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=ACTIVITY_STARTER
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=ACTIVITY_STARTER
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=ACTIVITY_STARTER
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.maxhub.screenshare.server.tv; callingUid: 10003; uidState: SVC ; uidBFSL: n/a; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.server.InputSourceService }; code:ACTIVITY_STARTER; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m2s128ms startingBgTimeout=--
+    lastActivity=-5m2s127ms restartTime=-5m2s127ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{6860c5e CREATE}:
+      intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.InputSourceService}
+      binder=android.os.BinderProxy@d8c183f
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{3c3b50c ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{2a35282 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.InputSourceService:@f9689cd flags=0x1}
+    All Connections:
+      ConnectionRecord{2a35282 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.InputSourceService:@f9689cd flags=0x1}
+
+  * ServiceRecord{c62591 u0 com.screenshare.platform/com.cvte.screenshare.support.server.PowerService c:com.maxhub.screenshare.server.tv}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.PowerService}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=ACTIVITY_STARTER
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=ACTIVITY_STARTER
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=ACTIVITY_STARTER
+    getFgsAllowWiu_forCapabilities=ACTIVITY_STARTER
+    allowUiJobScheduling=false
+    recentCallingPackage=com.maxhub.screenshare.server.tv
+    recentCallingUid=10003
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=ACTIVITY_STARTER
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=ACTIVITY_STARTER
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=ACTIVITY_STARTER
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.maxhub.screenshare.server.tv; callingUid: 10003; uidState: SVC ; uidBFSL: n/a; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.server.PowerService }; code:ACTIVITY_STARTER; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:29; callerTargetSdkVersion:29; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m2s173ms startingBgTimeout=--
+    lastActivity=-5m2s170ms restartTime=-5m2s170ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{ec5ee55 CREATE}:
+      intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.PowerService}
+      binder=android.os.BinderProxy@3a2906a
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{33f95b ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{2e993b8 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.PowerService:@d30d61b flags=0x1}
+    All Connections:
+      ConnectionRecord{2e993b8 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.PowerService:@d30d61b flags=0x1}
+
+  * ServiceRecord{7c591e0 u0 com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService c:android}
+    intent={act=com.android.location.service.ActivityRecognitionProvider cmp=com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService}
+    packageName=com.google.android.gms
+    processName=com.google.android.gms.persistent
+    targetSdkVersion=31
+    baseDir=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk
+    dataDir=/data/user/0/com.google.android.gms
+    app=ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=PROC_STATE_PERSISTENT
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=android
+    recentCallingUid=1000
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=PROC_STATE_PERSISTENT
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: android; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=com.android.location.service.ActivityRecognitionProvider cmp=com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<a66fd4e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:31; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m14s63ms startingBgTimeout=--
+    lastActivity=-5m10s524ms restartTime=-5m10s524ms createdFromFg=true
+    Bindings:
+    * IntentBindRecord{37d15f8 CREATE}:
+      intent={act=com.android.location.service.ActivityRecognitionProvider cmp=com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService}
+      binder=android.os.BinderProxy@ec41ad1
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{8514936 ProcessRecord{c98009d 2720:system/1000}}
+        Per-process Connections:
+          ConnectionRecord{532d3e3 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService:@b11a012 flags=0x40000005}
+    All Connections:
+      ConnectionRecord{532d3e3 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService:@b11a012 flags=0x40000005}
+
+  * ServiceRecord{dd7d6e5 u0 com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService c:com.cvte.dssshare.dlna}
+    intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService}
+    packageName=com.screenshare.platform
+    processName=com.screenshare.platform
+    targetSdkVersion=29
+    baseDir=/vendor/app/screenshare-platform/screenshare-platform.apk
+    dataDir=/data/user/0/com.screenshare.platform
+    app=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=DENIED
+    mAllowWiu_inBindService=ACTIVITY_STARTER
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=ACTIVITY_STARTER
+    getFgsAllowWiu_new=DENIED
+    getFgsAllowWiu_forStart=ACTIVITY_STARTER
+    getFgsAllowWiu_forCapabilities=ACTIVITY_STARTER
+    allowUiJobScheduling=false
+    recentCallingPackage=com.cvte.dssshare.dlna
+    recentCallingUid=10023
+    mAllowStart_noBinding=DENIED
+    mAllowStart_inBindService=ACTIVITY_STARTER
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=ACTIVITY_STARTER
+    getFgsAllowStart_new=DENIED
+    getFgsAllowStart=ACTIVITY_STARTER
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.cvte.dssshare.dlna; callingUid: 10023; uidState: SVC ; uidBFSL: n/a; intent: Intent { cmp=com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService }; code:ACTIVITY_STARTER; tempAllowListReason:<null>; targetSdkVersion:29; callerTargetSdkVersion:30; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+    createTime=-5m3s74ms startingBgTimeout=--
+    lastActivity=-4m54s731ms restartTime=-5m3s60ms createdFromFg=false
+    Bindings:
+    * IntentBindRecord{4aed037 CREATE}:
+      intent={cmp=com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService}
+      binder=android.os.BinderProxy@36999a4
+      requested=true received=true hasBound=true doRebind=false
+      * Client AppBindRecord{99e930d ProcessRecord{70934b0 4476:com.cvte.dssshare.dlna/u0a23}}
+        Per-process Connections:
+          ConnectionRecord{957b9b8 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService:@987d41b flags=0x1}
+      * Client AppBindRecord{260c2c2 ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}}
+        Per-process Connections:
+          ConnectionRecord{ced2f1f u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService:@fb3b2be flags=0x1}
+    All Connections:
+      ConnectionRecord{957b9b8 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService:@987d41b flags=0x1}
+      ConnectionRecord{ced2f1f u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService:@fb3b2be flags=0x1}
+
+  * ServiceRecord{69b8aa u0 com.cvte.tv.api.impl/com.cvte.tv.api.customer.CustomerService c:com.cvte.tv.api.impl}
+    intent={act=cvte.intent.action.CUSTOMER_SERVICE pkg=com.cvte.tv.api.impl}
+    packageName=com.cvte.tv.api.impl
+    processName=com.cvte.tv.api.impl
+    targetSdkVersion=34
+    baseDir=/system/app/cvte-api-service/cvte-api-service.apk
+    dataDir=/data/user/0/com.cvte.tv.api.impl
+    app=ProcessRecord{d2f8d1d 3292:com.cvte.tv.api.impl/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=PROC_STATE_PERSISTENT
+    mAllowWiu_inBindService=DENIED
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=com.cvte.tv.api.impl
+    recentCallingUid=1000
+    mAllowStart_noBinding=PROC_STATE_PERSISTENT
+    mAllowStart_inBindService=DENIED
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=PROC_STATE_PERSISTENT
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.cvte.tv.api.impl; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=cvte.intent.action.CUSTOMER_SERVICE pkg=com.cvte.tv.api.impl }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<333fde8 android.intent.action.LOCALE_CHANGED/u-1,reasonCode:LOCALE_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    createTime=-5m14s167ms startingBgTimeout=--
+    lastActivity=-5m14s166ms restartTime=-5m14s166ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
+
+  * ServiceRecord{aaa64c3 u0 com.vendor.vnaudiomanager/.VnAudioStartupService c:com.vendor.vnaudiomanager}
+    intent={cmp=com.vendor.vnaudiomanager/.VnAudioStartupService}
+    packageName=com.vendor.vnaudiomanager
+    processName=com.vendor.vnaudiomanager
+    targetSdkVersion=26
+    permission=com.vendor.vnaudiomanager.ACCESS_SERVICE
+    baseDir=/system/app/VnAudioManager/VnAudioManager.apk
+    dataDir=/data/user_de/0/com.vendor.vnaudiomanager
+    app=ProcessRecord{e3ae7eb 3267:com.vendor.vnaudiomanager/1000}
+    useNewWiuLogic_forCapabilities()=false
+    useNewWiuLogic_forStart()=false
+    useNewBfslLogic()=false
+    mAllowWiu_noBinding=PROC_STATE_PERSISTENT
+    mAllowWiu_inBindService=DENIED
+    mAllowWiu_byBindings=DENIED
+    getFgsAllowWiu_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_new=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forStart=PROC_STATE_PERSISTENT
+    getFgsAllowWiu_forCapabilities=PROC_STATE_PERSISTENT
+    allowUiJobScheduling=false
+    recentCallingPackage=com.vendor.vnaudiomanager
+    recentCallingUid=1000
+    mAllowStart_noBinding=PROC_STATE_PERSISTENT
+    mAllowStart_inBindService=DENIED
+    mAllowStart_byBindings=DENIED
+    getFgsAllowStart_legacy=PROC_STATE_PERSISTENT
+    getFgsAllowStart_new=PROC_STATE_PERSISTENT
+    getFgsAllowStart=PROC_STATE_PERSISTENT
+    startForegroundCount=0
+    infoAllowStartForeground=[callingPackage: com.vendor.vnaudiomanager; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { cmp=com.vendor.vnaudiomanager/.VnAudioStartupService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<333fde8 android.intent.action.LOCALE_CHANGED/u-1,reasonCode:LOCALE_CHANGED,duration:20000,callingUid:1000>; targetSdkVersion:26; callerTargetSdkVersion:26; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    createTime=-5m17s138ms startingBgTimeout=--
+    lastActivity=-5m17s128ms restartTime=-5m17s128ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=false callStart=true lastStartId=1
+ startCommandResult=1
+
+  Connection bindings to services:
+  * ConnectionRecord{632d117 u0 CR FGSA UI CAPS com.android.systemui/.wallpapers.ImageWallpaper:@134196 flags=0x22001001}
+    binding=AppBindRecord{7c53676 com.android.systemui/.wallpapers.ImageWallpaper:system}
+    conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@134196 flags=0x22001001
+  * ConnectionRecord{ab4c332 u0 CR IMP com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl:@198f3d flags=0x41}
+    binding=AppBindRecord{ba34fc6 com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl:system}
+    conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@198f3d flags=0x41
+  * ConnectionRecord{1a403a0 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@20f4a3 flags=0x1}
+    binding=AppBindRecord{5815cdc com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.media}
+    conn=android.os.BinderProxy@20f4a3 flags=0x1
+  * ConnectionRecord{2e11eef u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@20f4a3 flags=0x1}
+    binding=AppBindRecord{5815cdc com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.media}
+    conn=android.os.BinderProxy@20f4a3 flags=0x1
+  * ConnectionRecord{14abb0b u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@20f4a3 flags=0x1}
+    binding=AppBindRecord{5815cdc com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.media}
+    conn=android.os.BinderProxy@20f4a3 flags=0x1
+  * ConnectionRecord{7096183 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.TouchEventService:@1596032 flags=0x1}
+    binding=AppBindRecord{2ec341c com.screenshare.platform/com.cvte.screenshare.support.server.TouchEventService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@1596032 flags=0x1
+  * ConnectionRecord{1809cd4 u0 CR com.screenshare.platform/com.cvte.screenshare.support.BinderPoolService:@1602227 flags=0x1}
+    binding=AppBindRecord{20127d6 com.screenshare.platform/com.cvte.screenshare.support.BinderPoolService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@1602227 flags=0x1
+  * ConnectionRecord{8f1253 u0 CR IMP com.android.networkstack/com.android.server.NetworkStackService:@2b71242 flags=0x41}
+    binding=AppBindRecord{bcb5b6f com.android.networkstack/com.android.server.NetworkStackService:system}
+    conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@2b71242 flags=0x41
+  * ConnectionRecord{f7cb8f7 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.CrossSystemService:@2f65cf6 flags=0x1}
+    binding=AppBindRecord{a24515a com.screenshare.platform/com.cvte.screenshare.support.server.CrossSystemService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@2f65cf6 flags=0x1
+  * ConnectionRecord{290476e u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.WifiService:@373cee9 flags=0x1}
+    binding=AppBindRecord{d4182b9 com.screenshare.platform/com.cvte.screenshare.support.server.WifiService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@373cee9 flags=0x1
+  * ConnectionRecord{831cc44 u0 CR WACT CAPS com.google.android.gms/.chimera.PersistentDirectBootAwareApiService:@3c3a957 flags=0x1081}
+    binding=AppBindRecord{f5bb1b2 com.google.android.gms/.chimera.PersistentDirectBootAwareApiService:com.google.android.gms.persistent}
+    conn=android.os.BinderProxy@3c3a957 flags=0x1081
+  * ConnectionRecord{ce0a92d u0 CR com.cvte.tv.ucservice/.TvAuthService:@3ebb444 flags=0x1}
+    binding=AppBindRecord{8accae0 com.cvte.tv.ucservice/.TvAuthService:com.cvte.tv.globalui}
+    conn=android.os.BinderProxy@3ebb444 flags=0x1
+  * ConnectionRecord{46e4b3a u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@3f39265 flags=0x1}
+    binding=AppBindRecord{bbb3d4f com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.api.impl}
+    conn=android.os.BinderProxy@3f39265 flags=0x1
+  * ConnectionRecord{98a79a u0 CR IMP com.android.networkstack.tethering/.TetheringService:@4d62445 flags=0x41}
+    binding=AppBindRecord{e35489d com.android.networkstack.tethering/.TetheringService:system}
+    conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@4d62445 flags=0x41
+  * ConnectionRecord{fb78976 u0 CR com.cvte.tv.ucservice/.TvAuthService:@5563411 flags=0x1}
+    binding=AppBindRecord{a2d199 com.cvte.tv.ucservice/.TvAuthService:com.cvte.tv.launcher.haumea}
+    conn=android.os.BinderProxy@5563411 flags=0x1
+  * ConnectionRecord{737b7e5 u0 CR com.cvte.tv.ucservice/.TvUcBlockService:@5bf6adc flags=0x1}
+    binding=AppBindRecord{6aa70ac com.cvte.tv.ucservice/.TvUcBlockService:com.cvte.tv.launcher.haumea}
+    conn=android.os.BinderProxy@5bf6adc flags=0x1
+  * ConnectionRecord{972a7e1 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@6686d48 flags=0x1}
+    binding=AppBindRecord{eb55bae com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@6686d48 flags=0x1
+  * ConnectionRecord{590e11d u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@6686d48 flags=0x1}
+    binding=AppBindRecord{eb55bae com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@6686d48 flags=0x1
+  * ConnectionRecord{d0dd548 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@6bde3eb flags=0x1}
+    binding=AppBindRecord{bbb3d4f com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.api.impl}
+    conn=android.os.BinderProxy@6bde3eb flags=0x1
+  * ConnectionRecord{1bc8afc u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.ScreenShareService:@78bcfef flags=0x1}
+    binding=AppBindRecord{43bfe20 com.screenshare.platform/com.cvte.screenshare.support.server.ScreenShareService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@78bcfef flags=0x1
+  * ConnectionRecord{bf26b9c u0 CR DEAD com.cvte.dssshare.dlna/.dmr.DssUpnpService:@7a04f0f flags=0x1}
+    binding=AppBindRecord{578ac10 com.cvte.dssshare.dlna/.dmr.DssUpnpService:com.screenshare.platform}
+    conn=android.os.BinderProxy@7a04f0f flags=0x1
+  * ConnectionRecord{4cb9834 u0 CR DEAD com.cvte.dssshare.dlna/.dmr.DssUpnpService:@7a04f0f flags=0x1}
+    binding=AppBindRecord{578ac10 com.cvte.dssshare.dlna/.dmr.DssUpnpService:com.screenshare.platform}
+    conn=android.os.BinderProxy@7a04f0f flags=0x1
+  * ConnectionRecord{ed9d200 u0 CR DEAD com.cvte.dssshare.dlna/.dmr.DssUpnpService:@7a04f0f flags=0x1}
+    binding=AppBindRecord{578ac10 com.cvte.dssshare.dlna/.dmr.DssUpnpService:com.screenshare.platform}
+    conn=android.os.BinderProxy@7a04f0f flags=0x1
+  * ConnectionRecord{c3cfd2d u0 CR com.cvte.dssshare.dlna/.dmr.DssUpnpService:@7a04f0f flags=0x1}
+    binding=AppBindRecord{c40217b com.cvte.dssshare.dlna/.dmr.DssUpnpService:com.screenshare.platform}
+    conn=android.os.BinderProxy@7a04f0f flags=0x1
+  * ConnectionRecord{9ef0792 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@83aa91d flags=0x1}
+    binding=AppBindRecord{bbb3d4f com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.api.impl}
+    conn=android.os.BinderProxy@83aa91d flags=0x1
+  * ConnectionRecord{71f866b u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@84ad0e5 flags=0x1}
+    binding=AppBindRecord{bbb3d4f com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.api.impl}
+    conn=android.os.BinderProxy@84ad0e5 flags=0x1
+  * ConnectionRecord{2439bac u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+    binding=AppBindRecord{9eb8c29 com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.launcher.haumea}
+    conn=android.os.BinderProxy@856f55f flags=0x1
+  * ConnectionRecord{6a383c3 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+    binding=AppBindRecord{9eb8c29 com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.launcher.haumea}
+    conn=android.os.BinderProxy@856f55f flags=0x1
+  * ConnectionRecord{6682229 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+    binding=AppBindRecord{9eb8c29 com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.launcher.haumea}
+    conn=android.os.BinderProxy@856f55f flags=0x1
+  * ConnectionRecord{734dc5b u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+    binding=AppBindRecord{9eb8c29 com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.launcher.haumea}
+    conn=android.os.BinderProxy@856f55f flags=0x1
+  * ConnectionRecord{607bcf8 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+    binding=AppBindRecord{9eb8c29 com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.launcher.haumea}
+    conn=android.os.BinderProxy@856f55f flags=0x1
+  * ConnectionRecord{74b6e00 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@9340c83 flags=0x1}
+    binding=AppBindRecord{7b095b0 com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.globalui}
+    conn=android.os.BinderProxy@9340c83 flags=0x1
+  * ConnectionRecord{d1b4381 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@9340c83 flags=0x1}
+    binding=AppBindRecord{7b095b0 com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.globalui}
+    conn=android.os.BinderProxy@9340c83 flags=0x1
+  * ConnectionRecord{4143157 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@9340c83 flags=0x1}
+    binding=AppBindRecord{7b095b0 com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.globalui}
+    conn=android.os.BinderProxy@9340c83 flags=0x1
+  * ConnectionRecord{957b9b8 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService:@987d41b flags=0x1}
+    binding=AppBindRecord{99e930d com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService:com.cvte.dssshare.dlna}
+    conn=android.os.BinderProxy@987d41b flags=0x1
+  * ConnectionRecord{1e66ce5 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.geocode.GeocodeService:@9d3d3dc flags=0x40000005}
+    binding=AppBindRecord{75629aa com.google.android.gms/com.google.android.location.geocode.GeocodeService:system}
+    conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@9d3d3dc flags=0x40000005
+  * ConnectionRecord{f9910d2 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.AppManagerService:@a0e0f5d flags=0x1}
+    binding=AppBindRecord{ff58fab com.screenshare.platform/com.cvte.screenshare.support.server.AppManagerService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@a0e0f5d flags=0x1
+  * ConnectionRecord{d05631b u0 CR FGSA UI CAPS com.android.systemui/.wallpapers.ImageWallpaper:@a14892a flags=0x22001001}
+    binding=AppBindRecord{7c53676 com.android.systemui/.wallpapers.ImageWallpaper:system}
+    conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@a14892a flags=0x22001001
+  * ConnectionRecord{297cde7 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.ScreenRecordService:@a4defa6 flags=0x1}
+    binding=AppBindRecord{e947a2d com.screenshare.platform/com.cvte.screenshare.support.server.ScreenRecordService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@a4defa6 flags=0x1
+  * ConnectionRecord{532d3e3 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService:@b11a012 flags=0x40000005}
+    binding=AppBindRecord{8514936 com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService:system}
+    conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@b11a012 flags=0x40000005
+  * ConnectionRecord{b4b145c u0 CR com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService:@b4322cf flags=0x1}
+    binding=AppBindRecord{9ae547f com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService:com.screenshare.platform}
+    conn=android.os.BinderProxy@b4322cf flags=0x1
+  * ConnectionRecord{2bf9579 u0 CR com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService:@b4322cf flags=0x1}
+    binding=AppBindRecord{9ae547f com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService:com.screenshare.platform}
+    conn=android.os.BinderProxy@b4322cf flags=0x1
+  * ConnectionRecord{93f9e3b u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.ApService:@b743cca flags=0x1}
+    binding=AppBindRecord{761c481 com.screenshare.platform/com.cvte.screenshare.support.server.ApService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@b743cca flags=0x1
+  * ConnectionRecord{849c007 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.NotificationService:@be5d646 flags=0x1}
+    binding=AppBindRecord{3bef6dd com.screenshare.platform/com.cvte.screenshare.support.server.NotificationService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@be5d646 flags=0x1
+  * ConnectionRecord{fd80560 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@c00e563 flags=0x1}
+    binding=AppBindRecord{bbb3d4f com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:com.cvte.tv.api.impl}
+    conn=android.os.BinderProxy@c00e563 flags=0x1
+  * ConnectionRecord{2e993b8 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.PowerService:@d30d61b flags=0x1}
+    binding=AppBindRecord{33f95b com.screenshare.platform/com.cvte.screenshare.support.server.PowerService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@d30d61b flags=0x1
+  * ConnectionRecord{7256af1 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.fused.FusedLocationService:@d8f1298 flags=0x40000005}
+    binding=AppBindRecord{110514d com.google.android.gms/com.google.android.location.fused.FusedLocationService:system}
+    conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@d8f1298 flags=0x40000005
+  * ConnectionRecord{98a817d u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.HotkeyService:@e4f7bd4 flags=0x1}
+    binding=AppBindRecord{5db2f50 com.cvte.tv.api.impl/com.cvte.tv.api.HotkeyService:system}
+    conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@e4f7bd4 flags=0x1
+  * ConnectionRecord{2a35282 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.InputSourceService:@f9689cd flags=0x1}
+    binding=AppBindRecord{3c3b50c com.screenshare.platform/com.cvte.screenshare.support.server.InputSourceService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@f9689cd flags=0x1
+  * ConnectionRecord{982aa14 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.network.NetworkLocationService:@f991c67 flags=0x40000005}
+    binding=AppBindRecord{6356ac8 com.google.android.gms/com.google.android.location.network.NetworkLocationService:system}
+    conn=android.app.LoadedApk$ServiceDispatcher$InnerConnection@f991c67 flags=0x40000005
+  * ConnectionRecord{ced2f1f u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService:@fb3b2be flags=0x1}
+    binding=AppBindRecord{260c2c2 com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService:com.maxhub.screenshare.server.tv}
+    conn=android.os.BinderProxy@fb3b2be flags=0x1
+
+Active foreground apps - user 0:
+  #0: com.cvte.tv.globalui
+    mNumActive=1 mAppOnTop=true mShownWhileTop=true mShownWhileScreenOn=true
+    mStartTime=-5m16s736ms mStartVisibleTime=-5m16s736ms

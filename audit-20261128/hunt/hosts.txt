@@ -1,0 +1,57 @@
+127.0.0.1 localhost
+::1 localhost
+
+# Launcher / Stark fake-update sources (keeps the fake YouTube APK from being
+# re-downloaded).
+127.0.0.1 myou.cvte.com
+127.0.0.1 friday-tx-sgp.cvtapi.com
+127.0.0.1 appstore.cvtapi.com
+
+# Vendor ad and SSP endpoints embedded in com.cvte.tv.pictorial (screensaver):
+# Seraphic, Zeasn SSP, Metax, Huawei Ads, SpringServe, Aniview, Sensors.
+# Blocking these keeps the clock/picture screensaver but stops ad delivery and
+# its tracking calls. Google ad hosts are deliberately not blocked so YouTube
+# and Play Store behave exactly as before.
+127.0.0.1 adserver.srafcloud.com
+127.0.0.1 shortx.srafx.com
+127.0.0.1 media.systemadsolution.net
+127.0.0.1 ssp.zeasn.tv
+127.0.0.1 ssp-acc.zeasn.tv
+127.0.0.1 staticssp.zeasn.tv
+127.0.0.1 data-ads.metaxplay.com
+127.0.0.1 policy.metaxplay.tv
+127.0.0.1 metaxsoft.com
+127.0.0.1 on-euads-o.api.leiniao.com
+127.0.0.1 hwads-o.api.leiniao.com
+127.0.0.1 hwads-t.api.my7v.com
+127.0.0.1 tiles.springserve.com
+127.0.0.1 tv.springserve.com
+127.0.0.1 track1.aniview.com
+127.0.0.1 aniview.com
+127.0.0.1 manual.sensorsdata.cn
+
+# Ad kits found in other vendor apps:
+#   com.cvte.tv.launcher.haumea -> com.cvte.kit.leiniao (Huawei Ads SSP)
+#   com.zeasn.services.general  -> SpotX
+#   com.maxhub.screenshare.server.tv -> Aralego
+127.0.0.1 euads-o.api.leiniao.com
+127.0.0.1 tv.ads.spotx.tv
+127.0.0.1 ads.aralego.com
+# [fw-audit 2026-11-28] Zeasn remote app push, telemetry, recommendations; CVTE factory MES
+127.0.0.1 product.zeasn.tv
+127.0.0.1 deviceportal.zeasn.tv
+127.0.0.1 saas.zeasn.tv
+127.0.0.1 acc-saas.zeasn.tv
+127.0.0.1 dev-saas.zeasn.tv
+127.0.0.1 log.saas.zeasn.tv
+127.0.0.1 dev-log.saas.zeasn.tv
+127.0.0.1 ping.zeasn.tv
+127.0.0.1 acc-recommend.zeasn.tv
+127.0.0.1 dev-recommend.zeasn.tv
+127.0.0.1 smarttv.zeasn.tv
+127.0.0.1 acc-smarttv.zeasn.tv
+127.0.0.1 dev-smarttv.zeasn.tv
+127.0.0.1 smes-md.cvte.com
+# [fw-audit 2026-11-28] CVTE launcher-auth / Stark cloud phone-home (revert if launcher tiles break)
+127.0.0.1 stark-cloud.cvte.com
+127.0.0.1 tvweb.cvtapi.com

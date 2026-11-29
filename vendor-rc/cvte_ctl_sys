@@ -1,0 +1,130 @@
+#!/system/bin/sh
+
+#设计一个函数来满足功能
+function doaction(){
+
+#系统重启，比用系统的API来得更加快捷
+if [ $1 ==  "reboot" ];then
+    echo "do [[reboot]] "
+    reboot
+#关闭selinux权限
+elif [ $1 == "CloseSelinux" ];then
+    # [2026-11-28] blocked: any TV-API caller could turn SELinux off. was: setenforce 0
+    echo "CloseSelinux blocked"
+elif [ $1 == "InitUartDev" ];then
+    chmod 660 /dev/ttyAMA0
+    chown system:system /dev/ttyAMA0
+    echo 0 > /proc/sys/kernel/printk
+    stop console
+#删除文件
+elif [ $1 == "DeleteFile" ];then
+    echo "DeleteFile Path:$2"
+    if [ $2 != null ];then
+        # [2026-11-28] blocked: root rm -rf of any path via a debug property. was: rm -rf $2
+        echo "DeleteFile blocked: $2"
+        sync
+    fi
+elif [ $1 == "importLogo" ];then
+    sample_pdm 2 $2
+    sync
+elif [ $1 == "exportLogo" ];then
+    sample_pdm 11 $2
+    sync
+elif [ $1 == "hotelImportData" ];then
+    a=$2"/*db"
+    echo "hotelImportData. $a"
+    rm /atv/db/*.db
+    #rm /data/vendor/dtvdata/dtv_setting_back.ini
+    #rm /data/vendor/dtvdata/dtv_setting.ini
+    cp -rvf $a /atv/db/
+    #cp -f /storage/sda1/hotelmode_HV35x/dtv_setting.ini /data/vendor/dtvdata/
+    sync
+elif [ $1 == "hotelExportData" ];then
+    echo "hotelExportData. $2"
+    cp -rvf /atv/db/*.db $2
+    cp -f /data/vendor/dtvdata/dtv_setting.ini  $2
+    sync
+elif [ $1 == "openFTI" ];then
+    rm /data/system/users/0/package-restrictions.xml
+    sync
+elif [ $1 == "cleanFactoryData" ];then
+    dd if=/dev/zero of=/dev/block/platform/soc/f9830000.emmc/by-name/factorydata
+    sync
+elif [ $1 == "muteSpreaker" ];then
+    echo mute on > /proc/msp/amp
+elif [ $1 == "importDTVChn" ];then
+    if [ $2 != null ];then
+        fileName=$(basename $2)
+        cp -f $2 /data/vendor/dtvdata/$fileName
+        sync
+    fi
+elif [ $1 == "exportDTVChn" ];then
+    if [ $2 != null ];then
+        fileName=$(basename $2)
+        cp -f /data/vendor/dtvdata/$fileName $2
+        sync
+    fi
+elif [ $1 == "importUserDTVSChn" ];then
+    if [ $2 != null ];then
+        cp -f $2 /atv/dtv/etc/DATABASE_S.xml
+        sync
+    fi
+elif [ $1 == "updateAnimation" ];then
+    echo "updateAnimation start"
+    setenforce 0
+    cp -f /storage/sda1/bootanimation.zip /atv/bootvideo/bootanimation.zip
+    mount -o rw,remount /vendor
+    cp -f /storage/sda1/bootvideo.mp4 /vendor/media/bootvideo.mp4
+    sync
+elif [ $1 == "setGlobalUiPrio" ];then
+    getGlobalPidCmd=$(ps -A|grep com.cvte.tv.globalui|cut -c 14-18)
+    chrt -f -p $getGlobalPidCmd 1
+elif [ $1 == "setVnAudioManagerPrio" ];then
+    getVnaudiomanagerPidCmd=$(ps -A|grep com.vendor.vnaudiomanager|cut -c 14-18)
+    chrt -f -p $getVnaudiomanagerPidCmd 1
+elif [ $1 == "setKatnissHighPrio" ];then
+    getKatnissPidCmd=$(ps -A|grep com.google.android.katniss:search|cut -c 14-18)
+    chrt -f -p $getKatnissPidCmd 1
+elif [ $1 == "setKatnissLowPrio" ];then
+    getKatnissPidCmd=$(ps -A|grep com.google.android.katniss:search|cut -c 14-18)
+    chrt -o -p $getKatnissPidCmd 0
+elif [ $1 == "setFacMenuHighPrio" ];then
+    getKatnissPidCmd=$(ps -A|grep com.cvte.fac.menu|cut -c 14-18)
+    chrt -f -p $getKatnissPidCmd 1
+elif [ $1 == "setFacMenuLowPrio" ];then
+    getKatnissPidCmd=$(ps -A|grep com.cvte.fac.menu|cut -c 14-18)
+    chrt -o -p $getKatnissPidCmd 0
+elif [ $1 == "SetWidevineValid" ];then
+    sample_keybox
+elif [ $1 == "openSingleField" ];then
+    echo single_field 1 > /proc/msp/vpss_ctrl00
+elif [ $1 == "closeSingleField" ];then
+    echo single_field 0 > /proc/msp/vpss_ctrl00
+elif [ $1 == "SetPanelPower" ];then
+    if [ $2 == 570 ];then
+        if [ $3 == 1 ];then
+            echo power 1 > /proc/msp/panel0
+        elif [ $3 == 0 ];then
+            echo power 0 > /proc/msp/panel0
+        fi
+    fi
+fi
+}
+
+echo "InputNumber=$#"
+if [ $# == 0 ] ; then
+    CEnv_cmd=`getprop debug.cvte.sys`
+    setprop debug.cvte.sys ""
+    echo "do_prop [$CEnv_cmd] start"
+    doaction $CEnv_cmd
+    echo "do_prop [$CEnv_cmd] finish"
+    exit 1
+fi
+
+echo "do_sh [$*] start"
+doaction $*
+echo "do_sh [$*] finish"
+exit 1
+
+
+

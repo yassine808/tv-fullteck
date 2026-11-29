@@ -1,0 +1,6 @@
+﻿"partition","node","bytes","actual","sha256","verify"
+"system","mmcblk0p42","2097152000","2097152000","84636d2b275911868e645f15c485dadf712624b75093d8bbecd07c1bec7a0b2f","local"
+"vendor","mmcblk0p43","775946240","775946240","383068633b4aadd072a2555e2946027a9f6be672280571d478bc387bd25053b8","local"
+"product","mmcblk0p44","419430400","419430400","a1e4d98da4b99e7db52c7bcaa1549611d9757f36bcba8276ceff5bfc4215e224","local"
+"odm","mmcblk0p45","56623104","56623104","376ed5793701ac596006a0a24bcbde63eb6ac3b3c734eb74ecd727560ed513c9","device"
+"cdata","mmcblk0p38","314572800","314572800","ec2ae5085abbce8e280ad7ebcff4a3ac9afe07df823239b0cddc49c650a2405d","local"

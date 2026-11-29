@@ -1,0 +1,516 @@
+﻿DISPLAY MANAGER (dumpsys display)
+  mSafeMode=false
+  mPendingTraversal=false
+  mViewports=[DisplayViewport{type=INTERNAL, valid=true, isActive=true, displayId=0, uniqueId='local:0', physicalPort=0, orientation=0, logicalFrame=Rect(0, 0 - 1920, 1080), physicalFrame=Rect(0, 0 - 1920, 1080), deviceWidth=1920, deviceHeight=1080}]
+  mDefaultDisplayDefaultColorMode=0
+  mWifiDisplayScanRequestCount=0
+  mStableDisplaySize=Point(1920, 1080)
+  mMinimumBrightnessCurve=[(0.0, 0.0), (2000.0, 50.0), (4000.0, 90.0)]
+
+  mHdrConversionMode=HdrConversionMode{ConversionMode=HDR_CONVERSION_SYSTEM, PreferredHdrOutputType=HDR_TYPE_INVALID}
+
+Display States: size=1
+  Display Id=0
+  Display State=ON
+  Display Brightness=0.05
+  Display SdrBrightness=0.05
+
+Display Adapters: size=3
+  LocalDisplayAdapter
+  VirtualDisplayAdapter
+  OverlayDisplayAdapter
+    mCurrentOverlaySetting=
+    mOverlays: size=0
+
+Display Devices: size=1
+  DisplayDeviceInfo{"├ëcran int├⌐gr├⌐": uniqueId="local:0", 1920 x 1080, modeId 2, renderFrameRate 20.0, defaultModeId 8, userPreferredModeId -1, supportedModes [{id=1, width=1280, height=720, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=2, width=1920, height=1080, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=3, width=1280, height=720, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=4, width=1920, height=1080, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=5, width=1280, height=720, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=6, width=1920, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=7, width=1280, height=720, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}, {id=8, width=1920, height=1080, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}], colorMode 0, supportedColorModes [], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[2, 3], mMaxLuminance=1000.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 240, 159.895 x 160.421 dpi, appVsyncOff 1000000, presDeadline 50000000, touch INTERNAL, rotation 0, type INTERNAL, address {port=0}, deviceProductInfo null, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=729782573 displayWidth=1920 displayHeight=1080 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+    mAdapter=LocalDisplayAdapter
+    mUniqueId=local:0
+    mDisplayToken=android.os.BinderProxy@811630d
+    mCurrentLayerStack=0
+    mCurrentFlags=1
+    mCurrentOrientation=0
+    mCurrentLayerStackRect=Rect(0, 0 - 1920, 1080)
+    mCurrentDisplayRect=Rect(0, 0 - 1920, 1080)
+    mCurrentSurface=null
+    mPhysicalDisplayId=0
+    mDisplayModeSpecs={baseModeId=8 allowGroupSwitching=false primary=physical: (0.0 Infinity) render:  (0.0 60.0) appRequest=physical: (0.0 Infinity) render:  (0.0 Infinity) idleScreenRefreshRateConfig=null}
+    mDisplayModeSpecsInvalid=false
+    mActiveModeId=2
+    mActiveColorMode=0
+    mDefaultModeId=8
+    mUserPreferredModeId=-1
+    mState=ON
+    mCommittedState=ON
+    mBrightnessState=0.05
+    mBacklightAdapter=BacklightAdapter [useSurfaceControl=false (force_anyway? false), backlight=com.android.server.lights.LightsService$LightImpl@4a352c2]
+    mAllmSupported=false
+    mAllmRequested=false
+    mGameContentTypeSupported=false
+    mGameContentTypeRequested=false
+    mStaticDisplayInfo=StaticDisplayInfo{isInternal=true, density=1.5, secure=true, deviceProductInfo=null, installOrientation=0}
+    mSfDisplayModes=
+      DisplayMode{id=0, width=1280, height=720, xDpi=159.895, yDpi=160.421, peakRefreshRate=20.0, vsyncRate=20.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=50000000, supportedHdrTypes=[2, 3], group=0}
+      DisplayMode{id=1, width=1920, height=1080, xDpi=159.895, yDpi=160.421, peakRefreshRate=20.0, vsyncRate=20.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=50000000, supportedHdrTypes=[2, 3], group=0}
+      DisplayMode{id=2, width=1280, height=720, xDpi=159.895, yDpi=160.421, peakRefreshRate=30.0, vsyncRate=30.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=33333334, supportedHdrTypes=[2, 3], group=0}
+      DisplayMode{id=3, width=1920, height=1080, xDpi=159.895, yDpi=160.421, peakRefreshRate=30.0, vsyncRate=30.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=33333334, supportedHdrTypes=[2, 3], group=0}
+      DisplayMode{id=4, width=1280, height=720, xDpi=159.895, yDpi=160.421, peakRefreshRate=60.0, vsyncRate=60.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666667, supportedHdrTypes=[2, 3], group=0}
+      DisplayMode{id=5, width=1920, height=1080, xDpi=159.895, yDpi=160.421, peakRefreshRate=60.0, vsyncRate=60.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666667, supportedHdrTypes=[2, 3], group=0}
+      DisplayMode{id=6, width=1280, height=720, xDpi=159.895, yDpi=160.421, peakRefreshRate=120.00001, vsyncRate=120.00001, appVsyncOffsetNanos=2000000, presentationDeadlineNanos=8333333, supportedHdrTypes=[2, 3], group=0}
+      DisplayMode{id=7, width=1920, height=1080, xDpi=159.895, yDpi=160.421, peakRefreshRate=120.00001, vsyncRate=120.00001, appVsyncOffsetNanos=2000000, presentationDeadlineNanos=8333333, supportedHdrTypes=[2, 3], group=0}
+      DisplayMode{id=8, width=1280, height=720, xDpi=159.895, yDpi=160.421, peakRefreshRate=60.0, vsyncRate=60.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666667, supportedHdrTypes=[2, 3], group=0}
+      DisplayMode{id=9, width=1920, height=1080, xDpi=159.895, yDpi=160.421, peakRefreshRate=60.0, vsyncRate=60.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666667, supportedHdrTypes=[2, 3], group=0}
+    mActiveSfDisplayMode=DisplayMode{id=1, width=1920, height=1080, xDpi=159.895, yDpi=160.421, peakRefreshRate=20.0, vsyncRate=20.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=50000000, supportedHdrTypes=[2, 3], group=0}
+    mActiveRenderFrameRate=20.0
+    mSupportedModes=
+      DisplayModeRecord{mMode={id=1, width=1280, height=720, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}}
+      DisplayModeRecord{mMode={id=2, width=1920, height=1080, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}}
+      DisplayModeRecord{mMode={id=3, width=1280, height=720, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}}
+      DisplayModeRecord{mMode={id=4, width=1920, height=1080, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}}
+      DisplayModeRecord{mMode={id=5, width=1280, height=720, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}}
+      DisplayModeRecord{mMode={id=6, width=1920, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}}
+      DisplayModeRecord{mMode={id=7, width=1280, height=720, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}}
+      DisplayModeRecord{mMode={id=8, width=1920, height=1080, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}}
+    mSupportedColorModes=[]
+    mDisplayDeviceConfig=DisplayDeviceConfig{mLoadedFrom=<config.xml>
+    mBacklight=null, mNits=null, mRawBacklight=null, mRawNits=null, mInterpolationType=0mBrightness=null
+    mBrightnessToBacklightSpline=MonotoneCubicSpline{[(0.0, 0.0: 1.0), (1.0, 1.0: 1.0)]}, mBacklightToBrightnessSpline=MonotoneCubicSpline{[(0.0, 0.0: 1.0), (1.0, 1.0: 1.0)]}, mNitsToBacklightSpline=null, mBacklightMinimum=0.035433073, mBacklightMaximum=1.0, mBrightnessDefault=0.39763778, mQuirks=null, mIsHighBrightnessModeEnabled=false
+    mLuxThrottlingData={}, mHbmData=null, mSdrToHdrRatioSpline=null, mThermalBrightnessThrottlingDataMapByThrottlingId={}
+    , mPowerThrottlingDataMapByThrottlingId={}
+    mBrightnessRampFastDecrease=0.70472443, mBrightnessRampFastIncrease=0.70472443, mBrightnessRampSlowDecrease=0.23228346, mBrightnessRampSlowIncrease=0.23228346, mBrightnessRampSlowDecreaseIdle=NaN, mBrightnessRampSlowIncreaseIdle=NaN, mBrightnessRampDecreaseMaxMillis=0, mBrightnessRampIncreaseMaxMillis=0, mBrightnessRampDecreaseMaxIdleMillis=0, mBrightnessRampIncreaseMaxIdleMillis=0
+    mAmbientHorizonLong=10000, mAmbientHorizonShort=2000
+    mAmbientBrightnessHysteresis=HysteresisLevels {
+        mBrighteningThresholdLevels=[0.0],
+        mBrighteningThresholdsPercentages=[0.1],
+        mMinBrightening=0.0,
+        mDarkeningThresholdLevels=[0.0],
+        mDarkeningThresholdsPercentages=[0.2],
+        mMinDarkening=0.0
+    }
+    mAmbientIdleHysteresis=HysteresisLevels {
+        mBrighteningThresholdLevels=[0.0],
+        mBrighteningThresholdsPercentages=[0.1],
+        mMinBrightening=0.0,
+        mDarkeningThresholdLevels=[0.0],
+        mDarkeningThresholdsPercentages=[0.2],
+        mMinDarkening=0.0
+    }
+    mScreenBrightnessHysteresis=HysteresisLevels {
+        mBrighteningThresholdLevels=[0.0],
+        mBrighteningThresholdsPercentages=[0.1],
+        mMinBrightening=0.0,
+        mDarkeningThresholdLevels=[0.0],
+        mDarkeningThresholdsPercentages=[0.2],
+        mMinDarkening=0.0
+    }
+    mScreenBrightnessIdleHysteresis=HysteresisLevels {
+        mBrighteningThresholdLevels=[0.0],
+        mBrighteningThresholdsPercentages=[0.1],
+        mMinBrightening=0.0,
+        mDarkeningThresholdLevels=[0.0],
+        mDarkeningThresholdsPercentages=[0.2],
+        mMinDarkening=0.0
+    }
+    mAmbientLightSensor=SensorData{type= , name= , refreshRateRange: [0.0, Infinity], supportedModes=[]}, mScreenOffBrightnessSensor=null, mProximitySensor=SensorData{type= null, name= null, refreshRateRange: [0.0, Infinity], supportedModes=[]}, mTempSensor=SensorData{type= SKIN, name= null, refreshRateRange: [0.0, Infinity], supportedModes=[]}, mRefreshRateLimitations= [], mDensityMapping= null, mAutoBrightnessBrighteningLightDebounce= -1, mAutoBrightnessDarkeningLightDebounce= -1, mAutoBrightnessBrighteningLightDebounceIdle= -1, mAutoBrightnessDarkeningLightDebounceIdle= -1, mDisplayBrightnessMapping= mBrightnessLevelsNits= [], mBrightnessLevelsLuxMap= {default_normal=[0.0]}, mBrightnessLevelsMap= {default_normal=[]}, mDdcAutoBrightnessAvailable= true, mAutoBrightnessAvailable= false
+    mDefaultLowBlockingZoneRefreshRate= 0, mDefaultHighBlockingZoneRefreshRate= 0, mRefreshRateData= RefreshRateData {defaultRefreshRate: 60, defaultPeakRefreshRate: 0, defaultRefreshRateInHbmHdr: 0, defaultRefreshRateInHbmSunlight: 0, lowPowerSupportedModes=[], lowLightBlockingZoneSupportedModes=[]} , mRefreshRateZoneProfiles= {}, mRefreshRateThrottlingMap= {}, mLowBlockingZoneThermalMapId= null, mHighBlockingZoneThermalMapId= null
+    mLowDisplayBrightnessThresholds= [], mLowAmbientBrightnessThresholds= [], mHighDisplayBrightnessThresholds= [], mHighAmbientBrightnessThresholds= []
+    mScreenOffBrightnessSensorValueToLux= null
+    mUsiVersion= null
+    mHdrBrightnessData= null
+    mBrightnessCapForWearBedtimeMode= 0.07480315
+    mEvenDimmerBrightnessData:null
+    mVrrSupported= false
+    }
+
+LogicalDisplayMapper:
+  mSingleDisplayDemoMode=false
+  mCurrentLayout=[{dispId: 0(ON), displayGroupName: , addr: {port=0}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mLeadDisplayAddress: null, mThermalRefreshRateThrottlingMapId: null, mPowerThrottlingMapId: null}]
+  mDeviceStatesOnWhichToWakeUp={}
+  mDeviceStatesOnWhichSelectiveSleep={}
+  mInteractive=true
+  mBootCompleted=true
+  
+  mDeviceState=0
+  mPendingDeviceState=-1
+  mDeviceStateToBeAppliedAfterBoot=-1
+  
+  Logical Displays: size=1
+  Display 0:
+    mDisplayId=0
+    mIsEnabled=true
+    mIsInTransition=false
+    mLayerStack=0
+    mPosition=-1
+    mHasContent=true
+    mDesiredDisplayModeSpecs={baseModeId=8 allowGroupSwitching=false primary=physical: (0.0 Infinity) render:  (0.0 60.0) appRequest=physical: (0.0 Infinity) render:  (0.0 Infinity) idleScreenRefreshRateConfig=null}
+    mRequestedColorMode=0
+    mDisplayOffset=(0, 0)
+    mDisplayScalingDisabled=false
+    mPrimaryDisplayDevice=├ëcran int├⌐gr├⌐
+    mBaseDisplayInfo=DisplayInfo{"├ëcran int├⌐gr├⌐", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1920 x 1080, largest app 1920 x 1080, smallest app 1920 x 1080, appVsyncOff 1000000, presDeadline 50000000, mode 2, renderFrameRate 20.0, defaultMode 8, userPreferredModeId -1, supportedModes [{id=1, width=1280, height=720, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=2, width=1920, height=1080, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=3, width=1280, height=720, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=4, width=1920, height=1080, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=5, width=1280, height=720, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=6, width=1920, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=7, width=1280, height=720, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}, {id=8, width=1920, height=1080, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}], appsSupportedModes [{id=1, width=1280, height=720, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=2, width=1920, height=1080, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=3, width=1280, height=720, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=4, width=1920, height=1080, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=5, width=1280, height=720, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=6, width=1920, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=7, width=1280, height=720, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}, {id=8, width=1920, height=1080, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[2, 3], mMaxLuminance=1000.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:0", app 1920 x 1080, density 240 (159.895 x 160.421) dpi, layerStack 0, colorMode 0, supportedColorModes [], address {port=0}, deviceProductInfo null, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
+    mOverrideDisplayInfo=DisplayInfo{"├ëcran int├⌐gr├⌐", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1920 x 1080, largest app 1920 x 1920, smallest app 1080 x 1080, appVsyncOff 1000000, presDeadline 16666667, mode 6, renderFrameRate 60.0, defaultMode 8, userPreferredModeId -1, supportedModes [{id=1, width=1280, height=720, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=2, width=1920, height=1080, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=3, width=1280, height=720, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=4, width=1920, height=1080, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=5, width=1280, height=720, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=6, width=1920, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=7, width=1280, height=720, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}, {id=8, width=1920, height=1080, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}], appsSupportedModes [{id=1, width=1280, height=720, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=2, width=1920, height=1080, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=3, width=1280, height=720, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=4, width=1920, height=1080, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=5, width=1280, height=720, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=6, width=1920, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=7, width=1280, height=720, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}, {id=8, width=1920, height=1080, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[2, 3], mMaxLuminance=1000.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:0", app 1920 x 1080, density 240 (159.895 x 160.421) dpi, layerStack 0, colorMode 0, supportedColorModes [], address {port=0}, deviceProductInfo null, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default}
+    mRequestedMinimalPostProcessing=false
+    mFrameRateOverrides=[]
+    mPendingFrameRateOverrideUids={}
+    mDisplayGroupName=
+    mThermalBrightnessThrottlingDataId=default
+    mLeadDisplayId=-1
+    mLayoutLimitedRefreshRate=null
+    mThermalRefreshRateThrottling={}
+    mPowerThrottlingDataId=default
+  
+  DeviceStateToLayoutMap:
+    mIsPortInDisplayLayoutEnabled=true
+    Registered Layouts:
+    state(-1): [{dispId: 0(ON), displayGroupName: , addr: {port=0}, mThermalBrightnessThrottlingMapId: null, mRefreshRateZoneId: null, mLeadDisplayId: -1, mLeadDisplayAddress: null, mThermalRefreshRateThrottlingMapId: null, mPowerThrottlingMapId: null}]
+
+Callbacks: size=10
+  0: mPid=1162, mWifiDisplayScanRequested=false
+  1: mPid=2684, mWifiDisplayScanRequested=false
+  2: mPid=3116, mWifiDisplayScanRequested=false
+  3: mPid=3234, mWifiDisplayScanRequested=false
+  4: mPid=3265, mWifiDisplayScanRequested=false
+  5: mPid=3344, mWifiDisplayScanRequested=false
+  6: mPid=3347, mWifiDisplayScanRequested=false
+  7: mPid=7001, mWifiDisplayScanRequested=false
+  8: mPid=7088, mWifiDisplayScanRequested=false
+  9: mPid=8123, mWifiDisplayScanRequested=false
+
+Display Power Controllers: size=1
+
+Display Power Controller:
+  mDisplayId=0
+  mLeadDisplayId=-1
+  mLightSensor=null
+  mDisplayBrightnessFollowers={}
+
+Display Power Controller Locked State:
+  mDisplayReadyLocked=true
+  mPendingRequestLocked=policy=DIM, useProximitySensor=false, screenBrightnessOverride=NaN, screenAutoBrightnessAdjustmentOverride=NaN, screenLowPowerBrightnessFactor=1.0, blockScreenOn=false, lowPowerMode=false, boostScreenBrightness=false, dozeScreenBrightness=NaN, dozeScreenState=UNKNOWN, dozeScreenStateReason=DEFAULT_POLICY
+  mPendingRequestChangedLocked=false
+  mPendingUpdatePowerStateLocked=false
+
+Display Power Controller Configuration:
+  mScreenBrightnessDozeConfig=0.0
+  mUseSoftwareAutoBrightnessConfig=false
+  mSkipScreenOnBrightnessRamp=false
+  mColorFadeFadesConfig=false
+  mColorFadeEnabled=false
+  mIsDisplayInternal=true
+  mCachedBrightnessInfo.brightness=0.39763778
+  mCachedBrightnessInfo.adjustedBrightness=0.05
+  mCachedBrightnessInfo.brightnessMin=0.0
+  mCachedBrightnessInfo.brightnessMax=1.0
+  mCachedBrightnessInfo.hbmMode=0
+  mCachedBrightnessInfo.hbmTransitionPoint=Infinity
+  mCachedBrightnessInfo.brightnessMaxReason =0
+  mDisplayBlanksAfterDozeConfig=false
+  mBrightnessBucketsInDozeConfig=false
+  mDozeScaleFactor=1.0
+
+Display Power Controller Thread State:
+  mPowerRequest=policy=DIM, useProximitySensor=false, screenBrightnessOverride=NaN, screenAutoBrightnessAdjustmentOverride=NaN, screenLowPowerBrightnessFactor=1.0, blockScreenOn=false, lowPowerMode=false, boostScreenBrightness=false, dozeScreenBrightness=NaN, dozeScreenState=UNKNOWN, dozeScreenStateReason=DEFAULT_POLICY
+  mBrightnessReason=manual [ dim ]
+  mAppliedDimming=false
+  mAppliedThrottling=false
+  mDozing=false
+  mSkipRampState=RAMP_STATE_SKIP_NONE
+  mScreenOnBlockStartRealTime=0
+  mScreenOffBlockStartRealTime=0
+  mPendingScreenOnUnblocker=null
+  mPendingScreenOffUnblocker=null
+  mPendingScreenOff=false
+  mReportedToPolicy=REPORTED_TO_POLICY_SCREEN_ON
+  mIsRbcActive=false
+AutomaticBrightnessStrategy:
+  mDisplayId=0
+  mAutoBrightnessAdjustment=0.0
+  mPendingAutoBrightnessAdjustment=NaN
+  mTemporaryAutoBrightnessAdjustment=NaN
+  mShouldResetShortTermModel=false
+  mAppliedAutoBrightness=false
+  mAutoBrightnessAdjustmentChanged=false
+  mAppliedTemporaryAutoBrightnessAdjustment=false
+  mUseAutoBrightness=false
+  mWasShortTermModelActive=false
+  mAutoBrightnessAdjustmentReasonsFlags=0
+  mScreenBrightnessRampAnimator.isAnimating()=false
+
+Display Power State:
+  mStopped=false
+  mScreenState=ON
+  mScreenBrightness=0.05
+  mSdrScreenBrightness=0.05
+  mScreenReady=true
+  mScreenUpdatePending=false
+  mColorFadePrepared=false
+  mColorFadeLevel=1.0
+  mColorFadeReady=true
+  mColorFadeDrawPending=false
+
+Photonic Modulator State:
+  mPendingState=ON
+  mPendingBacklight=0.05
+  mPendingSdrBacklight=0.05
+  mActualState=ON
+  mActualBacklight=0.05
+  mActualSdrBacklight=0.05
+  mStateChangeInProgress=false
+  mBacklightChangeInProgress=false
+No Reduce Bright Colors Adjustments
+BrightnessRangeController:
+  mUseNormalBrightnessController=true
+  mUseHdrClamper=true
+HighBrightnessModeController:
+  mBrightness=0.0
+  mUnthrottledBrightness=0.0
+  mThrottlingReason=none
+  mCurrentMin=0.0
+  mCurrentMax=1.0
+  mHbmMode=off
+  mHbmStatsState=HBM_OFF
+  mHbmData=null
+  mAmbientLux=0.0 (old/invalid)
+  mIsInAllowedAmbientRange=false
+  mIsAutoBrightnessEnabled=false
+  mIsAutoBrightnessOffByState=false
+  mIsHdrLayerPresent=false
+  mBrightnessMin=0.0
+  mBrightnessMax=1.0
+  remainingTime=0
+  mIsTimeAvailable= false
+  mIsBlockedByLowPowerMode=false
+  width*height=1920*1080
+  mHighBrightnessModeMetadata=null
+NormalBrightnessModeController:
+  mAutoBrightnessEnabled=false
+  mAmbientLux=3.4028235E38
+  mMaxBrightness=1.0
+  mMaxBrightnessLimits={}
+HdrClamper:
+  mMaxBrightness=1.0
+  mDesiredMaxBrightness=1.0
+  mTransitionRate=-1.0
+  mDesiredTransitionRate=-1.0
+  mHdrVisible=false
+  mHdrListener.mHdrMinPixels=-2073600.0
+  mHdrBrightnessData=null
+  mHdrListener registered=false
+  mAmbientLux=3.4028235E38
+  mAutoBrightnessEnabled=false
+BrightnessThrottler:
+  mThermalBrightnessThrottlingDataId=default
+  mThermalThrottlingData=null
+  mUniqueDisplayId=local:0
+  mThrottlingStatus=-1
+  mBrightnessCap=1.0
+  mBrightnessMaxReason=none
+  mDdcThermalThrottlingDataMap={}
+  mThermalBrightnessThrottlingDataOverride={}
+  mThermalBrightnessThrottlingDataString=null
+  SkinThermalStatusObserver:
+    mStarted: false
+    mObserverTempSensor: null
+    ThermalService not available
+
+
+WakelockController State:
+  mDisplayId=0
+  mUnfinishedBusiness=false
+  mOnStateChangePending=false
+  mOnProximityPositiveMessages=false
+  mOnProximityNegativeMessages=false
+
+
+DisplayBrightnessController:
+  mDisplayId=: 0
+  mScreenBrightnessDefault=0.39763778
+  mPersistBrightnessNitsForDefaultDisplay=false
+  mPendingScreenBrightness=NaN
+  mCurrentScreenBrightness=0.39763778
+  mLastUserSetScreenBrightness=NaN
+  Last selected DisplayBrightnessStrategy= InvalidBrightnessStrategy
+
+DisplayBrightnessStrategySelector:
+  mDisplayId= 0
+  mOldBrightnessStrategyName= InvalidBrightnessStrategy
+  mAllowAutoBrightnessWhileDozingConfig= false
+  mAllowAutoBrightnessWhileDozing= false
+FollowerBrightnessStrategy:
+  mDisplayId=0
+  mBrightnessToFollow:NaN
+  mBrightnessToFollowSlowChange:false
+TemporaryBrightnessStrategy:
+  mTemporaryScreenBrightness:NaN
+OffloadBrightnessStrategy:
+  mOffloadScreenBrightness:NaN
+
+
+DisplayStateController:
+  mPerformScreenOffTransition:false
+  mDozeStateOverride=0
+
+DisplayPowerProximityStateController:
+  mPendingWaitForNegativeProximityLocked=false
+  mDisplayId=0
+  mWaitingForNegativeProximity=false
+  mIgnoreProximityUntilChanged=false
+  mProximitySensor=null
+  mProximitySensorEnabled=false
+  mProximityThreshold=0.0
+  mProximity=Unknown
+  mPendingProximity=Unknown
+  mPendingProximityDebounceTime=-1 (5519506 ms ago)
+  mScreenOffBecauseOfProximity=false
+  mSkipRampBecauseOfProximityChangeToNegative=false
+
+BrightnessClamperController:
+  mBrightnessCap: 1.0
+  mClamperType: null
+  mClamperApplied: false
+  mLightSensor=null
+  mRegisteredLightSensor=null
+BrightnessThermalClamper:
+  mThrottlingStatus: 0
+  mUniqueDisplayId: local:0
+  mDataId: default
+  mDataOverride: {}
+  mDataFromDeviceConfig: null
+  mDataActive: null
+  ThermalStatusObserver:
+    mStarted: true
+    mObserverTempSensor: SensorData{type= SKIN, name= null, refreshRateRange: [0.0, Infinity], supportedModes=[]}
+    ThermalService available
+BrightnessClamper:THERMAL
+ mBrightnessCap: 1.0
+ mIsActive: false
+BrightnessClamper:WEAR_BEDTIME_MODE
+ mBrightnessCap: 0.07480315
+ mIsActive: false
+DisplayDimModifier:
+  mScreenBrightnessDimConfig=0.05
+  mScreenBrightnessMinimumDimAmount=0.04
+BrightnessModifier:
+  mApplied=true
+BrightnessLowPowerModeModifier:
+BrightnessModifier:
+  mApplied=false
+
+PersistentDataStore
+  mLoaded=true
+  mDirty=false
+  RememberedWifiDisplays:
+  DisplayStates:
+  StableDeviceValues:
+      StableDisplayWidth=1920
+      StableDisplayHeight=1080
+  GlobalBrightnessConfigurations:
+  mBrightnessNitsForDefaultDisplay=-1.0
+
+Display Window Policy Controllers: size=0
+
+BrightnessTracker state:
+  mStarted=false
+  mLightSensor=null
+  mLastBatteryLevel=NaN
+  mLastBrightness=-1.0
+  mEventsDirty=false
+  mEvents.size=0
+  mWriteBrightnessTrackerStateScheduled=false
+  mSensorRegistered=false
+  mColorSamplingEnabled=false
+  mNoFramesToSample=0
+  mFrameRate=0.0
+
+DisplayModeDirector
+  mSupportedModesByDisplay:
+    0 -> [{id=1, width=1280, height=720, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=2, width=1920, height=1080, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=3, width=1280, height=720, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=4, width=1920, height=1080, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=5, width=1280, height=720, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=6, width=1920, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=7, width=1280, height=720, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}, {id=8, width=1920, height=1080, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}]
+  mAppSupportedModesByDisplay:
+    0 -> [{id=1, width=1280, height=720, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=2, width=1920, height=1080, fps=20.0, vsync=20.0, synthetic=false, alternativeRefreshRates=[30.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=3, width=1280, height=720, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=4, width=1920, height=1080, fps=30.0, vsync=30.0, synthetic=false, alternativeRefreshRates=[20.0, 60.0, 60.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=5, width=1280, height=720, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=6, width=1920, height=1080, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 120.00001], supportedHdrTypes=[2, 3]}, {id=7, width=1280, height=720, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}, {id=8, width=1920, height=1080, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}]
+  mDefaultModeByDisplay:
+    0 -> {id=8, width=1920, height=1080, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[20.0, 30.0, 60.0, 60.0], supportedHdrTypes=[2, 3]}
+  mModeSwitchingType: SWITCHING_TYPE_WITHIN_GROUPS
+  mAlwaysRespectAppRequest: false
+  SettingsObserver
+    mDefaultRefreshRate: 60.0
+    mDefaultPeakRefreshRate: 0.0
+  AppRequestObserver
+    mIgnorePreferredRefreshRate: true
+  BrightnessObserver
+    mAmbientLux: -1.0
+    mBrightness: 0.05
+    mDefaultDisplayState: 2
+    mLowPowerModeEnabled: false
+    mRefreshRateChangeable: false
+    mShouldObserveDisplayLowChange: false
+    mShouldObserveAmbientLowChange: false
+    mRefreshRateInLowZone: 0
+    mShouldObserveDisplayHighChange: false
+    mShouldObserveAmbientHighChange: false
+    mRefreshRateInHighZone: 0
+    mRegisteredLightSensor: null
+    mLightSensor: null
+    mLightSensorName: 
+    mLightSensorType: 
+    mLastSensorData: 0.0
+    mTimestamp: 1970-01-01 01:00:00.000
+  UdfpsObserver
+    mUdfpsRefreshRateEnabled: 
+    mAuthenticationPossible: 
+   HbmObserver
+     mHbmMode: {}
+     mHbmActive: {}
+     mRefreshRateInHbmSunlight: 0
+     mRefreshRateInHbmHdr: 0
+  SkinThermalStatusObserver:
+    mStatus: 0
+    mThermalThrottlingByDisplay: {0={}}
+  mVotesByDisplay:
+    -1:
+      PRIORITY_DEFAULT_REFRESH_RATE -> RenderVote{ RefreshRateVote{  mMinRefreshRate=0.0, mMaxRefreshRate=60.0 } }
+    0:
+      PRIORITY_USER_SETTING_MIN_RENDER_FRAME_RATE -> RenderVote{ RefreshRateVote{  mMinRefreshRate=0.0, mMaxRefreshRate=Infinity } }
+  SensorObserver
+    mIsProxActive=false
+    mDozeStateByDisplay:
+      0 -> false
+BrightnessSynchronizer
+  mLatestIntBrightness=102
+  mLatestFloatBrightness=0.39763778
+  mCurrentUpdate=null
+  mPendingUpdate=null
+  mIntRangeUserPerceptionEnabled=false
+Small area detection allowlist
+  Packages:
+
+DisplayManagerFlags:
+ enable_adaptive_tone_improvements_1:                  true (def:true)
+ enable_adaptive_tone_improvements_2:                  true (def:true)
+ back_up_smooth_display_and_force_peak_refresh_rate:   true (def:true)
+ enable_connected_display_error_handling:              true (def:true)
+ enable_connected_display_management:                  true (def:true)
+ enable_display_offload:                               true (def:true)
+ enable_mode_limit_for_external_display:               true (def:true)
+ enable_hdr_clamper:                                   true (def:true)
+ enable_nbm_controller:                                true (def:true)
+ enable_power_throttling_clamper:                      false (def:false)
+ even_dimmer:                                          false (def:false)
+ .enable_small_area_detection:                         true (def:true)
+ brightness_int_range_user_perception:                 false (def:false)
+ enable_restrict_display_modes:                        true (def:true)
+ brightness_wear_bedtime_mode_clamper:                 true (def:true)
+ auto_brightness_modes:                                true (def:true)
+ fast_hdr_transitions:                                 true (def:true)
+ always_rotate_display_device:                         true (def:true)
+ refresh_rate_voting_telemetry:                        true (def:true)
+ enable_pixel_anisotropy_correction:                   true (def:true)
+ sensor_based_brightness_throttling:                   true (def:true)
+ idle_screen_refresh_rate_timeout:                     true (def:true)
+ refactor_display_power_controller:                    false (def:false)
+ resolution_backup_restore:                            true (def:true)
+ use_fusion_prox_sensor:                               false (def:false)
+ offload_controls_doze_auto_brightness:                false (def:false)
+ enable_peak_refresh_rate_physical_limit:              true (def:true)
+ ignore_app_preferred_refresh_rate_request:            true (def:true)
+ enable_synthetic_60hz_modes:                          false (def:false)
+ offload_doze_override_holds_wakelock:                 false (def:false)

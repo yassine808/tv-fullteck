@@ -1,0 +1,1300 @@
+Flags:
+    android.app.usage.user_interaction_type_api: true
+    android.app.usage.use_parceled_list: true
+    android.app.usage.filter_based_event_query_api: true
+    android.app.usage.disable_idle_check: false
+user=0 
+  Last 24 hour events (timeRange="27/11/2026 5:28 PM – 28/11/2026 5:28 PM" )
+    time="2026-11-28 16:42:22" type=DEVICE_SHUTDOWN package=android flags=0x0 
+    time="2026-11-28 16:42:22" type=CONFIGURATION_CHANGE package=android config=en-rUS-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 flags=0x0 
+    time="2026-11-28 16:42:22" type=CONFIGURATION_CHANGE package=android config=television-notnight-v35 flags=0x0 
+    time="2026-11-28 16:42:22" type=SCREEN_INTERACTIVE package=android flags=0x0 
+    time="2026-11-28 16:42:22" type=CONFIGURATION_CHANGE package=android config=fr-rFR-ldltr-v35 flags=0x0 
+    time="2026-11-28 16:42:22" type=CONFIGURATION_CHANGE package=android config=v35 flags=0x0 
+    time="2026-11-28 16:42:22" type=ACTIVITY_RESUMED package=com.android.systemui class=com.android.systemui.tv.sensorprivacy.TvSensorPrivacyChangedActivity instanceId=237874173 taskRootPackage=com.android.systemui taskRootClass=com.android.systemui.tv.sensorprivacy.TvSensorPrivacyChangedActivity flags=0x0 
+    time="2026-11-28 16:42:22" type=ACTIVITY_PAUSED package=com.android.systemui class=com.android.systemui.tv.sensorprivacy.TvSensorPrivacyChangedActivity instanceId=237874173 taskRootPackage=com.android.systemui taskRootClass=com.android.systemui.tv.sensorprivacy.TvSensorPrivacyChangedActivity flags=0x0 
+    time="2026-11-28 16:42:22" type=FOREGROUND_SERVICE_START package=com.cvte.tv.globalui class=com.cvte.tv.globalui.OptionService flags=0x0 
+    time="2026-11-28 16:42:22" type=ACTIVITY_STOPPED package=com.android.systemui class=com.android.systemui.tv.sensorprivacy.TvSensorPrivacyChangedActivity instanceId=237874173 taskRootPackage=com.android.systemui taskRootClass=com.android.systemui.tv.sensorprivacy.TvSensorPrivacyChangedActivity flags=0x0 
+    time="2026-11-28 16:42:22" type=NOTIFICATION_INTERRUPTION package=com.cvte.tv.globalui channelId=miscellaneous flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.launcher.haumea standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=ACTIVITY_RESUMED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=233037466 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.example.user.myapplication standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.google.android.katniss standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.google.android.onetimeinitializer standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.google.android.ext.shared standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.cvte.dssshare.dlna standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.server.deviceconfig.resources standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.bluetoothguide standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.htmlviewer standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.companiondevicemanager standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.providers.downloads standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.providers.tv standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.screenshare.platform standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.networkstack standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.connectivity.resources standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.modulemetadata standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.certinstaller standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.wifi.dialog standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=android standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.nfc standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.providers.settings standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.sharedstoragebackup standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.frameworkres.overlay standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.webview standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.inputdevices standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=android.auto_generated_characteristics_rro standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.globalui standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=android.ext.shared standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.focushelper standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.keychain standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.google.android.gsf standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.wifi.resources standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.google.android.partnersetup standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.packageinstaller standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.vendor.vnaudiomanager standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.proxyhandler standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.intentresolver standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.cvte.tvservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.networkstack.tethering standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.soundpicker standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.cvte.fac.menu standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.appsearch.apk standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.huanglong.imstandbyservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.api.impl standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.shell standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.sdksandbox standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.providers.media.module standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.hotspot2.osulogin standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.companiondevicemanager.auto_generated_characteristics_rro standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.google.android.gms.location.history standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.location.fused standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.systemui standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.permissioncontroller standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.huanglong.imdfpservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.android.bluetooth standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.ucservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:42:22" type=NOTIFICATION_INTERRUPTION package=android channelId=DEVELOPER flags=0x0 
+    time="2026-11-28 16:42:22" type=USER_UNLOCKED package=android flags=0x0 
+    time="2026-11-28 16:42:22" type=DEVICE_STARTUP package=android flags=0x0 
+    time="2026-11-28 16:44:05" type=DEVICE_SHUTDOWN package=android flags=0x0 
+    time="2026-11-28 16:46:28" type=CONFIGURATION_CHANGE package=android config=en-rUS-ldltr-v35 flags=0x0 
+    time="2026-11-28 16:46:28" type=CONFIGURATION_CHANGE package=android config=television-notnight-v35 flags=0x0 
+    time="2026-11-28 16:46:28" type=SCREEN_INTERACTIVE package=android flags=0x0 
+    time="2026-11-28 16:46:28" type=CONFIGURATION_CHANGE package=android config=fr-rFR-ldltr-v35 flags=0x0 
+    time="2026-11-28 16:46:28" type=CONFIGURATION_CHANGE package=android config=v35 flags=0x0 
+    time="2026-11-28 16:46:28" type=FOREGROUND_SERVICE_START package=com.cvte.tv.globalui class=com.cvte.tv.globalui.OptionService flags=0x0 
+    time="2026-11-28 16:46:28" type=ACTIVITY_RESUMED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=139622056 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.example.user.myapplication standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.google.android.katniss standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.google.android.onetimeinitializer standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.google.android.ext.shared standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.cvte.dssshare.dlna standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.server.deviceconfig.resources standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.bluetoothguide standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.htmlviewer standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.companiondevicemanager standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.providers.downloads standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.providers.tv standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.screenshare.platform standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.networkstack standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.connectivity.resources standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.modulemetadata standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.certinstaller standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.wifi.dialog standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=android standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.nfc standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.providers.settings standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.sharedstoragebackup standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.frameworkres.overlay standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.webview standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.inputdevices standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=android.auto_generated_characteristics_rro standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.globalui standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=android.ext.shared standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.focushelper standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.keychain standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.google.android.gsf standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.wifi.resources standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.google.android.partnersetup standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.packageinstaller standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.vendor.vnaudiomanager standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.proxyhandler standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.intentresolver standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.cvte.tvservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.networkstack.tethering standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.soundpicker standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.cvte.fac.menu standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.appsearch.apk standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.huanglong.imstandbyservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.api.impl standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.shell standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.sdksandbox standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.providers.media.module standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.hotspot2.osulogin standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.companiondevicemanager.auto_generated_characteristics_rro standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.google.android.gms.location.history standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.location.fused standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.systemui standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.permissioncontroller standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.huanglong.imdfpservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.android.bluetooth standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.ucservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:46:28" type=NOTIFICATION_INTERRUPTION package=android channelId=DEVELOPER flags=0x0 
+    time="2026-11-28 16:46:28" type=USER_UNLOCKED package=android flags=0x0 
+    time="2026-11-28 16:46:28" type=DEVICE_STARTUP package=android flags=0x0 
+    time="2026-11-28 16:46:36" type=NOTIFICATION_INTERRUPTION package=com.cvte.tv.globalui channelId=miscellaneous flags=0x0 
+    time="2026-11-28 16:55:45" type=FOREGROUND_SERVICE_START package=com.cvte.tv.pictorial class=com.cvte.screensaver.service.ScreenSaverService flags=0x0 
+    time="2026-11-28 16:55:45" type=FOREGROUND_SERVICE_STOP package=com.cvte.tv.pictorial class=com.cvte.screensaver.service.ScreenSaverService flags=0x0 
+    time="2026-11-28 16:55:45" type=ACTIVITY_PAUSED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=139622056 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 16:55:45" type=ACTIVITY_RESUMED package=com.cvte.tv.pictorial class=com.cvte.tv.pictorial.module.saver.ScreenSaverActivity instanceId=162825212 taskRootPackage=com.cvte.tv.pictorial taskRootClass=com.cvte.tv.pictorial.module.saver.ScreenSaverActivity flags=0x0 
+    time="2026-11-28 16:55:45" type=ACTIVITY_STOPPED package=com.cvte.tv.pictorial class=com.cvte.tv.pictorial.module.saver.ScreenSaverActivity instanceId=162825212 taskRootPackage=com.cvte.tv.pictorial taskRootClass=com.cvte.tv.pictorial.module.saver.ScreenSaverActivity flags=0x0 
+    time="2026-11-28 16:55:46" type=ACTIVITY_RESUMED package=com.cvte.tv.pictorial class=com.cvte.tv.pictorial.module.saver.ScreenSaverActivity instanceId=162825212 taskRootPackage=com.cvte.tv.pictorial taskRootClass=com.cvte.tv.pictorial.module.saver.ScreenSaverActivity flags=0x0 
+    time="2026-11-28 16:55:47" type=ACTIVITY_PAUSED package=com.cvte.tv.pictorial class=com.cvte.tv.pictorial.module.saver.ScreenSaverActivity instanceId=162825212 taskRootPackage=com.cvte.tv.pictorial taskRootClass=com.cvte.tv.pictorial.module.saver.ScreenSaverActivity flags=0x0 
+    time="2026-11-28 16:55:47" type=ACTIVITY_RESUMED package=com.cvte.tv.pictorial class=com.cvte.tv.pictorial.module.main.MainActivity instanceId=236892479 taskRootPackage=com.cvte.tv.pictorial taskRootClass=com.cvte.tv.pictorial.module.saver.ScreenSaverActivity flags=0x0 
+    time="2026-11-28 16:55:47" type=ACTIVITY_STOPPED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=139622056 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 16:55:48" type=ACTIVITY_STOPPED package=com.cvte.tv.pictorial class=com.cvte.tv.pictorial.module.saver.ScreenSaverActivity instanceId=162825212 taskRootPackage=com.cvte.tv.pictorial taskRootClass=com.cvte.tv.pictorial.module.main.MainActivity flags=0x0 
+    time="2026-11-28 16:55:53" type=ACTIVITY_STOPPED package=com.cvte.tv.pictorial class=com.cvte.tv.pictorial.module.main.MainActivity instanceId=236892479 taskRootPackage=com.cvte.tv.pictorial taskRootClass=com.cvte.tv.pictorial.module.main.MainActivity flags=0x0 
+    time="2026-11-28 16:55:53" type=ACTIVITY_RESUMED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=139622056 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 16:56:58" type=ACTIVITY_PAUSED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=139622056 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 16:56:59" type=ACTIVITY_RESUMED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.ShellActivity instanceId=246135121 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.ShellActivity flags=0x0 
+    time="2026-11-28 16:56:59" type=ACTIVITY_PAUSED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.ShellActivity instanceId=246135121 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.ShellActivity flags=0x0 
+    time="2026-11-28 16:56:59" type=ACTIVITY_RESUMED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 16:56:59" type=ACTIVITY_STOPPED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.ShellActivity instanceId=246135121 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.ShellActivity flags=0x0 
+    time="2026-11-28 16:57:00" type=ACTIVITY_STOPPED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=139622056 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 16:57:22" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:57:23" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:57:36" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:57:36" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:57:40" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:57:40" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:57:50" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:57:50" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:57:53" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:57:53" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:57:56" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:57:58" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:00" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:04" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:09" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:14" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:16" type=STANDBY_BUCKET_CHANGED package=com.android.vending standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 16:58:22" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:23" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:24" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:31" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:31" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:38" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:39" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:48" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 16:58:50" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:01:02" type=ACTIVITY_PAUSED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:01:03" type=ACTIVITY_RESUMED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=89850868 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 17:01:06" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:01:06" type=ACTIVITY_STOPPED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:01:25" type=ACTIVITY_STOPPED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=89850868 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 17:01:25" type=ACTIVITY_RESUMED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:01:25" type=ACTIVITY_PAUSED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:01:25" type=ACTIVITY_RESUMED package=android class=com.android.internal.app.ResolverActivity instanceId=61085036 taskRootPackage=android taskRootClass=com.android.internal.app.ResolverActivity flags=0x0 
+    time="2026-11-28 17:01:26" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:01:27" type=ACTIVITY_PAUSED package=android class=com.android.internal.app.ResolverActivity instanceId=61085036 taskRootPackage=android taskRootClass=com.android.internal.app.ResolverActivity flags=0x0 
+    time="2026-11-28 17:01:27" type=ACTIVITY_RESUMED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=130196709 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 17:01:27" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:01:28" type=ACTIVITY_STOPPED package=android class=com.android.internal.app.ResolverActivity instanceId=61085036 taskRootPackage=android taskRootClass=com.android.internal.app.ResolverActivity flags=0x0 
+    time="2026-11-28 17:01:30" type=ACTIVITY_STOPPED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:01:37" type=ACTIVITY_STOPPED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=130196709 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 17:01:37" type=ACTIVITY_RESUMED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:01:38" type=ACTIVITY_PAUSED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:01:38" type=ACTIVITY_RESUMED package=android class=com.android.internal.app.ResolverActivity instanceId=73120585 taskRootPackage=android taskRootClass=com.android.internal.app.ResolverActivity flags=0x0 
+    time="2026-11-28 17:01:39" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:01:39" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:01:39" type=ACTIVITY_PAUSED package=android class=com.android.internal.app.ResolverActivity instanceId=73120585 taskRootPackage=android taskRootClass=com.android.internal.app.ResolverActivity flags=0x0 
+    time="2026-11-28 17:01:40" type=ACTIVITY_RESUMED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=104535358 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 17:01:40" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:01:41" type=ACTIVITY_STOPPED package=android class=com.android.internal.app.ResolverActivity instanceId=73120585 taskRootPackage=android taskRootClass=com.android.internal.app.ResolverActivity flags=0x0 
+    time="2026-11-28 17:01:42" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:01:42" type=ACTIVITY_STOPPED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:02:02" type=ACTIVITY_STOPPED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=104535358 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 17:02:02" type=ACTIVITY_RESUMED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:02:02" type=ACTIVITY_PAUSED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:02:03" type=ACTIVITY_RESUMED package=android class=com.android.internal.app.ResolverActivity instanceId=201679421 taskRootPackage=android taskRootClass=com.android.internal.app.ResolverActivity flags=0x0 
+    time="2026-11-28 17:02:04" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:02:04" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:02:04" type=ACTIVITY_PAUSED package=android class=com.android.internal.app.ResolverActivity instanceId=201679421 taskRootPackage=android taskRootClass=com.android.internal.app.ResolverActivity flags=0x0 
+    time="2026-11-28 17:02:04" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:02:04" type=ACTIVITY_RESUMED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=252620984 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 17:02:06" type=ACTIVITY_STOPPED package=android class=com.android.internal.app.ResolverActivity instanceId=201679421 taskRootPackage=android taskRootClass=com.android.internal.app.ResolverActivity flags=0x0 
+    time="2026-11-28 17:02:06" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:02:06" type=ACTIVITY_STOPPED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:02:15" type=ACTIVITY_STOPPED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=252620984 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 17:02:15" type=ACTIVITY_RESUMED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:02:15" type=ACTIVITY_PAUSED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:02:15" type=ACTIVITY_RESUMED package=android class=com.android.internal.app.ResolverActivity instanceId=242187221 taskRootPackage=android taskRootClass=com.android.internal.app.ResolverActivity flags=0x0 
+    time="2026-11-28 17:02:16" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:02:16" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:02:16" type=ACTIVITY_PAUSED package=android class=com.android.internal.app.ResolverActivity instanceId=242187221 taskRootPackage=android taskRootClass=com.android.internal.app.ResolverActivity flags=0x0 
+    time="2026-11-28 17:02:17" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=start, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:02:17" type=ACTIVITY_RESUMED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=152763375 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 17:02:18" type=ACTIVITY_STOPPED package=android class=com.android.internal.app.ResolverActivity instanceId=242187221 taskRootPackage=android taskRootClass=com.android.internal.app.ResolverActivity flags=0x0 
+    time="2026-11-28 17:02:19" type=USER_INTERACTION package=com.google.android.youtube.tv PersistableBundle[{android.app.usage.extra.EVENT_ACTION=stop, android.app.usage.extra.EVENT_CATEGORY=android.media}]flags=0x0 
+    time="2026-11-28 17:02:19" type=ACTIVITY_STOPPED package=com.google.android.youtube.tv class=com.google.android.apps.youtube.tv.activity.MainActivity instanceId=52383776 taskRootPackage=com.google.android.youtube.tv taskRootClass=com.google.android.apps.youtube.tv.activity.MainActivity flags=0x0 
+    time="2026-11-28 17:06:22" type=DEVICE_SHUTDOWN package=android flags=0x0 
+    time="2026-11-28 17:20:24" type=CONFIGURATION_CHANGE package=android config=en-rUS-ldltr-v35 flags=0x0 
+    time="2026-11-28 17:20:24" type=CONFIGURATION_CHANGE package=android config=television-notnight-v35 flags=0x0 
+    time="2026-11-28 17:20:24" type=SCREEN_INTERACTIVE package=android flags=0x0 
+    time="2026-11-28 17:20:24" type=CONFIGURATION_CHANGE package=android config=fr-rFR-ldltr-v35 flags=0x0 
+    time="2026-11-28 17:20:24" type=CONFIGURATION_CHANGE package=android config=v35 flags=0x0 
+    time="2026-11-28 17:20:24" type=FOREGROUND_SERVICE_START package=com.cvte.tv.globalui class=com.cvte.tv.globalui.OptionService flags=0x0 
+    time="2026-11-28 17:20:24" type=ACTIVITY_RESUMED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=246477672 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.example.user.myapplication standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.google.android.katniss standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.google.android.onetimeinitializer standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.google.android.ext.shared standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.cvte.dssshare.dlna standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.server.deviceconfig.resources standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.bluetoothguide standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.htmlviewer standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.companiondevicemanager standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.providers.downloads standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.providers.tv standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.screenshare.platform standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.networkstack standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.connectivity.resources standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.modulemetadata standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.certinstaller standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.wifi.dialog standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=android standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.nfc standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.providers.settings standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.sharedstoragebackup standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.frameworkres.overlay standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.webview standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.inputdevices standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=android.auto_generated_characteristics_rro standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.globalui standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=android.ext.shared standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.focushelper standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.keychain standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.google.android.gsf standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.wifi.resources standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.google.android.partnersetup standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.packageinstaller standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.vendor.vnaudiomanager standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.proxyhandler standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.intentresolver standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.cvte.tvservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.networkstack.tethering standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.soundpicker standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.cvte.fac.menu standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.appsearch.apk standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.huanglong.imstandbyservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.api.impl standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.shell standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.sdksandbox standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.providers.media.module standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.hotspot2.osulogin standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.companiondevicemanager.auto_generated_characteristics_rro standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.google.android.gms.location.history standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.location.fused standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.systemui standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.permissioncontroller standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.huanglong.imdfpservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.android.bluetooth standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.ucservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:20:24" type=NOTIFICATION_INTERRUPTION package=android channelId=DEVELOPER flags=0x0 
+    time="2026-11-28 17:20:24" type=USER_UNLOCKED package=android flags=0x0 
+    time="2026-11-28 17:20:24" type=DEVICE_STARTUP package=android flags=0x0 
+    time="2026-11-28 17:20:34" type=DEVICE_SHUTDOWN package=android flags=0x0 
+    time="2026-11-28 17:22:51" type=CONFIGURATION_CHANGE package=android config=en-rUS-ldltr-v35 flags=0x0 
+    time="2026-11-28 17:22:51" type=CONFIGURATION_CHANGE package=android config=television-notnight-v35 flags=0x0 
+    time="2026-11-28 17:22:51" type=SCREEN_INTERACTIVE package=android flags=0x0 
+    time="2026-11-28 17:22:51" type=CONFIGURATION_CHANGE package=android config=fr-rFR-ldltr-v35 flags=0x0 
+    time="2026-11-28 17:22:51" type=CONFIGURATION_CHANGE package=android config=v35 flags=0x0 
+    time="2026-11-28 17:22:51" type=FOREGROUND_SERVICE_START package=com.cvte.tv.globalui class=com.cvte.tv.globalui.OptionService flags=0x0 
+    time="2026-11-28 17:22:51" type=ACTIVITY_RESUMED package=com.cvte.tv.launcher.haumea class=com.cvte.tv.launcher.haumea.ui.home.HomeActivity instanceId=133363597 taskRootPackage=com.cvte.tv.launcher.haumea taskRootClass=com.cvte.tv.launcher.haumea.ui.home.HomeActivity flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.example.user.myapplication standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.google.android.katniss standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.google.android.onetimeinitializer standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.google.android.ext.shared standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.cvte.dssshare.dlna standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.server.deviceconfig.resources standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.bluetoothguide standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.htmlviewer standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.companiondevicemanager standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.providers.downloads standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.providers.tv standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.screenshare.platform standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.networkstack standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.connectivity.resources standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.modulemetadata standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.certinstaller standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.wifi.dialog standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=android standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.nfc standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.providers.settings standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.sharedstoragebackup standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.frameworkres.overlay standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.webview standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.inputdevices standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=android.auto_generated_characteristics_rro standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.globalui standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=android.ext.shared standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.focushelper standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.keychain standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.google.android.gsf standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.wifi.resources standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.google.android.partnersetup standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.packageinstaller standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.vendor.vnaudiomanager standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.proxyhandler standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.intentresolver standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.cvte.tvservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.networkstack.tethering standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.soundpicker standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.cvte.fac.menu standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.appsearch.apk standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.huanglong.imstandbyservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.api.impl standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.shell standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.sdksandbox standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.providers.media.module standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.hotspot2.osulogin standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.companiondevicemanager.auto_generated_characteristics_rro standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.google.android.gms.location.history standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.location.fused standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.systemui standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.permissioncontroller standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.huanglong.imdfpservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.android.bluetooth standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=STANDBY_BUCKET_CHANGED package=com.cvte.tv.ucservice standbyBucket=5 reason=d flags=0x0 
+    time="2026-11-28 17:22:51" type=NOTIFICATION_INTERRUPTION package=android channelId=DEVELOPER flags=0x0 
+    time="2026-11-28 17:22:51" type=USER_UNLOCKED package=android flags=0x0 
+    time="2026-11-28 17:22:51" type=DEVICE_STARTUP package=android flags=0x0 
+    time="2026-11-28 17:22:59" type=NOTIFICATION_INTERRUPTION package=com.cvte.tv.globalui channelId=miscellaneous flags=0x0 
+  In-memory daily stats
+  timeRange="28/11/2026, 4:42 – 5:23 PM" 
+    packages
+      package=com.example.user.myapplication totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.katniss totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.onetimeinitializer totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.ext.shared totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.dssshare.dlna totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:09" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.server.deviceconfig.resources totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.bluetoothguide totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.htmlviewer totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.companiondevicemanager totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.maxhub.screenshare.server.tv totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.downloads totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:52" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.tv totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.launcher.haumea totalTimeUsed="02:09" lastTimeUsed="2026-11-28 17:22:51" totalTimeVisible="02:13" lastTimeVisible="2026-11-28 17:22:51" lastTimeComponentUsed="2026-11-28 17:22:49" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=10 
+      package=com.screenshare.platform totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:04" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.vending totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.networkstack totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.connectivity.resources totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.modulemetadata totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.certinstaller totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.pictorial totalTimeUsed="00:07" lastTimeUsed="2026-11-28 16:55:53" totalTimeVisible="00:07" lastTimeVisible="2026-11-28 16:55:53" lastTimeComponentUsed="2026-11-28 16:55:53" totalTimeFS="00:00" lastTimeFS="2026-11-28 16:55:45" appLaunchCount=2 
+      package=com.android.wifi.dialog totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=android totalTimeUsed="00:05" lastTimeUsed="2026-11-28 17:02:16" totalTimeVisible="00:12" lastTimeVisible="2026-11-28 17:02:18" lastTimeComponentUsed="2026-11-28 17:02:15" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=4 
+      package=com.android.nfc totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.settings totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.sharedstoragebackup totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.frameworkres.overlay totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.webview totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.inputdevices totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=android.auto_generated_characteristics_rro totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.globalui totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="2026-11-28 17:22:51" appLaunchCount=0 
+      package=android.ext.shared totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.focushelper totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.keychain totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:15" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.gms totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:12" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.gsf totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:02" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.wifi.resources totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.partnersetup totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.packageinstaller totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.vendor.vnaudiomanager totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.proxyhandler totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.intentresolver totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.inputmethod.latin totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 16:55:47" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tvservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.networkstack.tethering totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.soundpicker totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.fac.menu totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.appsearch.apk totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.huanglong.imstandbyservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.youtube.tv totalTimeUsed="04:04" lastTimeUsed="2026-11-28 17:02:19" totalTimeVisible="04:25" lastTimeVisible="2026-11-28 17:02:19" lastTimeComponentUsed="2026-11-28 17:02:15" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=4 
+      package=com.cvte.tv.api.impl totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:49" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.shell totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.sdksandbox totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.media.module totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:51" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.hotspot2.osulogin totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.companiondevicemanager.auto_generated_characteristics_rro totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.gms.location.history totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.location.fused totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.systemui totalTimeUsed="00:00" lastTimeUsed="2026-11-28 16:42:22" totalTimeVisible="00:00" lastTimeVisible="2026-11-28 16:42:22" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=1 
+      package=com.android.permissioncontroller totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:47" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.huanglong.imdfpservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.bluetooth totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.ucservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:49" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+    
+    ChooserCounts
+      package=com.example.user.myapplication 
+      package=com.google.android.katniss 
+      package=com.google.android.onetimeinitializer 
+      package=com.google.android.ext.shared 
+      package=com.cvte.dssshare.dlna 
+      package=com.android.server.deviceconfig.resources 
+      package=com.cvte.tv.bluetoothguide 
+      package=com.android.htmlviewer 
+      package=com.android.companiondevicemanager 
+      package=com.maxhub.screenshare.server.tv 
+      package=com.android.providers.downloads 
+      package=com.android.providers.tv 
+      package=com.cvte.tv.launcher.haumea 
+      package=com.screenshare.platform 
+      package=com.android.vending 
+      package=com.android.networkstack 
+      package=com.android.connectivity.resources 
+      package=com.android.modulemetadata 
+      package=com.android.certinstaller 
+      package=com.cvte.tv.pictorial 
+      package=com.android.wifi.dialog 
+      package=android 
+      package=com.android.nfc 
+      package=com.android.providers.settings 
+      package=com.android.sharedstoragebackup 
+      package=com.android.frameworkres.overlay 
+      package=com.android.webview 
+      package=com.android.inputdevices 
+      package=android.auto_generated_characteristics_rro 
+      package=com.cvte.tv.globalui 
+      package=android.ext.shared 
+      package=com.cvte.tv.focushelper 
+      package=com.android.keychain 
+      package=com.google.android.gms 
+      package=com.google.android.gsf 
+      package=com.android.wifi.resources 
+      package=com.google.android.partnersetup 
+      package=com.android.packageinstaller 
+      package=com.vendor.vnaudiomanager 
+      package=com.android.proxyhandler 
+      package=com.android.intentresolver 
+      package=com.android.inputmethod.latin 
+      package=com.cvte.tvservice 
+      package=com.android.networkstack.tethering 
+      package=com.android.soundpicker 
+      package=com.cvte.fac.menu 
+      package=com.android.appsearch.apk 
+      package=com.huanglong.imstandbyservice 
+      package=com.google.android.youtube.tv 
+      package=com.cvte.tv.api.impl 
+      package=com.android.shell 
+      package=com.android.sdksandbox 
+      package=com.android.providers.media.module 
+      package=com.android.hotspot2.osulogin 
+      package=com.android.companiondevicemanager.auto_generated_characteristics_rro 
+      package=com.google.android.gms.location.history 
+      package=com.android.location.fused 
+      package=com.android.systemui 
+      package=com.android.permissioncontroller 
+      package=com.huanglong.imdfpservice 
+      package=com.android.bluetooth 
+      package=com.cvte.tv.ucservice 
+    configurations
+      config=en-rUS-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="00:00" lastTime="2026-11-28 17:22:51" count=1 
+      config=en-rUS-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-television-notnight-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="00:00" lastTime="2026-11-28 17:22:51" count=1 
+      config=fr-rFR-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-television-notnight-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="40:28" lastTime="2026-11-28 17:22:51" count=1 
+      config=fr-rFR-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-television-notnight-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="00:00" lastTime="2026-11-28 16:42:22" count=1 
+    event aggregations
+      screen-interactive: 4x for "00:00"
+  In-memory weekly stats
+  timeRange="28/11/2026, 4:42 – 5:23 PM" 
+    packages
+      package=com.example.user.myapplication totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.katniss totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.onetimeinitializer totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.ext.shared totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.dssshare.dlna totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:09" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.server.deviceconfig.resources totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.bluetoothguide totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.htmlviewer totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.companiondevicemanager totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.maxhub.screenshare.server.tv totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.downloads totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:52" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.tv totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.launcher.haumea totalTimeUsed="02:09" lastTimeUsed="2026-11-28 17:22:51" totalTimeVisible="02:13" lastTimeVisible="2026-11-28 17:22:51" lastTimeComponentUsed="2026-11-28 17:22:49" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=10 
+      package=com.screenshare.platform totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:04" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.vending totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.networkstack totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.connectivity.resources totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.modulemetadata totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.certinstaller totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.pictorial totalTimeUsed="00:07" lastTimeUsed="2026-11-28 16:55:53" totalTimeVisible="00:07" lastTimeVisible="2026-11-28 16:55:53" lastTimeComponentUsed="2026-11-28 16:55:53" totalTimeFS="00:00" lastTimeFS="2026-11-28 16:55:45" appLaunchCount=2 
+      package=com.android.wifi.dialog totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=android totalTimeUsed="00:05" lastTimeUsed="2026-11-28 17:02:16" totalTimeVisible="00:12" lastTimeVisible="2026-11-28 17:02:18" lastTimeComponentUsed="2026-11-28 17:02:15" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=4 
+      package=com.android.nfc totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.settings totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.sharedstoragebackup totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.frameworkres.overlay totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.webview totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.inputdevices totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=android.auto_generated_characteristics_rro totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.globalui totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="2026-11-28 17:22:51" appLaunchCount=0 
+      package=android.ext.shared totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.focushelper totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.keychain totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:15" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.gms totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:12" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.gsf totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:02" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.wifi.resources totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.partnersetup totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.packageinstaller totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.vendor.vnaudiomanager totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.proxyhandler totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.intentresolver totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.inputmethod.latin totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 16:55:47" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tvservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.networkstack.tethering totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.soundpicker totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.fac.menu totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.appsearch.apk totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.huanglong.imstandbyservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.youtube.tv totalTimeUsed="04:04" lastTimeUsed="2026-11-28 17:02:19" totalTimeVisible="04:25" lastTimeVisible="2026-11-28 17:02:19" lastTimeComponentUsed="2026-11-28 17:02:15" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=4 
+      package=com.cvte.tv.api.impl totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:49" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.shell totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.sdksandbox totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.media.module totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:51" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.hotspot2.osulogin totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.companiondevicemanager.auto_generated_characteristics_rro totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.gms.location.history totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.location.fused totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.systemui totalTimeUsed="00:00" lastTimeUsed="2026-11-28 16:42:22" totalTimeVisible="00:00" lastTimeVisible="2026-11-28 16:42:22" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=1 
+      package=com.android.permissioncontroller totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:47" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.huanglong.imdfpservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.bluetooth totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.ucservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:49" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+    
+    ChooserCounts
+      package=com.example.user.myapplication 
+      package=com.google.android.katniss 
+      package=com.google.android.onetimeinitializer 
+      package=com.google.android.ext.shared 
+      package=com.cvte.dssshare.dlna 
+      package=com.android.server.deviceconfig.resources 
+      package=com.cvte.tv.bluetoothguide 
+      package=com.android.htmlviewer 
+      package=com.android.companiondevicemanager 
+      package=com.maxhub.screenshare.server.tv 
+      package=com.android.providers.downloads 
+      package=com.android.providers.tv 
+      package=com.cvte.tv.launcher.haumea 
+      package=com.screenshare.platform 
+      package=com.android.vending 
+      package=com.android.networkstack 
+      package=com.android.connectivity.resources 
+      package=com.android.modulemetadata 
+      package=com.android.certinstaller 
+      package=com.cvte.tv.pictorial 
+      package=com.android.wifi.dialog 
+      package=android 
+      package=com.android.nfc 
+      package=com.android.providers.settings 
+      package=com.android.sharedstoragebackup 
+      package=com.android.frameworkres.overlay 
+      package=com.android.webview 
+      package=com.android.inputdevices 
+      package=android.auto_generated_characteristics_rro 
+      package=com.cvte.tv.globalui 
+      package=android.ext.shared 
+      package=com.cvte.tv.focushelper 
+      package=com.android.keychain 
+      package=com.google.android.gms 
+      package=com.google.android.gsf 
+      package=com.android.wifi.resources 
+      package=com.google.android.partnersetup 
+      package=com.android.packageinstaller 
+      package=com.vendor.vnaudiomanager 
+      package=com.android.proxyhandler 
+      package=com.android.intentresolver 
+      package=com.android.inputmethod.latin 
+      package=com.cvte.tvservice 
+      package=com.android.networkstack.tethering 
+      package=com.android.soundpicker 
+      package=com.cvte.fac.menu 
+      package=com.android.appsearch.apk 
+      package=com.huanglong.imstandbyservice 
+      package=com.google.android.youtube.tv 
+      package=com.cvte.tv.api.impl 
+      package=com.android.shell 
+      package=com.android.sdksandbox 
+      package=com.android.providers.media.module 
+      package=com.android.hotspot2.osulogin 
+      package=com.android.companiondevicemanager.auto_generated_characteristics_rro 
+      package=com.google.android.gms.location.history 
+      package=com.android.location.fused 
+      package=com.android.systemui 
+      package=com.android.permissioncontroller 
+      package=com.huanglong.imdfpservice 
+      package=com.android.bluetooth 
+      package=com.cvte.tv.ucservice 
+    configurations
+      config=en-rUS-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="00:00" lastTime="2026-11-28 17:22:51" count=1 
+      config=en-rUS-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-television-notnight-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="00:00" lastTime="2026-11-28 17:22:51" count=1 
+      config=fr-rFR-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-television-notnight-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="40:28" lastTime="2026-11-28 17:22:51" count=1 
+      config=fr-rFR-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-television-notnight-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="00:00" lastTime="2026-11-28 16:42:22" count=1 
+    event aggregations
+      screen-interactive: 4x for "00:00"
+  In-memory monthly stats
+  timeRange="28/11/2026, 4:42 – 5:23 PM" 
+    packages
+      package=com.example.user.myapplication totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.katniss totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.onetimeinitializer totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.ext.shared totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.dssshare.dlna totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:09" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.server.deviceconfig.resources totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.bluetoothguide totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.htmlviewer totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.companiondevicemanager totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.maxhub.screenshare.server.tv totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.downloads totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:52" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.tv totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.launcher.haumea totalTimeUsed="02:09" lastTimeUsed="2026-11-28 17:22:51" totalTimeVisible="02:13" lastTimeVisible="2026-11-28 17:22:51" lastTimeComponentUsed="2026-11-28 17:22:49" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=10 
+      package=com.screenshare.platform totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:04" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.vending totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.networkstack totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.connectivity.resources totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.modulemetadata totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.certinstaller totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.pictorial totalTimeUsed="00:07" lastTimeUsed="2026-11-28 16:55:53" totalTimeVisible="00:07" lastTimeVisible="2026-11-28 16:55:53" lastTimeComponentUsed="2026-11-28 16:55:53" totalTimeFS="00:00" lastTimeFS="2026-11-28 16:55:45" appLaunchCount=2 
+      package=com.android.wifi.dialog totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=android totalTimeUsed="00:05" lastTimeUsed="2026-11-28 17:02:16" totalTimeVisible="00:12" lastTimeVisible="2026-11-28 17:02:18" lastTimeComponentUsed="2026-11-28 17:02:15" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=4 
+      package=com.android.nfc totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.settings totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.sharedstoragebackup totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.frameworkres.overlay totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.webview totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.inputdevices totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=android.auto_generated_characteristics_rro totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.globalui totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="2026-11-28 17:22:51" appLaunchCount=0 
+      package=android.ext.shared totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.focushelper totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.keychain totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:15" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.gms totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:12" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.gsf totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:02" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.wifi.resources totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.partnersetup totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.packageinstaller totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.vendor.vnaudiomanager totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.proxyhandler totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.intentresolver totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.inputmethod.latin totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 16:55:47" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tvservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.networkstack.tethering totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.soundpicker totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.fac.menu totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.appsearch.apk totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.huanglong.imstandbyservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.youtube.tv totalTimeUsed="04:04" lastTimeUsed="2026-11-28 17:02:19" totalTimeVisible="04:25" lastTimeVisible="2026-11-28 17:02:19" lastTimeComponentUsed="2026-11-28 17:02:15" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=4 
+      package=com.cvte.tv.api.impl totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:49" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.shell totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.sdksandbox totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.media.module totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:51" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.hotspot2.osulogin totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.companiondevicemanager.auto_generated_characteristics_rro totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.gms.location.history totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.location.fused totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.systemui totalTimeUsed="00:00" lastTimeUsed="2026-11-28 16:42:22" totalTimeVisible="00:00" lastTimeVisible="2026-11-28 16:42:22" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=1 
+      package=com.android.permissioncontroller totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:47" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.huanglong.imdfpservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.bluetooth totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.ucservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:49" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+    
+    ChooserCounts
+      package=com.example.user.myapplication 
+      package=com.google.android.katniss 
+      package=com.google.android.onetimeinitializer 
+      package=com.google.android.ext.shared 
+      package=com.cvte.dssshare.dlna 
+      package=com.android.server.deviceconfig.resources 
+      package=com.cvte.tv.bluetoothguide 
+      package=com.android.htmlviewer 
+      package=com.android.companiondevicemanager 
+      package=com.maxhub.screenshare.server.tv 
+      package=com.android.providers.downloads 
+      package=com.android.providers.tv 
+      package=com.cvte.tv.launcher.haumea 
+      package=com.screenshare.platform 
+      package=com.android.vending 
+      package=com.android.networkstack 
+      package=com.android.connectivity.resources 
+      package=com.android.modulemetadata 
+      package=com.android.certinstaller 
+      package=com.cvte.tv.pictorial 
+      package=com.android.wifi.dialog 
+      package=android 
+      package=com.android.nfc 
+      package=com.android.providers.settings 
+      package=com.android.sharedstoragebackup 
+      package=com.android.frameworkres.overlay 
+      package=com.android.webview 
+      package=com.android.inputdevices 
+      package=android.auto_generated_characteristics_rro 
+      package=com.cvte.tv.globalui 
+      package=android.ext.shared 
+      package=com.cvte.tv.focushelper 
+      package=com.android.keychain 
+      package=com.google.android.gms 
+      package=com.google.android.gsf 
+      package=com.android.wifi.resources 
+      package=com.google.android.partnersetup 
+      package=com.android.packageinstaller 
+      package=com.vendor.vnaudiomanager 
+      package=com.android.proxyhandler 
+      package=com.android.intentresolver 
+      package=com.android.inputmethod.latin 
+      package=com.cvte.tvservice 
+      package=com.android.networkstack.tethering 
+      package=com.android.soundpicker 
+      package=com.cvte.fac.menu 
+      package=com.android.appsearch.apk 
+      package=com.huanglong.imstandbyservice 
+      package=com.google.android.youtube.tv 
+      package=com.cvte.tv.api.impl 
+      package=com.android.shell 
+      package=com.android.sdksandbox 
+      package=com.android.providers.media.module 
+      package=com.android.hotspot2.osulogin 
+      package=com.android.companiondevicemanager.auto_generated_characteristics_rro 
+      package=com.google.android.gms.location.history 
+      package=com.android.location.fused 
+      package=com.android.systemui 
+      package=com.android.permissioncontroller 
+      package=com.huanglong.imdfpservice 
+      package=com.android.bluetooth 
+      package=com.cvte.tv.ucservice 
+    configurations
+      config=en-rUS-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="00:00" lastTime="2026-11-28 17:22:51" count=1 
+      config=en-rUS-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-television-notnight-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="00:00" lastTime="2026-11-28 17:22:51" count=1 
+      config=fr-rFR-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-television-notnight-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="40:28" lastTime="2026-11-28 17:22:51" count=1 
+      config=fr-rFR-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-television-notnight-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="00:00" lastTime="2026-11-28 16:42:22" count=1 
+    event aggregations
+      screen-interactive: 4x for "00:00"
+  In-memory yearly stats
+  timeRange="28/11/2026, 4:42 – 5:23 PM" 
+    packages
+      package=com.example.user.myapplication totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.katniss totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.onetimeinitializer totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.ext.shared totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.dssshare.dlna totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:09" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.server.deviceconfig.resources totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.bluetoothguide totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.htmlviewer totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.companiondevicemanager totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.maxhub.screenshare.server.tv totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.downloads totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:52" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.tv totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.launcher.haumea totalTimeUsed="02:09" lastTimeUsed="2026-11-28 17:22:51" totalTimeVisible="02:13" lastTimeVisible="2026-11-28 17:22:51" lastTimeComponentUsed="2026-11-28 17:22:49" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=10 
+      package=com.screenshare.platform totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:04" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.vending totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.networkstack totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.connectivity.resources totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.modulemetadata totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.certinstaller totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.pictorial totalTimeUsed="00:07" lastTimeUsed="2026-11-28 16:55:53" totalTimeVisible="00:07" lastTimeVisible="2026-11-28 16:55:53" lastTimeComponentUsed="2026-11-28 16:55:53" totalTimeFS="00:00" lastTimeFS="2026-11-28 16:55:45" appLaunchCount=2 
+      package=com.android.wifi.dialog totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=android totalTimeUsed="00:05" lastTimeUsed="2026-11-28 17:02:16" totalTimeVisible="00:12" lastTimeVisible="2026-11-28 17:02:18" lastTimeComponentUsed="2026-11-28 17:02:15" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=4 
+      package=com.android.nfc totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.settings totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.sharedstoragebackup totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.frameworkres.overlay totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.webview totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.inputdevices totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=android.auto_generated_characteristics_rro totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.globalui totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="2026-11-28 17:22:51" appLaunchCount=0 
+      package=android.ext.shared totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.focushelper totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.keychain totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:15" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.gms totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:12" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.gsf totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:02" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.wifi.resources totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.partnersetup totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.packageinstaller totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.vendor.vnaudiomanager totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.proxyhandler totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.intentresolver totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.inputmethod.latin totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 16:55:47" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tvservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.networkstack.tethering totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.soundpicker totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.fac.menu totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.appsearch.apk totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.huanglong.imstandbyservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.youtube.tv totalTimeUsed="04:04" lastTimeUsed="2026-11-28 17:02:19" totalTimeVisible="04:25" lastTimeVisible="2026-11-28 17:02:19" lastTimeComponentUsed="2026-11-28 17:02:15" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=4 
+      package=com.cvte.tv.api.impl totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:49" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.shell totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.sdksandbox totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.providers.media.module totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:51" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.hotspot2.osulogin totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.companiondevicemanager.auto_generated_characteristics_rro totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.google.android.gms.location.history totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.location.fused totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.systemui totalTimeUsed="00:00" lastTimeUsed="2026-11-28 16:42:22" totalTimeVisible="00:00" lastTimeVisible="2026-11-28 16:42:22" lastTimeComponentUsed="2026-11-28 17:22:48" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=1 
+      package=com.android.permissioncontroller totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:23:47" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.huanglong.imdfpservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.android.bluetooth totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="1970-01-01 01:00:00" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+      package=com.cvte.tv.ucservice totalTimeUsed="00:00" lastTimeUsed="1970-01-01 01:00:00" totalTimeVisible="00:00" lastTimeVisible="1970-01-01 01:00:00" lastTimeComponentUsed="2026-11-28 17:22:49" totalTimeFS="00:00" lastTimeFS="1970-01-01 01:00:00" appLaunchCount=0 
+    
+    ChooserCounts
+      package=com.example.user.myapplication 
+      package=com.google.android.katniss 
+      package=com.google.android.onetimeinitializer 
+      package=com.google.android.ext.shared 
+      package=com.cvte.dssshare.dlna 
+      package=com.android.server.deviceconfig.resources 
+      package=com.cvte.tv.bluetoothguide 
+      package=com.android.htmlviewer 
+      package=com.android.companiondevicemanager 
+      package=com.maxhub.screenshare.server.tv 
+      package=com.android.providers.downloads 
+      package=com.android.providers.tv 
+      package=com.cvte.tv.launcher.haumea 
+      package=com.screenshare.platform 
+      package=com.android.vending 
+      package=com.android.networkstack 
+      package=com.android.connectivity.resources 
+      package=com.android.modulemetadata 
+      package=com.android.certinstaller 
+      package=com.cvte.tv.pictorial 
+      package=com.android.wifi.dialog 
+      package=android 
+      package=com.android.nfc 
+      package=com.android.providers.settings 
+      package=com.android.sharedstoragebackup 
+      package=com.android.frameworkres.overlay 
+      package=com.android.webview 
+      package=com.android.inputdevices 
+      package=android.auto_generated_characteristics_rro 
+      package=com.cvte.tv.globalui 
+      package=android.ext.shared 
+      package=com.cvte.tv.focushelper 
+      package=com.android.keychain 
+      package=com.google.android.gms 
+      package=com.google.android.gsf 
+      package=com.android.wifi.resources 
+      package=com.google.android.partnersetup 
+      package=com.android.packageinstaller 
+      package=com.vendor.vnaudiomanager 
+      package=com.android.proxyhandler 
+      package=com.android.intentresolver 
+      package=com.android.inputmethod.latin 
+      package=com.cvte.tvservice 
+      package=com.android.networkstack.tethering 
+      package=com.android.soundpicker 
+      package=com.cvte.fac.menu 
+      package=com.android.appsearch.apk 
+      package=com.huanglong.imstandbyservice 
+      package=com.google.android.youtube.tv 
+      package=com.cvte.tv.api.impl 
+      package=com.android.shell 
+      package=com.android.sdksandbox 
+      package=com.android.providers.media.module 
+      package=com.android.hotspot2.osulogin 
+      package=com.android.companiondevicemanager.auto_generated_characteristics_rro 
+      package=com.google.android.gms.location.history 
+      package=com.android.location.fused 
+      package=com.android.systemui 
+      package=com.android.permissioncontroller 
+      package=com.huanglong.imdfpservice 
+      package=com.android.bluetooth 
+      package=com.cvte.tv.ucservice 
+    configurations
+      config=en-rUS-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="00:00" lastTime="2026-11-28 17:22:51" count=1 
+      config=en-rUS-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-television-notnight-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="00:00" lastTime="2026-11-28 17:22:51" count=1 
+      config=fr-rFR-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-television-notnight-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="40:28" lastTime="2026-11-28 17:22:51" count=1 
+      config=fr-rFR-ldltr-sw720dp-w1280dp-h720dp-xlarge-long-notround-nowidecg-lowdr-land-television-notnight-hdpi-finger-keysexposed-qwerty-navexposed-dpad-v35 totalTime="00:00" lastTime="2026-11-28 16:42:22" count=1 
+    event aggregations
+      screen-interactive: 4x for "00:00"
+  
+  UsageStatsDatabase:
+    Obfuscated Packages Mappings:
+      Counter: 92
+      Tokens Map Size: 72
+      Token 1: [com.example.user.myapplication]
+      Token 2: [com.google.android.katniss, com.google.android.apps.tvsearch.setup.AssistantSetupActivity, SearchActivityService, com.google.android.apps.tvsearch.app.launch.trampoline.SearchActivityTrampoline, com.google.android.katniss.search.serviceapi.KatnissVoiceInteractionService, KatnissVoiceInteractionService, com.google.android.katniss.search.SearchActivityService]
+      Token 3: [com.google.android.onetimeinitializer]
+      Token 4: [com.google.android.ext.shared]
+      Token 5: [com.cvte.dssshare.dlna, com.cvte.dssshare.dlna.dmr.DssUpnpService]
+      Token 7: [com.android.server.deviceconfig.resources]
+      Token 8: [com.cvte.tv.bluetoothguide, com.cvte.tv.bluetoothguide.GuideActivity]
+      Token 9: [com.android.htmlviewer, com.android.htmlviewer.HTMLViewerActivity]
+      Token 10: [com.android.companiondevicemanager]
+      Token 11: [com.android.providers.downloads]
+      Token 12: [com.android.providers.tv]
+      Token 13: [com.screenshare.platform, com.cvte.screenshare.support.activity.MediaProjectActivity, com.maxhub.screenshare.server.tv, com.screenshare.receiver.sdk.codec.encoder.ObtainMediaProjectionActivity]
+      Token 14: [com.android.networkstack]
+      Token 15: [com.android.connectivity.resources]
+      Token 16: [com.android.modulemetadata]
+      Token 17: [com.android.certinstaller]
+      Token 19: [com.android.wifi.dialog]
+      Token 20: [android, DEVELOPER, PHYSICAL_KEYBOARD, UPDATES, com.android.server.wm.AlertWindowNotification - com.maxhub.screenshare.server.tv, com.android.server.wm.AlertWindowNotification - com.google.android.katniss, com.android.internal.app.ResolverActivity]
+      Token 22: [com.android.nfc]
+      Token 24: [com.android.providers.settings]
+      Token 25: [com.android.sharedstoragebackup]
+      Token 26: [com.cvte.tv.provision, com.cvte.tv.provision.InspireActivity]
+      Token 27: [com.android.frameworkres.overlay]
+      Token 28: [com.android.webview]
+      Token 29: [com.android.inputdevices]
+      Token 30: [android.auto_generated_characteristics_rro]
+      Token 31: [com.cvte.tv.globalui, com.cvte.tv.globalui.OptionService, miscellaneous, com.cvte.tv.globalui.InputSourceActivity]
+      Token 32: [android.ext.shared]
+      Token 34: [com.cvte.tv.focushelper]
+      Token 35: [com.android.keychain]
+      Token 36: [com.google.android.gsf]
+      Token 37: [com.android.wifi.resources]
+      Token 38: [com.google.android.partnersetup]
+      Token 40: [com.android.packageinstaller, com.android.packageinstaller.DeleteStagedFileOnResult, com.android.packageinstaller.InstallSuccess, com.android.packageinstaller.InstallInstalling, com.android.packageinstaller.PackageInstallerActivity, com.android.packageinstaller.InstallStaging, com.android.packageinstaller.InstallStart, com.android.packageinstaller.television.UninstallAppProgress, com.android.packageinstaller.UninstallerActivity]
+      Token 41: [com.vendor.vnaudiomanager]
+      Token 42: [com.android.proxyhandler]
+      Token 43: [com.android.intentresolver]
+      Token 44: [com.android.inputmethod.latin]
+      Token 45: [com.cvte.tvservice, com.cvte.tvservice.TvService]
+      Token 48: [com.android.networkstack.tethering]
+      Token 49: [com.android.soundpicker]
+      Token 50: [com.cvte.fac.menu, tv-fac-menu, com.cvte.fac.menu.app.TvMenuWindowManagerService]
+      Token 51: [com.android.appsearch.apk]
+      Token 53: [com.huanglong.imstandbyservice]
+      Token 54: [com.cvte.tv.api.impl]
+      Token 55: [com.android.shell]
+      Token 56: [com.android.sdksandbox]
+      Token 57: [com.android.providers.media.module]
+      Token 58: [com.android.hotspot2.osulogin]
+      Token 59: [com.android.companiondevicemanager.auto_generated_characteristics_rro]
+      Token 60: [com.google.android.gms.location.history]
+      Token 61: [com.android.location.fused]
+      Token 62: [com.android.systemui, com.android.systemui.tv.sensorprivacy.TvSensorPrivacyChangedActivity, DSK]
+      Token 63: [com.android.permissioncontroller, com.android.permissioncontroller.permission.ui.GrantPermissionsActivity, com.flare.hubtv, com.flare.hubtv.MainActivity, com.spotify.tv.android, com.spotify.app.androidtv.MainActivity]
+      Token 64: [com.huanglong.imdfpservice]
+      Token 65: [com.android.bluetooth]
+      Token 66: [com.cvte.tv.ucservice]
+      Token 69: [com.maxhub.screenshare.server.tv, com.maxhub.screenshare.server.service.KeepAliveService, com.maxhub.screenshare.server.ui.display.DisplayActivity, com.maxhub.screenshare.server.ui.TVMainActivity, com.screenshare.receiver.sdk.codec.encoder.ObtainMediaProjectionActivity, com.screenshare.receiver.sdk.codec.encoder.MediaService, com.screenshare.receiver.sdk.codec.encoder.MediaProjectService, com.maxhub.screenshare.server.app.ServiceStarter]
+      Token 70: [com.android.vending, com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity, com.google.android.finsky.setup.VpaService, account, com.google.android.finsky.tvmainactivity.TvMainActivity, com.google.android.gms.availability, com.google.android.finsky.downloadservice.DownloadService, maintenance-v2, com.google.android.finsky.foregroundcoordinator.impl.ForegroundCoordinatorService, com.google.android.finsky.screenshotsactivity.ScreenshotsActivityV2, com.google.android.finsky.billing.tvacquire.TvUiBuilderHostActivity, com.internet.tvbrowser, com.internet.tvbrowser.MainActivity]
+      Token 71: [com.cvte.tv.pictorial, com/cvte/tv/pictorial/service, com.cvte.screensaver.service.ScreenSaverService, com.cvte.tv.pictorial.module.saver.ScreenSaverActivity, com.cvte.tv.pictorial.module.main.MainActivity, com.cvte.tv.pictorial.module.clock.ClockSaverActivity]
+      Token 72: [com.google.android.gms, com.google.android.gms.auth.uiflows.minutemaid.MinuteMaidActivity, com.android.vending, com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity, com.google.android.gms.auth.uiflows.addaccount.WrapperControlledActivity, com.google.android.gms.auth.uiflows.addaccount.PreAddAccountActivity, com.google.android.gms.auth.uiflows.addaccount.AccountIntroActivity, com.google.android.gms.auth.uiflows.common.UnpackingRedirectActivity]
+      Token 73: [com.cvte.tv.launcher.haumea, com.cvte.tv.launcher.haumea.ui.home.HomeActivity]
+      Token 77: [com.cvte.tv.setting, com.cvte.tv.setting.TvSettingActivity]
+      Token 78: [com.cvte.settings, com.cvte.settings.Settings, com.cvte.settings.Settings$NetworkSettings, com.cvte.settings.license.ThirdPartyLicenseActivity, com.cvte.settings.wallpaper.statical.activity.StaticalWpActivity, com.cvte.settings.net.wifi.WiFiActivity]
+      Token 80: [com.huanglong.miracast, com.huanglong.miracast.activity.SettingActivity, com.huanglong.miracast.activity.DisplayActivity, com.huanglong.miracast.activity.WelcomeActivity]
+      Token 83: [com.cvte.tv.media, com.cvte.tv.media.BrowserActivity, android.media, start, com.cvte.tv.media.player.video.VideoActivity, stop]
+      Token 86: [com.stremio.one, android.media, start, stop, media_playback_channel, com.stremio.tv.MainActivity, server_service_channel, com.stremio.tv.ServerService, com.google.android.gms.availability]
+      Token 87: [com.spotify.tv.android, android.media, start, com.spotify.app.androidtv.MainActivity, spotify-media, com.spotify.androidtv.foregroundmediaservice.ForegroundMediaService, stop]
+      Token 88: [net.mbc.shahidTV, net.mbc.shahid.tv.activities.TvMainActivity, net.mbc.shahid.player_tv.activities.TvPlayerActivity, net.mbc.shahidTV.MainActivity]
+      Token 89: [com.google.android.apps.youtube.music, com.google.android.apps.youtube.music.activities.MusicActivity]
+      Token 90: [com.google.android.youtube.tv, com.google.android.apps.youtube.tv.activity.MainActivity, com.google.android.apps.youtube.tv.activity.ShellActivity, android.media, stop, start]
+      Token 91: [com.cvte.tv.systemupgrade]
+      
+  Database Summary:
+    daily stats files: 1, sorted list of files:
+      1795884142935="2026-11-28 16:42:22" 
+    weekly stats files: 1, sorted list of files:
+      1795884142935="2026-11-28 16:42:22" 
+    monthly stats files: 1, sorted list of files:
+      1795884142935="2026-11-28 16:42:22" 
+    yearly stats files: 1, sorted list of files:
+      1795884142935="2026-11-28 16:42:22" 
+  
+
+Usage Source=TASK_ROOT_ACTIVITY 
+
+  App Time Limits
+   User  userId=0
+ Currently Active:com.cvte.tv.launcher.haumea, 
+ Observed Entities:
+
+
+Broadcast response stats:
+  Broadcast events:
+  
+  Response stats:
+  
+  Role holders:
+  
+  Broadcast events (most recent first):
+  
+  Notification events (most recent first):
+    notification:+29s22ms; event=<posted>, pkg=com.cvte.tv.globalui, usr=0
+    notification:+20s393ms; event=<posted>, pkg=android, usr=-1
+
+User 0 App Standby States:
+  package=com.example.user.myapplication u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.google.android.katniss u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+3h58m1s383ms lastInformedBucket=5 nextEstimatedLaunchTime=+360d20h59m29s474ms idle=n
+  package=com.cvte.tv.setting u=0 bucket=10 reason=u-su used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 nextEstimatedLaunchTime=+18h11m39s171ms idle=n
+  package=com.google.android.onetimeinitializer u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.google.android.ext.shared u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.cvte.dssshare.dlna u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.cvte.tv.steward u=0 bucket=10 reason=u-su used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 nextEstimatedLaunchTime=+350d23h42m2s4ms idle=n
+  package=com.android.server.deviceconfig.resources u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.cvte.tv.bluetoothguide u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 nextEstimatedLaunchTime=-340d5h56m34s252ms idle=n
+  package=com.android.htmlviewer u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 nextEstimatedLaunchTime=+357d5h38m19s616ms idle=n
+  package=com.flare.hubtv u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 nextEstimatedLaunchTime=+3h2m7s27ms idle=n
+  package=com.android.companiondevicemanager u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.maxhub.screenshare.server.tv u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 nextEstimatedLaunchTime=+22h26m24s452ms idle=n
+  package=com.android.providers.downloads u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.providers.tv u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.cvte.tv.launcher.haumea u=0 bucket=10 reason=u-su used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 nextEstimatedLaunchTime=+47m55s672ms idle=n
+  package=com.spotify.tv.android u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+5h50m36s76ms lastInformedBucket=-1 nextEstimatedLaunchTime=+363d2h8m24s831ms idle=n
+  package=com.screenshare.platform u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 nextEstimatedLaunchTime=-14d9h38m14s79ms idle=n
+  package=com.android.vending u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+5h9m15s931ms lastInformedBucket=-1 nextEstimatedLaunchTime=+3h3m48s220ms idle=n
+  package=com.android.networkstack u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.connectivity.resources u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.modulemetadata u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.certinstaller u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.cvte.tv.pictorial u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+11d1h24m20s602ms lastInformedBucket=-1 nextEstimatedLaunchTime=+50m1s301ms idle=n
+  package=net.mbc.shahidTV u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 nextEstimatedLaunchTime=+362d23h33m8s332ms idle=n
+  package=com.android.wifi.dialog u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=android u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+5m16s443ms lastInformedBucket=5 nextEstimatedLaunchTime=+23h33m9s911ms idle=n
+  package=com.tcl.browser u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+6d22h51m57s587ms lastInformedBucket=-1 nextEstimatedLaunchTime=+357d6h10m51s294ms idle=n
+  package=com.invicttusx.developeroptions_v1_sca_ut_gtv u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+1d9h1m48s443ms lastInformedBucket=-1 nextEstimatedLaunchTime=+362d23h31m55s168ms idle=n
+  package=com.android.nfc u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.cvte.CleanupStub u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 idle=n
+  package=com.cvte.tv.media u=0 bucket=10 reason=u-su used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 nextEstimatedLaunchTime=+358d3h48m37s203ms idle=n
+  package=com.android.providers.settings u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.sharedstoragebackup u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.cvte.tv.provision u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 nextEstimatedLaunchTime=-340d5h56m35s533ms idle=n
+  package=com.android.frameworkres.overlay u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.webview u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+6h3m37s992ms lastInformedBucket=5 idle=n
+  package=com.android.inputdevices u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=android.auto_generated_characteristics_rro u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.cvte.tv.globalui u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 nextEstimatedLaunchTime=+22h23m26s506ms idle=n
+  package=android.ext.shared u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.cvte.license.at u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 idle=n
+  package=com.cvte.tv.focushelper u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.keychain u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.google.android.gms u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+5m7s181ms lastInformedBucket=-1 nextEstimatedLaunchTime=+357d5h52m31s481ms idle=n
+  package=com.google.android.gsf u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.wifi.resources u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.google.android.partnersetup u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.cameraextensions u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 idle=n
+  package=com.android.packageinstaller u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 nextEstimatedLaunchTime=+3h51m8s935ms idle=n
+  package=com.vendor.vnaudiomanager u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.proxyhandler u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.intentresolver u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.inputmethod.latin u=0 bucket=10 reason=u-su used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 idle=n
+  package=com.cvte.tvservice u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.providers.contactkeys u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 idle=n
+  package=com.google.android.feedback u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 idle=n
+  package=com.android.networkstack.tethering u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.soundpicker u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.cvte.fac.menu u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.appsearch.apk u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.cvte.tv.systemupgrade u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 idle=n
+  package=com.huanglong.miracast u=0 bucket=10 reason=u-su used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 nextEstimatedLaunchTime=+363d0h43m58s898ms idle=n
+  package=com.huanglong.imstandbyservice u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.google.android.youtube.tv u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+9m36s620ms lastInformedBucket=-1 nextEstimatedLaunchTime=+3h2m6s129ms idle=n
+  package=com.cvte.tv.api.impl u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.seraphic.openinet.cvte u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+6d22h55m43s142ms lastInformedBucket=-1 nextEstimatedLaunchTime=+357d6h12m5s858ms idle=n
+  package=com.android.shell u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.sdksandbox u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.providers.media.module u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+4m58s652ms lastInformedBucket=5 idle=n
+  package=com.android.hotspot2.osulogin u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.companiondevicemanager.auto_generated_characteristics_rro u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.google.android.gms.location.history u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.location.fused u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.android.systemui u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 nextEstimatedLaunchTime=+362d3h10m15s882ms idle=n
+  package=com.google.android.apps.youtube.music u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+4m53s129ms lastInformedBucket=-1 nextEstimatedLaunchTime=+363d1h0m3s163ms idle=n
+  package=com.android.permissioncontroller u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+2h1m36s518ms lastInformedBucket=5 nextEstimatedLaunchTime=+361d19h29m45s864ms idle=n
+  package=com.huanglong.imdfpservice u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.cvte.settings u=0 bucket=10 reason=u-su used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 nextEstimatedLaunchTime=+1h2m58s534ms idle=n
+  package=com.android.bluetooth u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.stremio.one u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=+5m4s361ms lastInformedBucket=-1 nextEstimatedLaunchTime=+363d20h57m17s960ms idle=n
+  package=com.cvte.tv.ucservice u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=5 idle=n
+  package=com.google.android.apps.restore u=0 bucket=5 reason=d used=<uninitialized> usedByUser=<uninitialized> usedScr=<uninitialized> lastPred=<uninitialized> expiryTimes=<none> lastJob=-24855d3h14m7s60ms lastInformedBucket=-1 nextEstimatedLaunchTime=+357d5h52m33s22ms idle=n
+  
+  totalElapsedTime=+14d16h47m24s748ms
+  totalScreenOnTime=+2d8h12m26s740ms
+
+Flags: 
+    com.android.server.usage.avoid_idle_check: false
+
+Carrier privileged apps (have=false): null
+
+Settings:
+  mCheckIdleIntervalMillis=+3h0m0s0ms
+  mStrongUsageTimeoutMillis=+1h0m0s0ms
+  mNotificationSeenTimeoutMillis=+12h0m0s0ms
+  mNotificationSeenPromotedBucket=WORKING_SET
+  mTriggerQuotaBumpOnNotificationSeen=false
+  mRetainNotificationSeenImpactForPreTApps=false
+  mSlicePinnedTimeoutMillis=+12h0m0s0ms
+  mSyncAdapterTimeoutMillis=+10m0s0ms
+  mSystemInteractionTimeoutMillis=+10m0s0ms
+  mInitialForegroundServiceStartTimeoutMillis=+30m0s0ms
+  mPredictionTimeoutMillis=+12h0m0s0ms
+  mExemptedSyncScheduledNonDozeTimeoutMillis=+10m0s0ms
+  mExemptedSyncScheduledDozeTimeoutMillis=+4h0m0s0ms
+  mExemptedSyncStartTimeoutMillis=+10m0s0ms
+  mUnexemptedSyncScheduledTimeoutMillis=+10m0s0ms
+  mSystemUpdateUsageTimeoutMillis=+2h0m0s0ms
+  mBroadcastResponseWindowDurationMillis=+2m0s0ms
+  mBroadcastResponseFgThresholdState=TOP 
+  mBroadcastSessionsDurationMs=+2m0s0ms
+  mBroadcastSessionsWithResponseDurationMs=+2m0s0ms
+  mNoteResponseEventForAllBroadcastSessions=true
+  mBroadcastResponseExemptedRoles=
+  mBroadcastResponseExemptedPermissions=
+
+mAppIdleEnabled=false mIsCharging=true
+mScreenThresholds=[0, 0, 3600000, 7200000, 21600000]
+mElapsedThresholds=[0, 43200000, 86400000, 172800000, 691200000]
+
+mHeadlessSystemApps=[
+  com.cvte.tv.ucservice,
+  com.android.bluetooth,
+  com.huanglong.imdfpservice,
+  com.android.permissioncontroller,
+  com.android.systemui,
+  com.android.location.fused,
+  com.google.android.gms.location.history,
+  com.android.companiondevicemanager.auto_generated_characteristics_rro,
+  com.android.hotspot2.osulogin,
+  com.android.providers.media.module,
+  com.android.sdksandbox,
+  com.android.shell,
+  com.cvte.tv.api.impl,
+  com.huanglong.imstandbyservice,
+  com.android.appsearch.apk,
+  com.cvte.fac.menu,
+  com.android.soundpicker,
+  com.android.networkstack.tethering,
+  com.cvte.tvservice,
+  com.android.intentresolver,
+  com.android.proxyhandler,
+  com.vendor.vnaudiomanager,
+  com.android.packageinstaller,
+  com.google.android.partnersetup,
+  com.android.wifi.resources,
+  com.google.android.gsf,
+  com.android.keychain,
+  com.cvte.tv.focushelper,
+  android.ext.shared,
+  com.cvte.tv.globalui,
+  android.auto_generated_characteristics_rro,
+  com.android.inputdevices,
+  com.android.webview,
+  com.android.frameworkres.overlay,
+  com.android.sharedstoragebackup,
+  com.android.providers.settings,
+  com.android.nfc,
+  android,
+  com.android.wifi.dialog,
+  com.android.certinstaller,
+  com.android.modulemetadata,
+  com.android.connectivity.resources,
+  com.android.networkstack,
+  com.screenshare.platform,
+  com.android.providers.tv,
+  com.android.providers.downloads,
+  com.android.companiondevicemanager,
+  com.android.htmlviewer,
+  com.cvte.tv.bluetoothguide,
+  com.android.server.deviceconfig.resources,
+  com.cvte.dssshare.dlna,
+  com.google.android.ext.shared,
+  com.google.android.onetimeinitializer,
+  com.google.android.katniss,
+  com.example.user.myapplication]
+
+mSystemPackagesAppIds=[
+  10011,
+  1000,
+  1002,
+  1000,
+  1000,
+  10041,
+  10036,
+  1000,
+  10029,
+  10001,
+  10044,
+  10040,
+  10037,
+  2000,
+  10004,
+  1000,
+  1000,
+  1000,
+  10038,
+  1000,
+  10005,
+  1073,
+  10018,
+  10006,
+  10031,
+  10035,
+  10009,
+  10007,
+  1000,
+  10021,
+  10028,
+  10019,
+  10015,
+  10043,
+  10013,
+  10013,
+  1000,
+  1000,
+  1000,
+  10024,
+  1000,
+  10000,
+  1000,
+  10034,
+  10002,
+  1000,
+  10008,
+  1000,
+  1000,
+  10020,
+  1027,
+  1000,
+  1000,
+  10045,
+  10022,
+  1000,
+  10027,
+  10033,
+  10042,
+  1073,
+  10012,
+  1000,
+  10016,
+  10014,
+  10005,
+  10003,
+  10026,
+  10025,
+  1000,
+  10039,
+  1000,
+  1000,
+  10023,
+  10030,
+  10010,
+  1000,
+  10017,
+  10032,
+  1000]
+
+mActiveAdminApps=[
+]
+
+mAdminProtectedPackages=[
+]
+
+mPowerWhitelistedApps=[
+  com.android.shell,
+  com.android.proxyhandler,
+  com.google.android.gms,
+  com.android.vending,
+  com.android.providers.downloads,
+]
+

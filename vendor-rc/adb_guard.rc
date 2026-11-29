@@ -1,0 +1,11 @@
+# [fw-audit 2026-11-28] see /system/bin/adb_guard.sh
+service adb_guard /system/bin/sh /system/bin/adb_guard.sh
+    class late_start
+    user root
+    group root
+    seclabel u:r:shell:s0
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start adb_guard

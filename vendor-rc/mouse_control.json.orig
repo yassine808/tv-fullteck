@@ -1,0 +1,31 @@
+{
+    "mMousePackageWhiteList": [
+        "com.android.browser"
+    ],
+    "mMousePackageBlackList": [
+        "com.google.android.youtube.tv",
+        "com.stark.store",
+        "com.cvte.tv.setting",
+        "com.cvte.settings",
+        "com.cvte.fac.menu",
+        "com.cvte.tv.media",
+        "com.cvte.tv.api.impl",
+        "com.cvte.tv.launcher.space",
+        "com.cvte.tv.launcher.fall",
+        "com.cvte.tv.launcher.mosaix",
+        "com.cvte.tv.launcher.saturn",
+        "com.cvte.tv.launcher.mars",
+        "com.cvte.tv.steward",
+        "com.cvte.tv.pictorial",
+        "com.maxhub.screenshare.server.tv",
+        "com.mediatek.androidbox",
+        "com.cvte.tv.provision",
+        "com.seraphic.openinet.pre",
+        "com.google.android.youtube.tv",
+        "com.seraphic.openinet.cvte"
+    ],
+    "mFirstShowMousePackageList": [
+        "com.netflix.mediaclient"
+    ],
+    "mEnableSlippingUI":"true"
+}

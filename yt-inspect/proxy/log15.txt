@@ -1,0 +1,439 @@
+10:42:38.188  listening 127.0.0.1:8080  rewrite=true
+10:42:47.178  TRANS rr3---sn-p5h-gc5y.googlevideo.com  from /127.0.0.1:51868  (542B hello)
+10:42:47.272  TRANS www.youtube.com  from /127.0.0.1:51871  (517B hello)
+10:42:47.279  TRANS www.youtube.com  from /127.0.0.1:51873  (517B hello)
+10:42:47.279  TRANS www.youtube.com  from /127.0.0.1:51874  (517B hello)
+10:42:47.285  TRANS www.youtube.com  from /127.0.0.1:51872  (517B hello)
+10:42:47.285  TRANS www.youtube.com  from /127.0.0.1:51878  (517B hello)
+10:42:47.292  TRANS www.youtube.com  from /127.0.0.1:51880  (517B hello)
+10:42:47.297  TRANS www.gstatic.com  from /127.0.0.1:51882  (767B hello)
+10:42:47.297  TRANS www.gstatic.com  from /127.0.0.1:51884  (767B hello)
+10:42:47.565    -> www.youtube.com  HEAD /generate_204 HTTP/1.1  (body 0B)
+10:42:47.565    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZhBCoKGAg/d=1/exm=DYEaYc,HZgGtc,MBIy0b,OoTvYc,base,dWGIDd,dxoPbf,fBP14d,hfnUMe,mTWISc,main,sLflkd,ueuEUd,yErUp,z1bKr/excm=main/ed=1/br=1/rs=ANjRhVnLWGFKJ8dFkgCZKSRMph6IU27W2w/m=tPoMT HTTP/1.1  (body 0B)
+10:42:47.565    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZhBCoKGAg/d=1/exm=HZgGtc,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnLWGFKJ8dFkgCZKSRMph6IU27W2w/m=z1bKr,MBIy0b,ueuEUd,fBP14d,dWGIDd,sLflkd,yErUp,hfnUMe,mTWISc,DYEaYc HTTP/1.1  (body 0B)
+10:42:47.581    -> www.youtube.com  POST /youtubei/v1/log_event?prettyPrint=false&t=SYywl00nKGuVd2pp HTTP/1.1  (body 5152B)
+10:42:47.581    -> www.youtube.com  POST /youtubei/v1/log_event?prettyPrint=false&t=o1jSZgiGJtZBDYuk HTTP/1.1  (body 26216B)
+10:42:47.881    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  26B
+10:42:47.884    <- HTTP/1.1 204 No Content  ?  0B
+10:42:47.884    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  26B
+10:42:47.930    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  46870B
+10:42:47.933  ERR /127.0.0.1:51874: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZhBCoKGAg_d_1_exm_HZgGtc_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnLWGFKJ8dFkgCZKSRMph6IU27W2w_m_z1bKr_MBIy0b_ueuEUd_fBP14d_dWGIDd_sLflkd_yErUp_hfnUMe_mTWISc_DYEaYc_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:42:47.958    -> www.youtube.com  POST /youtubei/v1/log_event?prettyPrint=false&t=3WUmytkjVU-mf0lD HTTP/1.1  (body 6937B)
+10:42:47.974    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76787B
+10:42:47.974  ERR /127.0.0.1:51878: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZhBCoKGAg_d_1_exm_DYEaYc_HZgGtc_MBIy0b_OoTvYc_base_dWGIDd_dxoPbf_fBP14d_hfnUMe_mTWISc_main_sLflkd_ueuEUd_yErUp_z1bKr_excm_main_ed_1_br_1_rs_ANjRhVnLWGFKJ8dFkgCZKSRMph6IU27W2w_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:42:48.083    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  26B
+10:42:48.085  ERR /127.0.0.1:51872: java.net.SocketException: An established connection was aborted by the software in your host machine
+10:42:48.160  TRANS www.youtube.com  from /127.0.0.1:51902  (1613B hello)
+10:42:48.269  ERR /127.0.0.1:51902: javax.net.ssl.SSLHandshakeException: Remote host terminated the handshake
+10:42:49.473  TRANS connectivitycheck.gstatic.com  from /127.0.0.1:51905  (517B hello)
+10:42:51.502  TRANS youtubei.googleapis.com  from /127.0.0.1:51907  (1765B hello)
+10:42:51.568    -> youtubei.googleapis.com  POST /youtubei/v1/config?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 389B)
+10:42:51.746    <- HTTP/1.1 200 OK  application/x-protobuf  3878B
+10:42:52.350  TRANS www.youtube.com  from /127.0.0.1:51911  (517B hello)
+10:42:52.397    -> www.youtube.com  GET /tv HTTP/1.1  (body 0B)
+10:42:52.645    <- HTTP/1.1 200 OK  text/html; charset=utf-8  58524B
+10:42:52.874  TRANS www.youtube.com  from /127.0.0.1:51915  (1613B hello)
+10:42:52.900    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/excm=main/br=1/rs=ANjRhVk__Z9r7AbfQsD1hU0al8d4oNyFgw/m=base HTTP/1.1  (body 0B)
+10:42:53.158    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  332497B
+10:42:54.279  TRANS www.youtube.com  from /127.0.0.1:51922  (1597B hello)
+10:42:54.302    -> www.youtube.com  GET /tv_config?action_get_config=true&client=lb4&theme=cl&ifa=2f30a1a8-2036-45a2-8635-b5513081ab28 HTTP/1.1  (body 0B)
+10:42:54.676  TRANS www.gstatic.com  from /127.0.0.1:51925  (517B hello)
+10:42:54.680  TRANS www.youtube.com  from /127.0.0.1:51927  (1597B hello)
+10:42:54.709    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=base/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=main HTTP/1.1  (body 0B)
+10:42:54.918    <- HTTP/1.1 200 OK  application/json; charset=utf-8  42209B
+10:42:55.088    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  224737B
+10:42:56.068  TRANS www.gstatic.com  from /127.0.0.1:51932  (517B hello)
+10:42:56.083  TRANS www.youtube.com  from /127.0.0.1:51933  (1597B hello)
+10:42:56.095    -> www.youtube.com  GET /s/_/kabuki/_/ss/k=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/br=1/rs=ANjRhVkV_TZsKAY1iEyh6XMGGk39p5gpGQ/m=main HTTP/1.1  (body 0B)
+10:42:56.263    <- HTTP/1.1 200 OK  text/css; charset=UTF-8  33363B
+10:42:56.635  TRANS www.youtube.com  from /127.0.0.1:51938  (1597B hello)
+10:42:56.652  TRANS www.youtube.com  from /127.0.0.1:51939  (517B hello)
+10:42:56.663  TRANS i.ytimg.com  from /127.0.0.1:51940  (517B hello)
+10:42:56.712    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=OoTvYc,base,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=HZgGtc HTTP/1.1  (body 0B)
+10:42:56.712    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=base,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=OoTvYc HTTP/1.1  (body 0B)
+10:42:56.843    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  10026B
+10:42:56.929    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  89972B
+10:42:56.983  TRANS www.youtube.com  from /127.0.0.1:51948  (1613B hello)
+10:42:56.995    -> www.youtube.com  POST /youtubei/v1/guide?prettyPrint=false&t=sPdmzhx7rGNhG_RQ HTTP/1.1  (body 3282B)
+10:42:57.147    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  1311B
+10:42:57.482  TRANS www.youtube.com  from /127.0.0.1:51952  (1597B hello)
+10:42:57.496    -> www.youtube.com  GET /s/player/b485e332/tv-player-es6-tcl.vflset/tv-player-es6-tcl.js HTTP/1.1  (body 0B)
+10:42:57.512  TRANS eligibility-panelresearch.googlevideo.com  from /127.0.0.1:51956  (517B hello)
+10:42:57.862    <- HTTP/1.1 200 OK  text/javascript  686307B
+10:42:59.427  TRANS redirector.googlevideo.com  from /127.0.0.1:51958  (517B hello)
+10:42:59.801  TRANS www.youtube.com  from /127.0.0.1:51960  (1597B hello)
+10:42:59.832    -> www.youtube.com  GET /s/player/b485e332/cc.wasm HTTP/1.1  (body 0B)
+10:42:59.883  TRANS rr3---sn-p5h-gc5e7.googlevideo.com  from /127.0.0.1:51964  (517B hello)
+10:42:59.913  TRANS static.doubleclick.net  from /127.0.0.1:51966  (517B hello)
+10:42:59.928  TRANS www.youtube.com  from /127.0.0.1:51968  (1597B hello)
+10:42:59.944    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=HZgGtc,OoTvYc,base,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=dxoPbf HTTP/1.1  (body 0B)
+10:42:59.998    <- HTTP/1.1 200 OK  application/wasm  17957B
+10:43:00.103    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  20810B
+10:43:00.267  TRANS www.google.com  from /127.0.0.1:51972  (517B hello)
+10:43:00.317  TRANS www.youtube.com  from /127.0.0.1:51974  (1597B hello)
+10:43:00.334    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=HZgGtc,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=ld1uBb,x7x0Ac,aqohWb,g3Teq,TCNhee,H4yxTb,JFqBjd,jjTYge,QihACe,NcwsS,VPMWWc,Khs5Tb,iGSLje,YIRiad,ExM27,HpJhd,SXZxU,LIz9J,z1bKr,MBIy0b,ueuEUd,tPoMT,fBP14d,dWGIDd,sLflkd,yErUp,hfnUMe,mTWISc,DYEaYc HTTP/1.1  (body 0B)
+10:43:00.397  TRANS www.youtube.com  from /127.0.0.1:51978  (1597B hello)
+10:43:00.413    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=DYEaYc,ExM27,H4yxTb,HZgGtc,HpJhd,JFqBjd,Khs5Tb,LIz9J,MBIy0b,NcwsS,OoTvYc,QihACe,SXZxU,TCNhee,VPMWWc,YIRiad,aqohWb,base,dWGIDd,dxoPbf,fBP14d,g3Teq,hfnUMe,iGSLje,jjTYge,ld1uBb,mTWISc,main,sLflkd,tPoMT,ueuEUd,x7x0Ac,yErUp,z1bKr/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=s8cxdd HTTP/1.1  (body 0B)
+10:43:00.557    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  5235B
+10:43:00.557  ERR /127.0.0.1:51978: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_DYEaYc_ExM27_H4yxTb_HZgGtc_HpJhd_JFqBjd_Khs5Tb_LIz9J_MBIy0b_NcwsS_OoTvYc_QihACe_SXZxU_TCNhee_VPMWWc_YIRiad_aqohWb_base_dWGIDd_dxoPbf_fBP14d_g3Teq_hfnUMe_iGSLje_jjTYge_ld1uBb_mTWISc_main_sLflkd_tPoMT_ueuEUd_x7x0Ac_yErUp_z1bKr_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_s8cxdd_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:00.670    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  367953B
+10:43:00.670  ERR /127.0.0.1:51974: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_HZgGtc_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_ld1uBb_x7x0Ac_aqohWb_g3Teq_TCNhee_H4yxTb_JFqBjd_jjTYge_QihACe_NcwsS_VPMWWc_Khs5Tb_iGSLje_YIRiad_ExM27_HpJhd_SXZxU_LIz9J_z1bKr_MBIy0b_ueuEUd_tPoMT_fBP14d_dWGIDd_sLflkd_yErUp_hfnUMe_mTWISc_DYEaYc_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:01.522  TRANS www.youtube.com  from /127.0.0.1:51982  (1597B hello)
+10:43:01.548    -> www.youtube.com  GET /generate_204?I_UoKA HTTP/1.1  (body 0B)
+10:43:01.683    <- HTTP/1.1 204 No Content  ?  0B
+10:43:01.722  TRANS www.youtube.com  from /127.0.0.1:51986  (1597B hello)
+10:43:01.735    -> www.youtube.com  POST /api/jnn/v1/GenerateIT HTTP/1.1  (body 1411B)
+10:43:01.830  TRANS www.youtube.com  from /127.0.0.1:51990  (1597B hello)
+10:43:01.847    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=HZgGtc,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=N5oOV HTTP/1.1  (body 0B)
+10:43:01.868    <- HTTP/1.1 200 OK  application/json+protobuf; charset=UTF-8  94B
+10:43:01.895  TRANS youtubei.googleapis.com  from /127.0.0.1:51994  (3105B hello)
+10:43:01.920    -> youtubei.googleapis.com  POST /youtubei/v1/log_event?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 2465B)
+10:43:01.946  TRANS www.youtube.com  from /127.0.0.1:51998  (1597B hello)
+10:43:01.985    -> www.youtube.com  POST /youtubei/v1/log_event?prettyPrint=false&t=b9yKcQF-12Fm2YMv HTTP/1.1  (body 18510B)
+10:43:02.013    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  28553B
+10:43:02.034  TRANS www.youtube.com  from /127.0.0.1:52002  (1597B hello)
+10:43:02.038    <- HTTP/1.1 200 OK  application/x-protobuf  40B
+10:43:02.047    -> www.youtube.com  GET /complete/search?nonce=1795948983281&q&client=youtube-lr&ds=yt&xhr=t&oe=utf-8&hl=fr&gl=ma&w=320&h=180&ytvs=1&xssi=t HTTP/1.1  (body 0B)
+10:43:02.119    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  26B
+10:43:02.208    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  50B
+10:43:02.219  TRANS www.youtube.com  from /127.0.0.1:52006  (1597B hello)
+10:43:02.230    -> www.youtube.com  GET /api/lounge/pairing/generate_screen_id?enable_screen_id_secret_generation=true HTTP/1.1  (body 0B)
+10:43:02.254  TRANS www.youtube.com  from /127.0.0.1:52010  (1597B hello)
+10:43:02.264    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=GJjy7d HTTP/1.1  (body 0B)
+10:43:02.337    <- HTTP/1.1 200 OK  application/json  179B
+10:43:02.369  TRANS www.youtube.com  from /127.0.0.1:52014  (1597B hello)
+10:43:02.383    -> www.youtube.com  POST /api/lounge/pairing/get_lounge_token_batch HTTP/1.1  (body 75B)
+10:43:02.387    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  3229B
+10:43:02.520    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  499B
+10:43:02.581  TRANS www.youtube.com  from /127.0.0.1:52018  (1597B hello)
+10:43:02.595    -> www.youtube.com  GET /api/lounge/bc/test?device=LOUNGE_SCREEN&id=24d78507-f991-469b-8226-cc3eca301599&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU&VER=8&v=2&MODE=init&zx=3khrjmrk0mcu&t=1 HTTP/1.1  (body 0B)
+10:43:02.828    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  4B
+10:43:02.828  ERR /127.0.0.1:52018: java.io.FileNotFoundException: dump15\GET__api_lounge_bc_test_device_LOUNGE_SCREEN_id_24d78507-f991-469b-8226-cc3eca301599_obfuscatedGaiaId_name_YouTube_20on_20TV_app_lb-v4_theme_cl_capabilities_dsp_2Cdpa_2Cmic_2Cntb_2Cads_2Casw_2Capw_2Cpas_2Cdcn_2Cdcp_2Cdrq_2Csads_activeDeviceCapabilities_1_cst_m_mdxVersion_2_screenIdSecret_CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC_enforce_screen_id_secret_validation_true_loungeIdToken_AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU_VER_8_v_2_MODE_init_zx_3khrjmrk0mcu_t_1_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:02.903  TRANS www.youtube.com  from /127.0.0.1:52022  (1597B hello)
+10:43:02.915    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=O1dTS HTTP/1.1  (body 0B)
+10:43:02.983  TRANS www.youtube.com  from /127.0.0.1:52026  (1597B hello)
+10:43:02.999    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,O1dTS,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=IbZ89 HTTP/1.1  (body 0B)
+10:43:03.047    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  1411B
+10:43:03.047  ERR /127.0.0.1:52022: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_O1dTS_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:03.135    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  814B
+10:43:03.135  ERR /127.0.0.1:52026: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_O1dTS_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_IbZ89_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:06.527  TRANS www.youtube.com  from /127.0.0.1:52030  (1597B hello)
+10:43:06.535  TRANS www.youtube.com  from /127.0.0.1:52031  (1597B hello)
+10:43:06.547    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=DYEaYc,ExM27,GJjy7d,H4yxTb,HZgGtc,HpJhd,JFqBjd,Khs5Tb,LIz9J,MBIy0b,N5oOV,NcwsS,OoTvYc,QihACe,SXZxU,TCNhee,VPMWWc,YIRiad,aqohWb,base,dWGIDd,dxoPbf,fBP14d,g3Teq,hfnUMe,iGSLje,jjTYge,ld1uBb,mTWISc,main,sLflkd,tPoMT,ueuEUd,x7x0Ac,yErUp,z1bKr/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=s8cxdd HTTP/1.1  (body 0B)
+10:43:06.547    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=ld1uBb,x7x0Ac,aqohWb,g3Teq,TCNhee,H4yxTb,JFqBjd,jjTYge,QihACe,NcwsS,VPMWWc,Khs5Tb,iGSLje,YIRiad,ExM27,HpJhd,SXZxU,LIz9J,z1bKr,MBIy0b,ueuEUd,tPoMT,fBP14d,dWGIDd,sLflkd,yErUp,hfnUMe,mTWISc,DYEaYc HTTP/1.1  (body 0B)
+10:43:06.698    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  5235B
+10:43:06.698  ERR /127.0.0.1:52031: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_DYEaYc_ExM27_GJjy7d_H4yxTb_HZgGtc_HpJhd_JFqBjd_Khs5Tb_LIz9J_MBIy0b_N5oOV_NcwsS_OoTvYc_QihACe_SXZxU_TCNhee_VPMWWc_YIRiad_aqohWb_base_dWGIDd_dxoPbf_fBP14d_g3Teq_hfnUMe_iGSLje_jjTYge_ld1uBb_mTWISc_main_sLflkd_tPoMT_ueuEUd_x7x0Ac_yErUp_z1bKr_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_s8cxdd_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:06.984    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  340361B
+10:43:06.996  ERR /127.0.0.1:52030: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_ld1uBb_x7x0Ac_aqohWb_g3Teq_TCNhee_H4yxTb_JFqBjd_jjTYge_QihACe_NcwsS_VPMWWc_Khs5Tb_iGSLje_YIRiad_ExM27_HpJhd_SXZxU_LIz9J_z1bKr_MBIy0b_ueuEUd_tPoMT_fBP14d_dWGIDd_sLflkd_yErUp_hfnUMe_mTWISc_DYEaYc_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:08.065  TRANS www.youtube.com  from /127.0.0.1:52038  (1597B hello)
+10:43:08.088    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=O1dTS HTTP/1.1  (body 0B)
+10:43:08.150  TRANS www.youtube.com  from /127.0.0.1:52042  (1597B hello)
+10:43:08.166    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,O1dTS,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=IbZ89 HTTP/1.1  (body 0B)
+10:43:08.235    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  1411B
+10:43:08.235  ERR /127.0.0.1:52038: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_O1dTS_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:08.291    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  814B
+10:43:08.291  ERR /127.0.0.1:52042: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_O1dTS_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_IbZ89_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:14.221  TRANS www.youtube.com  from /127.0.0.1:52052  (1597B hello)
+10:43:14.237    -> www.youtube.com  GET /api/lounge/bc/test?device=LOUNGE_SCREEN&id=24d78507-f991-469b-8226-cc3eca301599&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU&VER=8&v=2&MODE=init&zx=4a4juth8dsne&t=1 HTTP/1.1  (body 0B)
+10:43:14.453    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  4B
+10:43:14.465  ERR /127.0.0.1:52052: java.io.FileNotFoundException: dump15\GET__api_lounge_bc_test_device_LOUNGE_SCREEN_id_24d78507-f991-469b-8226-cc3eca301599_obfuscatedGaiaId_name_YouTube_20on_20TV_app_lb-v4_theme_cl_capabilities_dsp_2Cdpa_2Cmic_2Cntb_2Cads_2Casw_2Capw_2Cpas_2Cdcn_2Cdcp_2Cdrq_2Csads_activeDeviceCapabilities_1_cst_m_mdxVersion_2_screenIdSecret_CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC_enforce_screen_id_secret_validation_true_loungeIdToken_AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU_VER_8_v_2_MODE_init_zx_4a4juth8dsne_t_1_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:23.674  TRANS connectivitycheck.gstatic.com  from /127.0.0.1:52059  (517B hello)
+10:43:27.017  TRANS www.youtube.com  from /127.0.0.1:52069  (1597B hello)
+10:43:27.026  TRANS www.youtube.com  from /127.0.0.1:52070  (1597B hello)
+10:43:27.040    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=ld1uBb,x7x0Ac,aqohWb,g3Teq,TCNhee,H4yxTb,JFqBjd,jjTYge,QihACe,NcwsS,VPMWWc,Khs5Tb,iGSLje,YIRiad,ExM27,HpJhd,SXZxU,LIz9J,z1bKr,MBIy0b,ueuEUd,tPoMT,fBP14d,dWGIDd,sLflkd,yErUp,hfnUMe,mTWISc,DYEaYc HTTP/1.1  (body 0B)
+10:43:27.040    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=DYEaYc,ExM27,GJjy7d,H4yxTb,HZgGtc,HpJhd,JFqBjd,Khs5Tb,LIz9J,MBIy0b,N5oOV,NcwsS,OoTvYc,QihACe,SXZxU,TCNhee,VPMWWc,YIRiad,aqohWb,base,dWGIDd,dxoPbf,fBP14d,g3Teq,hfnUMe,iGSLje,jjTYge,ld1uBb,mTWISc,main,sLflkd,tPoMT,ueuEUd,x7x0Ac,yErUp,z1bKr/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=s8cxdd HTTP/1.1  (body 0B)
+10:43:27.169    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  5235B
+10:43:27.169  ERR /127.0.0.1:52070: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_DYEaYc_ExM27_GJjy7d_H4yxTb_HZgGtc_HpJhd_JFqBjd_Khs5Tb_LIz9J_MBIy0b_N5oOV_NcwsS_OoTvYc_QihACe_SXZxU_TCNhee_VPMWWc_YIRiad_aqohWb_base_dWGIDd_dxoPbf_fBP14d_g3Teq_hfnUMe_iGSLje_jjTYge_ld1uBb_mTWISc_main_sLflkd_tPoMT_ueuEUd_x7x0Ac_yErUp_z1bKr_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_s8cxdd_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:27.322    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  340361B
+10:43:27.323  ERR /127.0.0.1:52069: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_ld1uBb_x7x0Ac_aqohWb_g3Teq_TCNhee_H4yxTb_JFqBjd_jjTYge_QihACe_NcwsS_VPMWWc_Khs5Tb_iGSLje_YIRiad_ExM27_HpJhd_SXZxU_LIz9J_z1bKr_MBIy0b_ueuEUd_tPoMT_fBP14d_dWGIDd_sLflkd_yErUp_hfnUMe_mTWISc_DYEaYc_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:27.418  TRANS www.youtube.com  from /127.0.0.1:52077  (1597B hello)
+10:43:27.432    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main,s8cxdd/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:43:27.641    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:43:27.652  ERR /127.0.0.1:52077: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_s8cxdd_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:28.247  TRANS www.youtube.com  from /127.0.0.1:52081  (1597B hello)
+10:43:28.270    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=O1dTS HTTP/1.1  (body 0B)
+10:43:28.305  TRANS www.youtube.com  from /127.0.0.1:52085  (1597B hello)
+10:43:28.323    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,O1dTS,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=IbZ89 HTTP/1.1  (body 0B)
+10:43:28.397    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  1411B
+10:43:28.401  ERR /127.0.0.1:52081: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_O1dTS_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:28.450    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  814B
+10:43:28.450  ERR /127.0.0.1:52085: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_O1dTS_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_IbZ89_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:31.790  TRANS www.youtube.com  from /127.0.0.1:52091  (1597B hello)
+10:43:31.815    -> www.youtube.com  GET /api/lounge/bc/test?device=LOUNGE_SCREEN&id=24d78507-f991-469b-8226-cc3eca301599&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU&VER=8&v=2&MODE=init&zx=4muau91zixeh&t=1 HTTP/1.1  (body 0B)
+10:43:32.250    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  4B
+10:43:32.259  ERR /127.0.0.1:52091: java.io.FileNotFoundException: dump15\GET__api_lounge_bc_test_device_LOUNGE_SCREEN_id_24d78507-f991-469b-8226-cc3eca301599_obfuscatedGaiaId_name_YouTube_20on_20TV_app_lb-v4_theme_cl_capabilities_dsp_2Cdpa_2Cmic_2Cntb_2Cads_2Casw_2Capw_2Cpas_2Cdcn_2Cdcp_2Cdrq_2Csads_activeDeviceCapabilities_1_cst_m_mdxVersion_2_screenIdSecret_CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC_enforce_screen_id_secret_validation_true_loungeIdToken_AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU_VER_8_v_2_MODE_init_zx_4muau91zixeh_t_1_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:32.979  TRANS www.youtube.com  from /127.0.0.1:52095  (1597B hello)
+10:43:32.992    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:43:33.200    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:43:33.220  ERR /127.0.0.1:52095: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:37.785  TRANS friday-de.bytello.com  from /127.0.0.1:52102  (517B hello)
+10:43:53.245  TRANS www.youtube.com  from /127.0.0.1:52117  (1597B hello)
+10:43:53.265    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:43:53.472    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:43:53.472  ERR /127.0.0.1:52117: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:53.506  TRANS www.youtube.com  from /127.0.0.1:52121  (1597B hello)
+10:43:53.519    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:43:53.735    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:43:53.748  ERR /127.0.0.1:52121: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:43:58.759  TRANS www.youtube.com  from /127.0.0.1:52128  (1597B hello)
+10:43:58.784    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:43:58.986    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:43:58.986  ERR /127.0.0.1:52128: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:44:02.424  TRANS www.youtube.com  from /127.0.0.1:52132  (1597B hello)
+10:44:02.451    -> www.youtube.com  GET /api/lounge/bc/test?device=LOUNGE_SCREEN&id=24d78507-f991-469b-8226-cc3eca301599&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU&VER=8&v=2&MODE=init&zx=43i4xgi8mp18&t=1 HTTP/1.1  (body 0B)
+10:44:02.665    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  4B
+10:44:02.669  ERR /127.0.0.1:52132: java.io.FileNotFoundException: dump15\GET__api_lounge_bc_test_device_LOUNGE_SCREEN_id_24d78507-f991-469b-8226-cc3eca301599_obfuscatedGaiaId_name_YouTube_20on_20TV_app_lb-v4_theme_cl_capabilities_dsp_2Cdpa_2Cmic_2Cntb_2Cads_2Casw_2Capw_2Cpas_2Cdcn_2Cdcp_2Cdrq_2Csads_activeDeviceCapabilities_1_cst_m_mdxVersion_2_screenIdSecret_CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC_enforce_screen_id_secret_validation_true_loungeIdToken_AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU_VER_8_v_2_MODE_init_zx_43i4xgi8mp18_t_1_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:44:02.712  TRANS www.google.com  from /127.0.0.1:52136  (765B hello)
+10:44:17.004  TRANS www.youtube.com  from /127.0.0.1:52154  (1597B hello)
+10:44:17.015    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=hfnUMe HTTP/1.1  (body 0B)
+10:44:17.318  TRANS www.youtube.com  from /127.0.0.1:52158  (1597B hello)
+10:44:17.325    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  5755B
+10:44:17.325  ERR /127.0.0.1:52154: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_hfnUMe_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:44:17.345  TRANS www.gstatic.com  from /127.0.0.1:52161  (767B hello)
+10:44:17.355    -> www.youtube.com  POST /o/oauth2/device/code HTTP/1.1  (body 235B)
+10:44:17.355  TRANS www.gstatic.com  from /127.0.0.1:52163  (767B hello)
+10:44:17.823    <- HTTP/1.1 200 OK  application/json; charset=utf-8  235B
+10:44:17.855  TRANS www.youtube.com  from /127.0.0.1:52166  (1597B hello)
+10:44:17.876    -> www.youtube.com  POST /youtubei/v1/mdx/handoff?prettyPrint=false&t=LzMSpFAbqab2UN21 HTTP/1.1  (body 3574B)
+10:44:18.080    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  30086B
+10:44:19.005  TRANS www.youtube.com  from /127.0.0.1:52173  (1597B hello)
+10:44:19.027    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:44:19.218    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:44:19.218  ERR /127.0.0.1:52173: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:44:19.245  TRANS www.youtube.com  from /127.0.0.1:52177  (1597B hello)
+10:44:19.261    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:44:19.462    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:44:19.462  ERR /127.0.0.1:52177: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:44:22.354  TRANS www.youtube.com  from /127.0.0.1:52181  (1597B hello)
+10:44:22.376    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=hfnUMe HTTP/1.1  (body 0B)
+10:44:22.526    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  5755B
+10:44:22.526  ERR /127.0.0.1:52181: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_hfnUMe_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:44:22.862  TRANS www.youtube.com  from /127.0.0.1:52185  (1597B hello)
+10:44:22.887    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 282B)
+10:44:23.123    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+10:44:24.472  TRANS www.youtube.com  from /127.0.0.1:52192  (1597B hello)
+10:44:24.499    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:44:24.710    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:44:24.710  ERR /127.0.0.1:52192: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:44:27.856  TRANS www.youtube.com  from /127.0.0.1:52196  (1597B hello)
+10:44:27.927    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 282B)
+10:44:28.238    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+10:44:32.859  TRANS www.youtube.com  from /127.0.0.1:52200  (1597B hello)
+10:44:32.877    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 282B)
+10:44:33.123    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+10:44:37.855  TRANS www.youtube.com  from /127.0.0.1:52204  (1597B hello)
+10:44:37.883    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 282B)
+10:44:38.138    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+10:44:42.538  TRANS www.youtube.com  from /127.0.0.1:52216  (1597B hello)
+10:44:42.558    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=hfnUMe HTTP/1.1  (body 0B)
+10:44:42.694    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  5755B
+10:44:42.694  ERR /127.0.0.1:52216: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_hfnUMe_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:44:42.852  TRANS www.youtube.com  from /127.0.0.1:52222  (1597B hello)
+10:44:42.868    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 282B)
+10:44:43.125    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+10:44:44.724  TRANS www.youtube.com  from /127.0.0.1:52226  (1597B hello)
+10:44:44.750    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:44:44.944    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:44:44.944  ERR /127.0.0.1:52226: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:44:44.976  TRANS www.youtube.com  from /127.0.0.1:52230  (1597B hello)
+10:44:44.990    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:44:45.185    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:44:45.195  ERR /127.0.0.1:52230: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:44:47.866  TRANS www.youtube.com  from /127.0.0.1:52234  (1597B hello)
+10:44:47.873    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 282B)
+10:44:48.133    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+10:44:50.205  TRANS www.youtube.com  from /127.0.0.1:52246  (1597B hello)
+10:44:50.221    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:44:50.418    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:44:50.430  ERR /127.0.0.1:52246: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:44:51.470  TRANS www.youtube.com  from /127.0.0.1:52253  (1597B hello)
+10:44:51.486    -> www.youtube.com  GET /api/lounge/bc/test?device=LOUNGE_SCREEN&id=24d78507-f991-469b-8226-cc3eca301599&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU&VER=8&v=2&MODE=init&zx=bwaku4lqusyg&t=1 HTTP/1.1  (body 0B)
+10:44:51.685    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  4B
+10:44:51.685  ERR /127.0.0.1:52253: java.io.FileNotFoundException: dump15\GET__api_lounge_bc_test_device_LOUNGE_SCREEN_id_24d78507-f991-469b-8226-cc3eca301599_obfuscatedGaiaId_name_YouTube_20on_20TV_app_lb-v4_theme_cl_capabilities_dsp_2Cdpa_2Cmic_2Cntb_2Cads_2Casw_2Capw_2Cpas_2Cdcn_2Cdcp_2Cdrq_2Csads_activeDeviceCapabilities_1_cst_m_mdxVersion_2_screenIdSecret_CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC_enforce_screen_id_secret_validation_true_loungeIdToken_AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU_VER_8_v_2_MODE_init_zx_bwaku4lqusyg_t_1_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:44:51.702  TRANS www.google.com  from /127.0.0.1:52257  (765B hello)
+10:44:52.947  TRANS www.youtube.com  from /127.0.0.1:52263  (1597B hello)
+10:44:53.010    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 282B)
+10:44:53.284    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+10:44:57.870  TRANS www.youtube.com  from /127.0.0.1:52276  (1597B hello)
+10:44:57.891    -> www.youtube.com  POST /o/oauth2/token HTTP/1.1  (body 282B)
+10:44:58.159    <- HTTP/1.1 200 OK  application/json; charset=utf-8  86B
+10:44:58.279  TRANS www.gstatic.com  from /127.0.0.1:52283  (767B hello)
+10:44:58.917  TRANS www.youtube.com  from /127.0.0.1:52285  (1597B hello)
+10:44:58.928    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=jjTYge HTTP/1.1  (body 0B)
+10:44:59.114    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  16365B
+10:44:59.114  ERR /127.0.0.1:52285: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_jjTYge_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:00.249  TRANS www.youtube.com  from /127.0.0.1:52291  (1597B hello)
+10:45:00.271    -> www.youtube.com  POST /youtubei/v1/browse?prettyPrint=false&t=nvkUwGep20hoov2A HTTP/1.1  (body 3483B)
+10:45:00.322  TRANS www.youtube.com  from /127.0.0.1:52295  (1597B hello)
+10:45:00.325  TRANS www.youtube.com  from /127.0.0.1:52296  (1597B hello)
+10:45:00.329    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=Q7wped HTTP/1.1  (body 0B)
+10:45:00.345    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,Q7wped,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=x7x0Ac HTTP/1.1  (body 0B)
+10:45:00.365  TRANS www.gstatic.com  from /127.0.0.1:52303  (767B hello)
+10:45:00.473    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  1448B
+10:45:00.475    ** player response unchanged
+10:45:00.489    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  267B
+10:45:00.489  ERR /127.0.0.1:52295: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_Q7wped_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:00.498    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  3688B
+10:45:00.501  ERR /127.0.0.1:52296: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_Q7wped_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_x7x0Ac_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:00.688  TRANS www.youtube.com  from /127.0.0.1:52305  (1597B hello)
+10:45:00.714    -> www.youtube.com  POST /youtubei/v1/feedback?prettyPrint=false&t=ceEBvRWN3F9oWV17 HTTP/1.1  (body 3758B)
+10:45:00.730  TRANS www.youtube.com  from /127.0.0.1:52309  (1597B hello)
+10:45:00.746    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=DYEaYc HTTP/1.1  (body 0B)
+10:45:00.870    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  165B
+10:45:00.945    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  2054B
+10:45:00.945  ERR /127.0.0.1:52309: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_DYEaYc_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:04.125  TRANS www.youtube.com  from /127.0.0.1:52330  (1597B hello)
+10:45:04.145    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=jjTYge HTTP/1.1  (body 0B)
+10:45:04.313    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  16365B
+10:45:04.315  ERR /127.0.0.1:52330: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_jjTYge_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:05.699  TRANS www.youtube.com  from /127.0.0.1:52336  (1597B hello)
+10:45:05.699  TRANS www.youtube.com  from /127.0.0.1:52337  (1597B hello)
+10:45:05.715    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=Q7wped HTTP/1.1  (body 0B)
+10:45:05.715    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,Q7wped,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=x7x0Ac HTTP/1.1  (body 0B)
+10:45:05.858    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  3688B
+10:45:05.869  ERR /127.0.0.1:52337: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_Q7wped_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_x7x0Ac_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:05.894    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  267B
+10:45:05.894  ERR /127.0.0.1:52336: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_Q7wped_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:05.954  TRANS www.youtube.com  from /127.0.0.1:52344  (1597B hello)
+10:45:05.971    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=DYEaYc HTTP/1.1  (body 0B)
+10:45:06.115    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  2054B
+10:45:06.117  ERR /127.0.0.1:52344: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_DYEaYc_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:10.445  TRANS www.youtube.com  from /127.0.0.1:52348  (1597B hello)
+10:45:10.466    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:45:10.664    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:45:10.664  ERR /127.0.0.1:52348: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:10.685  TRANS www.youtube.com  from /127.0.0.1:52358  (1597B hello)
+10:45:10.704    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:45:10.911    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:45:10.927  ERR /127.0.0.1:52358: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:15.942  TRANS www.youtube.com  from /127.0.0.1:52369  (1597B hello)
+10:45:15.956    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:45:16.185    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:45:16.194  ERR /127.0.0.1:52369: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:24.327  TRANS www.youtube.com  from /127.0.0.1:52400  (1597B hello)
+10:45:24.351    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=jjTYge HTTP/1.1  (body 0B)
+10:45:24.496    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  16365B
+10:45:24.513  ERR /127.0.0.1:52400: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_jjTYge_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:25.909  TRANS www.youtube.com  from /127.0.0.1:52404  (1597B hello)
+10:45:25.919  TRANS www.youtube.com  from /127.0.0.1:52405  (1597B hello)
+10:45:25.925    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,Q7wped,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=x7x0Ac HTTP/1.1  (body 0B)
+10:45:25.925    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=Q7wped HTTP/1.1  (body 0B)
+10:45:26.068    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  267B
+10:45:26.068  ERR /127.0.0.1:52404: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_Q7wped_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:26.071    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  3688B
+10:45:26.071  ERR /127.0.0.1:52405: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_Q7wped_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_x7x0Ac_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:26.126  TRANS www.youtube.com  from /127.0.0.1:52412  (1597B hello)
+10:45:26.143    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=DYEaYc HTTP/1.1  (body 0B)
+10:45:26.271    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  2054B
+10:45:26.273  ERR /127.0.0.1:52412: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_DYEaYc_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:32.864  TRANS www.youtube.com  from /127.0.0.1:52442  (1597B hello)
+10:45:32.902    -> www.youtube.com  POST /youtubei/v1/log_event?prettyPrint=false&t=YPRJqahiuctS69oD HTTP/1.1  (body 69835B)
+10:45:33.106    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  26B
+10:45:36.204  TRANS www.youtube.com  from /127.0.0.1:52446  (1597B hello)
+10:45:36.226    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:45:36.431    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:45:36.433  ERR /127.0.0.1:52446: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:36.449  TRANS www.youtube.com  from /127.0.0.1:52450  (1597B hello)
+10:45:36.473    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:45:36.686    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:45:36.686  ERR /127.0.0.1:52450: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:41.694  TRANS www.youtube.com  from /127.0.0.1:52481  (1597B hello)
+10:45:41.730    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:45:41.962    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:45:41.970  ERR /127.0.0.1:52481: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:49.214  TRANS www.youtube.com  from /127.0.0.1:52529  (1597B hello)
+10:45:49.246    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=MBIy0b HTTP/1.1  (body 0B)
+10:45:49.252  TRANS www.youtube.com  from /127.0.0.1:52532  (1597B hello)
+10:45:49.267    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,MBIy0b,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=HpJhd HTTP/1.1  (body 0B)
+10:45:49.389    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  228B
+10:45:49.389  ERR /127.0.0.1:52529: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_MBIy0b_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:49.565    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  209206B
+10:45:49.579  ERR /127.0.0.1:52532: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_MBIy0b_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_HpJhd_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:54.403  TRANS www.youtube.com  from /127.0.0.1:52557  (1597B hello)
+10:45:54.412    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=MBIy0b HTTP/1.1  (body 0B)
+10:45:54.567    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  228B
+10:45:54.579  ERR /127.0.0.1:52557: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_MBIy0b_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:45:54.592  TRANS www.youtube.com  from /127.0.0.1:52561  (1597B hello)
+10:45:54.606    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=HpJhd HTTP/1.1  (body 0B)
+10:45:54.936    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  209206B
+10:45:54.948  ERR /127.0.0.1:52561: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_HpJhd_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:01.989  TRANS www.youtube.com  from /127.0.0.1:52590  (1597B hello)
+10:46:02.005    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:46:02.228    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:46:02.238  ERR /127.0.0.1:52590: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:02.254  TRANS www.youtube.com  from /127.0.0.1:52594  (1597B hello)
+10:46:02.272    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:46:02.485    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:46:02.495  ERR /127.0.0.1:52594: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:07.503  TRANS www.youtube.com  from /127.0.0.1:52635  (1597B hello)
+10:46:07.533    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:46:07.739    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:46:07.751  ERR /127.0.0.1:52635: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:14.589  TRANS www.youtube.com  from /127.0.0.1:52652  (1597B hello)
+10:46:14.624    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=MBIy0b HTTP/1.1  (body 0B)
+10:46:14.761    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  228B
+10:46:14.762  ERR /127.0.0.1:52652: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_MBIy0b_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:14.972  TRANS www.youtube.com  from /127.0.0.1:52660  (1597B hello)
+10:46:15.008    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=HpJhd HTTP/1.1  (body 0B)
+10:46:15.284    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  209206B
+10:46:15.286  ERR /127.0.0.1:52660: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_HpJhd_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:17.904  TRANS www.youtube.com  from /127.0.0.1:52669  (1597B hello)
+10:46:17.932    -> www.youtube.com  GET /api/lounge/bc/test?device=LOUNGE_SCREEN&id=24d78507-f991-469b-8226-cc3eca301599&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU&VER=8&v=2&MODE=init&zx=qezgjz85z6cv&t=1 HTTP/1.1  (body 0B)
+10:46:18.140    <- HTTP/1.1 200 OK  text/plain; charset=utf-8  4B
+10:46:18.145  ERR /127.0.0.1:52669: java.io.FileNotFoundException: dump15\GET__api_lounge_bc_test_device_LOUNGE_SCREEN_id_24d78507-f991-469b-8226-cc3eca301599_obfuscatedGaiaId_name_YouTube_20on_20TV_app_lb-v4_theme_cl_capabilities_dsp_2Cdpa_2Cmic_2Cntb_2Cads_2Casw_2Capw_2Cpas_2Cdcn_2Cdcp_2Cdrq_2Csads_activeDeviceCapabilities_1_cst_m_mdxVersion_2_screenIdSecret_CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC_enforce_screen_id_secret_validation_true_loungeIdToken_AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU_VER_8_v_2_MODE_init_zx_qezgjz85z6cv_t_1_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:18.276  TRANS www.google.com  from /127.0.0.1:52679  (765B hello)
+10:46:27.766  TRANS www.youtube.com  from /127.0.0.1:52699  (1597B hello)
+10:46:27.780    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:46:28.000    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:46:28.004  ERR /127.0.0.1:52699: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:28.040  TRANS www.youtube.com  from /127.0.0.1:52703  (1597B hello)
+10:46:28.049    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:46:28.251    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:46:28.254  ERR /127.0.0.1:52703: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:33.265  TRANS www.youtube.com  from /127.0.0.1:52715  (1597B hello)
+10:46:33.289    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:46:33.501    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:46:33.503  ERR /127.0.0.1:52715: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:39.481  TRANS www.youtube.com  from /127.0.0.1:52729  (1597B hello)
+10:46:39.490  TRANS www.youtube.com  from /127.0.0.1:52732  (1597B hello)
+10:46:39.494    -> www.youtube.com  POST /youtubei/v1/browse?prettyPrint=false&t=RTKFabaZgwKue6I4 HTTP/1.1  (body 3483B)
+10:46:39.507    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=x7x0Ac HTTP/1.1  (body 0B)
+10:46:39.664    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  3688B
+10:46:39.669  ERR /127.0.0.1:52732: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_x7x0Ac_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:39.712    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  1442B
+10:46:39.712    ** player response unchanged
+10:46:39.833  TRANS www.youtube.com  from /127.0.0.1:52739  (1597B hello)
+10:46:39.843  TRANS www.youtube.com  from /127.0.0.1:52742  (1597B hello)
+10:46:39.849    -> www.youtube.com  POST /youtubei/v1/feedback?prettyPrint=false&t=j4TEkPwEBGSF9kU_ HTTP/1.1  (body 3758B)
+10:46:39.859    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=DYEaYc HTTP/1.1  (body 0B)
+10:46:40.002    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  2054B
+10:46:40.002  ERR /127.0.0.1:52742: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_DYEaYc_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:40.010    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  166B
+10:46:44.684  TRANS www.youtube.com  from /127.0.0.1:52754  (1597B hello)
+10:46:44.710    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=x7x0Ac HTTP/1.1  (body 0B)
+10:46:44.870    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  3688B
+10:46:44.872  ERR /127.0.0.1:52754: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_x7x0Ac_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:45.016  TRANS www.youtube.com  from /127.0.0.1:52759  (1597B hello)
+10:46:45.031    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=DYEaYc HTTP/1.1  (body 0B)
+10:46:45.159    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  2054B
+10:46:45.159  ERR /127.0.0.1:52759: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_DYEaYc_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:53.514  TRANS www.youtube.com  from /127.0.0.1:52771  (1597B hello)
+10:46:53.529    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:46:53.716    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:46:53.726  ERR /127.0.0.1:52771: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:53.754  TRANS www.youtube.com  from /127.0.0.1:52775  (1597B hello)
+10:46:53.773    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:46:53.984    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:46:53.991  ERR /127.0.0.1:52775: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:46:59.007  TRANS www.youtube.com  from /127.0.0.1:52786  (1597B hello)
+10:46:59.026    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:46:59.212    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:46:59.215  ERR /127.0.0.1:52786: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_tPoMT_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:47:05.086  TRANS www.youtube.com  from /127.0.0.1:52796  (1597B hello)
+10:47:05.104    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=x7x0Ac HTTP/1.1  (body 0B)
+10:47:05.175  TRANS www.youtube.com  from /127.0.0.1:52800  (1597B hello)
+10:47:05.185    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main,x7x0Ac/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=DYEaYc HTTP/1.1  (body 0B)
+10:47:05.232    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  3688B
+10:47:05.232  ERR /127.0.0.1:52796: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_x7x0Ac_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)
+10:47:05.393    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  2054B
+10:47:05.393  ERR /127.0.0.1:52800: java.io.FileNotFoundException: dump15\GET__s___kabuki___js_k_kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O_ck_kabuki.base_cr.0ipYxjevjNQ.L.CO.O_am_AAAAAACgIQCoIAAUAZgBCoKGAg_d_1_exm_GJjy7d_HZgGtc_N5oOV_OoTvYc_base_dxoPbf_main_x7x0Ac_excm_main_ed_1_br_1_rs_ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg_m_DYEaYc_HTTP_1.1.txt (The filename, directory name, or volume label syntax is incorrect)

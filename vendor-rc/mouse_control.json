@@ -1,0 +1,10 @@
+{
+    "mMousePackageWhiteList": [
+    ],
+    "mMousePackageBlackList": [
+    ],
+    "mFirstShowMousePackageList": [
+        "com.netflix.mediaclient"
+    ],
+    "mEnableSlippingUI":"true"
+}

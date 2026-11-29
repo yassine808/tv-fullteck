@@ -1,0 +1,10 @@
+﻿/data/anr:
+total 52
+drwxrwxr-x  2 system system  4096 2026-11-27 18:31 .
+drwxrwx--x 54 system system  4096 2026-11-28 11:36 ..
+-rw-------  1 system system 44123 2026-11-27 18:31 anr_2026-11-27-18-31-26-581
+
+/data/tombstones:
+total 8
+drwxrwxr-x  2 system system 4096 1970-01-01 01:00 .
+drwxrwx--x 54 system system 4096 2026-11-28 11:36 ..

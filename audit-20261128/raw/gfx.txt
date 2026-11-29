@@ -1,0 +1,23 @@
+﻿         present offset:         0 ns	        VSYNC period:  50000000 ns
+app: state=Idle VSyncState={displayId=0, count=55660}
+mWorkDuration=50.00 mReadyDuration=49.00 last vsync time -3109.53ms relative to now
+    Connection{0xf292f9c0, VSyncRequest::None}
+    Connection{0xf25ec780, VSyncRequest::None}
+    Connection{0xf292fba0, VSyncRequest::None}
+    Connection{0xf2931ee0, VSyncRequest::None}
+    Connection{0xf2931f40, VSyncRequest::None}
+    Connection{0xf1e7b5a0, VSyncRequest::None}
+    Connection{0xf1e7b6c0, VSyncRequest::None}
+    Connection{0xf1e7c4a0, VSyncRequest::None}
+    Connection{0xf1e7c500, VSyncRequest::None}
+    Connection{0xf25ecfc0, VSyncRequest::None}
+    Connection{0xf25ed020, VSyncRequest::None}
+    Connection{0xf25ed320, VSyncRequest::None}
+    Connection{0xf18a9d00, VSyncRequest::None}
+    Connection{0xf25ecf00, VSyncRequest::None}
+    Connection{0xf1771360, VSyncRequest::None}
+    Connection{0xf18a7ae0, VSyncRequest::None}
+    Connection{0xf1f8cea0, VSyncRequest::None}
+    mActiveModeId=2
+    mDefaultModeId=8
+    mUserPreferredModeId=6

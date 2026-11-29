@@ -1,0 +1,80 @@
+﻿  nowRTC=1795880463779=2026-11-28 15:41:03.779 nowELAPSED=14676269
+    ELAPSED #1: Alarm{d6c3a58 type 3 origWhen 14417989 whenElapsed 14417990 android}
+      type=ELAPSED origWhen=-4m18s280ms window=+22m30s0ms repeatInterval=1800000 count=0 flags=0x8
+    ELAPSED #2: Alarm{c5a0817 type 3 origWhen 14418447 whenElapsed 14418447 android}
+      type=ELAPSED origWhen=-4m17s822ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+    ELAPSED #3: Alarm{a353ded type 3 origWhen 14732491 whenElapsed 14732491 android}
+      type=ELAPSED origWhen=+56s222ms window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x9
+    ELAPSED_WAKEUP #4: Alarm{4ed0eb3 type 2 origWhen 15009449 whenElapsed 15009449 com.google.android.gms}
+      type=ELAPSED_WAKEUP origWhen=+5m33s180ms window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x21
+    ELAPSED #5: Alarm{6d2006e type 3 origWhen 15810663 whenElapsed 15810663 com.google.android.gms}
+      type=ELAPSED origWhen=+18m54s394ms window=+22m29s914ms repeatInterval=0 count=0 flags=0x0
+    ELAPSED #6: Alarm{7853da5 type 3 origWhen 15966755 whenElapsed 15966755 android}
+      type=ELAPSED origWhen=+21m30s486ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+    ELAPSED #7: Alarm{d01a12b type 3 origWhen 21863694 whenElapsed 21863694 android}
+      type=ELAPSED origWhen=+1h59m47s425ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+    ELAPSED #8: Alarm{7b10f21 type 3 origWhen 23978946 whenElapsed 23978946 android}
+      type=ELAPSED origWhen=+2h35m2s677ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+    ELAPSED_WAKEUP #9: Alarm{3772507 type 2 origWhen 27531187 whenElapsed 27531187 com.google.android.gms}
+      type=ELAPSED_WAKEUP origWhen=+3h34m14s918ms window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x1
+    ELAPSED_WAKEUP #10: Alarm{ddd79d2 type 2 origWhen 31916937 whenElapsed 31916937 android}
+      type=ELAPSED_WAKEUP origWhen=+4h47m20s668ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+    RTC_WAKEUP #11: Alarm{9df61a0 type 0 origWhen 1795903200000 whenElapsed 37412490 android}
+      type=RTC_WAKEUP origWhen=2026-11-28 22:00:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+    ELAPSED #12: Alarm{8c5adff type 3 origWhen 41061126 whenElapsed 41061126 android}
+      type=ELAPSED origWhen=+7h19m44s857ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+    RTC #13: Alarm{f9da15 type 1 origWhen 1795909016105 whenElapsed 43233596 com.android.providers.tv}
+      type=RTC origWhen=2026-11-28 23:36:56.105 window=+9h0m0s0ms repeatInterval=43200000 count=0 flags=0x0
+    RTC #14: Alarm{13c4b8 type 1 origWhen 1795910400000 whenElapsed 44612490 android}
+      type=RTC origWhen=2026-11-29 00:00:00.000 window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+    RTC_WAKEUP #15: Alarm{cbe75f6 type 0 origWhen 1795910400000 whenElapsed 44612490 com.google.android.gms}
+      type=RTC_WAKEUP origWhen=2026-11-29 00:00:00.000 window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x21
+    RTC #16: Alarm{16c36cd type 1 origWhen 1795910400000 whenElapsed 44612490 android}
+      type=RTC origWhen=2026-11-29 00:00:00.000 window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x1
+    ELAPSED_WAKEUP #17: Alarm{2de72d0 type 2 origWhen 49654469 whenElapsed 49654469 com.android.networkstack}
+      type=ELAPSED_WAKEUP origWhen=+9h42m58s200ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+    ELAPSED #18: Alarm{9ca4dce type 3 origWhen 64825562 whenElapsed 64825562 android}
+      type=ELAPSED origWhen=+13h55m49s293ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+    ELAPSED_WAKEUP #19: Alarm{2ffebfc type 2 origWhen 82054450 whenElapsed 82054450 com.android.networkstack}
+      type=ELAPSED_WAKEUP origWhen=+18h42m58s181ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+    ELAPSED_WAKEUP #20: Alarm{4178da type 2 origWhen 86416181 whenElapsed 86416181 android}
+      type=ELAPSED_WAKEUP origWhen=+19h55m39s912ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+    ELAPSED #21: Alarm{f5dcbe8 type 3 origWhen 86419735 whenElapsed 86419735 android}
+      type=ELAPSED origWhen=+19h55m43s466ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+    ELAPSED #22: Alarm{6ce48a6 type 3 origWhen 86421785 whenElapsed 86421785 android}
+      type=ELAPSED origWhen=+19h55m45s516ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x8
+    RTC_WAKEUP #23: Alarm{b37be94 type 0 origWhen 1795952213250 whenElapsed 86425741 android}
+      type=RTC_WAKEUP origWhen=2026-11-29 11:36:53.250 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x9
+    ELAPSED_WAKEUP #24: Alarm{3a69683 type 2 origWhen 92854444 whenElapsed 92854444 com.android.networkstack}
+      type=ELAPSED_WAKEUP origWhen=+21h42m58s175ms window=0 exactAllowReason=listener repeatInterval=0 count=0 flags=0x9
+    ELAPSED_WAKEUP #25: Alarm{ea0a039 type 2 origWhen 99531190 whenElapsed 99531190 com.google.android.gms}
+      type=ELAPSED_WAKEUP origWhen=+23h34m14s921ms window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x1
+    RTC_WAKEUP #26: Alarm{144c2c type 0 origWhen 2111225818085 whenElapsed 315360030575 com.maxhub.screenshare.server.tv}
+      type=RTC_WAKEUP origWhen=2036-11-25 11:36:58.085 window=0 exactAllowReason=compat repeatInterval=0 count=0 flags=0x1
+    RTC_WAKEUP #27: Alarm{eca52fb type 0 origWhen 2111225824138 whenElapsed 315360036629 com.google.android.apps.youtube.music}
+      type=RTC_WAKEUP origWhen=2036-11-25 11:37:04.138 window=0 exactAllowReason=compat repeatInterval=0 count=0 flags=0x1
+    ELAPSED_WAKEUP #28: Alarm{5902756 type 2 origWhen 315366451907 whenElapsed 315366451907 com.google.android.gms}
+      type=ELAPSED_WAKEUP origWhen=+3649d21h42m55s638ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+    ELAPSED_WAKEUP #29: Alarm{7d11fad type 2 origWhen 315366451985 whenElapsed 315366451985 com.google.android.gms}
+      type=ELAPSED_WAKEUP origWhen=+3649d21h42m55s716ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+    ELAPSED_WAKEUP #30: Alarm{89b9930 type 2 origWhen 315366455632 whenElapsed 315366455632 com.google.android.gms}
+      type=ELAPSED_WAKEUP origWhen=+3649d21h42m59s363ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+    ELAPSED_WAKEUP #31: Alarm{df6b6cf type 2 origWhen 315373131135 whenElapsed 315373131135 com.google.android.gms}
+      type=ELAPSED_WAKEUP origWhen=+3649d23h34m14s866ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+    RTC #32: Alarm{7c66c3a type 1 origWhen 9223372036854775807 whenElapsed 9223370240988988297 com.google.android.gms}
+      type=RTC origWhen=292278994-08-17 07:12:55.807 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          type=ELAPSED_WAKEUP tag=*walarm*:WificondScannerImpl Scan Timeout 
+          type=ELAPSED_WAKEUP tag=*walarm*:IpClient.wlan0.EVENT_PROVISIONING_TIMEOUT 
+          type=ELAPSED_WAKEUP tag=*walarm*:IpClient.wlan0.EVENT_DHCPACTION_TIMEOUT 
+          type=ELAPSED_WAKEUP tag=*walarm*:DhcpClient.wlan0.EXPIRY 
+          type=ELAPSED_WAKEUP tag=*walarm*:DhcpClient.wlan0.REBIND 
+          type=ELAPSED_WAKEUP tag=*walarm*:DhcpClient.wlan0.RENEW 

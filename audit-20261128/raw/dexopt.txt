@@ -1,0 +1,423 @@
+Dexopt state:
+  [android]
+  [android.auto_generated_characteristics_rro]
+  [android.ext.shared]
+    path: /system/app/ExtShared/ExtShared.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/ExtShared/oat/arm/ExtShared.odex]
+  [com.android.appsearch.apk]
+  [com.android.bluetooth]
+    path: /apex/com.android.btservices/app/Bluetooth@AP3A.240905.015.A2/Bluetooth.apk
+      arm: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /data/dalvik-cache/arm/apex@com.android.btservices@app@Bluetooth@AP3A.240905.015.A2@Bluetooth.apk@classes.dex]
+  [com.android.cameraextensions]
+    path: /system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/CameraExtensionsProxy/oat/arm/CameraExtensionsProxy.odex]
+  [com.android.certinstaller]
+    path: /system/app/CertInstaller/CertInstaller.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/CertInstaller/oat/arm/CertInstaller.odex]
+  [com.android.companiondevicemanager]
+    path: /system/app/CompanionDeviceManager/CompanionDeviceManager.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/CompanionDeviceManager/oat/arm/CompanionDeviceManager.odex]
+  [com.android.companiondevicemanager.auto_generated_characteristics_rro]
+  [com.android.connectivity.resources]
+  [com.android.frameworkres.overlay]
+    path: /product/overlay/TVFrameworkResOverlay/TVFrameworkResOverlay.apk
+      arm: [status=unknown] [reason=unknown] [primary-abi]
+        [location is none]
+  [com.android.hotspot2.osulogin]
+    path: /apex/com.android.wifi/app/OsuLogin@AP3A.240905.015.A2/OsuLogin.apk
+      arm: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /data/dalvik-cache/arm/apex@com.android.wifi@app@OsuLogin@AP3A.240905.015.A2@OsuLogin.apk@classes.dex]
+  [com.android.htmlviewer]
+    path: /system/app/HTMLViewer/HTMLViewer.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/HTMLViewer/oat/arm/HTMLViewer.odex]
+  [com.android.inputdevices]
+    path: /system/priv-app/InputDevices/InputDevices.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/InputDevices/oat/arm/InputDevices.odex]
+  [com.android.inputmethod.latin]
+    path: /product/app/LatinIME/LatinIME.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /product/app/LatinIME/oat/arm/LatinIME.odex]
+  [com.android.intentresolver]
+    path: /system/priv-app/IntentResolver/IntentResolver.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/IntentResolver/oat/arm/IntentResolver.odex]
+  [com.android.keychain]
+    path: /system/app/KeyChain/KeyChain.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/KeyChain/oat/arm/KeyChain.odex]
+  [com.android.location.fused]
+    path: /system/priv-app/FusedLocation/FusedLocation.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/FusedLocation/oat/arm/FusedLocation.odex]
+  [com.android.modulemetadata]
+  [com.android.networkstack]
+    path: /system/priv-app/NetworkStack/NetworkStack.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/NetworkStack/oat/arm/NetworkStack.odex]
+  [com.android.networkstack.tethering]
+    path: /apex/com.android.tethering/priv-app/TetheringNext@AP3A.240905.015.A2/TetheringNext.apk
+      arm: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /data/dalvik-cache/arm/apex@com.android.tethering@priv-app@TetheringNext@AP3A.240905.015.A2@TetheringNext.apk@classes.dex]
+      used by other apps: [com.android.networkstack (isa=arm)]
+  [com.android.nfc]
+    path: /apex/com.android.nfcservices/priv-app/NfcNciApex@AP3A.240905.015.A2/NfcNciApex.apk
+      arm: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /data/dalvik-cache/arm/apex@com.android.nfcservices@priv-app@NfcNciApex@AP3A.240905.015.A2@NfcNciApex.apk@classes.dex]
+  [com.android.packageinstaller]
+    path: /system/priv-app/PackageInstaller/PackageInstaller.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/PackageInstaller/oat/arm/PackageInstaller.odex]
+  [com.android.permissioncontroller]
+    path: /apex/com.android.permission/priv-app/PermissionController@AP3A.240905.015.A2/PermissionController.apk
+      arm: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /data/dalvik-cache/arm/apex@com.android.permission@priv-app@PermissionController@AP3A.240905.015.A2@PermissionController.apk@classes.dex]
+  [com.android.providers.contactkeys]
+    path: /system/priv-app/E2eeContactKeysProvider/E2eeContactKeysProvider.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/E2eeContactKeysProvider/oat/arm/E2eeContactKeysProvider.odex]
+  [com.android.providers.downloads]
+    path: /system/priv-app/DownloadProvider/DownloadProvider.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/DownloadProvider/oat/arm/DownloadProvider.odex]
+  [com.android.providers.media.module]
+    path: /apex/com.android.mediaprovider/priv-app/MediaProvider@AP3A.240905.015.A2/MediaProvider.apk
+      arm: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /data/dalvik-cache/arm/apex@com.android.mediaprovider@priv-app@MediaProvider@AP3A.240905.015.A2@MediaProvider.apk@classes.dex]
+  [com.android.providers.settings]
+    path: /system/priv-app/SettingsProvider/SettingsProvider.apk
+      arm: [status=speed] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/SettingsProvider/oat/arm/SettingsProvider.odex]
+  [com.android.providers.tv]
+    path: /system/priv-app/TvProvider/TvProvider.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/TvProvider/oat/arm/TvProvider.odex]
+  [com.android.proxyhandler]
+    path: /system/priv-app/ProxyHandler/ProxyHandler.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/ProxyHandler/oat/arm/ProxyHandler.odex]
+  [com.android.sdksandbox]
+    path: /apex/com.android.adservices/app/SdkSandbox@AP3A.240905.015.A2/SdkSandbox.apk
+      arm: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /data/dalvik-cache/arm/apex@com.android.adservices@app@SdkSandbox@AP3A.240905.015.A2@SdkSandbox.apk@classes.dex]
+  [com.android.server.deviceconfig.resources]
+  [com.android.sharedstoragebackup]
+    path: /system/priv-app/SharedStorageBackup/SharedStorageBackup.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/SharedStorageBackup/oat/arm/SharedStorageBackup.odex]
+  [com.android.shell]
+    path: /system/priv-app/Shell/Shell.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/Shell/oat/arm/Shell.odex]
+  [com.android.soundpicker]
+    path: /system/priv-app/SoundPicker/SoundPicker.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/SoundPicker/oat/arm/SoundPicker.odex]
+  [com.android.systemui]
+    path: /system/system_ext/priv-app/TvSystemUI/TvSystemUI.apk
+      arm: [status=verify] [reason=cmdline] [primary-abi]
+        [location is /system/system_ext/priv-app/TvSystemUI/oat/arm/TvSystemUI.odex]
+  [com.android.vending]
+    path: /system/priv-app/google-play-store/google-play-store.apk
+      arm: [status=verify] [reason=vdex] [primary-abi]
+        [location is /system/priv-app/google-play-store/oat/arm/google-play-store.vdex]
+  [com.android.webview]
+    path: /product/app/webview/webview.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /product/app/webview/oat/arm/webview.odex]
+      used by other apps: [com.android.htmlviewer (isa=arm), com.android.htmlviewer (isolated) (isa=arm), com.cvte.tv.pictorial (isa=arm), com.cvte.tv.pictorial (isolated) (isa=arm), com.flare.hubtv (removed), com.flare.hubtv (isolated) (removed), com.google.android.gms (isa=arm), com.google.android.gms (isolated) (isa=arm), com.google.android.katniss (isa=arm), com.google.android.katniss (isolated) (isa=arm), com.internet.tvbrowser (removed), com.internet.tvbrowser (isolated) (removed), com.seraphic.openinet.cvte (isa=arm), com.seraphic.openinet.cvte (isolated) (isa=arm), com.tcl.browser (removed), com.tcl.browser (isolated) (removed), net.mbc.shahidTV (isa=arm), net.mbc.shahidTV (isolated) (isa=arm)]
+  [com.android.wifi.dialog]
+    path: /apex/com.android.wifi/app/WifiDialog@AP3A.240905.015.A2/WifiDialog.apk
+      arm: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /data/dalvik-cache/arm/apex@com.android.wifi@app@WifiDialog@AP3A.240905.015.A2@WifiDialog.apk@classes.dex]
+  [com.android.wifi.resources]
+  [com.cvte.CleanupStub]
+  [com.cvte.dssshare.dlna]
+    path: /system/app/dss-share-dlna/dss-share-dlna.apk
+      arm: [status=verify] [reason=vdex] [primary-abi]
+        [location is /system/app/dss-share-dlna/oat/arm/dss-share-dlna.vdex]
+  [com.cvte.fac.menu]
+    path: /system/app/FactoryMenu/FactoryMenu.apk
+      arm: [status=verify] [reason=vdex] [primary-abi]
+        [location is /system/app/FactoryMenu/oat/arm/FactoryMenu.vdex]
+  [com.cvte.factory.at]
+    path: /system/app/cvte-fac-v7-at/cvte-fac-v7-at.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/cvte-fac-v7-at/oat/arm/cvte-fac-v7-at.odex]
+  [com.cvte.factory.service]
+    path: /system/app/cvte-fac-v7-service/cvte-fac-v7-service.apk
+      arm: [status=verify] [reason=vdex] [primary-abi]
+        [location is /system/app/cvte-fac-v7-service/oat/arm/cvte-fac-v7-service.vdex]
+  [com.cvte.industries]
+    path: /system/app/StarkIndustries/StarkIndustries.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/StarkIndustries/oat/arm/StarkIndustries.odex]
+  [com.cvte.license.at]
+    path: /system/app/cvte-license-info-menu/cvte-license-info-menu.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/cvte-license-info-menu/oat/arm/cvte-license-info-menu.odex]
+  [com.cvte.settings]
+    path: /vendor/app/LiteSettings/LiteSettings.apk
+      arm: [status=verify] [reason=vdex] [primary-abi]
+        [location is /vendor/app/LiteSettings/oat/arm/LiteSettings.vdex]
+  [com.cvte.tv.api.impl]
+    path: /system/app/cvte-api-service/cvte-api-service.apk
+      arm: [status=verify] [reason=vdex] [primary-abi]
+        [location is /system/app/cvte-api-service/oat/arm/cvte-api-service.vdex]
+  [com.cvte.tv.bluetoothguide]
+    path: /vendor/app/LiteTvBluetoothGuide/LiteTvBluetoothGuide.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /vendor/app/LiteTvBluetoothGuide/oat/arm/LiteTvBluetoothGuide.odex]
+  [com.cvte.tv.focushelper]
+    path: /system/app/FocusHelper/FocusHelper.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/FocusHelper/oat/arm/FocusHelper.odex]
+  [com.cvte.tv.globalui]
+    path: /vendor/app/LiteTvGlobalUI/LiteTvGlobalUI.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /vendor/app/LiteTvGlobalUI/oat/arm/LiteTvGlobalUI.odex]
+  [com.cvte.tv.launcher.haumea]
+    path: /system/priv-app/LauncherHaumea/LauncherHaumea.apk
+      arm: [status=verify] [reason=cmdline] [primary-abi]
+        [location is /system/priv-app/LauncherHaumea/oat/arm/LauncherHaumea.odex]
+  [com.cvte.tv.media]
+    path: /vendor/app/LiteMediaPlayer/LiteMediaPlayer.apk
+      arm: [status=verify] [reason=vdex] [primary-abi]
+        [location is /vendor/app/LiteMediaPlayer/oat/arm/LiteMediaPlayer.vdex]
+  [com.cvte.tv.pictorial]
+    path: /data/app/~~azqule2W2XE54NTHxLPdwg==/com.cvte.tv.pictorial-GH-cBwLD5_gds8hjHzy8lw==/base.apk
+      arm: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~azqule2W2XE54NTHxLPdwg==/com.cvte.tv.pictorial-GH-cBwLD5_gds8hjHzy8lw==/oat/arm/base.odex]
+    known secondary dex files:
+      /data/user/0/com.cvte.tv.pictorial/cache/1729825494392.jar (removed)
+        arm: [status=unknown] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: PCL[];PCL[/data/app/~~azqule2W2XE54NTHxLPdwg==/com.cvte.tv.pictorial-GH-cBwLD5_gds8hjHzy8lw==/base.apk]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.hidl.manager-V1.0-java.jar]#PCL[/system/framework/android.hidl.base-V1.0-java.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+      /data/user/0/com.cvte.tv.pictorial/cache/1743000482668.jar (removed)
+        arm: [status=unknown] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: PCL[];PCL[/data/app/~~azqule2W2XE54NTHxLPdwg==/com.cvte.tv.pictorial-GH-cBwLD5_gds8hjHzy8lw==/base.apk]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.hidl.manager-V1.0-java.jar]#PCL[/system/framework/android.hidl.base-V1.0-java.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+  [com.cvte.tv.provision]
+    path: /vendor/priv-app/LiteTvProvision/LiteTvProvision.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /vendor/priv-app/LiteTvProvision/oat/arm/LiteTvProvision.odex]
+  [com.cvte.tv.setting]
+    path: /vendor/app/LiteTvSettings/LiteTvSettings.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /vendor/app/LiteTvSettings/oat/arm/LiteTvSettings.odex]
+  [com.cvte.tv.steward]
+    path: /system/app/LiteTvAssistant/LiteTvAssistant.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/LiteTvAssistant/oat/arm/LiteTvAssistant.odex]
+  [com.cvte.tv.ucservice]
+    path: /vendor/app/UCService2/UCService2.apk
+      arm: [status=verify] [reason=vdex] [primary-abi]
+        [location is /vendor/app/UCService2/oat/arm/UCService2.vdex]
+  [com.cvte.tvservice]
+    path: /vendor/priv-app/CBD2/CBD2.apk
+      arm: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /data/dalvik-cache/arm/vendor@priv-app@CBD2@CBD2.apk@classes.dex]
+    known secondary dex files:
+      /data/user/0/com.cvte.tvservice/app_plugin/jar/cbd.jar (removed)
+        arm: [status=unknown] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: PCL[];PCL[/vendor/priv-app/CBD2/CBD2.apk]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.hidl.manager-V1.0-java.jar]#PCL[/system/framework/android.hidl.base-V1.0-java.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+  [com.example.user.myapplication]
+    path: /system/app/direc-tboot/direc-tboot.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/direc-tboot/oat/arm/direc-tboot.odex]
+  [com.google.android.apps.restore]
+    path: /system/priv-app/gms-core-backup-store/gms-core-backup-store.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/gms-core-backup-store/oat/arm/gms-core-backup-store.odex]
+  [com.google.android.apps.youtube.music]
+    path: /data/app/~~r3QW5wdPawDCyI99Rm31YA==/com.google.android.apps.youtube.music-MngoLIUKzY3ni73c6LIBXw==/base.apk
+      arm: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~r3QW5wdPawDCyI99Rm31YA==/com.google.android.apps.youtube.music-MngoLIUKzY3ni73c6LIBXw==/oat/arm/base.odex]
+    known secondary dex files:
+      /data/user/0/com.google.android.apps.youtube.music/cache/1629828815138.jar (removed)
+        arm: [status=unknown] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: PCL[];PCL[/data/app/~~r3QW5wdPawDCyI99Rm31YA==/com.google.android.apps.youtube.music-MngoLIUKzY3ni73c6LIBXw==/base.apk]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+  [com.google.android.ext.shared]
+    path: /system/app/google-android-ext-shared/google-android-ext-shared.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/google-android-ext-shared/oat/arm/google-android-ext-shared.odex]
+  [com.google.android.feedback]
+    path: /system/priv-app/google-android-feedback/google-android-feedback.apk
+      arm: [status=verify] [reason=vdex] [primary-abi]
+        [location is /system/priv-app/google-android-feedback/oat/arm/google-android-feedback.vdex]
+  [com.google.android.gms]
+    path: /data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk
+      arm: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/oat/arm/base.odex]
+      used by other apps: [com.flare.hubtv (isolated) (removed), com.google.android.apps.youtube.music (isa=arm), com.google.android.katniss (isa=arm), com.stremio.one (isa=arm), net.mbc.shahidTV (isa=arm)]
+    known secondary dex files:
+      /data/user/0/com.google.android.gms/app_dg_cache/276FB66A452F81FC3A363938F4EAC85682964AF7/the.apk
+        arm: [status=verify] [reason=vdex] [primary-abi]
+          [location is /data/user/0/com.google.android.gms/app_dg_cache/276FB66A452F81FC3A363938F4EAC85682964AF7/oat/arm/the.vdex]
+        class loader context: PCL[];PCL[/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/framework/com.android.media.remotedisplay.jar]#PCL[/system/framework/com.android.location.provider.jar]#PCL[/system/system_ext/framework/androidx.window.extensions.jar]#PCL[/system/system_ext/framework/androidx.window.sidecar.jar]}
+      /data/user/0/com.google.android.gms/app_dg_cache/64BBB0E0829F36E013C84C74544A558DDBA36C6C/the.apk
+        arm: [status=verify] [reason=vdex] [primary-abi]
+          [location is /data/user/0/com.google.android.gms/app_dg_cache/64BBB0E0829F36E013C84C74544A558DDBA36C6C/oat/arm/the.vdex]
+        class loader context: PCL[];PCL[/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/framework/com.android.media.remotedisplay.jar]#PCL[/system/framework/com.android.location.provider.jar]#PCL[/system/system_ext/framework/androidx.window.extensions.jar]#PCL[/system/system_ext/framework/androidx.window.sidecar.jar]}
+      /data/user/0/com.google.android.gms/app_fb/f.apk (removed)
+        arm: [status=unknown] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: PCL[];PCL[/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/framework/com.android.media.remotedisplay.jar]#PCL[/system/framework/com.android.location.provider.jar]#PCL[/system/system_ext/framework/androidx.window.extensions.jar]#PCL[/system/system_ext/framework/androidx.window.sidecar.jar]}
+      /data/user/0/com.google.android.gms/cache/1633031840514.jar (removed)
+        arm: [status=unknown] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: PCL[];PCL[/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/framework/com.android.media.remotedisplay.jar]#PCL[/system/framework/com.android.location.provider.jar]#PCL[/system/system_ext/framework/androidx.window.extensions.jar]#PCL[/system/system_ext/framework/androidx.window.sidecar.jar]}
+      /data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.apk (public)
+        arm: [status=run-from-apk] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: =VaryingClassLoaderContexts=
+          com.cvte.tv.pictorial: DLC[];PCL[/system/app/Pictorial3/Pictorial3.apk]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.hidl.manager-V1.0-java.jar]#PCL[/system/framework/android.hidl.base-V1.0-java.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+          com.google.android.apps.youtube.music: DLC[];PCL[/data/app/~~r3QW5wdPawDCyI99Rm31YA==/com.google.android.apps.youtube.music-MngoLIUKzY3ni73c6LIBXw==/base.apk]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+        used by other apps: [com.cvte.tv.pictorial (isa=arm), com.google.android.apps.youtube.music (isa=arm)]
+      /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk (public)
+        arm: [status=run-from-apk] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: =VaryingClassLoaderContexts=
+          com.google.android.gms: DLC[];PCL[/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/framework/com.android.media.remotedisplay.jar]#PCL[/system/framework/com.android.location.provider.jar]#PCL[/system/system_ext/framework/androidx.window.extensions.jar]#PCL[/system/system_ext/framework/androidx.window.sidecar.jar]}
+          com.google.android.katniss: DLC[];PCL[/system/priv-app/katniss/katniss.apk]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.hidl.manager-V1.0-java.jar]#PCL[/system/framework/android.hidl.base-V1.0-java.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+        used by other apps: [com.google.android.katniss (isa=arm)]
+      /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/DynamiteLoader.apk (removed)
+        arm: [status=unknown] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: DLC[];PCL[]
+          com.android.vending: DLC[];PCL[]
+          com.cvte.tv.pictorial: DLC[];PCL[]
+          com.flare.hubtv: =UnsupportedClassLoaderContext=
+        used by other apps: [com.android.vending (isa=arm), com.cvte.tv.pictorial (isa=arm), com.flare.hubtv (removed)]
+      /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk (public)
+        arm: [status=run-from-apk] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: DLC[];PCL[]
+          com.android.vending: DLC[];PCL[]
+          com.cvte.tv.pictorial: DLC[];PCL[]
+          com.flare.hubtv: DLC[];PCL[]
+          com.google.android.apps.youtube.music: DLC[];PCL[]
+          com.google.android.katniss: =UnsupportedClassLoaderContext=
+          com.internet.tvbrowser: DLC[];PCL[]
+          com.invicttusx.developeroptions_v1_sca_ut_gtv: DLC[];PCL[]
+          com.seraphic.openinet.cvte: DLC[];PCL[]
+          com.stremio.one: DLC[];PCL[]
+          com.tcl.browser: DLC[];PCL[]
+          net.mbc.shahidTV: DLC[];PCL[]
+        used by other apps: [com.android.vending (isa=arm), com.cvte.tv.pictorial (isa=arm), com.flare.hubtv (removed), com.google.android.apps.youtube.music (isa=arm), com.google.android.katniss (isa=arm), com.internet.tvbrowser (removed), com.invicttusx.developeroptions_v1_sca_ut_gtv (removed), com.seraphic.openinet.cvte (isa=arm), com.stremio.one (isa=arm), com.tcl.browser (removed), net.mbc.shahidTV (isa=arm)]
+      /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk (public)
+        arm: [status=run-from-apk] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: DLC[];PCL[/system/priv-app/google-play-store/google-play-store.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/system_ext/framework/androidx.window.extensions.jar]#PCL[/system/system_ext/framework/androidx.window.sidecar.jar]}
+        used by other apps: [com.android.vending (isa=arm)]
+      /data/user_de/0/com.google.android.gms/app_chimera/m/00000006/MeasurementDynamite.apk (removed)
+        arm: [status=unknown] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: =VaryingClassLoaderContexts=
+          com.android.vending: DLC[];PCL[/system/priv-app/google-play-store/google-play-store.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/system_ext/framework/androidx.window.extensions.jar]#PCL[/system/system_ext/framework/androidx.window.sidecar.jar]}
+          com.cvte.tv.pictorial: DLC[];PCL[/system/app/Pictorial3/Pictorial3.apk]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.hidl.manager-V1.0-java.jar]#PCL[/system/framework/android.hidl.base-V1.0-java.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+        used by other apps: [com.android.vending (isa=arm), com.cvte.tv.pictorial (isa=arm)]
+      /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk (public)
+        arm: [status=run-from-apk] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: =VaryingClassLoaderContexts=
+          com.android.vending: DLC[];PCL[/system/priv-app/google-play-store/google-play-store.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/system_ext/framework/androidx.window.extensions.jar]#PCL[/system/system_ext/framework/androidx.window.sidecar.jar]}
+          com.cvte.tv.pictorial: DLC[];PCL[/system/app/Pictorial3/Pictorial3.apk]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.hidl.manager-V1.0-java.jar]#PCL[/system/framework/android.hidl.base-V1.0-java.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+          com.google.android.apps.youtube.music: DLC[];PCL[/data/app/~~r3QW5wdPawDCyI99Rm31YA==/com.google.android.apps.youtube.music-MngoLIUKzY3ni73c6LIBXw==/base.apk]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+        used by other apps: [com.android.vending (isa=arm), com.cvte.tv.pictorial (isa=arm), com.google.android.apps.youtube.music (isa=arm)]
+      /data/user_de/0/com.google.android.gms/app_chimera/m/00000008/dl-Pay.optional_214857100000.apk (public)
+        arm: [status=run-from-apk] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: DLC[];PCL[/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk]{PCL[/system/framework/org.apache.http.legacy.jar]#PCL[/system/framework/com.android.media.remotedisplay.jar]#PCL[/system/framework/com.android.location.provider.jar]#PCL[/system/system_ext/framework/androidx.window.extensions.jar]#PCL[/system/system_ext/framework/androidx.window.sidecar.jar]}
+  [com.google.android.gms.location.history]
+    path: /system/app/google-android-gms-location-history/google-android-gms-location-history.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/google-android-gms-location-history/oat/arm/google-android-gms-location-history.odex]
+  [com.google.android.gsf]
+    path: /system/priv-app/google-android-gsf/google-android-gsf.apk
+      arm: [status=verify] [reason=vdex] [primary-abi]
+        [location is /system/priv-app/google-android-gsf/oat/arm/google-android-gsf.vdex]
+  [com.google.android.katniss]
+    path: /system/priv-app/katniss/katniss.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/katniss/oat/arm/katniss.odex]
+  [com.google.android.onetimeinitializer]
+    path: /system/priv-app/google-android-onetimeinitializer/google-android-onetimeinitializer.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/google-android-onetimeinitializer/oat/arm/google-android-onetimeinitializer.odex]
+  [com.google.android.partnersetup]
+    path: /system/priv-app/google-android-partnersetup/google-android-partnersetup.apk
+      arm: [status=verify] [reason=vdex] [primary-abi]
+        [location is /system/priv-app/google-android-partnersetup/oat/arm/google-android-partnersetup.vdex]
+  [com.google.android.youtube.tv]
+    path: /data/app/~~cj_Ld75svzL6joxLXjpdPw==/com.google.android.youtube.tv-0DJmzxYTiw51xJTgNlkLNA==/base.apk
+      arm: [status=speed-profile] [reason=cmdline] [primary-abi]
+        [location is /data/app/~~cj_Ld75svzL6joxLXjpdPw==/com.google.android.youtube.tv-0DJmzxYTiw51xJTgNlkLNA==/oat/arm/base.odex]
+  [com.huanglong.imdfpservice]
+    path: /system/app/ImDfpService/ImDfpService.apk
+      arm: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /system/app/ImDfpService/oat/arm/ImDfpService.odex]
+  [com.huanglong.imstandbyservice]
+    path: /system/app/ImStandbyService/ImStandbyService.apk
+      arm: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /system/app/ImStandbyService/oat/arm/ImStandbyService.odex]
+  [com.huanglong.miracast]
+    path: /system/priv-app/Miracast/Miracast.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/Miracast/oat/arm/Miracast.odex]
+  [com.maxhub.screenshare.server.tv]
+    path: /system/priv-app/maxhub-screenshare/maxhub-screenshare.apk
+      arm: [status=verify] [reason=vdex] [primary-abi]
+        [location is /system/priv-app/maxhub-screenshare/oat/arm/maxhub-screenshare.vdex]
+  [com.screenshare.platform]
+    path: /vendor/app/screenshare-platform/screenshare-platform.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /vendor/app/screenshare-platform/oat/arm/screenshare-platform.odex]
+  [com.seraphic.openinet.cvte]
+    path: /system/priv-app/seraphic-open-browser/seraphic-open-browser.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/priv-app/seraphic-open-browser/oat/arm/seraphic-open-browser.odex]
+    known secondary dex files:
+      /data/user/0/com.seraphic.openinet.cvte/cache/1724504256809.jar (removed)
+        arm: [status=error] [reason=error] [primary-abi]
+          [location is Failed to create OatFileAssistant: Failed to load class loader context files for '/data/user/0/com.seraphic.openinet.cvte/cache/1724504256809.jar' with context 'PCL[];PCL[/data/app/~~zJyByuDGCnwaEBBfVAIayw==/com.seraphic.openinet.cvte-M8A35N-rxZ_o1ji40yZFow==/base.apk]']
+        class loader context: PCL[];PCL[/data/app/~~zJyByuDGCnwaEBBfVAIayw==/com.seraphic.openinet.cvte-M8A35N-rxZ_o1ji40yZFow==/base.apk]
+  [com.spotify.tv.android]
+    path: /data/app/~~IHIw54zGNrxvdPv3ORL30A==/com.spotify.tv.android-_wcdGp2EmYMxvi7kdrEfHA==/base.apk
+      arm: [status=speed-profile] [reason=install-dm] [primary-abi]
+        [location is /data/app/~~IHIw54zGNrxvdPv3ORL30A==/com.spotify.tv.android-_wcdGp2EmYMxvi7kdrEfHA==/oat/arm/base.odex]
+  [com.stark.store]
+    path: /system/priv-app/LiteStarkAppStore/LiteStarkAppStore.apk
+      arm: [status=verify] [reason=install] [primary-abi]
+        [location is /system/priv-app/LiteStarkAppStore/oat/arm/LiteStarkAppStore.odex]
+  [com.stremio.one]
+    path: /data/app/~~b9kzLaQWOwzvUZf4Ljnf9w==/com.stremio.one-kNCMIOzfrcdcab9LxMpnFA==/base.apk
+      arm: [status=speed-profile] [reason=install-dm] [primary-abi]
+        [location is /data/app/~~b9kzLaQWOwzvUZf4Ljnf9w==/com.stremio.one-kNCMIOzfrcdcab9LxMpnFA==/oat/arm/base.odex]
+  [com.vendor.vnaudiomanager]
+    path: /system/app/VnAudioManager/VnAudioManager.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/VnAudioManager/oat/arm/VnAudioManager.odex]
+  [com.zeasn.services.general]
+    path: /vendor/priv-app/zean-service/zean-service.apk
+      arm: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /vendor/priv-app/zean-service/oat/arm/zean-service.odex]
+  [net.mbc.shahidTV]
+    path: /data/app/~~-yp_UGzkGbGbCcuarlY1cA==/net.mbc.shahidTV-NYlQe4YyF6zS0lz_Ju2Agw==/base.apk
+      arm: [status=speed-profile] [reason=install-dm] [primary-abi]
+        [location is /data/app/~~-yp_UGzkGbGbCcuarlY1cA==/net.mbc.shahidTV-NYlQe4YyF6zS0lz_Ju2Agw==/oat/arm/base.odex]
+    known secondary dex files:
+      /data/user/0/net.mbc.shahidTV/cache/1762298034389.jar (removed)
+        arm: [status=unknown] [reason=unknown] [primary-abi]
+          [location is error]
+        class loader context: PCL[];PCL[/data/app/~~-yp_UGzkGbGbCcuarlY1cA==/net.mbc.shahidTV-NYlQe4YyF6zS0lz_Ju2Agw==/base.apk]{PCL[/system/system_ext/framework/androidx.window.extensions.jar]#PCL[/system/system_ext/framework/androidx.window.sidecar.jar]}
+  
+  Current GC: CollectorTypeCMC

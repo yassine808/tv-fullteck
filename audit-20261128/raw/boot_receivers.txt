@@ -1,0 +1,148 @@
+﻿49 receivers found:
+  Receiver #0:
+    priority=1000 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    com.screenshare.platform/com.cvte.screenshare.support.keeplive.AutoStartBroadCastReceiver
+  Receiver #1:
+    priority=1000 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    android/com.android.server.BootReceiver
+  Receiver #2:
+    priority=1000 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.cvte.dssshare.dlna/.BootReceiver
+  Receiver #3:
+    priority=1000 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.cvte.tv.api.impl/com.cvte.tv.api.BootReceiver
+  Receiver #4:
+    priority=1000 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.vendor.vnaudiomanager/.BootReceiver
+  Receiver #5:
+    priority=1000 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.zeasn.services.general/.receiver.BootReceiver
+  Receiver #6:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    com.cvte.tv.media/.BootBroadcastReceiver
+  Receiver #7:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    com.stremio.one/com.stremio.tv.providers.BootReceiver
+  Receiver #8:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.inputmethod.latin/.SystemBroadcastReceiver
+  Receiver #9:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.nfc/.NfcBootCompletedReceiver
+  Receiver #10:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.packageinstaller/.common.TemporaryFileManager
+  Receiver #11:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.permissioncontroller/.permission.service.LocationAccessCheck$SetupPeriodicBackgroundLocationAccessCheck
+  Receiver #12:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.permissioncontroller/.privacysources.SetupPeriodicNotificationListenerCheck
+  Receiver #13:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.permissioncontroller/.hibernation.HibernationBroadcastReceiver
+  Receiver #14:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.permissioncontroller/.privacysources.SafetyCenterReceiver
+  Receiver #15:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.permissioncontroller/.safetycenter.service.SafetyCenterBackgroundRefreshJobService$SetupSafetyCenterBackgroundRefreshReceiver
+  Receiver #16:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.permissioncontroller/.permission.service.v34.SafetyLabelChangesJobService$Receiver
+  Receiver #17:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.permissioncontroller/.privacysources.AccessibilityOnBootReceiver
+  Receiver #18:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.permissioncontroller/.permission.service.PermissionStorageTimeChangeReceiver
+  Receiver #19:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.providers.downloads/.DownloadReceiver
+  Receiver #20:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.providers.media.module/com.android.providers.media.MediaReceiver
+  Receiver #21:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.providers.media.module/androidx.work.impl.background.systemalarm.RescheduleReceiver
+  Receiver #22:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.providers.tv/.BootCompletedReceiver
+  Receiver #23:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.shell/.HeapDumpReceiver
+  Receiver #24:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.android.vending/com.google.android.finsky.boothandler.BootCompletedReceiver
+  Receiver #25:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.cvte.industries/.contents.AdReceiver
+  Receiver #26:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.cvte.tv.api.impl/com.cvte.tv.api.TvApiReceiver
+  Receiver #27:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.cvte.tv.bluetoothguide/.auth.SilentAuthReceiver
+  Receiver #28:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.cvte.tv.ucservice/.receiver.BootReceiver
+  Receiver #29:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+  Receiver #30:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+  Receiver #31:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.katniss/com.google.android.apps.tvsearch.providers.launcher.WidgetInfoUpdateReceiver
+  Receiver #32:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.katniss/com.google.android.apps.tvsearch.gcm.GcmRegistrationReceiver
+  Receiver #33:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.katniss/com.google.android.apps.tvsearch.setup.notification.SetupNotificationBootupReceiver
+  Receiver #34:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.katniss/com.google.android.apps.gsa.binaries.tv.core.BootCompletedReceiver
+  Receiver #35:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.onetimeinitializer/.OneTimeInitializerReceiver
+  Receiver #36:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.partnersetup/.GooglePartnerSetup
+  Receiver #37:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.partnersetup/.RlzPingBroadcastReceiver
+  Receiver #38:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.huanglong.miracast/.MiracastApplication$BootCompleteReceiver
+  Receiver #39:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.maxhub.screenshare.server.tv/androidx.work.impl.background.systemalarm.RescheduleReceiver
+  Receiver #40:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.apps.youtube.music/com.google.android.libraries.youtube.mdx.background.MdxBackgroundScanBootReceiver
+  Receiver #41:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.apps.youtube.music/com.google.android.libraries.youtube.mdx.notification.continueontv.ContinueWatchingOnTvNotificationBroadcastReceiver
+  Receiver #42:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.apps.youtube.music/com.google.android.libraries.youtube.mdx.notification.local.LocalNotificationsBroadcastReceiver
+  Receiver #43:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.apps.youtube.music/androidx.work.impl.background.systemalarm.RescheduleReceiver
+  Receiver #44:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.youtube.tv/com.google.android.libraries.youtube.tv.recommendations.RecommendationsScheduler$Receiver
+  Receiver #45:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.google.android.youtube.tv/androidx.work.impl.background.systemalarm.RescheduleReceiver
+  Receiver #46:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.spotify.tv.android/androidx.work.impl.background.systemalarm.RescheduleReceiver
+  Receiver #47:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.spotify.tv.android/com.spotify.androidtv.bootreceiver.BootReceiver
+  Receiver #48:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    com.stremio.one/androidx.work.impl.background.systemalarm.RescheduleReceiver

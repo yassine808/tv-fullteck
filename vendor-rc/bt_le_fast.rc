@@ -1,0 +1,7 @@
+# [2026-11-28] Smoother air-mouse: ask BLE devices (the "TV Remote") for a
+# 7.5-15 ms connection interval instead of the stack default 30-50 ms, so the
+# cursor gets ~67-133 motion reports/s instead of ~20-33 (60 Hz screen).
+# Units are 1.25 ms. Revert: delete this file and reboot.
+on post-fs-data
+    setprop bluetooth.core.le.min_connection_interval 6
+    setprop bluetooth.core.le.max_connection_interval 12

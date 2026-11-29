@@ -1,0 +1,6 @@
+# [fw-audit 2026-11-28] start adbd as root on every boot (owner request).
+# Revert: delete this file, reboot.
+# NOTE: do not add an "on property:service.adb.root=1" trigger that sets the
+# same property again: init loops on it (~1000 sets/s, >1 core). Fixed 18:40.
+on post-fs-data
+    setprop service.adb.root 1

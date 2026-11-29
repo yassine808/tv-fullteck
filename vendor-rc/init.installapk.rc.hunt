@@ -1,0 +1,31 @@
+# installapk boot trigger removed 2026-11-28.
+# Original backed up at /data/local/tmp/init.installapk.rc.orig and
+# D:\projects\tv-backup\vendor-rc\init.installapk.rc
+#
+# `on property:sys.boot_completed=1 -> start bootupinstallapk` has been removed.
+# /system/bin/installapk exits immediately while persist.cvte.apk_boot_install=0,
+# but it runs as root and can `pm install -r` every APK dropped in
+# /data/media/user_data_apks/ if that property is ever flipped. No automatic
+# boot-time install path remains. Manual `start bootupinstallapk` still works.
+
+service bootupinstallapk /system/bin/installapk
+    class main
+    user root
+    group root system shell
+    disabled
+    oneshot
+    seclabel u:r:su:s0
+
+service copyapk /system/bin/copyapk
+    disabled
+    class main
+    user root
+    group root system shell
+    disabled
+    oneshot
+    seclabel u:r:su:s0
+
+# [hunt 2026-11-28] USB silent APK copy/install trigger disabled
+# on property:sys.cvt.apk_copy=1
+#    start copyapk
+#    setprop sys.cvt.apk_copy 0

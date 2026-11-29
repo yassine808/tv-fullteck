@@ -1,0 +1,28 @@
+10:47:11.857  listening 127.0.0.1:8080  rewrite=true
+10:47:19.140  TRANS www.youtube.com  from /127.0.0.1:52842  (1597B hello)
+10:47:19.226  TRANS www.youtube.com  from /127.0.0.1:52845  (1597B hello)
+10:47:19.324    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=tPoMT HTTP/1.1  (body 0B)
+10:47:19.324    -> www.youtube.com  POST /youtubei/v1/navigation/resolve_url?prettyPrint=false&t=KQ1b9TMcV54Dq8uY HTTP/1.1  (body 3439B)
+10:47:19.641    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  205B
+10:47:19.677    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  76702B
+10:47:19.727  TRANS www.youtube.com  from /127.0.0.1:52850  (1613B hello)
+10:47:19.727  TRANS www.youtube.com  from /127.0.0.1:52851  (1613B hello)
+10:47:19.743    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,N5oOV,OoTvYc,base,dxoPbf,main,tPoMT/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=MBIy0b HTTP/1.1  (body 0B)
+10:47:19.743    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=GJjy7d,HZgGtc,MBIy0b,N5oOV,OoTvYc,base,dxoPbf,main,tPoMT/excm=main/ed=1/br=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=iGSLje,DYEaYc HTTP/1.1  (body 0B)
+10:47:19.909    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  228B
+10:47:19.964    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  53597B
+10:47:20.524  TRANS www.youtube.com  from /127.0.0.1:52858  (1597B hello)
+10:47:20.533  TRANS www.youtube.com  from /127.0.0.1:52859  (1597B hello)
+10:47:20.549    -> www.youtube.com  GET /complete/search?nonce=1795949241771&q=music&client=youtube-lr&ds=yt&xhr=t&oe=utf-8&hl=fr&gl=ma&w=320&h=180&ytvs=1&xssi=t HTTP/1.1  (body 0B)
+10:47:20.549    -> www.youtube.com  POST /youtubei/v1/search?prettyPrint=false&t=jtCjlhgsGoNjZRBN HTTP/1.1  (body 3482B)
+10:47:20.690    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  573B
+10:47:21.446    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  70705B
+10:47:21.463    ** player response unchanged
+10:47:22.155  TRANS www.youtube.com  from /127.0.0.1:52866  (1597B hello)
+10:47:22.168    -> www.youtube.com  GET /complete/search?nonce=1795949243409&q=music&client=youtube-lr&ds=yt&xhr=t&oe=utf-8&hl=fr&gl=ma&w=320&h=180&ytvs=1&xssi=t HTTP/1.1  (body 0B)
+10:47:22.197  TRANS i.ytimg.com  from /127.0.0.1:52870  (759B hello)
+10:47:22.326    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  573B
+10:47:34.883  TRANS rr3---sn-p5h-gc5e7.googlevideo.com  from /127.0.0.1:52881  (543B hello)
+10:47:52.267  TRANS www.youtube.com  from /127.0.0.1:52907  (1597B hello)
+10:47:52.313    -> www.youtube.com  POST /youtubei/v1/log_event?prettyPrint=false&t=YIUZmXIrbfjbJMRR HTTP/1.1  (body 52249B)
+10:47:52.485    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  26B

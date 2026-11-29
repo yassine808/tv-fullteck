@@ -1,0 +1,31 @@
+Active install sessions:
+  Active Session 192865397:
+    userId=0 mOriginalInstallerUid=10021 mOriginalInstallerPackageName=com.android.packageinstaller 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    installOriginatingPackageName=com.stark.store mInstallerUid=10021 createdMillis=1795813153304 
+    updatedMillis=1795813153304 committedMillis=0 stageDir=/data/app/vmdl192865397.tmp stageCid=null 
+    mode=1 installFlags=0x404012 installLocation=-1 installReason=4 installScenario=0 sizeBytes=0 
+    appPackageName=com.google.android.youtube.tv appIcon=false appLabel=null originatingUri=null originatingUid=10015 
+    referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={android.permission.USE_FULL_SCREEN_INTENT=2} 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED 
+    requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 
+    rollbackImpactLevel=0 applicationEnabledSettingPersistent=false developmentInstallFlags=0x0 unarchiveId=-1 
+    dexoptCompilerFilter=null 
+    mClientProgress=0.0 mProgress=0.0 mCommitted=false mPreapprovalRequested=false mSealed=false 
+    mPermissionsManuallyAccepted=false mStageDirInUse=false mDestroyed=false mFds=0 mBridges=0 mFinalStatus=0 
+    mFinalMessage=null params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] 
+    mSessionApplied=false mSessionFailed=false mSessionReady=false mSessionErrorCode=0 mSessionErrorMessage= 
+    mPreapprovalDetails=null 
+  
+  Active Session 395293327:
+    userId=0 mOriginalInstallerUid=10021 mOriginalInstallerPackageName=com.android.packageinstaller 
+    installerPackageName=com.android.packageinstaller installInitiatingPackageName=com.android.packageinstaller 
+    installOriginatingPackageName=com.stark.store mInstallerUid=10021 createdMillis=1795813425276 
+    updatedMillis=1795813425276 committedMillis=0 stageDir=/data/app/vmdl395293327.tmp stageCid=null 
+    mode=1 installFlags=0x404012 installLocation=-1 installReason=4 installScenario=0 sizeBytes=0 
+    appPackageName=com.google.android.youtube.tv appIcon=false appLabel=null originatingUri=null originatingUid=10015 
+    referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={android.permission.USE_FULL_SCREEN_INTENT=2} 
+    packageSource=3 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null 
+    isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED 
+    requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 

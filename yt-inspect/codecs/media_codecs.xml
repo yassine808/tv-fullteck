@@ -1,0 +1,331 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<!--
+<!DOCTYPE MediaCodecs [
+<!ELEMENT MediaCodecs (Decoders,Encoders)>
+<!ELEMENT Decoders (MediaCodec*)>
+<!ELEMENT Encoders (MediaCodec*)>
+<!ELEMENT MediaCodec (Type*,Quirk*)>
+<!ATTLIST MediaCodec name CDATA #REQUIRED>
+<!ATTLIST MediaCodec type CDATA>
+<!ELEMENT Type EMPTY>
+<!ATTLIST Type name CDATA #REQUIRED>
+<!ELEMENT Quirk EMPTY>
+<!ATTLIST Quirk name CDATA #REQUIRED>
+]>
+
+There's a simple and a complex syntax to declare the availability of a
+media codec:
+
+A codec that properly follows the OpenMax spec and therefore doesn't have any
+quirks and that only supports a single content type can be declared like so:
+
+    <MediaCodec name="OMX.foo.bar" type="something/interesting" />
+
+If a codec has quirks OR supports multiple content types, the following syntax
+can be used:
+
+    <MediaCodec name="OMX.foo.bar" >
+        <Type name="something/interesting" />
+        <Type name="something/else" />
+        ...
+        <Quirk name="requires-allocate-on-input-ports" />
+        <Quirk name="requires-allocate-on-output-ports" />
+        <Quirk name="output-buffers-are-unreadable" />
+    </MediaCodec>
+
+Only the three quirks included above are recognized at this point:
+
+"requires-allocate-on-input-ports"
+    must be advertised if the component does not properly support specification
+    of input buffers using the OMX_UseBuffer(...) API but instead requires
+    OMX_AllocateBuffer to be used.
+
+"requires-allocate-on-output-ports"
+    must be advertised if the component does not properly support specification
+    of output buffers using the OMX_UseBuffer(...) API but instead requires
+    OMX_AllocateBuffer to be used.
+
+"output-buffers-are-unreadable"
+    must be advertised if the emitted output buffers of a decoder component
+    are not readable, i.e. use a custom format even though abusing one of
+    the official OMX colorspace constants.
+    Clients of such decoders will not be able to access the decoded data,
+    naturally making the component much less useful. The only use for
+    a component with this quirk is to render the output to the screen.
+    Audio decoders MUST NOT advertise this quirk.
+    Video decoders that advertise this quirk must be accompanied by a
+    corresponding color space converter for thumbnail extraction,
+    matching surfaceflinger support that can render the custom format to
+    a texture and possibly other code, so just DON'T USE THIS QUIRK.
+
+-->
+
+<MediaCodecs>
+    <Settings>
+        <Setting name="max-video-encoder-input-buffers" value="1" />
+        <Setting name="supports-multiple-secure-codecs" value="true" />
+    </Settings>
+    <Decoders>
+        <MediaCodec name="OMX.uapi.video.decoder.avc" type="video/avc" >
+            <Limit name="size" min="128x128" max="4096x4096" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-972000" />
+            <Limit name="bitrate" range="1-251658240" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-3840x2160" value="30" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.avc.secure" type="video/avc" >
+            <Limit name="size" min="128x128" max="4096x4096" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-972000" />
+            <Limit name="bitrate" range="1-251658240" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-3840x2160" value="30" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Feature name="secure-playback" required="true" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.hevc" type="video/hevc" >
+            <Limit name="size" min="128x128" max="4096x4096" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-1944000" />
+            <Limit name="bitrate" range="1-167772160" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-3840x2160" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.hevc.secure" type="video/hevc" >
+            <Limit name="size" min="128x128" max="4096x4096" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-1944000" />
+            <Limit name="bitrate" range="1-167772160" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-3840x2160" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Feature name="secure-playback" required="true" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.vp9" type="video/x-vnd.on2.vp9">
+            <Limit name="size" min="128x128" max="4096x4096" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-1944000" />
+            <Limit name="bitrate" range="1-125829120" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-3840x2160" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.vp9.secure" type="video/x-vnd.on2.vp9">
+            <Limit name="size" min="128x128" max="4096x4096" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-1944000" />
+            <Limit name="bitrate" range="1-125829120" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-3840x2160" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Feature name="secure-playback" required="true" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.avs" type="video/avs">
+            <Limit name="size" min="128x128" max="1920x1920" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-489600" />
+            <Limit name="bitrate" range="1-52428800" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-1920x1080" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.avs.secure" type="video/avs">
+            <Limit name="size" min="128x128" max="1920x1920" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-489600" />
+            <Limit name="bitrate" range="1-52428800" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-1920x1080" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Feature name="secure-playback" required="true" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.avs2" type="video/avs2">
+            <Limit name="size" min="128x128" max="4096x4096" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-1944000" />
+            <Limit name="bitrate" range="1-167772160" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-3840x2160" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.avs2.secure" type="video/avs2">
+            <Limit name="size" min="128x128" max="4096x4096" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-1944000" />
+            <Limit name="bitrate" range="1-167772160" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-3840x2160" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Feature name="secure-playback" required="true" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.mpeg" type="video/mpeg">
+            <Limit name="size" min="128x128" max="1920x1920" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-489600" />
+            <Limit name="bitrate" range="1-83886080" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-1920x1080" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.mpeg.secure" type="video/mpeg">
+            <Limit name="size" min="128x128" max="1920x1920" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-489600" />
+            <Limit name="bitrate" range="1-83886080" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-1920x1080" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Feature name="secure-playback" required="true" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.mpeg2" type="video/mpeg2" >
+            <Limit name="size" min="128x128" max="1920x1920" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-489600" />
+            <Limit name="bitrate" range="1-83886080" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-1920x1080" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.mpeg2.secure" type="video/mpeg2" >
+            <Limit name="size" min="128x128" max="1920x1920" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-489600" />
+            <Limit name="bitrate" range="1-83886080" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-1920x1080" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Feature name="secure-playback" required="true" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.mpeg4" type="video/mp4v-es" >
+            <Limit name="size" min="128x128" max="1920x1920" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-489600" />
+            <Limit name="bitrate" range="1-52428800" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-1920x1080" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.video.decoder.mpeg4.secure" type="video/mp4v-es" >
+            <Limit name="size" min="128x128" max="1920x1920" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-489600" />
+            <Limit name="bitrate" range="1-52428800" />
+            <Limit name="concurrent-instances" max="32" />
+            <Limit name="performance-point-1920x1080" value="60" />
+            <Feature name="adaptive-playback" />
+            <Feature name="low-latency" />
+            <Feature name="secure-playback" required="true" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.image.decoder.mjpeg" type="video/x-motion-jpeg">
+            <Limit name="size" min="128x128" max="4096x4096" />
+            <Limit name="alignment" value="2x2" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="blocks-per-second" range="64-243000" />
+            <Limit name="bitrate" range="1-157286400" />
+            <Limit name="concurrent-instances" max="1" />
+            <Limit name="performance-point-1920x1080" value="30" />
+            <Quirk name="requires-allocate-on-input-ports" />
+            <Quirk name="requires-allocate-on-output-ports" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.audio.decoder.ac3" type="audio/ac3">
+            <Limit name="channel-count" max="7" />
+            <Limit name="sample-rate" ranges="32000,44100,48000" />
+            <Limit name="bitrate" range="32000-640000" />
+            <Limit name="concurrent-instances" max="3" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.audio.decoder.eac3" type="audio/eac3">
+            <Limit name="channel-count" max="7" />
+            <Limit name="sample-rate" ranges="32000,44100,48000" />
+            <Limit name="bitrate" range="32000-6000000" />
+            <Limit name="concurrent-instances" max="3" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.audio.decoder.dts" type="audio/vnd.dts">
+            <Limit name="channel-count" max="7" />
+            <Limit name="sample-rate" ranges="8000,11025,12000,16000,22050,24000,32000,44100,48000" />
+            <Limit name="bitrate" range="1-6000000" />
+            <Limit name="concurrent-instances" max="1" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.audio.decoder.dtshd" type="audio/vnd.dts.hd">
+            <Limit name="channel-count" max="7" />
+            <Limit name="sample-rate" ranges="8000,11025,12000,16000,22050,24000,32000,44100,48000,88200,96000,176400,192000" />
+            <Limit name="bitrate" range="1-24567000" />
+            <Limit name="concurrent-instances" max="1" />
+        </MediaCodec>
+        <MediaCodec name="OMX.uapi.audio.decoder.dtse" type="audio/vnd.dts.hd;profile=lbr">
+            <Limit name="channel-count" max="7" />
+            <Limit name="sample-rate" ranges="8000,11025,12000,16000,22050,24000,32000,44100,48000,88200,96000,176400,192000" />
+            <Limit name="bitrate" range="1-24567000" />
+            <Limit name="concurrent-instances" max="1" />
+        </MediaCodec>
+    </Decoders>
+
+    <Include href="media_codecs_google_audio.xml" />
+    <Include href="media_codecs_google_video.xml" />
+</MediaCodecs>

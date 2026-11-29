@@ -1,0 +1,882 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--CVTE HotKey 配置说明：
+<Config>
+    热键全局配置：
+    max_length：代表组合按键最大长度，决定了KeyEvent缓存历史列表的长度（影响内存，默认是10）
+</Config>
+
+<AgingKey>
+    整机老化模式下《按键板》、《用户遥控器》、《工厂遥控器》快捷键配置（与<HotKey/>、<KeyMap/>互斥）：
+    single： 是否组合键，true：单个<keycode/>命中即响应；false：<keycode/>列表按顺序组合命中才会响应
+    type：   代表热键的启动方式，包括 SERVICE、ACTIVITY、BROADCAST，必须配置正确，否则该热键没有任何效果
+    flags：  对应Intent.setFlags()的所有可用参数的属性名（反射获取该整型，参考Intent.FLAG_ACTIVITY_NEW_TASK）
+    package：热键启动的包名（SERVICE、ACTIVITY 必须配置）
+    class：  热键启动的类名（ACTIVITY 必须配置）
+    action： 热键启动的Action（BROADCAST 必须配置）
+    <extra>
+        普通的{key, value}字符串键值对，热键启动intent对象的额外参数，非唯一
+        key：    Intent.putExtra(key, value);
+        value：  常量字符串，或指定字符串对应其同名对象，如：KeyEvent表示命中时的KeyEvent对象
+    </extra>
+    <keycode>
+        快捷键（若single为true，上限不超过max_length，否则无法命中，因为缓存的按键列表太短）
+        device：     限制按键来源，ir（遥控器）、keypad（按键板），未设置（不限制）
+        intercept：  按键响应结果，默认true：命中时执行并拦截；false：命中时执行不拦截（即需要将按键重新抛回framework）
+        factory：    限制按键code来源，默认false：指定keycode进行命中，true：指定scancode（工厂遥控器定制按键专用）进行命中
+    </keycode>
+
+    tv-fac-menu.apk 可用项示例：
+    <AgingKey single="true"
+        type="SERVICE" package="com.cvte.fac.menu"
+        class="com.cvte.fac.menu.app.TvMenuWindowManagerService" >
+        <extra key="com.cvte.fac.menu.commmand">com.cvte.fac.menu.commmand.aging_mode_close</extra>
+        <extra key="com.cvte.fac.menu.commmand">com.cvte.fac.menu.commmand.aging_mode_warn</extra>
+        <keycode device="*" intercept="*" factory="*">*</keycode>
+    </AgingKey>
+</AgingKey>
+
+<HotKey>
+    普通模式下《按键板》、《用户遥控器》、《工厂遥控器》快捷键配置（与<AgingKey/>互斥）：
+    single： 是否组合键，true：单个<keycode/>命中即响应；false：<keycode/>列表按顺序组合命中才会响应
+    type：   代表热键的启动方式，包括 SERVICE、ACTIVITY、BROADCAST，必须配置正确，否则该热键没有任何效果
+    flags：  对应Intent.setFlags()的所有可用参数的属性名（反射获取该整型，参考Intent.FLAG_ACTIVITY_NEW_TASK）
+    package：热键启动的包名（SERVICE、ACTIVITY 必须配置）
+    class：  热键启动的类名（ACTIVITY 必须配置）
+    action： 热键启动的Action（BROADCAST 必须配置）
+    <extra>
+        普通的{key, value}字符串键值对，热键启动intent对象的额外参数，非唯一
+        key：    Intent.putExtra(key, value);
+        value：  常量字符串，或指定字符串对应其同名对象，如：KeyEvent表示命中时的KeyEvent对象
+    </extra>
+    <keycode>
+        快捷键（若single为true，上限不超过max_length，否则无法命中，因为缓存的按键列表太短）
+        device：     限制按键来源，ir（遥控器）、keypad（按键板），未设置（不限制）
+        factory：    限制按键code来源，默认false：指定keycode进行命中，true：指定scancode（工厂遥控器定制按键专用）进行命中
+    </keycode>
+
+    tv-fac-menu.apk 可用项示例：
+    <HotKey
+        type="SERVICE" package="com.cvte.fac.menu"
+        class="com.cvte.fac.menu.app.TvMenuWindowManagerService" >
+        <extra key="com.cvte.fac.menu.commmand">com.cvte.fac.menu.commmand.factory_menu</extra>
+        <extra key="com.cvte.fac.menu.commmand">com.cvte.fac.menu.commmand.sw_info</extra>
+        <extra key="com.cvte.fac.menu.commmand">com.cvte.fac.menu.commmand.aging_mode</extra>
+        <extra key="com.cvte.fac.menu.mode">参考fac_menu_tree.xml中各项的 mode="$1"</extra>
+        <keycode>1</keycode>
+        <keycode>2</keycode>
+        <keycode>3</keycode>
+        <keycode>4</keycode>
+        <keycode>5</keycode>
+    </HotKey>
+</HotKey>
+
+<KeyMap>
+    普通模式下的按键复用（与<AgingKey/>互斥）：
+    <condition>
+        按键复用条件，可以是当前Activity类名、fragment名，或其他属性，未设置时代表不限制，多个时用“|”隔开
+        多个condition是'且'的关系，需要同时满足。如果需要多个条件为'或'，需要新建一个KeyMap
+    </condition>
+    <keycode>
+        按键复用键值（只对keycode有效，暂时不开放scancode的按键复用）
+        device： 限制按键来源，ir（遥控器）、keypad（按键板），未设置（不限制）
+        src：    源按键名
+    </keycode>
+
+    示例：
+    <KeyMap>
+        <condition prop="persist.sys.current.class">com.cvte.tv.setting.TvSettingActivity</condition>
+        <condition prop="sys.tv.fragment">root|TvInfoFragment</condition>
+        <condition prop="sys.current.source.name">TV</condition>
+        <keycode src="KEYCODE_MEDIA_PLAY_PAUSE">KEYCODE_MEDIA_TIMESHIFT</keycode>
+    </KeyMap>
+</KeyMap>
+-->
+<!---->
+<!--热键配置，以上说明请勿轻易修改-->
+<!---->
+<configuration>
+    <ConfigScope>
+        <Config name="max_length">8</Config>
+        <Config name="tv_home_package">com.cvte.tv.setting</Config>
+        <Config name="tv_home_class">com.cvte.tv.setting.TvSettingActivity</Config>
+        <Config name="android_setting_package">com.cvte.settings</Config>
+        <Config name="android_setting_class">com.cvte.settings.Settings</Config>
+        <Config name="fac_menu_package">com.cvte.fac.menu</Config>
+        <Config name="fac_menu_class">com.cvte.fac.menu.app.TvMenuWindowManagerService</Config>
+        <Config name="tv_api_package">com.cvte.tv.api.impl</Config>
+        <Config name="tv_api_tvaging_class">com.cvte.tv.api.at.TvAgingService</Config>
+        <Config name="cvte_fac_autotest_package">com.cvte.tv.fac.autotest</Config>
+        <Config name="cvte_fac_autotest_class">com.cvte.tv.at.job.ATActivity</Config>
+        <Config name="tv_media_package">com.cvte.tv.media</Config>
+        <Config name="tv_media_class">com.cvte.tv.media.BrowserActivity</Config>
+        <Config name="tv_media_video_class">com.cvte.tv.media.player.video.VideoActivity</Config>
+        <Config name="tv_media_audio_class">com.cvte.tv.media.player.audio.AudioActivity</Config>
+        <Config name="tv_launcher_class">com.cvte.tv.launcher.space.MainActivity</Config>
+        <Config name="browser_package">com.seraphic.openinet.cvte</Config>
+        <Config name="browser_class">com.seraphic.openinet.ui.main.MainActivity</Config>
+    </ConfigScope>
+
+        <!--老化模式-->
+    <AgingKeyScope>
+        <AgingKey type="BROADCAST" action="android.intent.action.exit_cus_fac">
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_3</keycode>
+            <keycode>KEYCODE_3</keycode>
+            <keycode>KEYCODE_6</keycode>
+            <keycode>KEYCODE_9</keycode>
+        </AgingKey>
+        <AgingKey type="BROADCAST" action="android.intent.action.exit_cus_fac">
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_DPAD_RIGHT</keycode>
+            <keycode>KEYCODE_DPAD_DOWN</keycode>
+            <keycode>KEYCODE_DPAD_RIGHT</keycode>
+            <keycode>KEYCODE_DPAD_DOWN</keycode>
+            <keycode>KEYCODE_BACK</keycode>
+        </AgingKey>
+        <AgingKey single="true" type="SERVICE" package="tv_api_package" class="tv_api_tvaging_class">
+            <extra key="com.cvte.tv.api.TvAgingService.commmand">com.cvte.tv.api.TvAgingService.commmand.aging_mode_close</extra>
+            <keycode device="keypad" intercept="false">KEYCODE_POWER</keycode>
+            <keycode factory="true">KEYCODE_KEY_CVT_FAC_AGING</keycode>
+        </AgingKey>
+        <AgingKey single="true" type="SERVICE" package="tv_api_package" class="tv_api_tvaging_class">
+            <extra key="com.cvte.tv.api.TvAgingService.commmand">com.cvte.tv.api.TvAgingService.commmand.aging_mode_warn</extra>
+            <keycode device="ir">KEYCODE_POWER</keycode>
+        </AgingKey>
+    </AgingKeyScope>
+
+
+<!--生产模式-->
+    <HotKeyScope>
+	
+
+        <HotKey single="true" type="ACTIVITY" package="com.google.android.gm">
+		<keycode>KEYCODE_QUICK_START5</keycode>
+	</HotKey>
+	<HotKey single="true" type="ACTIVITY" package="com.spotify.tv.android">
+		<keycode>KEYCODE_QUICK_START8</keycode>
+	</HotKey>
+	<HotKey single="true" type="ACTIVITY" package="com.amazon.amazonvideo.livingroom">
+		<keycode>KEYCODE_QUICK_START7</keycode>
+	</HotKey>
+	<HotKey single="true" type="ACTIVITY" package="com.stark.store" class="com.stark.store.ui.myapps.MyAppsActivity">
+		<keycode>KEYCODE_QUICK_START6</keycode>
+	</HotKey>
+	<HotKey single="true" type="ACTIVITY" package="com.stark.store" class="com.stark.store.ui.home.HomeActivity">
+		<keycode>KEYCODE_QUICK_START4</keycode>
+	</HotKey>
+<!--用户应用-->
+        <HotKey type="ACTIVITY" package="com.cvte.tv.media" class="com.cvte.tv.media.BrowserActivity" flags="FLAG_ACTIVITY_NEW_TASK">
+            <keycode>KEYCODE_TV_INPUT_MEDIA</keycode>
+        </HotKey>
+        <!--跳转到浏览器-->
+        <HotKey single="true" type="ACTIVITY" package="browser_package" class="browser_class">
+            <keycode>KEYCODE_CVT_BROWSER</keycode>
+        </HotKey>
+        <HotKey type="ACTIVITY" package="android_setting_package" class="android_setting_class" flags="FLAG_ACTIVITY_NEW_TASK">
+            <condition type="PROPERTY" tag="persist.sys.FTI_INIT_FINISH">1</condition>
+            <keycode>KEYCODE_SETTINGS</keycode>
+        </HotKey>
+        <HotKey type="ACTIVITY" package="com.zbmv" class="com.smart.comprehensive.activity.MainActivity" flags="FLAG_ACTIVITY_NEW_TASK">
+            <keycode>KEYCODE_SHOWCOME_VIDEO</keycode>
+        </HotKey>
+
+        <!--NETFLIX-->
+        <HotKey single="true" type="ACTIVITY" package="com.netflix.mediaclient">
+            <condition type="PROPERTY" tag="persist.sys.FTI_INIT_FINISH">1</condition>
+            <keycode>KEYCODE_CVT_NETFLIX</keycode>
+        </HotKey>
+        <!--YOUTUBE-->
+        <HotKey single="true" type="ACTIVITY" package="com.google.android.youtube.tv" class="com.google.android.apps.youtube.tv.activity.MainActivity">
+            <condition type="PROPERTY" tag="persist.sys.FTI_INIT_FINISH">1</condition>
+            <keycode>KEYCODE_CVT_YOUTUBE</keycode>
+        </HotKey>
+        <!--PRIME VIDEO-->
+        <HotKey single="true" type="ACTIVITY" package="com.amazon.amazonvideo.livingroom" class="com.amazon.ignition.IgniteActivity">
+            <condition type="PROPERTY" tag="persist.sys.FTI_INIT_FINISH">1</condition>
+            <keycode>KEYCODE_CVT_AMAZON_PRIME_VIDEO</keycode>
+        </HotKey>
+                <!--MGTV-->
+        <HotKey single="true" type="ACTIVITY" package="com.mgtv.tv" class="com.mgtv.tv.launcher.ChannelHomeActivity">
+            <condition type="PROPERTY" tag="persist.sys.FTI_INIT_FINISH">1</condition>
+            <keycode>KEYCODE_CVT_MGTV</keycode>
+        </HotKey>
+        <!--TENCENT VIDEO-->
+        <HotKey single="true" type="ACTIVITY" package="com.ktcp.tvvideo" class="com.ktcp.video.activity.HomeActivity">
+            <condition type="PROPERTY" tag="persist.sys.FTI_INIT_FINISH">1</condition>
+            <keycode>KEYCODE_CVT_TENCENT_VIDEO</keycode>
+        </HotKey>
+        <!--APP-->
+        <HotKey single="true" type="ACTIVITY" package="com.stark.store" class="com.stark.store.ui.home.HomeActivity">
+            <condition type="PROPERTY" tag="persist.sys.FTI_INIT_FINISH">1</condition>
+            <keycode>KEYCODE_CVT_APPS</keycode>
+        </HotKey>
+        
+        <!--打开HOTSTAR IRKEY_HOTSTAR-->
+        <HotKey single="true" type="ACTIVITY" package="in.startv.hotstar" class="in.startv.hotstar.ui.splash.TVSplashActivity">
+            <keycode>KEYCODE_CVT_HOTSTAR</keycode>
+        </HotKey>
+
+        <!--打开FACEBOOK-->
+        <HotKey single="true" type="ACTIVITY" package="com.facebook.katana" class="com.facebook.account.login.activity.SimpleLoginActivity">
+            <keycode>KEYCODE_CVT_FACEBOOK</keycode>
+        </HotKey>
+
+        <HotKey type="SERVICE" action="cvte.intent.action.SHOW_UI" package="com.cvte.tv.globalui">
+            <extra key="extra_toast">nonsupport</extra>
+            <keycode>KEYCODE_QUICK_START1</keycode>
+        </HotKey>
+        <HotKey single="true" type="ACTIVITY" package="com.google.android.youtube.tv" class="com.google.android.apps.youtube.tv.activity.MainActivity">
+            <keycode>KEYCODE_QUICK_START2</keycode>
+        </HotKey>
+        <HotKey single="true" type="BROADCAST" action="com.cvte.intent.action.OPEN_FRAGMENT">
+            <condition type="PROPERTY" tag="persist.sys.current.apk">com.cvte.tv.setting</condition>
+            <extra key="PAGE_ID">GridSound</extra>
+            <keycode>KEYCODE_QUICK_START3</keycode>
+        </HotKey>
+        <!--1134-->
+        <HotKey single="true" type="ACTIVITY" package="com.cvte.settings" class="com.cvte.settings.Settings$NetworkSettings" action="android.settings.WIRELESS_SETTINGS">
+            <keycode>KEYCODE_QUICK_START4</keycode>
+        </HotKey>
+             <!--Picture mode为EYESAFE模式-->
+        <HotKey single="true" type="SERVICE" package="com.cvte.tv.api.impl" class="com.cvte.tv.api.customer.CustomerKeyRequireService" action="com.cvte.tv.key.require">
+            <extra key="com.cvte.tv.key.extra.VALUE">onekey.eyesafe.mode.reqiure</extra>
+            <keycode>KEYCODE_QUICK_START5</keycode>
+        </HotKey>
+        <!--配置一键进入LivTV的sound里面，公版注释掉，需要的客户自行打开
+        <HotKey single="true" type="BROADCAST" action="com.cvte.intent.action.OPEN_FRAGMENT">
+            <condition type="PROPERTY" tag="persist.sys.current.apk">com.cvte.tv.setting</condition>
+            <extra key="com.cvte.intent.action.OPEN_FRAGMENT_ID">GridSound</extra>
+            <keycode>KEYCODE_LIVETV_SOUND</keycode>
+        </HotKey>
+        -->
+        <HotKey type="ACTIVITY" action="android.settings.WIRELESS_SETTINGS">
+            <keycode>KEYCODE_SETTINGS_WIFI</keycode>
+         </HotKey>
+
+        <!--输入MENU+7905，进入BISS KEY菜单，仅在DVBS通道下起效-->
+        <HotKey type="BROADCAST" action="com.cvte.intent.action.OPEN_FRAGMENT">
+            <condition type="PROPERTY" tag="ro.CVT_EN_BISS_FUNC">1</condition>
+            <extra key="com.cvte.intent.action.OPEN_FRAGMENT_ENABLE_STACK">false</extra>
+            <extra key="com.cvte.intent.action.OPEN_FRAGMENT_ID">EntryBiss</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_7</keycode>
+            <keycode>KEYCODE_9</keycode>
+            <keycode>KEYCODE_0</keycode>
+            <keycode>KEYCODE_5</keycode>
+        </HotKey>
+
+        <!--输入MENU+8144，进入BISS KEY菜单，仅在DVBS通道下起效-->
+        <HotKey type="BROADCAST" action="com.cvte.intent.action.OPEN_FRAGMENT">
+            <condition type="PROPERTY" tag="ro.CVT_EN_BISS_FUNC">1</condition>
+            <extra key="com.cvte.intent.action.OPEN_FRAGMENT_ENABLE_STACK">false</extra>
+            <extra key="com.cvte.intent.action.OPEN_FRAGMENT_ID">EntryBiss</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_8</keycode>
+            <keycode>KEYCODE_1</keycode>
+            <keycode>KEYCODE_4</keycode>
+            <keycode>KEYCODE_4</keycode>
+        </HotKey>
+
+        <!--一键打开多个直播APK快捷键功能； -->
+        <HotKey single="true" type="SERVICE" package="com.cvte.tv.api.impl" class="com.cvte.tv.api.customer.CustomerKeyRequireService" action="com.cvte.tv.key.require">
+            <extra key="com.cvte.tv.key.extra.VALUE">onekey.open.live.apk</extra>
+            <keycode>KEYCODE_QUICK_START9</keycode>
+        </HotKey>
+
+        <!--输入MENU+7906，进入酒店模式,支持TV Setting界面唤起-->
+        <HotKey type="BROADCAST" action="com.cvte.intent.action.OPEN_FRAGMENT">
+        <condition type="PROPERTY" tag="ro.CVT_EN_HOTEL_MODE">1</condition>
+        <extra key="PAGE_ID">GridCommon</extra>
+            <extra key="MENU_ID">SwitchHotelMode</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_7</keycode>
+            <keycode>KEYCODE_9</keycode>
+            <keycode>KEYCODE_0</keycode>
+            <keycode>KEYCODE_6</keycode>
+         </HotKey>
+
+        <!--输入MENU+2580，进入酒店模式,支持TV Setting界面唤起-->
+        <HotKey type="BROADCAST" action="com.cvte.intent.action.OPEN_FRAGMENT">
+        <condition type="PROPERTY" tag="ro.CVT_EN_HOTEL_MODE">1</condition>
+        <extra key="PAGE_ID">GridCommon</extra>
+            <extra key="MENU_ID">SwitchHotelMode</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_2</keycode>
+            <keycode>KEYCODE_5</keycode>
+            <keycode>KEYCODE_8</keycode>
+            <keycode>KEYCODE_0</keycode>
+         </HotKey>
+
+        <!--输入MENU+左上左上+MENU，进入酒店模式,支持TV Setting界面唤起-->
+        <HotKey type="BROADCAST" action="com.cvte.intent.action.OPEN_FRAGMENT">
+        <condition type="PROPERTY" tag="ro.CVT_EN_HOTEL_MODE">1</condition>
+        <extra key="PAGE_ID">GridCommon</extra>
+            <extra key="MENU_ID">SwitchHotelMode</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_DPAD_LEFT</keycode>
+            <keycode>KEYCODE_DPAD_UP</keycode>
+            <keycode>KEYCODE_DPAD_LEFT</keycode>
+            <keycode>KEYCODE_DPAD_UP</keycode>
+            <keycode>KEYCODE_MENU</keycode>
+         </HotKey>
+
+        <!--工厂菜单-->
+        <HotKey type="SERVICE" package="fac_menu_package" class="fac_menu_class">
+            <extra key="menuPath">/str_root</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_1</keycode>
+            <keycode>KEYCODE_1</keycode>
+            <keycode>KEYCODE_4</keycode>
+            <keycode>KEYCODE_7</keycode>
+        </HotKey>
+
+        <!--menu1148组合键打开license-info-menu，显示杜比信息的apk-->
+        <HotKey type="SERVICE" package="com.cvte.license.at" class="com.cvte.license.at.job.MainWindowManagerService">
+            <extra key="START_MODE">SERVICE_MENU_MODE</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_1</keycode>
+            <keycode>KEYCODE_1</keycode>
+            <keycode>KEYCODE_4</keycode>
+            <keycode>KEYCODE_8</keycode>
+        </HotKey>
+        <HotKey type="SERVICE" package="com.cvte.license.at" class="com.cvte.license.at.job.MainWindowManagerService">
+            <extra key="START_MODE">SERVICE_MENU_MODE</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_DPAD_LEFT</keycode>
+            <keycode>KEYCODE_DPAD_UP</keycode>
+            <keycode>KEYCODE_DPAD_LEFT</keycode>
+            <keycode>KEYCODE_DPAD_UP</keycode>
+            <keycode>KEYCODE_DPAD_CENTER</keycode>
+        </HotKey>
+
+        <HotKey type="SERVICE" package="fac_menu_package" class="fac_menu_class">
+            <extra key="menuPath">/str_root</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_2</keycode>
+            <keycode>KEYCODE_0</keycode>
+            <keycode>KEYCODE_0</keycode>
+            <keycode>KEYCODE_8</keycode>
+        </HotKey>
+
+        <HotKey type="SERVICE" package="fac_menu_package" class="fac_menu_class">
+            <extra key="menuPath">/str_root</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_DPAD_LEFT</keycode>
+            <keycode>KEYCODE_DPAD_UP</keycode>
+            <keycode>KEYCODE_DPAD_LEFT</keycode>
+            <keycode>KEYCODE_DPAD_UP</keycode>
+            <keycode>KEYCODE_BACK</keycode>
+        </HotKey>
+
+        <HotKey type="SERVICE" package="fac_menu_package" class="fac_menu_class">
+            <extra key="menuPath">/str_root/str_system_info</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_DPAD_LEFT</keycode>
+            <keycode>KEYCODE_DPAD_UP</keycode>
+            <keycode>KEYCODE_DPAD_RIGHT</keycode>
+            <keycode>KEYCODE_DPAD_DOWN</keycode>
+            <keycode>KEYCODE_BACK</keycode>
+        </HotKey>
+
+        <HotKey single="true" type="SERVICE" package="fac_menu_package" class="fac_menu_class">
+            <extra key="menuPath">/str_root</extra>
+            <keycode factory="true">KEYCODE_KEY_CVT_FAC_MENU_SHOW</keycode>
+        </HotKey>
+        <HotKey single="true" type="SERVICE" package="fac_menu_package" class="fac_menu_class">
+            <extra key="menuPath">/str_root/str_system_info</extra>
+            <keycode factory="true">KEYCODE_KEY_CVT_FAC_VERSION</keycode>
+        </HotKey>
+        <HotKey single="true" type="SERVICE" package="fac_menu_package" class="fac_menu_class">
+            <extra key="menuPath">/str_root/str_system_info</extra>
+            <keycode>KEYCODE_CVT_FAC_VERSION</keycode>
+        </HotKey>
+        <HotKey single="true" type="SERVICE" package="tv_api_package" class="tv_api_tvaging_class">
+            <extra key="com.cvte.tv.api.TvAgingService.commmand">com.cvte.tv.api.TvAgingService.commmand.aging_mode</extra>
+            <keycode factory="true">KEYCODE_KEY_CVT_FAC_AGING</keycode>
+        </HotKey>
+        <HotKey single="true" type="ACTIVITY" action="cvte.factory.intent.action.DialogMenuReset">
+            <keycode factory="true">KEYCODE_KEY_CVT_FAC_RESET_MENU_SHOW</keycode>
+        </HotKey>
+        <HotKey single="true" type="ACTIVITY" action="cvte.factory.intent.action.DialogMenuUpgrade">
+            <keycode factory="true">KEYCODE_KEY_CVT_FAC_UPGRADE_PAGE</keycode>
+        </HotKey>
+
+        <!--A、定义启动连接IOT-->
+        <HotKey type="SERVICE" package="com.cvte.tv.remotedebug" class="com.cvte.tv.remotedebug.HotkeyRemoteService" action="com.cvte.tv.remotedebug.ACTION_INIT_IOT">
+           <keycode>KEYCODE_MENU</keycode>
+           <keycode>KEYCODE_DPAD_RIGHT</keycode>
+           <keycode>KEYCODE_DPAD_UP</keycode>
+           <keycode>KEYCODE_DPAD_RIGHT</keycode>
+           <keycode>KEYCODE_DPAD_UP</keycode>
+           <keycode>KEYCODE_BACK</keycode>
+        </HotKey>
+
+     
+        <!--B、定义抓log，同时开始录屏-->
+        <HotKey type="SERVICE" package="com.cvte.tv.remotedebug" class="com.cvte.tv.remotedebug.HotkeyRemoteService" action="com.cvte.tv.remotedebug.ACTION_CATCH_LOG">
+           <keycode>KEYCODE_MENU</keycode>
+           <keycode>KEYCODE_DPAD_RIGHT</keycode>
+           <keycode>KEYCODE_DPAD_UP</keycode>
+           <keycode>KEYCODE_DPAD_RIGHT</keycode>
+           <keycode>KEYCODE_DPAD_UP</keycode>
+           <keycode>KEYCODE_MENU</keycode>
+        </HotKey>
+
+        <!--C、定义Log上传-->
+        <HotKey type="SERVICE" package="com.cvte.tv.remotedebug" class="com.cvte.tv.remotedebug.HotkeyRemoteService" action="com.cvte.tv.remotedebug.ACTION_EXPORT_USB">
+           <keycode>KEYCODE_MENU</keycode>
+           <keycode>KEYCODE_DPAD_RIGHT</keycode>
+           <keycode>KEYCODE_DPAD_UP</keycode>
+           <keycode>KEYCODE_DPAD_RIGHT</keycode>
+           <keycode>KEYCODE_DPAD_UP</keycode>
+           <keycode>KEYCODE_DPAD_UP</keycode>
+        </HotKey>
+        <!--输入MENU+521147进入生产软件E类测试模式 -->
+        <HotKey type="BROADCAST" action="cvte.intent.action.ProductionTestTypeE" flags="FLAG_RECEIVER_FOREGROUND">
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_5</keycode>
+            <keycode>KEYCODE_2</keycode>
+            <keycode>KEYCODE_1</keycode>
+            <keycode>KEYCODE_1</keycode>
+            <keycode>KEYCODE_4</keycode>
+            <keycode>KEYCODE_7</keycode>
+        </HotKey>
+
+        <!--ZOOM+ -->
+        <HotKey single="true" type="SERVICE" package="com.cvte.tv.media" class="com.cvte.tv.media.library.export.ExportService" action="cvte.media.action.ZOOM">
+            <extra key="cvte.media.extra.VALUE">1</extra>
+            <keycode>KEYCODE_ZOOM_IN</keycode>
+        </HotKey>
+        <!--ZOOM- -->
+        <HotKey single="true" type="SERVICE" package="com.cvte.tv.media" class="com.cvte.tv.media.library.export.ExportService" action="cvte.media.action.ZOOM">
+            <extra key="cvte.media.extra.VALUE">-1</extra>
+            <keycode>KEYCODE_ZOOM_OUT</keycode>
+        </HotKey>
+        <HotKey type="BROADCAST" action="com.cvte.intent.action.OPEN_FRAGMENT">
+            <extra key="com.cvte.intent.action.OPEN_FRAGMENT_ID">EntryRecordList</extra>
+            <extra key="com.cvte.intent.action.OPEN_FRAGMENT_ENABLE_STACK">false</extra>
+            <keycode>KEYCODE_RECORD_LIST</keycode>
+        </HotKey>
+        <!--输入MENU+1149 打开工厂菜单的系统信息 -->
+        <HotKey type="SERVICE" package="fac_menu_package" class="fac_menu_class">
+            <extra key="menuPath">/str_root/str_system_info</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_DPAD_LEFT</keycode>
+            <keycode>KEYCODE_DPAD_UP</keycode>
+            <keycode>KEYCODE_DPAD_RIGHT</keycode>
+            <keycode>KEYCODE_DPAD_DOWN</keycode>
+            <keycode>KEYCODE_BACK</keycode>
+        </HotKey>
+        <HotKey type="SERVICE" package="fac_menu_package" class="fac_menu_class">
+            <extra key="menuPath">/str_root/str_system_info</extra>
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_1</keycode>
+            <keycode>KEYCODE_1</keycode>
+            <keycode>KEYCODE_4</keycode>
+            <keycode>KEYCODE_9</keycode>
+        </HotKey>
+        <HotKey type="BROADCAST" action="com.cvte.tv.launcher.action.force_country_content">
+            <keycode>KEYCODE_MENU</keycode>
+            <keycode>KEYCODE_1</keycode>
+            <keycode>KEYCODE_9</keycode>
+            <keycode>KEYCODE_9</keycode>
+            <keycode>KEYCODE_9</keycode>
+        </HotKey>
+    </HotKeyScope>
+
+    <!--用户模式-信号源-->
+    <SourceKeyScope>
+        <SourceKey keycode="KEYCODE_TV_INPUT_ATV">
+            <category>INPUTSOURCE_ATV</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_DTV">
+            <category>INPUTSOURCE_DVBC</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_DVBT">
+            <category>INPUTSOURCE_DVBT</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_DTMB">
+            <category>INPUTSOURCE_DTMB</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_DVBC">
+            <category>INPUTSOURCE_DVBC</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_DVBS">
+            <category>INPUTSOURCE_DVBS</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_ATSC">
+            <category>INPUTSOURCE_ATSC</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_HDMI">
+            <category>INPUTSOURCE_HDMI</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_HDMI1">
+            <category index="9">INPUTSOURCE_HDMI</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_HDMI2">
+            <category index="10">INPUTSOURCE_HDMI</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_HDMI3">
+            <category index="11">INPUTSOURCE_HDMI</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_AV">
+            <category>INPUTSOURCE_AV</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_AV1">
+            <category index="3">INPUTSOURCE_AV</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_AV2">
+            <category index="4">INPUTSOURCE_AV</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_SVIDEO">
+            <category>INPUTSOURCE_SVIDEO</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_YPBPR">
+            <category>INPUTSOURCE_YPBPR</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_PC">
+            <category>INPUTSOURCE_PC</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_SCART">
+            <category>INPUTSOURCE_SCART</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_ATV_DTV">
+            <category>INPUTSOURCE_ATV</category>
+            <category>INPUTSOURCE_DVBT</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_HDMI_PC">
+            <category>INPUTSOURCE_HDMI</category>
+            <category>INPUTSOURCE_PC</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_AV_YPBPR">
+            <category>INPUTSOURCE_AV</category>
+            <category>INPUTSOURCE_YPBPR</category>
+        </SourceKey>
+        <SourceKey keycode="KEYCODE_TV_INPUT_ATV_AV">
+            <category>INPUTSOURCE_ATV</category>
+            <category>INPUTSOURCE_AV</category>
+        </SourceKey>
+    </SourceKeyScope>
+
+    <!--按键复用-->
+    <KeyMapScope>
+	
+	
+		<KeyMap>
+		<condition prop="persist.sys.current.class">com.cvte.tv.setting.TvSettingActivity</condition>
+		<condition prop="sys.tv.fragment">root|TvInfoFragment</condition>
+		<condition prop="persist.sys.current.source.id">0|1|3|4|5|15|16|18|20</condition>
+		<keycode src="KEYCODE_MEDIA_PLAY_PAUSE">KEYCODE_TTX_TEXT</keycode>
+	</KeyMap>
+	<KeyMap>
+		<condition prop="persist.sys.current.class">com.cvte.tv.setting.TvSettingActivity</condition>
+		<condition prop="sys.current.ttx_is_on">ON</condition>
+		<keycode src="KEYCODE_MEDIA_PREVIOUS">KEYCODE_TTX_INDEX</keycode>
+		<keycode src="KEYCODE_MEDIA_NEXT">KEYCODE_TTX_SUBPAGE</keycode>
+		<keycode src="KEYCODE_MEDIA_PLAY_PAUSE">KEYCODE_TTX_TEXT</keycode>
+		<keycode src="KEYCODE_MEDIA_REWIND">KEYCODE_TTX_SIZE</keycode>
+		<keycode src="KEYCODE_MEDIA_FAST_FORWARD">KEYCODE_TTX_REVEAL</keycode>
+		<keycode src="KEYCODE_MEDIA_STOP">KEYCODE_TTX_HOLD</keycode>
+	</KeyMap>
+	<!--device="keypad"-->
+        <KeyMap>
+            <condition prop="persist.sys.current.class">tv_home_class</condition>
+            <condition prop="sys.tv.fragment">MenuInfoFragment|AudioOrSubFragment|BissKeyListFragment|HdmiDevicesListFragment|ShortCutFragment|EpgFragment1D|EpgFragment2D|ChannelListFragment|SearchChannelFragment|AutoScaningFragment|ChannelScanFragment|CountryListFragment|ManualScanAnalogFragment|ManualScanDigitalFragment</condition>
+            <keycode device="keypad" src="KEYCODE_TV_INPUT">KEYCODE_DPAD_CENTER</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_UP">KEYCODE_DPAD_RIGHT</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_DOWN">KEYCODE_DPAD_LEFT</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_UP">KEYCODE_DPAD_UP</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_DOWN">KEYCODE_DPAD_DOWN</keycode>
+        </KeyMap>
+
+        <KeyMap>
+            <condition prop="persist.sys.current.class">tv_home_class</condition>
+            <condition prop="sys.tv.fragment">InputSourceFragment</condition>
+            <keycode device="keypad" src="KEYCODE_VOLUME_UP">KEYCODE_DPAD_CENTER</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_DOWN">KEYCODE_DPAD_LEFT</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_UP">KEYCODE_DPAD_UP</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_DOWN">KEYCODE_DPAD_DOWN</keycode>
+        </KeyMap>
+
+        <KeyMap>
+            <condition prop="persist.sys.current.class">tv_home_class</condition>
+            <condition prop="sys.tv.fragment">MainInfoFragment</condition>
+            <keycode device="keypad" src="KEYCODE_VOLUME_UP">KEYCODE_DPAD_RIGHT</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_DOWN">KEYCODE_DPAD_LEFT</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_UP">KEYCODE_DPAD_UP</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_DOWN">KEYCODE_DPAD_DOWN</keycode>
+            <keycode device="keypad" src="KEYCODE_TV_INPUT">KEYCODE_DPAD_CENTER</keycode>
+        </KeyMap>
+
+        <KeyMap>
+            <condition prop="persist.sys.current.class">com.cvte.tv.launcher.saturn.MainActivity</condition>
+            <keycode device="keypad" src="KEYCODE_TV_INPUT">KEYCODE_DPAD_CENTER</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_UP">KEYCODE_DPAD_RIGHT</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_DOWN">KEYCODE_DPAD_LEFT</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_UP">KEYCODE_DPAD_UP</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_DOWN">KEYCODE_DPAD_DOWN</keycode>
+        </KeyMap>
+        <KeyMap>
+            <condition prop="persist.sys.current.class">com.cvte.tv.launcher.mosaix.MainActivity</condition>
+            <keycode device="keypad" src="KEYCODE_TV_INPUT">KEYCODE_DPAD_CENTER</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_UP">KEYCODE_DPAD_RIGHT</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_DOWN">KEYCODE_DPAD_LEFT</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_UP">KEYCODE_DPAD_UP</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_DOWN">KEYCODE_DPAD_DOWN</keycode>
+        </KeyMap>
+        <KeyMap>
+            <condition prop="persist.sys.current.class">com.cvte.tv.launcher.fall.MainActivity</condition>
+            <keycode device="keypad" src="KEYCODE_TV_INPUT">KEYCODE_DPAD_CENTER</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_UP">KEYCODE_DPAD_RIGHT</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_DOWN">KEYCODE_DPAD_LEFT</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_UP">KEYCODE_DPAD_UP</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_DOWN">KEYCODE_DPAD_DOWN</keycode>
+        </KeyMap>
+
+        <KeyMap>
+            <condition prop="persist.sys.current.class">com.cvte.settings.Settings</condition>
+            <keycode device="keypad" src="KEYCODE_TV_INPUT">KEYCODE_DPAD_CENTER</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_UP">KEYCODE_DPAD_RIGHT</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_DOWN">KEYCODE_DPAD_LEFT</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_UP">KEYCODE_DPAD_UP</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_DOWN">KEYCODE_DPAD_DOWN</keycode>
+            <keycode device="keypad" src="KEYCODE_MENU">KEYCODE_BACK</keycode>
+        </KeyMap>
+
+        <KeyMap>
+            <condition prop="persist.sys.current.class">com.cvte.settings.wallpaper.statical.activity.StaticalWpActivity</condition>
+            <keycode device="keypad" src="KEYCODE_TV_INPUT">KEYCODE_DPAD_CENTER</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_UP">KEYCODE_DPAD_RIGHT</keycode>
+            <keycode device="keypad" src="KEYCODE_VOLUME_DOWN">KEYCODE_DPAD_LEFT</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_UP">KEYCODE_DPAD_UP</keycode>
+            <keycode device="keypad" src="KEYCODE_CHANNEL_DOWN">KEYCODE_DPAD_DOWN</keycode>
+            <keycode device="keypad" src="KEYCODE_MENU">KEYCODE_BACK</keycode>
+        </KeyMap>
+
+    <!-- 屏保下多媒体快捷键转换成BACK，避免影响FTI -->
+        <KeyMap>
+            <condition prop="persist.sys.current.class">com.cvte.tv.pictorial.ui.screen.ScreenSaverActivity</condition>
+            <keycode src="KEYCODE_TV_INPUT_MEDIA">KEYCODE_BACK</keycode>
+            <keycode device="ir" src="KEYCODE_HOME">KEYCODE_BACK</keycode>
+        </KeyMap>
+
+        <KeyMap>
+           <condition prop="persist.sys.current.class">tv_home_class</condition>
+           <condition prop="persist.sys.current.source.id">0|3|9|10|11</condition>
+           <keycode device="ir" src="KEYCODE_TV_RADIO">KEYCODE_TV_INPUT_DTV</keycode>
+        </KeyMap>
+
+        <KeyMap>
+            <condition prop="persist.sys.current.class">tv_home_class</condition>
+            <condition prop="sys.tv.fragment">AutoScaningFragment</condition>
+            <keycode src="KEYCODE_HOME">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV_INPUT_MEDIA">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV_INPUT">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_0">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_1">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_2">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_3">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_4">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_5">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_6">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_7">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_8">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_9">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CHANNEL_UP">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CHANNEL_DOWN">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_FAV_UP">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_FAV_DOWN">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CHANNEL_RECALL">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CHANNEL_LIST">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_FAV_LIST">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TTX_TEXT">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_HOME">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_POWER">KEYCODE_TV_POWER</keycode>
+        </KeyMap>
+        <KeyMap>
+            <condition prop="persist.sys.current.class">tv_home_class</condition>
+            <condition prop="sys.tv.fragment">AutoScaningFragment|PvrRecordFragment|PvrTimeShiftFragment|PvrRecordPlayerFragment</condition>
+            <keycode src="KEYCODE_HOME">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV_INPUT_MEDIA">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV_INPUT">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CHANNEL_UP">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CHANNEL_DOWN">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_FAV_UP">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_FAV_DOWN">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CHANNEL_RECALL">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CHANNEL_LIST">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_FAV_LIST">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV_RADIO">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_HOME">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_SEARCH">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_VOICE_INPUT">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_NETFLIX">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_YOUTUBE">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_AMAZON_PRIME_VIDEO">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_MGTV">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_TENCENT_VIDEO">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_APPS">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_SETTINGS">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_HOTSTAR">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_FACEBOOK">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_QUICK_START1">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_QUICK_START2">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_QUICK_START3">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_QUICK_START4">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_QUICK_START5">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_QUICK_START6">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_QUICK_START7">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_QUICK_START8">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_QUICK_START9">KEYCODE_BACK</keycode>
+        </KeyMap>
+        <KeyMap>
+            <condition prop="persist.sys.current.class">tv_home_class</condition>
+            <condition prop="sys.tv.dialog">RecordTipDialog</condition>
+            <keycode src="KEYCODE_HOME">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV_INPUT_MEDIA">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV_INPUT">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CHANNEL_UP">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CHANNEL_DOWN">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_FAV_UP">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_FAV_DOWN">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CHANNEL_RECALL">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CHANNEL_LIST">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_FAV_LIST">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV_RADIO">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_HOME">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_SEARCH">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_VOICE_INPUT">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_NETFLIX">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_YOUTUBE">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_AMAZON_PRIME_VIDEO">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_MGTV">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_TENCENT_VIDEO">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_APPS">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_SETTINGS">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_HOTSTAR">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_CVT_FACEBOOK">KEYCODE_BACK</keycode>
+        </KeyMap>
+        <KeyMap>
+            <condition prop="persist.sys.current.class">tv_home_class</condition>
+            <condition prop="sys.tv.fragment">PvrRecordPlayerFragment.CommonDialog</condition>
+            <keycode src="KEYCODE_HOME">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV_INPUT_MEDIA">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV_INPUT">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_MEDIA_STOP">KEYCODE_BACK</keycode>
+            <keycode src="KEYCODE_TV">KEYCODE_BACK</keycode>
+        </KeyMap>
+
+        <!--prime vedio中KEYCODE_DPAD_CENTER复用为KEYCODE_ENTER-->
+        <KeyMap>
+            <condition prop="persist.sys.current.class">com.amazon.avod.thirdpartyclient.ThirdPartyPlaybackActivity</condition>
+            <keycode device="ir" src="KEYCODE_DPAD_CENTER">KEYCODE_ENTER</keycode>
+        </KeyMap>
+
+
+    </KeyMapScope>
+
+    <!--按键过滤-->
+    <SkipHotKeyScope>
+        <SkipHotKey type="ACTIVITY" class="com.cvte.tv.bluetoothguide.GuideActivity">
+            <keycode>KEYCODE_TV_INPUT_MEDIA</keycode>
+            <keycode>KEYCODE_TV_INPUT</keycode>
+            <keycode>KEYCODE_PICTURE_MODE</keycode>
+            <keycode>KEYCODE_SOUND_MODE</keycode>
+            <keycode>KEYCODE_QUICK_START1</keycode>
+            <keycode>KEYCODE_QUICK_START2</keycode>
+            <keycode>KEYCODE_QUICK_START3</keycode>
+            <keycode>KEYCODE_QUICK_START4</keycode>
+            <keycode>KEYCODE_QUICK_START5</keycode>
+            <keycode>KEYCODE_QUICK_START6</keycode>
+            <keycode>KEYCODE_QUICK_START7</keycode>
+            <keycode>KEYCODE_QUICK_START8</keycode>
+            <keycode>KEYCODE_QUICK_START9</keycode>
+            <keycode>KEYCODE_CVT_YOUTUBE</keycode>
+            <keycode>KEYCODE_CVT_NETFLIX</keycode>
+            <keycode>KEYCODE_CVT_SKYPE</keycode>
+            <keycode>KEYCODE_CVT_FACEBOOK</keycode>
+            <keycode>KEYCODE_CVT_AMAZON_PRIME_VIDEO</keycode>
+            <keycode>KEYCODE_CVT_TENCENT_VIDEO</keycode>
+            <keycode>KEYCODE_CVT_MGTV</keycode>
+            <keycode>KEYCODE_CVT_HOTSTAR</keycode>
+            <keycode>KEYCODE_CVT_HANGAMA</keycode>
+            <keycode>KEYCODE_CVT_EROSNOW</keycode>
+            <keycode>KEYCODE_CVT_ESHARE</keycode>
+            <keycode>KEYCODE_CVT_BROWSER</keycode>
+            <keycode>KEYCODE_SETTINGS</keycode>
+            <keycode>KEYCODE_SLEEP</keycode>
+            <keycode>KEYCODE_HOME</keycode>
+            <keycode>KEYCODE_ALL_APPS</keycode>
+        </SkipHotKey>
+        <SkipHotKey type="ACTIVITY" class="com.cvte.tv.provision.InspireActivity">
+            <keycode>KEYCODE_TV_INPUT_MEDIA</keycode>
+            <keycode>KEYCODE_TV_INPUT</keycode>
+            <keycode>KEYCODE_HOME</keycode>
+            <keycode>KEYCODE_QUICK_START1</keycode>
+            <keycode>KEYCODE_QUICK_START2</keycode>
+            <keycode>KEYCODE_QUICK_START3</keycode>
+            <keycode>KEYCODE_QUICK_START4</keycode>
+            <keycode>KEYCODE_QUICK_START5</keycode>
+            <keycode>KEYCODE_QUICK_START6</keycode>
+            <keycode>KEYCODE_QUICK_START7</keycode>
+            <keycode>KEYCODE_QUICK_START8</keycode>
+            <keycode>KEYCODE_QUICK_START9</keycode>
+            <keycode>KEYCODE_CVT_YOUTUBE</keycode>
+            <keycode>KEYCODE_CVT_NETFLIX</keycode>
+            <keycode>KEYCODE_CVT_SKYPE</keycode>
+            <keycode>KEYCODE_CVT_FACEBOOK</keycode>
+            <keycode>KEYCODE_CVT_AMAZON_PRIME_VIDEO</keycode>
+            <keycode>KEYCODE_CVT_TENCENT_VIDEO</keycode>
+            <keycode>KEYCODE_CVT_MGTV</keycode>
+            <keycode>KEYCODE_CVT_HOTSTAR</keycode>
+            <keycode>KEYCODE_CVT_HANGAMA</keycode>
+            <keycode>KEYCODE_CVT_EROSNOW</keycode>
+            <keycode>KEYCODE_CVT_ESHARE</keycode>
+            <keycode>KEYCODE_CVT_BROWSER</keycode>
+            <keycode>KEYCODE_SETTINGS</keycode>
+            <keycode>KEYCODE_ALL_APPS</keycode>
+            <keycode>KEYCODE_SLEEP</keycode>
+            <keycode>KEYCODE_FREEZE</keycode>
+            <keycode>KEYCODE_SOUND_MODE</keycode>
+            <keycode>KEYCODE_PICTURE_MODE</keycode>
+        </SkipHotKey>
+        <SkipHotKey type="ACTIVITY" class="com.cvte.tv.setting.TvSettingActivity">
+            <fragment prop="sys.tv.fragment">AutoScaningFragment</fragment>
+            <keycode>KEYCODE_CVT_NETFLIX</keycode>
+            <keycode>KEYCODE_CVT_YOUTUBE</keycode>
+            <keycode>KEYCODE_PICTURE_MODE</keycode>
+            <keycode>KEYCODE_SOUND_MODE</keycode>
+            <keycode>KEYCODE_SEARCH</keycode>
+            <keycode>KEYCODE_VOICE_INPUT</keycode>
+        </SkipHotKey>
+         <!--如下是TTX下不能响应picture mode，sound mode，sleep等快捷键-->
+        <SkipHotKey type="ACTIVITY" class="com.cvte.tv.setting.TvSettingActivity">
+         <fragment prop="sys.current.ttx_is_on">ON</fragment>
+            <keycode>KEYCODE_PICTURE_MODE</keycode>
+            <keycode>KEYCODE_SOUND_MODE</keycode>
+            <keycode>KEYCODE_SLEEP</keycode>
+            <keycode>KEYCODE_SLEEP_TIME</keycode>
+            <keycode>KEYCODE_GUIDE</keycode>
+            <keycode>KEYCODE_INFO</keycode>
+            <keycode>KEYCODE_ASPECT_RATIO</keycode>
+        </SkipHotKey>
+
+        <SkipHotKey type="ACTIVITY" class="com.cvte.tv.setting.TvSettingActivity">
+         <fragment prop="ro.CVT_DEF_MARKET_REGION">cn</fragment>
+            <keycode>KEYCODE_TTX_TEXT</keycode>
+        </SkipHotKey>
+
+         <SkipHotKey type="ACTIVITY" package="com.cvte.tv.launcher.mars" class="com.cvte.tv.launcher.mars.ui.home.HomeActivity">
+             <keycode>KEYCODE_PICTURE_MODE</keycode>
+             <keycode>KEYCODE_SOUND_MODE</keycode>
+         </SkipHotKey>
+
+        </SkipHotKeyScope>
+	
+    <KeyLongPressMapScope>
+        </KeyLongPressMapScope>
+
+</configuration>

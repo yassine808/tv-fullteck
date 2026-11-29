@@ -1,0 +1,47 @@
+01:28:35.545  listening 127.0.0.1:8080  rewrite=false
+01:28:39.380  PROXY CONNECT www.youtube.com  from /127.0.0.1:65498
+01:28:39.680    -> www.youtube.com  GET /tv HTTP/1.1  (body 0B)
+01:28:40.179    <- HTTP/1.1 200 OK  text/html; charset=utf-8  246682B
+01:28:40.721  PROXY CONNECT www.youtube.com  from /127.0.0.1:65502
+01:28:40.774    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=0LCxonJjhFU2 HTTP/1.1  (body 1248B)
+01:28:40.911    <- HTTP/1.1 401 Unauthorized  application/json; charset=UTF-8  642B
+01:28:40.974  PROXY CONNECT www.youtube.com  from /127.0.0.1:65506
+01:28:41.022    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=kwCiItIAoPu4 HTTP/1.1  (body 934B)
+01:28:41.144    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  14443B
+01:28:41.204  PROXY CONNECT www.youtube.com  from /127.0.0.1:65510
+01:28:41.219  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:65513
+01:28:41.240    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=_ssIxwmAuqfN HTTP/1.1  (body 1214B)
+01:28:41.439    -> youtubei.googleapis.com  POST /youtubei/v1/config?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 387B)
+01:28:41.582    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  109245B
+01:28:41.631    <- HTTP/1.1 200 OK  application/x-protobuf  1816B
+01:28:41.840  PROXY CONNECT www.youtube.com  from /127.0.0.1:65518
+01:28:41.888    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=5cuwCF9Ob4TG HTTP/1.1  (body 1722B)
+01:28:42.100    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  28645B
+01:28:42.111  PROXY CONNECT music.youtube.com  from /127.0.0.1:65524
+01:28:42.112  PROXY CONNECT i9.ytimg.com  from /127.0.0.1:65522
+01:28:42.112  PROXY CONNECT i9.ytimg.com  from /127.0.0.1:65523
+01:28:42.128  PROXY CONNECT i9.ytimg.com  from /127.0.0.1:65525
+01:28:42.184  PROXY CONNECT www.youtube.com  from /127.0.0.1:65530
+01:28:42.224    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=f-_FDvJ1x6dc HTTP/1.1  (body 2208B)
+01:28:42.385    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  17774B
+01:28:43.265  TRANS www.youtube.com  from /127.0.0.1:65534  (517B hello)
+01:28:44.065  ERR /127.0.0.1:65534: javax.net.ssl.SSLHandshakeException: (certificate_unknown) Received fatal alert: certificate_unknown
+01:28:48.544  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:49154
+01:28:48.584    -> youtubei.googleapis.com  POST /youtubei/v1/log_event?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 1809B)
+01:28:48.698    <- HTTP/1.1 200 OK  application/x-protobuf  40B
+01:30:52.747  PROXY CONNECT www.youtube.com  from /127.0.0.1:52433
+01:30:52.778    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=E96JBnH-AMCx HTTP/1.1  (body 1215B)
+01:30:52.923    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  1194B
+01:30:53.117  PROXY CONNECT www.youtube.com  from /127.0.0.1:52437
+01:30:53.142    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=CCJx10lSEs23 HTTP/1.1  (body 1207B)
+01:30:53.320    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  3141B
+01:30:53.438  PROXY CONNECT www.youtube.com  from /127.0.0.1:52441
+01:30:53.469    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=QAy2Tuo26hie HTTP/1.1  (body 1209B)
+01:30:53.599    <- HTTP/1.1 401 Unauthorized  application/json; charset=UTF-8  642B
+01:31:31.418  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:52459
+01:31:31.458    -> youtubei.googleapis.com  POST /youtubei/v1/log_event?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 807B)
+01:31:31.595    <- HTTP/1.1 200 OK  application/x-protobuf  40B
+01:32:31.461  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:52473
+01:32:31.493    -> youtubei.googleapis.com  POST /youtubei/v1/log_event?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 1775B)
+01:32:31.618    <- HTTP/1.1 200 OK  application/x-protobuf  40B
+01:36:09.749  PROXY CONNECT friday-de.bytello.com  from /127.0.0.1:53904

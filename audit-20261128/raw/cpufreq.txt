@@ -1,0 +1,12 @@
+﻿/sys/devices/system/cpu/cpu0 performance cur=1200000 min=400000 max=1200000 avail=400000 900000 1000000 1200000 online=1
+/sys/devices/system/cpu/cpu1 performance cur=1200000 min=400000 max=1200000 avail=400000 900000 1000000 1200000 online=1
+/sys/devices/system/cpu/cpu2 performance cur=1200000 min=400000 max=1200000 avail=400000 900000 1000000 1200000 online=1
+/sys/devices/system/cpu/cpu3 performance cur=1200000 min=400000 max=1200000 avail=400000 900000 1000000 1200000 online=1
+/sys/devices/system/cpu/cpu4 cur= min= max= avail= online=1
+/sys/devices/system/cpu/cpu5 cur= min= max= avail= online=0
+/sys/devices/system/cpu/cpu6 cur= min= max= avail= online=1
+/sys/devices/system/cpu/cpu7 cur= min= max= avail= online=0
+400000 1482
+900000 28404
+1000000 3040
+1200000 1401552

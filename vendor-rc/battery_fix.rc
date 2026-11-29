@@ -1,0 +1,11 @@
+# [fw-audit 2026-11-28] see /system/bin/battery_fix.sh
+service battery_fix /system/bin/sh /system/bin/battery_fix.sh
+    class late_start
+    user root
+    group root
+    seclabel u:r:shell:s0
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start battery_fix

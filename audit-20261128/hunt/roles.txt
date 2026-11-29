@@ -1,0 +1,6 @@
+HOME: com.cvte.tv.launcher.haumea
+BROWSER: 
+ASSISTANT: 
+DIALER: 
+SMS: 
+GALLERY: 

@@ -1,0 +1,4 @@
+basicConstraints=CA:FALSE
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth
+subjectAltName=DNS:youtubei.googleapis.com,DNS:www.youtube.com,DNS:youtube.com,DNS:*.youtube.com,DNS:youtube.googleapis.com,DNS:i.ytimg.com,DNS:*.ytimg.com,DNS:*.googlevideo.com

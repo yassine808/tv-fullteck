@@ -1,0 +1,48 @@
+﻿    no_cached_wake_locks=true
+  11-28 11:59:52.017 - 1041 - ACQ AudioMix (partial)
+  11-28 12:05:00.001 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:05:51.190 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:05:51.193 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *job*/a/c.a.s.n.NotificationHistoryJobService (partial)
+  11-28 12:05:51.193 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *job*/a/c.a.s.n.NotificationHistoryJobService (partial)
+  11-28 12:06:00.001 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:07:00.002 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:08:00.001 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:09:00.000 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:09:00.002 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:10:00.001 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:11:00.001 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:12:00.000 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:13:00.000 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:13:00.002 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:14:00.001 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:14:20.106 - 1000 (com.huanglong.imstandbyservice,...) - ACQ *alarm* (partial)
+  11-28 12:14:20.108 - 10013 (com.google.android.gsf,...) - ACQ GCM_HB_ALARM (partial)
+  11-28 12:14:20.126 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*:internal (partial)
+  11-28 12:14:20.151 - 10013 (com.google.android.gsf,...) - ACQ GCM_READ (partial)
+  11-28 12:14:20.163 - 10013 (com.google.android.gsf,...) - ACQ GCM_CONN_ALARM (partial)
+  11-28 12:14:20.221 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  11-28 12:14:20.304 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*/c.g.a.g/.a.a.b.a.GcmTaskService (partial)
+  11-28 12:14:20.445 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*:internal (partial)
+  11-28 12:14:20.504 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*:internal (partial)
+  11-28 12:14:20.555 - 10013 (com.google.android.gsf,...) - ACQ GCM_READ (partial)
+  11-28 12:14:20.559 - 10013 (com.google.android.gsf,...) - ACQ GCM_READ (partial)
+  11-28 12:14:20.564 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService (partial)
+  11-28 12:14:20.609 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*:internal (partial)
+  11-28 12:14:20.653 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*:internal (partial)
+  11-28 12:14:20.705 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*/c.g.a.g/.c.EventLogService (partial)
+  11-28 12:14:20.751 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*:internal (partial)
+  11-28 12:14:20.770 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*:internal (partial)
+  11-28 12:14:20.821 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*/c.g.a.g/.i.r.DomainFilterUpdateService (partial)
+  11-28 12:14:21.029 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*:internal (partial)
+  11-28 12:14:21.046 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*:internal (partial)
+  11-28 12:14:21.610 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*:internal (partial)
+  11-28 12:14:21.631 - 10013 (com.google.android.gsf,...) - ACQ *gms_scheduler*:internal (partial)
+  11-28 12:14:22.086 - 10013 (com.google.android.gsf,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+adb.exe : Failed to write while dumping service power: Broken pipe
+At C:\Users\halah\AppData\Local\Temp\claude\8d4b169dc6c0fd90\19aac5aa-8c2c-47c2-8d19-30293e64d75e\scratchpad\collect.ps
+1:11 char:3
++   & $adb -s $s shell $cmd 2>&1 | Out-File -Encoding utf8 (Join-Path $ ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Failed to write...er: Broken pipe:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

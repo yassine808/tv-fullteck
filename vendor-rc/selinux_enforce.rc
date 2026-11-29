@@ -1,0 +1,17 @@
+# [fw-audit 2026-11-28] Kernel cmdline forces androidboot.selinux=permissive.
+# Switch to enforcing 60 s after boot completes (after vendor boot scripts,
+# battery_fix and playstore_guard have started). Tested: home, volume, input
+# menu, picture settings, YouTube playback, scrcpy, adb root all work.
+# Known denials: system_app read factorydata (block_device), search sysfs_net.
+# Revert: delete this file + /system/bin/selinux_enforce.sh and reboot,
+# or `adb shell setenforce 0` (until next reboot).
+service selinux_enforce /system/bin/sh /system/bin/selinux_enforce.sh
+    class late_start
+    user root
+    group root
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start selinux_enforce

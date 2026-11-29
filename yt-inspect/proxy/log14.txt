@@ -1,0 +1,46 @@
+10:34:31.638  listening 127.0.0.1:8080  rewrite=false
+10:34:41.967  TRANS connectivitycheck.gstatic.com  from /127.0.0.1:58690  (517B hello)
+10:34:42.225  TRANS app-measurement.com  from /127.0.0.1:58692  (185B hello)
+10:34:43.796  TRANS youtubei.googleapis.com  from /127.0.0.1:58694  (1733B hello)
+10:34:44.345    -> youtubei.googleapis.com  POST /youtubei/v1/config?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 389B)
+10:34:44.469  TRANS www.youtube.com  from /127.0.0.1:58700  (517B hello)
+10:34:44.622    -> www.youtube.com  GET /tv HTTP/1.1  (body 0B)
+10:34:45.202    <- HTTP/1.1 200 OK  application/x-protobuf  1883B
+10:34:45.360    <- HTTP/1.1 200 OK  text/html; charset=utf-8  58539B
+10:34:45.636  TRANS www.youtube.com  from /127.0.0.1:58706  (1613B hello)
+10:34:45.717    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/am=AAAAAACgIQCoIAAUAZhBCoKGAg/d=1/excm=main/br=1/rs=ANjRhVm4RL9zLST3PVvR15TDTjUBbzarOA/m=base HTTP/1.1  (body 0B)
+10:34:46.150    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  332532B
+10:34:47.342  TRANS www.youtube.com  from /127.0.0.1:58711  (1597B hello)
+10:34:47.360    -> www.youtube.com  GET /tv_config?action_get_config=true&client=lb4&theme=cl&ifa=2f30a1a8-2036-45a2-8635-b5513081ab28 HTTP/1.1  (body 0B)
+10:34:47.379  TRANS www.youtube.com  from /127.0.0.1:58715  (1597B hello)
+10:34:47.397    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZhBCoKGAg/d=1/exm=base/excm=main/ed=1/br=1/rs=ANjRhVnLWGFKJ8dFkgCZKSRMph6IU27W2w/m=main HTTP/1.1  (body 0B)
+10:34:47.411  TRANS www.gstatic.com  from /127.0.0.1:58719  (517B hello)
+10:34:47.692    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  224737B
+10:34:47.705    <- HTTP/1.1 200 OK  application/json; charset=utf-8  42248B
+10:34:48.771  TRANS www.gstatic.com  from /127.0.0.1:58722  (517B hello)
+10:34:48.778  TRANS www.youtube.com  from /127.0.0.1:58723  (1597B hello)
+10:34:48.797    -> www.youtube.com  GET /s/_/kabuki/_/ss/k=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZhBCoKGAg/d=1/br=1/rs=ANjRhVmfKms9BCw9iz7gcBHR5SQCeDKh3g/m=main HTTP/1.1  (body 0B)
+10:34:48.965    <- HTTP/1.1 200 OK  text/css; charset=UTF-8  33363B
+10:34:49.398  TRANS www.youtube.com  from /127.0.0.1:58728  (1597B hello)
+10:34:49.414  TRANS i.ytimg.com  from /127.0.0.1:58730  (517B hello)
+10:34:49.415  TRANS www.youtube.com  from /127.0.0.1:58729  (517B hello)
+10:34:49.500    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZhBCoKGAg/d=1/exm=OoTvYc,base,main/excm=main/ed=1/br=1/rs=ANjRhVnLWGFKJ8dFkgCZKSRMph6IU27W2w/m=HZgGtc HTTP/1.1  (body 0B)
+10:34:49.505    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZhBCoKGAg/d=1/exm=base,main/excm=main/ed=1/br=1/rs=ANjRhVnLWGFKJ8dFkgCZKSRMph6IU27W2w/m=OoTvYc HTTP/1.1  (body 0B)
+10:34:49.662    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  10026B
+10:34:49.732    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  89972B
+10:34:49.797  TRANS www.youtube.com  from /127.0.0.1:58738  (1613B hello)
+10:34:49.813    -> www.youtube.com  POST /youtubei/v1/guide?prettyPrint=false&t=rGPo6E-jrq8sLe19 HTTP/1.1  (body 3281B)
+10:34:49.959    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  1308B
+10:34:50.293  TRANS www.youtube.com  from /127.0.0.1:58742  (1597B hello)
+10:34:50.300    -> www.youtube.com  GET /s/player/b485e332/tv-player-es6-tcl.vflset/tv-player-es6-tcl.js HTTP/1.1  (body 0B)
+10:34:50.312  TRANS eligibility-panelresearch.googlevideo.com  from /127.0.0.1:58746  (517B hello)
+10:34:50.626    <- HTTP/1.1 200 OK  text/javascript  686307B
+10:34:52.285  TRANS redirector.googlevideo.com  from /127.0.0.1:58748  (517B hello)
+10:34:52.648  TRANS www.youtube.com  from /127.0.0.1:58750  (1597B hello)
+10:34:52.679    -> www.youtube.com  GET /s/player/b485e332/cc.wasm HTTP/1.1  (body 0B)
+10:34:52.743  TRANS static.doubleclick.net  from /127.0.0.1:58754  (517B hello)
+10:34:52.775  TRANS rr3---sn-p5h-gc5y.googlevideo.com  from /127.0.0.1:58756  (517B hello)
+10:34:52.791  TRANS www.youtube.com  from /127.0.0.1:58757  (1597B hello)
+10:34:52.829    -> www.youtube.com  GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZhBCoKGAg/d=1/exm=HZgGtc,OoTvYc,base,main/excm=main/ed=1/br=1/rs=ANjRhVnLWGFKJ8dFkgCZKSRMph6IU27W2w/m=dxoPbf HTTP/1.1  (body 0B)
+10:34:52.861    <- HTTP/1.1 200 OK  application/wasm  17957B
+10:34:52.998    <- HTTP/1.1 200 OK  text/javascript; charset=UTF-8  20810B

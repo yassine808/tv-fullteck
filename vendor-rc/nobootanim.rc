@@ -1,0 +1,21 @@
+# Boot animation skipped, added 2026-11-28.
+#
+# There is no /product/media/bootanimation.zip on this unit (the prop
+# ro.prop.bootanim.path points at a file that does not exist), so `bootanim`
+# was running a 60 fps black-screen render loop from 8.85 s to 22.3 s --
+# exactly the window where zygote preloads, PMS scans and the launcher draws.
+# The service is declared with `ioprio rt 0` and `task_profiles MaxPerformance`,
+# so it competes at realtime I/O priority while doing nothing visible.
+#
+# `debug.sf.nobootanimation` is honoured by /system/bin/bootanimation (the
+# string is present in the binary) and makes it exit before entering its
+# render loop. `service.bootanim.exit` is set as well so SurfaceFlinger's
+# boot-animation waiter is satisfied either way.
+#
+# Revert: delete this file and reboot.
+
+on init
+    setprop debug.sf.nobootanimation 1
+
+on boot
+    setprop service.bootanim.exit 1

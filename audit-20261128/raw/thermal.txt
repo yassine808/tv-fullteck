@@ -1,0 +1,16 @@
+﻿/sys/class/thermal/thermal_zone0 cpu_thermal 55000
+/sys/class/thermal/thermal_zone1 vou_thermal 67000
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 2
+	killed: false
+	broadcasts count: -1
+Thermal Status: 0
+Cached temperatures:
+HAL Ready: false
+Temperature headroom thresholds:
+[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]

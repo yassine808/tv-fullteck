@@ -1,0 +1,167 @@
+﻿MemTotal:        1456700 kB
+MemFree:           77384 kB
+MemAvailable:     704464 kB
+Buffers:           36884 kB
+Cached:           674228 kB
+SwapCached:         1980 kB
+Active:           634128 kB
+Inactive:         370416 kB
+Active(anon):     275444 kB
+Inactive(anon):    27264 kB
+Active(file):     358684 kB
+Inactive(file):   343152 kB
+Unevictable:        3516 kB
+Mlocked:            3516 kB
+SwapTotal:        767996 kB
+SwapFree:         640552 kB
+Dirty:                88 kB
+Writeback:             0 kB
+AnonPages:        296320 kB
+Mapped:           340576 kB
+Shmem:              6760 kB
+KReclaimable:      25764 kB
+Slab:              97192 kB
+SReclaimable:      25764 kB
+SUnreclaim:        71428 kB
+KernelStack:        5876 kB
+PageTables:        21252 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1496344 kB
+Committed_AS:   14101340 kB
+VmallocTotal:   257687552 kB
+VmallocUsed:       22160 kB
+VmallocChunk:          0 kB
+Percpu:             1600 kB
+CmaTotal:          20480 kB
+CmaFree:              24 kB
+Applications Memory Usage (in Kilobytes):
+Uptime: 14333298 Realtime: 14660764
+
+
+Total RSS by process:
+    180,180K: system (pid 2716)
+    154,980K: com.cvte.tv.launcher.haumea (pid 846 / activities)
+    153,200K: com.google.android.gms.persistent (pid 1002)
+    148,304K: com.maxhub.screenshare.server.tv (pid 1355)
+    144,736K: com.cvte.tv.pictorial (pid 3607 / activities)
+    102,596K: com.android.systemui (pid 3124)
+     91,708K: com.cvte.dssshare.dlna (pid 1750)
+     89,292K: com.screenshare.platform (pid 1186)
+     85,180K: com.cvte.tv.api.impl (pid 3310)
+     84,220K: com.android.inputmethod.latin (pid 3720)
+     79,652K: com.cvte.tv.globalui (pid 3230)
+     72,352K: zygote (pid 2232)
+     64,460K: com.android.networkstack.process (pid 3179)
+     61,884K: com.huanglong.imstandbyservice (pid 3287)
+     60,368K: com.android.providers.media.module (pid 3641)
+     60,128K: com.cvte.tv.ucservice (pid 3338)
+     58,312K: com.vendor.vnaudiomanager (pid 3277)
+     57,436K: com.google.process.gservices (pid 5617)
+     57,008K: com.cvte.industries (pid 4241)
+     56,548K: com.android.providers.tv (pid 4021)
+     25,092K: surfaceflinger (pid 2428)
+     12,024K: audioserver (pid 2418)
+      9,164K: artd (pid 8151)
+      8,868K: netd (pid 2362)
+      8,628K: mediaserver (pid 2506)
+      8,424K: wpa_supplicant (pid 1075)
+      8,388K: vendor.huanglong.hardware.hwtvmw@1.0-service (pid 2409)
+      7,652K: media.extractor (pid 3145)
+      6,956K: media.codec (pid 2514)
+      6,300K: android.hardware.graphics.composer@2.1-service (pid 2391)
+      6,084K: vendor.huanglong.hardware.hwdtv@1.0-service (pid 2402)
+      6,084K: vendor.huanglong.hardware.hwgraphics@1.2-service (pid 2403)
+      6,076K: media.metrics (pid 2503)
+      5,716K: logd (pid 2065)
+      5,632K: android.hardware.audio.service (pid 2374)
+      5,508K: vendor.hardware.hwnxmediaplayerhal@1.0-service (pid 2086)
+      5,468K: android.hardware.wifi-service (pid 2398)
+      5,384K: keystore2 (pid 2263)
+      5,200K: android.hardware.graphics.allocator@2.0-service (pid 2382)
+      4,964K: adbd (pid 4861)
+      4,548K: init (pid 1)
+      4,448K: storaged (pid 2509)
+      4,432K: vold (pid 2095)
+      4,320K: android.system.suspend-service (pid 2262)
+      4,260K: wificond (pid 2512)
+      4,124K: android.hardware.drm@1.3-service.widevine (pid 2378)
+      4,028K: head (pid 756)
+      3,988K: sleep (pid 6404)
+      3,900K: android.hardware.drm@1.0-service (pid 2377)
+      3,816K: installd (pid 2499)
+      3,812K: drmserver (pid 2594)
+      3,768K: dumpsys (pid 755)
+      3,676K: gatekeeperd (pid 2522)
+      3,668K: lmkd (pid 2068)
+      3,664K: vendor.huanglong.hardware.hwperfmanager@1.0-service (pid 2406)
+      3,616K: vendor.huanglong.hardware.hwdisplay@2.0-service (pid 2087)
+      3,596K: vendor.huanglong.hardware.hwdfp@1.0-service (pid 2401)
+      3,516K: android.hardware.power@1.0-service (pid 2788)
+      3,512K: android.hardware.keymaster@3.0-service (pid 2264)
+      3,512K: android.hardware.gatekeeper@1.0-service (pid 2588)
+      3,436K: ueventd (pid 1433)
+      3,328K: cvte-central-control-native (pid 2490)
+      3,312K: vendor.huanglong.hardware.libteec@3.0-service (pid 2266)
+      3,224K: android.hidl.allocator@1.0-service (pid 2372)
+      3,196K: teecd (pid 2249)
+      3,192K: android.hardware.bluetooth@1.0-service (pid 2375)
+      3,124K: pq_alg_server (pid 2546)
+      3,096K: vndservicemanager (pid 2072)
+      3,064K: android_ir_user (pid 2085)
+      3,012K: hwservicemanager (pid 2071)
+      3,012K: virtualkeypad (pid 2516)
+      3,000K: sh (pid 752)
+      2,964K: at_sudo (pid 3560)
+      2,920K: iptables-restore (pid 2379)
+      2,852K: ip6tables-restore (pid 2380)
+      2,788K: init (pid 1420)
+      2,728K: servicemanager (pid 2070)
+      2,640K: sh (pid 2528)
+      2,460K: traced_probes (pid 2629)
+      2,456K: tombstoned (pid 2361)
+      2,432K: traced (pid 2631)
+      2,236K: sh (pid 2073)
+
+Total RSS by OOM adjustment:
+    372,640K: Native
+         72,352K: zygote (pid 2232)
+         25,092K: surfaceflinger (pid 2428)
+         12,024K: audioserver (pid 2418)
+          9,164K: artd (pid 8151)
+          8,868K: netd (pid 2362)
+          8,628K: mediaserver (pid 2506)
+          8,424K: wpa_supplicant (pid 1075)
+          8,388K: vendor.huanglong.hardware.hwtvmw@1.0-service (pid 2409)
+          7,652K: media.extractor (pid 3145)
+          6,956K: media.codec (pid 2514)
+          6,300K: android.hardware.graphics.composer@2.1-service (pid 2391)
+          6,084K: vendor.huanglong.hardware.hwdtv@1.0-service (pid 2402)
+          6,084K: vendor.huanglong.hardware.hwgraphics@1.2-service (pid 2403)
+          6,076K: media.metrics (pid 2503)
+          5,716K: logd (pid 2065)
+          5,632K: android.hardware.audio.service (pid 2374)
+          5,508K: vendor.hardware.hwnxmediaplayerhal@1.0-service (pid 2086)
+          5,468K: android.hardware.wifi-service (pid 2398)
+          5,384K: keystore2 (pid 2263)
+          5,200K: android.hardware.graphics.allocator@2.0-service (pid 2382)
+          4,964K: adbd (pid 4861)
+          4,548K: init (pid 1)
+          4,448K: storaged (pid 2509)
+          4,432K: vold (pid 2095)
+          4,320K: android.system.suspend-service (pid 2262)
+          4,260K: wificond (pid 2512)
+          4,124K: android.hardware.drm@1.3-service.widevine (pid 2378)
+          4,028K: head (pid 756)
+          3,988K: sleep (pid 6404)
+          3,900K: android.hardware.drm@1.0-service (pid 2377)
+adb.exe : Failed to write while dumping service meminfo: Broken pipe
+At C:\Users\halah\AppData\Local\Temp\claude\8d4b169dc6c0fd90\19aac5aa-8c2c-47c2-8d19-30293e64d75e\scratchpad\collect.ps
+1:11 char:3
++   & $adb -s $s shell $cmd 2>&1 | Out-File -Encoding utf8 (Join-Path $ ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Failed to write...fo: Broken pipe:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

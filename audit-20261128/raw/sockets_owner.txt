@@ -1,0 +1,285 @@
+﻿1 socket:[331] /system/bin/init second_stage
+1 socket:[338] /system/bin/init second_stage
+1 socket:[326] /system/bin/init second_stage
+1 socket:[327] /system/bin/init second_stage
+1 socket:[328] /system/bin/init second_stage
+1002 socket:[21450145] com.google.android.gms.persistent
+1002 socket:[21445470] com.google.android.gms.persistent
+1002 socket:[15483880] com.google.android.gms.persistent
+1002 socket:[15483881] com.google.android.gms.persistent
+1002 socket:[15483883] com.google.android.gms.persistent
+1002 socket:[15483884] com.google.android.gms.persistent
+1002 socket:[9688239] com.google.android.gms.persistent
+1075 socket:[9687307] /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@android:wpa_
+1075 socket:[9687309] /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@android:wpa_
+1075 socket:[9687312] /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@android:wpa_
+1075 socket:[9690285] /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@android:wpa_
+1075 socket:[9691323] /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@android:wpa_
+1075 socket:[9692218] /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@android:wpa_
+1075 socket:[9690259] /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@android:wpa_
+1075 socket:[9687302] /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@android:wpa_
+1075 socket:[9691312] /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@android:wpa_
+1075 socket:[9691313] /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@android:wpa_
+1075 socket:[9691315] /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@android:wpa_
+1075 socket:[9691316] /vendor/bin/hw/wpa_supplicant -O/data/vendor/wifi/wpa/sockets -d -g@android:wpa_
+1186 socket:[9691023] com.screenshare.platform
+1186 socket:[9688885] com.screenshare.platform
+1186 socket:[9688886] com.screenshare.platform
+1355 socket:[9700723] com.maxhub.screenshare.server.tv
+1355 socket:[9700963] com.maxhub.screenshare.server.tv
+1355 socket:[9700058] com.maxhub.screenshare.server.tv
+1355 socket:[9698111] com.maxhub.screenshare.server.tv
+1355 socket:[9698120] com.maxhub.screenshare.server.tv
+1355 socket:[9706553] com.maxhub.screenshare.server.tv
+1355 socket:[9706554] com.maxhub.screenshare.server.tv
+1355 socket:[9708038] com.maxhub.screenshare.server.tv
+1355 socket:[9697667] com.maxhub.screenshare.server.tv
+1355 socket:[9699827] com.maxhub.screenshare.server.tv
+1355 socket:[9699828] com.maxhub.screenshare.server.tv
+1420 socket:[339] /system/bin/init subcontext u:r:vendor_init:s0 16
+1433 socket:[2642] /system/bin/ueventd
+1750 socket:[9703288] com.cvte.dssshare.dlna
+1750 socket:[9706088] com.cvte.dssshare.dlna
+1750 socket:[9706096] com.cvte.dssshare.dlna
+1750 socket:[9710724] com.cvte.dssshare.dlna
+2065 socket:[3276] /system/bin/logd
+2065 socket:[3277] /system/bin/logd
+2065 socket:[3278] /system/bin/logd
+2065 socket:[407] /system/bin/logd
+2068 socket:[10942] /system/bin/lmkd
+2068 socket:[383] /system/bin/lmkd
+2068 socket:[3308] /system/bin/lmkd
+2070 socket:[2672] /system/bin/servicemanager
+2071 socket:[411] /system/system_ext/bin/hwservicemanager
+2072 socket:[1812] /vendor/bin/vndservicemanager /dev/vndbinder
+2085 socket:[467] /vendor/bin/android_ir_user
+2085 socket:[468] /vendor/bin/android_ir_user
+2086 socket:[14132] /vendor/bin/hw/vendor.hardware.hwnxmediaplayerhal@1.0-service
+2086 socket:[14140] /vendor/bin/hw/vendor.hardware.hwnxmediaplayerhal@1.0-service
+2086 socket:[1869] /vendor/bin/hw/vendor.hardware.hwnxmediaplayerhal@1.0-service
+2087 socket:[3412] /vendor/bin/hw/vendor.huanglong.hardware.hwdisplay@2.0-service
+2087 socket:[4236] /vendor/bin/hw/vendor.huanglong.hardware.hwdisplay@2.0-service
+2095 socket:[529] /system/bin/vold --blkid_context=u:r:blkid:s0 --blkid_untrusted_context=u:r:blki
+2095 socket:[532] /system/bin/vold --blkid_context=u:r:blkid:s0 --blkid_untrusted_context=u:r:blki
+2232 socket:[5266] zygote
+2232 socket:[5267] zygote
+2232 socket:[21453454] zygote
+2232 socket:[11284] zygote
+2232 socket:[12427] zygote
+2249 socket:[3589] /vendor/bin/teecd
+2249 socket:[5316] /vendor/bin/teecd
+2262 socket:[3611] /system/bin/hw/android.system.suspend-service
+2263 socket:[598] /system/bin/keystore2 /data/misc/keystore
+2264 socket:[5350] /vendor/bin/hw/android.hardware.keymaster@3.0-service
+2266 socket:[2980] /vendor/bin/hw/vendor.huanglong.hardware.libteec@3.0-service
+2361 socket:[7344] /system/bin/tombstoned
+2361 socket:[7345] /system/bin/tombstoned
+2361 socket:[7346] /system/bin/tombstoned
+2361 socket:[4523] /system/bin/tombstoned
+2362 socket:[6607] /system/bin/netd
+2362 socket:[6610] /system/bin/netd
+2362 socket:[6612] /system/bin/netd
+2362 socket:[7355] /system/bin/netd
+2362 socket:[7356] /system/bin/netd
+2362 socket:[7357] /system/bin/netd
+2362 socket:[5592] /system/bin/netd
+2362 socket:[6605] /system/bin/netd
+2372 socket:[820] /system/system_ext/bin/hw/android.hidl.allocator@1.0-service
+2374 socket:[8536] /vendor/bin/hw/android.hardware.audio.service
+2374 socket:[7438] /vendor/bin/hw/android.hardware.audio.service
+2375 socket:[5618] /vendor/bin/hw/android.hardware.bluetooth@1.0-service
+2377 socket:[6488] /vendor/bin/hw/android.hardware.drm@1.0-service
+2378 socket:[7574] /vendor/bin/hw/android.hardware.drm@1.3-service.widevine
+2379 socket:[7356] /system/bin/iptables-restore --noflush -w -v
+2380 socket:[7356] /system/bin/ip6tables-restore --noflush -w -v
+2382 socket:[4622] /vendor/bin/hw/android.hardware.graphics.allocator@2.0-service
+2391 socket:[788238] /vendor/bin/hw/android.hardware.graphics.composer@2.1-service
+2391 socket:[4708] /vendor/bin/hw/android.hardware.graphics.composer@2.1-service
+2398 socket:[7548] /vendor/bin/hw/android.hardware.wifi-service
+2398 socket:[9689126] /vendor/bin/hw/android.hardware.wifi-service
+2398 socket:[9689127] /vendor/bin/hw/android.hardware.wifi-service
+2398 socket:[9689128] /vendor/bin/hw/android.hardware.wifi-service
+2398 socket:[9689129] /vendor/bin/hw/android.hardware.wifi-service
+2401 socket:[4706] /vendor/bin/hw/vendor.huanglong.hardware.hwdfp@1.0-service
+2401 socket:[5737] /vendor/bin/hw/vendor.huanglong.hardware.hwdfp@1.0-service
+2402 socket:[4796] /vendor/bin/hw/vendor.huanglong.hardware.hwdtv@1.0-service
+2402 socket:[6665] /vendor/bin/hw/vendor.huanglong.hardware.hwdtv@1.0-service
+2403 socket:[4703] /vendor/bin/hw/vendor.huanglong.hardware.hwgraphics@1.2-service
+2403 socket:[789535] /vendor/bin/hw/vendor.huanglong.hardware.hwgraphics@1.2-service
+2406 socket:[5723] /vendor/bin/hw/vendor.huanglong.hardware.hwperfmanager@1.0-service
+2409 socket:[4803] /vendor/bin/hw/vendor.huanglong.hardware.hwtvmw@1.0-service
+2409 socket:[7990] /vendor/bin/hw/vendor.huanglong.hardware.hwtvmw@1.0-service
+2409 socket:[8629] /vendor/bin/hw/vendor.huanglong.hardware.hwtvmw@1.0-service
+2409 socket:[1024] /vendor/bin/hw/vendor.huanglong.hardware.hwtvmw@1.0-service
+2418 socket:[7731] /system/bin/audioserver
+2428 socket:[9688886] /system/bin/surfaceflinger
+2428 socket:[20516335] /system/bin/surfaceflinger
+2428 socket:[317511] /system/bin/surfaceflinger
+2428 socket:[20512472] /system/bin/surfaceflinger
+2428 socket:[9699828] /system/bin/surfaceflinger
+2428 socket:[6086] /system/bin/surfaceflinger
+2428 socket:[6087] /system/bin/surfaceflinger
+2428 socket:[6092] /system/bin/surfaceflinger
+2428 socket:[6093] /system/bin/surfaceflinger
+2428 socket:[5098] /system/bin/surfaceflinger
+2428 socket:[11402] /system/bin/surfaceflinger
+2428 socket:[9285] /system/bin/surfaceflinger
+2428 socket:[8832] /system/bin/surfaceflinger
+2428 socket:[8836] /system/bin/surfaceflinger
+2428 socket:[9289] /system/bin/surfaceflinger
+2428 socket:[11136] /system/bin/surfaceflinger
+2428 socket:[9491] /system/bin/surfaceflinger
+2428 socket:[9493] /system/bin/surfaceflinger
+2428 socket:[3826] /system/bin/surfaceflinger
+2428 socket:[13495] /system/bin/surfaceflinger
+2428 socket:[13504] /system/bin/surfaceflinger
+2428 socket:[9686018] /system/bin/surfaceflinger
+2428 socket:[2375109] /system/bin/surfaceflinger
+2428 socket:[9553] /system/bin/surfaceflinger
+2428 socket:[9555] /system/bin/surfaceflinger
+2428 socket:[16884] /system/bin/surfaceflinger
+2428 socket:[20512713] /system/bin/surfaceflinger
+2428 socket:[20514782] /system/bin/surfaceflinger
+2428 socket:[9675715] /system/bin/surfaceflinger
+2490 socket:[7744] /system/bin/cvte-central-control-native
+2499 socket:[4838] /system/bin/installd
+2503 socket:[3937] media.metrics diametrics
+2506 socket:[6950] /system/bin/mediaserver
+2509 socket:[4953] /system/bin/storaged
+2512 socket:[4858] /system/bin/wificond
+2512 socket:[4860] /system/bin/wificond
+2512 socket:[3950] /system/bin/wificond
+2512 socket:[3952] /system/bin/wificond
+2514 socket:[3971] media.codec hw/android.hardware.media.omx@1.0-service
+2516 socket:[7870] /vendor/bin/virtualkeypad
+2522 socket:[5980] /system/bin/gatekeeperd /data/misc/gatekeeper
+2546 socket:[775932] /vendor/bin/pq_alg_server
+2546 socket:[775931] /vendor/bin/pq_alg_server
+2588 socket:[4043] /vendor/bin/hw/android.hardware.gatekeeper@1.0-service
+2594 socket:[8612] /system/bin/drmserver
+2629 socket:[8627] /system/bin/traced_probes
+2629 socket:[8628] /system/bin/traced_probes
+2631 socket:[11032] /system/bin/traced
+2631 socket:[5021] /system/bin/traced
+2631 socket:[5022] /system/bin/traced
+2631 socket:[4063] /system/bin/traced
+2631 socket:[4064] /system/bin/traced
+2631 socket:[8664] /system/bin/traced
+2631 socket:[11600] /system/bin/traced
+2716 socket:[11401] system_server
+2716 socket:[11402] system_server
+2716 socket:[12422] system_server
+2716 socket:[11581] system_server
+2716 socket:[11599] system_server
+2716 socket:[9284] system_server
+2716 socket:[9285] system_server
+2716 socket:[8831] system_server
+2716 socket:[8832] system_server
+2716 socket:[8835] system_server
+2716 socket:[8836] system_server
+2716 socket:[8841] system_server
+2716 socket:[8842] system_server
+2716 socket:[9288] system_server
+2716 socket:[9289] system_server
+2716 socket:[11030] system_server
+2716 socket:[11031] system_server
+2716 socket:[11695] system_server
+2716 socket:[11298] system_server
+2716 socket:[130655] system_server
+2716 socket:[11794] system_server
+2716 socket:[11135] system_server
+2716 socket:[11136] system_server
+2716 socket:[11193] system_server
+2716 socket:[14548] system_server
+2716 socket:[14549] system_server
+2716 socket:[2375112] system_server
+2716 socket:[11898] system_server
+2716 socket:[13243] system_server
+2716 socket:[13244] system_server
+2716 socket:[9681735] system_server
+2716 socket:[9681736] system_server
+2716 socket:[9702795] system_server
+2716 socket:[9702795] system_server
+2716 socket:[20516339] system_server
+2716 socket:[20516340] system_server
+2716 socket:[20512709] system_server
+2716 socket:[20518960] system_server
+2716 socket:[2375113] system_server
+2716 socket:[20518961] system_server
+2716 socket:[8748] system_server
+2716 socket:[8749] system_server
+2716 socket:[8774] system_server
+2788 socket:[7144] /vendor/bin/hw/android.hardware.power@1.0-service
+3124 socket:[14549] com.android.systemui
+3124 socket:[13494] com.android.systemui
+3124 socket:[13495] com.android.systemui
+3124 socket:[13503] com.android.systemui
+3124 socket:[13504] com.android.systemui
+3124 socket:[317510] com.android.systemui
+3124 socket:[317511] com.android.systemui
+3124 socket:[11190] com.android.systemui
+3124 socket:[9492] com.android.systemui
+3124 socket:[9493] com.android.systemui
+3145 socket:[14359] media.extractor aextractor
+3179 socket:[11900] com.android.networkstack.process
+3179 socket:[9691362] com.android.networkstack.process
+3179 socket:[9695676] com.android.networkstack.process
+3179 socket:[9689001] com.android.networkstack.process
+3179 socket:[9689006] com.android.networkstack.process
+3179 socket:[9694635] com.android.networkstack.process
+3230 socket:[12708] com.cvte.tv.globalui
+3230 socket:[16883] com.cvte.tv.globalui
+3230 socket:[16884] com.cvte.tv.globalui
+3230 socket:[2375108] com.cvte.tv.globalui
+3230 socket:[2375109] com.cvte.tv.globalui
+3230 socket:[2375113] com.cvte.tv.globalui
+3277 socket:[12729] com.vendor.vnaudiomanager
+3287 socket:[12742] com.huanglong.imstandbyservice
+3287 socket:[9490] com.huanglong.imstandbyservice
+3287 socket:[9491] com.huanglong.imstandbyservice
+3310 socket:[14383] com.cvte.tv.api.impl
+3310 socket:[9552] com.cvte.tv.api.impl
+3310 socket:[9553] com.cvte.tv.api.impl
+3310 socket:[13244] com.cvte.tv.api.impl
+3310 socket:[9554] com.cvte.tv.api.impl
+3310 socket:[9555] com.cvte.tv.api.impl
+3338 socket:[14404] com.cvte.tv.ucservice
+3560 socket:[13529] /system/bin/at_sudo
+3607 socket:[20512709] com.cvte.tv.pictorial
+3607 socket:[20516187] com.cvte.tv.pictorial
+3607 socket:[20512471] com.cvte.tv.pictorial
+3607 socket:[20512472] com.cvte.tv.pictorial
+3607 socket:[20516340] com.cvte.tv.pictorial
+3607 socket:[20516334] com.cvte.tv.pictorial
+3607 socket:[20516335] com.cvte.tv.pictorial
+3641 socket:[9826] com.android.providers.media.module
+3720 socket:[20514695] com.android.inputmethod.latin
+3720 socket:[20512710] com.android.inputmethod.latin
+3720 socket:[20512712] com.android.inputmethod.latin
+3720 socket:[20512713] com.android.inputmethod.latin
+3720 socket:[20518961] com.android.inputmethod.latin
+3720 socket:[20514781] com.android.inputmethod.latin
+3720 socket:[20514782] com.android.inputmethod.latin
+4003 socket:[22188296] /system/bin/sh -c for p in /proc/[0-9]*; do n=$(cat $p/cmdline 2>/dev/null | tr
+4003 socket:[22188296] /system/bin/sh -c for p in /proc/[0-9]*; do n=$(cat $p/cmdline 2>/dev/null | tr
+4003 socket:[22188298] /system/bin/sh -c for p in /proc/[0-9]*; do n=$(cat $p/cmdline 2>/dev/null | tr
+4021 socket:[25971] com.android.providers.tv
+4241 socket:[31786] com.cvte.industries
+4861 socket:[9688081] /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0
+4861 socket:[127925] /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0
+4861 socket:[132398] /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0
+4861 socket:[132399] /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0
+4861 socket:[22188299] /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0
+4861 socket:[22188295] /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0
+4861 socket:[126680] /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0
+4861 socket:[22188297] /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0
+4861 socket:[22188300] /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0
+4861 socket:[128627] /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0
+4861 socket:[128628] /apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0
+5617 socket:[781666] com.google.process.gservices
+846 socket:[9680425] com.cvte.tv.launcher.haumea
+846 socket:[9675714] com.cvte.tv.launcher.haumea
+846 socket:[9675715] com.cvte.tv.launcher.haumea
+846 socket:[9686017] com.cvte.tv.launcher.haumea
+846 socket:[9686018] com.cvte.tv.launcher.haumea
+846 socket:[9681736] com.cvte.tv.launcher.haumea

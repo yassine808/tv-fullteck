@@ -1,0 +1,8 @@
+== https://www.youtube.com/watch?v=x
+    com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity
+== https://example.com
+== market://details?id=x
+    com.android.vending/com.google.android.finsky.inlinedetails.activities.tv.TvMarketDeepLinkHandlerActivity
+== https://play.google.com/store/apps/details?id=x
+    com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity
+== http://example.com

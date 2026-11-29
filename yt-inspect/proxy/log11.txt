@@ -1,0 +1,48 @@
+01:13:38.320  listening 127.0.0.1:8080  rewrite=false
+01:13:48.179  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:54190
+01:13:48.483    -> youtubei.googleapis.com  POST /youtubei/v1/config?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 387B)
+01:13:48.859  TRANS www.youtube.com  from /127.0.0.1:54194  (517B hello)
+01:13:48.916    <- HTTP/1.1 200 OK  application/x-protobuf  1799B
+01:13:48.916  ERR /127.0.0.1:54194: javax.net.ssl.SSLHandshakeException: (certificate_unknown) Received fatal alert: certificate_unknown
+01:13:58.519  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:54201
+01:13:58.607    -> youtubei.googleapis.com  POST /youtubei/v1/log_event?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 3504B)
+01:13:58.723    <- HTTP/1.1 200 OK  application/x-protobuf  40B
+01:14:37.128  PROXY CONNECT www.youtube.com  from /127.0.0.1:54215
+01:14:37.235    -> www.youtube.com  GET /tv HTTP/1.1  (body 0B)
+01:14:37.487    <- HTTP/1.1 200 OK  text/html; charset=utf-8  246703B
+01:14:37.942  PROXY CONNECT www.youtube.com  from /127.0.0.1:54219
+01:14:38.030    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=MoYH6_Lpxk3O HTTP/1.1  (body 1248B)
+01:14:38.165    <- HTTP/1.1 401 Unauthorized  application/json; charset=UTF-8  642B
+01:14:38.220  PROXY CONNECT www.youtube.com  from /127.0.0.1:54223
+01:14:38.295    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=I4aApsZuGL8F HTTP/1.1  (body 934B)
+01:14:38.428    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  14443B
+01:14:38.520  PROXY CONNECT www.youtube.com  from /127.0.0.1:54227
+01:14:38.567    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=lovSf1NnYzif HTTP/1.1  (body 1214B)
+01:14:38.878  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:54231
+01:14:38.888    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  115469B
+01:14:39.078    -> youtubei.googleapis.com  POST /youtubei/v1/config?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 387B)
+01:14:39.191  PROXY CONNECT www.youtube.com  from /127.0.0.1:54235
+01:14:39.228    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=9Ve36HG71SLR HTTP/1.1  (body 1722B)
+01:14:39.255    <- HTTP/1.1 200 OK  application/x-protobuf  1777B
+01:14:39.479    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  28711B
+01:14:39.489  TRANS www.youtube.com  from /127.0.0.1:54239  (517B hello)
+01:14:39.508  PROXY CONNECT i.ytimg.com  from /127.0.0.1:54240
+01:14:39.508  PROXY CONNECT i.ytimg.com  from /127.0.0.1:54243
+01:14:39.511  PROXY CONNECT i.ytimg.com  from /127.0.0.1:54245
+01:14:39.511  PROXY CONNECT i.ytimg.com  from /127.0.0.1:54244
+01:14:39.541  ERR /127.0.0.1:54239: javax.net.ssl.SSLHandshakeException: (certificate_unknown) Received fatal alert: certificate_unknown
+01:14:39.551  PROXY CONNECT www.youtube.com  from /127.0.0.1:54250
+01:14:39.591    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=NIWLnz8fzxOE HTTP/1.1  (body 2208B)
+01:14:39.767    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  17790B
+01:14:48.385  PROXY CONNECT youtubei.googleapis.com  from /127.0.0.1:54254
+01:14:48.426    -> youtubei.googleapis.com  POST /youtubei/v1/log_event?key=AIzaSyAKiTLU_Q5GvMd6_eu4CVrmXa8uJrBrPWw HTTP/1.1  (body 1809B)
+01:14:48.540    <- HTTP/1.1 200 OK  application/x-protobuf  40B
+01:14:58.142  PROXY CONNECT www.youtube.com  from /127.0.0.1:54264
+01:14:58.196    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=O6Q9smkVTwn5 HTTP/1.1  (body 1215B)
+01:14:58.321    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  1194B
+01:14:58.576  PROXY CONNECT www.youtube.com  from /127.0.0.1:54271
+01:14:58.660    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=UpFX_3C2gdN0 HTTP/1.1  (body 1207B)
+01:14:58.846    <- HTTP/1.1 200 OK  application/json; charset=UTF-8  3141B
+01:14:58.975  PROXY CONNECT www.youtube.com  from /127.0.0.1:54275
+01:14:59.011    -> www.youtube.com  POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=C3NsduEsMbFX HTTP/1.1  (body 1209B)
+01:14:59.147    <- HTTP/1.1 401 Unauthorized  application/json; charset=UTF-8  642B

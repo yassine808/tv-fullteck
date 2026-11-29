@@ -1,0 +1,64 @@
+# Measures the custom launcher's cold start and frame health.
+# Usage: powershell -File measure-launcher.ps1 [-Runs 5]
+param([int]$Runs = 5)
+
+$ErrorActionPreference = "Continue"
+$adb = "D:\projects\tools\platform-tools\adb.exe"
+$s   = "192.168.1.22:5555"
+$pkg = "com.tvhome.modern"
+$act = "$pkg/.HomeActivity"
+
+& $adb -s $s root 2>$null | Out-Null
+Start-Sleep -Seconds 2
+& $adb -s $s wait-for-device
+
+$cold = @()
+$warm = @()
+
+for ($i = 1; $i -le $Runs; $i++) {
+    & $adb -s $s shell "am force-stop $pkg" 2>$null | Out-Null
+    Start-Sleep -Milliseconds 600
+    $out = & $adb -s $s shell "am start -W -n $act" 2>$null
+    $total = ($out | Select-String -Pattern "TotalTime:\s*(\d+)").Matches.Groups[1].Value
+    if ($total) { $cold += [int]$total }
+
+    # Warm: press HOME while another app holds the foreground.
+    & $adb -s $s shell "input keyevent KEYCODE_HOME" 2>$null | Out-Null
+    Start-Sleep -Milliseconds 900
+    & $adb -s $s shell "am start -W -n $act" 2>$null | Out-Null
+    Start-Sleep -Milliseconds 400
+    $out = & $adb -s $s shell "am start -W -n $act" 2>$null
+    $total = ($out | Select-String -Pattern "TotalTime:\s*(\d+)").Matches.Groups[1].Value
+    if ($total) { $warm += [int]$total }
+
+    Write-Host "run $i  cold=$total"
+}
+
+# Frame health: reset stats, scroll the focus ring across every tile, read back.
+& $adb -s $s shell "dumpsys gfxinfo $pkg reset" 2>$null | Out-Null
+Start-Sleep -Milliseconds 300
+for ($k = 1; $k -le 3; $k++) {
+    foreach ($key in @("KEYCODE_DPAD_RIGHT","KEYCODE_DPAD_RIGHT","KEYCODE_DPAD_RIGHT","KEYCODE_DPAD_RIGHT",
+                       "KEYCODE_DPAD_UP","KEYCODE_DPAD_LEFT","KEYCODE_DPAD_LEFT","KEYCODE_DPAD_LEFT",
+                       "KEYCODE_DPAD_DOWN","KEYCODE_DPAD_RIGHT")) {
+        & $adb -s $s shell "input keyevent $key" 2>$null | Out-Null
+        Start-Sleep -Milliseconds 120
+    }
+}
+Start-Sleep -Seconds 1
+$gfx = & $adb -s $s shell "dumpsys gfxinfo $pkg" 2>$null
+$gfx | Select-String -Pattern "Total frames rendered|Janky frames|50th percentile|90th percentile|95th percentile|99th percentile"
+
+function Median($a) {
+    if ($a.Count -eq 0) { return 0 }
+    $s = $a | Sort-Object
+    $m = [int][math]::Floor($s.Count / 2)
+    if ($s.Count % 2) { return $s[$m] }
+    return [int](($s[$m - 1] + $s[$m]) / 2)
+}
+
+Write-Host ""
+Write-Host "cold runs : $($cold -join ', ')"
+Write-Host "cold median: $(Median $cold) ms"
+Write-Host "warm runs : $($warm -join ', ')"
+Write-Host "warm median: $(Median $warm) ms"

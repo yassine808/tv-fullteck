@@ -1,0 +1,244 @@
+ PID PPID USER            RSS PRI  NI PCY %CPU     TIME NAME                       
+   1    0 root           9524  19   0  fg 86.6 00:04:09 init
+   2    0 root              0  19   0  fg  0.0 00:00:00 [kthreadd]
+   3    2 root              0  19   0  fg  0.0 00:00:00 [pool_workqueue_release]
+   4    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-rcu_g]
+   5    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-rcu_p]
+   6    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-slub_]
+   7    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-netns]
+   8    2 root              0  19   0  fg  0.0 00:00:00 [kworker/0:0-events]
+   9    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/0:0H-wdt_wq]
+  10    2 root              0  19   0  fg  0.1 00:00:00 [kworker/0:1-events_freezable_power_]
+  11    2 root              0  19   0  fg  0.3 00:00:00 [kworker/u16:0-ext4-rsv-conversion]
+  12    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-mm_pe]
+  13    2 root              0  19   0  fg  0.0 00:00:00 [rcu_tasks_kthread]
+  14    2 root              0  19   0  fg  0.0 00:00:00 [rcu_tasks_trace_kthread]
+  15    2 root              0  19   0  fg  0.0 00:00:00 [ksoftirqd/0]
+  16    2 root              0  19   0  fg  1.2 00:00:03 [rcu_preempt]
+  17    2 root              0 139   0  fg  0.7 00:00:02 [migration/0]
+  18    2 root              0  19   0  fg  0.0 00:00:00 [cpuhp/0]
+  20    2 root              0  19   0  fg  0.0 00:00:00 [cpuhp/2]
+  21    2 root              0 139   0  fg  0.0 00:00:00 [migration/2]
+  22    2 root              0  19   0  fg  0.1 00:00:00 [ksoftirqd/2]
+  23    2 root              0  19   0  fg  0.0 00:00:00 [kworker/2:0-mm_percpu_wq]
+  24    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/2:0H-kblockd]
+  25    2 root              0  19   0  fg  0.0 00:00:00 [cpuhp/3]
+  26    2 root              0 139   0  fg  0.5 00:00:01 [migration/3]
+  27    2 root              0  19   0  fg  0.0 00:00:00 [ksoftirqd/3]
+  28    2 root              0  19   0  fg  0.0 00:00:00 [kworker/3:0-events]
+  29    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/3:0H-kblockd]
+  30    2 root              0  19   0  fg  0.0 00:00:00 [cpuhp/4]
+  31    2 root              0 139   0  fg  0.7 00:00:02 [migration/4]
+  32    2 root              0  19   0  fg  0.1 00:00:00 [ksoftirqd/4]
+  33    2 root              0  19   0  fg  0.0 00:00:00 [kworker/4:0-cgroup_destroy]
+  34    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/4:0H-events_highpri]
+  35    2 root              0  19   0  fg  0.0 00:00:00 [cpuhp/6]
+  36    2 root              0 139   0  fg  0.7 00:00:02 [migration/6]
+  37    2 root              0  19   0  fg  0.0 00:00:00 [ksoftirqd/6]
+  38    2 root              0  19   0  fg  0.1 00:00:00 [kworker/6:0-events_freezable_power_]
+  39    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/6:0H-kblockd]
+  40    2 root              0  19   0  fg  0.0 00:00:00 [cpuhp/1]
+  41    2 root              0 139   0  fg  0.5 00:00:01 [migration/1]
+  42    2 root              0  19   0  fg  0.0 00:00:00 [ksoftirqd/1]
+  43    2 root              0  19   0  fg  0.0 00:00:00 [kworker/1:0-events]
+  44    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/1:0H-events_highpri]
+  45    2 root              0  19   0  fg  0.0 00:00:00 [kdevtmpfs]
+  46    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-inet_]
+  47    2 root              0  19   0  fg  0.0 00:00:00 [kworker/u16:1-events_unbound]
+  48    2 root              0  19   0  fg  0.0 00:00:00 [kauditd]
+  49    2 root              0  19   0  fg  0.0 00:00:00 [mntn_thread]
+  50    2 root              0  19   0  fg  0.0 00:00:00 [extend_log]
+  51    2 root              0  19   0  fg  0.0 00:00:00 [kworker/1:1-events]
+  52    2 root              0  19   0  fg  0.0 00:00:00 [kworker/2:1-sock_diag_events]
+  53    2 root              0  19   0  fg  0.0 00:00:00 [kworker/6:1-rcu_gp]
+  54    2 root              0  19   0  fg  0.0 00:00:00 [khungtaskd]
+  55    2 root              0  19   0  fg  0.0 00:00:00 [oom_reaper]
+  56    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-write]
+  57    2 root              0  19   0  fg  0.0 00:00:00 [kcompactd0]
+  58    2 root              0  14   5  fg  0.0 00:00:00 [ksmd]
+  59    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-kbloc]
+  60    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-devfr]
+  61    2 root              0  90   0  fg  0.0 00:00:00 [watchdogd]
+  62    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/1:1H-kblockd]
+  63    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-cfg80]
+  64    2 root              0  19   0  fg  0.0 00:00:00 [siqthread/0]
+  65    2 root              0  19   0  fg  0.0 00:00:00 [ipihelper]
+  66    2 root              0 139 -20  fg  0.0 00:00:00 [kworker/u17:0-kbase_pm_poweroff_wait]
+  67    2 root              0  19   0  fg  0.0 00:00:00 [smc_svc_thread]
+  68    2 root              0 138   0  fg  0.0 00:00:00 [bbox_main]
+  69    2 root              0  19   0  fg  0.2 00:00:00 [kworker/u16:2-put_dmabuf_work]
+  73    2 root              0  19   0  fg  0.0 00:00:00 [bbox_cleartext]
+  78    2 root              0  19   0  fg  0.0 00:00:00 [kworker/u16:3-events_unbound]
+  91    2 root              0  19   0  fg  0.7 00:00:02 [kswapd0]
+  93    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-cifsi]
+  94    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-smb3d]
+  95    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-cifsf]
+  96    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-cifso]
+  97    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-defer]
+  98    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-serve]
+ 161    2 root              0  19   0  fg  0.0 00:00:00 [hwrng]
+ 199    2 root              0  19   0  fg  0.0 00:00:00 [kworker/3:1-rcu_gp]
+ 200    2 root              0  19   0  fg  0.0 00:00:00 [kworker/4:1-cgroup_destroy]
+ 245    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-uas]
+ 267    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-dm_bu]
+ 313    2 root              0  19   0  fg  0.0 00:00:00 [smmu_agent]
+ 314    2 root              0  19   0  fg  0.0 00:00:00 [agent_smmu]
+ 321    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-sdhci]
+ 322    2 root              0  90   0  fg  0.0 00:00:00 [irq/27-mmc0]
+ 329    2 root              0  19   0  fg  0.0 00:00:00 [clear_dfx_happen]
+ 331    2 root              0  19   0  fg  0.0 00:00:00 [kworker/1:2-sock_diag_events]
+ 332    2 root              0  19   0  fg  0.0 00:00:00 [bbox_diaginfo]
+ 333    2 root              0  19   0  fg  0.0 00:00:00 [mntn_dump]
+ 334    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-wdt_w]
+ 337    2 root              0  39 -20  fg  0.3 00:00:01 [kworker/0:1H-mmc_complete]
+ 359    2 root              0  19   0  fg  0.0 00:00:00 [kworker/0:2-mali_mmu1]
+ 379    2 root              0  19   0  fg  0.0 00:00:00 [kworker/1:3-events]
+ 395    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-mld]
+ 396    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-ipv6_]
+ 406    2 root              0  29 -10  fg  0.0 00:00:00 [krfcommd]
+ 606    2 root              0  19   0  fg  0.3 00:00:01 [kworker/u16:4-phy0]
+ 608    2 root              0  19   0  fg  0.0 00:00:00 [kworker/0:3-events]
+ 750    2 root              0  19   0  fg  0.0 00:00:00 [kworker/u16:5-devfreq_wq]
+ 783    2 root              0  90   0  fg  0.0 00:00:00 [spi0]
+ 814    2 root              0  19   0  fg  0.0 00:00:00 [Stat_Task]
+ 820    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-mmc_c]
+ 902    2 root              0  19   0  fg  0.0 00:00:00 [drv_panel_work_function]
+ 907    2 root              0 139   0  fg  0.6 00:00:01 [soc_vpss_process]
+ 920    2 root              0  19   0  fg  0.3 00:00:01 [klad_monitor]
+ 925    2 root              0  19   0  fg  0.4 00:00:01 [HDMIRX main task]
+ 926    2 root              0  19   0  fg  0.3 00:00:00 [CEC main task]
+ 973    2 root              0  19   0  fg  0.0 00:00:00 [kworker/3:2-events]
+ 986    2 root              0 139   0  fg  0.8 00:00:02 [vdp_frc_manager]
+ 987    2 root              0  50   0  fg  0.0 00:00:00 [disp_dfx_thread]
+ 996    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-TDE_R]
+1015    2 root              0  19   0  fg  0.1 00:00:00 [dmx_monitor]
+1016    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-dmx_w]
+1045    2 root              0  19   0  fg  0.0 00:00:00 [SOCT_VFMW_VMM]
+1046    2 root              0  19   0  fg  0.3 00:00:00 [SOCT_VFMW_VPP]
+1047    2 root              0  19   0  fg  0.0 00:00:00 [SOCT_VFMW_FC]
+1085    2 root              0  19   0  fg  0.0 00:00:00 [xthermal_task]
+1093    2 root              0  19   0  fg  0.0 00:00:00 [temperature_control]
+1122    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-free_]
+1124    2 root              0  19   0  fg  0.0 00:00:00 [mali-simple-power-model-temp-poll]
+1126    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-kbase]
+1130    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-kbase]
+1131    2 root              0  39 -20  fg  1.8 00:00:05 [kworker/u17:1-kbase_pm_poweroff_wait]
+1134    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/2:1H-kblockd]
+1382    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/3:1H-kblockd]
+1385    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-ext4-]
+1386    2 root              0  19   0  fg  0.0 00:00:00 [jbd2/mmcblk0p38-8]
+1387    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-ext4-]
+1390    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-ext4-]
+1397    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-ext4-]
+1400    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-ext4-]
+1405    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/3:2H-kblockd]
+1422    1 root           5108  19   0  fg  0.0 00:00:00 init
+1435    1 root           5448  19   0  fg  0.6 00:00:01 ueventd
+1437    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/6:1H-kblockd]
+1438    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/4:1H-kblockd]
+2067    1 logd           6520   9  10  bg  9.5 00:00:27 logd
+2072    1 lmkd           3284  41   0      0.0 00:00:00 lmkd
+2073    1 system         3900  19   0  fg  0.3 00:00:00 servicemanager
+2074    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/4:2H-kblockd]
+2075    1 system         4052  19   0  fg  0.1 00:00:00 hwservicemanager
+2076    1 system         3636  19   0      0.0 00:00:00 vndservicemanager
+2077    1 shell          2532  19   0  fg  0.0 00:00:00 sh
+2078    2 root              0  41   0  fg  0.0 00:00:00 [psimon]
+2089    1 root           3368  19   0  fg  0.0 00:00:00 android_ir_user
+2090    1 root          15820  19   0  fg  1.5 00:00:04 vendor.hardware.hwnxmediaplayerhal@1.0-service
+2091    1 root           4920  19   0  fg  0.8 00:00:02 vendor.huanglong.hardware.hwdisplay@2.0-service
+2093    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/2:2H-kblockd]
+2098    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/0:2H-mmc_complete]
+2100    1 root           6636  19   0  fg  0.0 00:00:00 vold
+2107    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/1:2H-kblockd]
+2108    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/6:2H-kblockd]
+2109    2 root              0  19   0  fg  0.0 00:00:00 [jbd2/mmcblk0p52-8]
+2110    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-ext4-]
+2222    1 root         124952  19   0  ta  1.8 00:00:05 zygote
+2231    2 root              0  19   0  fg  0.0 00:00:00 [jbd2/mmcblk0p46-8]
+2232    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-ext4-]
+2233    2 root              0  19   0  fg  0.0 00:00:00 [jbd2/mmcblk0p47-8]
+2234    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-ext4-]
+2235    1 root           4284  19   0  fg  0.0 00:00:00 teecd
+2253    1 system         4548  19   0  fg  0.1 00:00:00 android.system.suspend-service
+2254    1 keystore      10428  19   0  fg  0.0 00:00:00 keystore2
+2255    1 system         5140  19   0  fg  0.0 00:00:00 android.hardware.keymaster@3.0-service
+2257    1 system         4504  19   0  fg  0.0 00:00:00 vendor.huanglong.hardware.libteec@3.0-service
+2328    2 root              0  19   0  fg  0.1 00:00:00 [kworker/4:2-sock_diag_events]
+2356    1 tombstoned     2768  19   0      0.0 00:00:00 tombstoned
+2358    1 root          10124  19   0  fg  3.0 00:00:08 netd
+2367    1 system         3920  19   0  fg  0.0 00:00:00 android.hidl.allocator@1.0-service
+2369    1 audioserver   10400  19   0  fg  8.4 00:00:23 android.hardware.audio.service
+2370    1 bluetooth      4360  19   0  fg  0.0 00:00:00 android.hardware.bluetooth@1.0-service
+2371 2358 root           3292  19   0  fg  0.0 00:00:00 iptables-restore
+2373 2358 root           3160  19   0  fg  0.0 00:00:00 ip6tables-restore
+2375    1 media          5936  19   0  fg  0.0 00:00:00 android.hardware.drm@1.0-service
+2376    1 root           7388  19   0  fg  0.0 00:00:00 android.hardware.drm@1.3-service.widevine
+2380    1 system         7000  19   0  fg  0.0 00:00:00 android.hardware.graphics.allocator@2.0-service
+2385    1 system         9816  42  -8      5.6 00:00:15 android.hardware.graphics.composer@2.1-service
+2386    1 wifi           5932  19   0  fg  0.0 00:00:00 android.hardware.wifi-service
+2393    1 root           5016  19   0  fg  0.0 00:00:00 vendor.huanglong.hardware.hwdfp@1.0-service
+2394    1 root          11744  19   0  fg  0.8 00:00:02 vendor.huanglong.hardware.hwdtv@1.0-service
+2397    1 system         7980  19   0  fg  0.6 00:00:01 vendor.huanglong.hardware.hwgraphics@1.2-service
+2398    1 root           4536  19   0  fg  0.0 00:00:00 vendor.huanglong.hardware.hwperfmanager@1.0-service
+2407    1 root          11816  19   0  fg  3.3 00:00:09 vendor.huanglong.hardware.hwtvmw@1.0-service
+2415    1 audioserver   18476  19   0  fg  0.4 00:00:01 audioserver
+2428    1 system        32460  42  -8  fg 42.3 00:01:58 surfaceflinger
+2445    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-GFBG_]
+2446    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-put_d]
+2486    1 root           4152  19   0  fg  0.0 00:00:00 cvte-central-control-native
+2502    1 root           5460  19   0  fg  0.3 00:00:00 installd
+2505    1 media          6940  19   0  fg  0.0 00:00:00 media.metrics
+2511    1 media         19976  19   0  fg  0.3 00:00:00 mediaserver
+2514    1 root           5548   9  10      0.0 00:00:00 storaged
+2515    1 wifi           5588  19   0  fg  0.0 00:00:00 wificond
+2516    1 mediacodec    12592  19   0  fg  0.2 00:00:00 media.codec
+2518    1 root           4272  19   0  fg  0.3 00:00:00 virtualkeypad
+2520    1 system         5160  19   0      0.0 00:00:00 gatekeeperd
+2521    1 root           2900  19   0  fg  0.0 00:00:00 sh
+2545    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-kbase]
+2557    1 system         3640  19   0  fg  0.7 00:00:01 pq_alg_server
+2601    1 root           5376  19   0  fg 14.9 00:00:41 adbd
+2604    1 system         5116  19   0  fg  0.0 00:00:00 android.hardware.gatekeeper@1.0-service
+2609    1 drm            5528  19   0  fg  0.0 00:00:00 drmserver
+2662    1 nobody         3536  19   0  bg  0.0 00:00:00 traced_probes
+2665    1 nobody         3280  19   0  bg  0.0 00:00:00 traced
+2720 2222 system       210332  21  -2  fg 35.4 00:01:38 system_server
+2791    1 system         4504  19   0  fg  0.0 00:00:00 android.hardware.power@1.0-service
+3049    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-phy0-]
+3051    2 root              0  19   0  fg  0.0 00:00:00 [phy0-atbm_prvmgmt]
+3055    2 root              0  41   0  fg  0.0 00:00:00 [phy0-usb_atbm_bh]
+3082    2 root              0  19   0  fg  0.0 00:00:00 [phy0-ble_recv]
+3083    2 root              0  19   0  fg  0.0 00:00:00 [phy0-ble_xmit]
+3091    2 root              0  19   0  fg  0.0 00:00:00 [kworker/6:2-events_freezable_power_]
+3120 2222 u0_a36       138192  19   0  fg  2.1 00:00:05 com.android.systemui
+3141    1 mediaex       18780  19   0  fg  0.1 00:00:00 media.extractor
+3149    1 wifi           6916  19   0  fg  0.0 00:00:00 wpa_supplicant
+3182 2222 network_stack 88692  19   0  fg  0.4 00:00:01 com.android.networkstack.process
+3241 2222 system        86596  19   0  fg  3.2 00:00:08 com.cvte.tv.globalui
+3267 2222 system        84068  19   0  fg  3.6 00:00:09 com.vendor.vnaudiomanager
+3268 2222 system        80908  19   0  fg  3.1 00:00:08 com.huanglong.imstandbyservice
+3292 2222 system       111728  19   0  fg 15.8 00:00:42 com.cvte.tv.api.impl
+3303 2222 system        85256  19   0  fg 82.3 00:03:42 com.cvte.tv.ucservice
+3310 2222 u0_a16       312236  41   0  ta 52.6 00:02:22 com.cvte.tv.launcher.haumea
+3490    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-kbase]
+3504    2 root              0 140   0  fg  0.1 00:00:00 [sugov:0]
+3507    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-kbase]
+3528    2 root              0  39 -20  fg  1.8 00:00:04 [kworker/u17:2-kbase_pm_poweroff_wait]
+3621 2222 u0_a40        99956  19   0  fg  0.8 00:00:02 com.android.providers.media.module
+3647 2222 u0_a13       135128  19   0  bg  2.3 00:00:06 com.google.android.gms.persistent
+3671    2 root              0  39 -20  fg  0.0 00:00:00 [kworker/R-kbase]
+3694 2222 u0_a5         78800  19   0  bg  0.0 00:00:00 android.process.media
+3721 2222 u0_a13        81100  19   0  bg  0.2 00:00:00 com.google.process.gservices
+3774    2 root              0  39 -20  fg  1.7 00:00:04 [kworker/u17:3-mali_jd]
+3802 2222 system        95816  19   0  bg  3.9 00:00:10 com.screenshare.platform
+3875 2222 u0_a13        80532  19   0  bg  0.0 00:00:00 com.google.process.gapps
+4005 2222 u0_a3        155992  19   0  bg  2.6 00:00:06 com.maxhub.screenshare.server.tv
+4019 2222 u0_a14        81812  19   0  bg  0.1 00:00:00 com.android.providers.tv
+4253 2222 system        85476  19   0  bg  3.2 00:00:08 com.cvte.tv.media
+4476 2222 u0_a23       104124  19   0  bg  2.4 00:00:06 com.cvte.dssshare.dlna
+4853 2521 root           3800  19   0  fg  0.0 00:00:00 sleep
+4900 2601 root           2900  19   0  fg  0.2 00:00:00 sh
+4902 4900 root           2904  19   0  fg  0.8 00:00:00 sh
+4909    1 artd          10156  19   0  fg 16.7 00:00:02 artd
+5014 4902 root           4060  19   0  fg 32.0 00:00:00 ps

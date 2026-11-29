@@ -1,0 +1,1827 @@
+ACTIVITY MANAGER RUNNING PROCESSES (dumpsys activity processes)
+  All known processes:
+  *APP* UID 10023 ProcessRecord{70934b0 4476:com.cvte.dssshare.dlna/u0a23}
+    user #0 uid=10023 gids={3003, 50023, 20023, 9997}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    class=com.cvte.dssshare.dlna.App
+    dir=/system/app/dss-share-dlna/dss-share-dlna.apk publicDir=/system/app/dss-share-dlna/dss-share-dlna.apk data=/data/user/0/com.cvte.dssshare.dlna
+    packageList={com.cvte.dssshare.dlna}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@dbf9454
+    pid=4476
+    lastActivityTime=-4m6s310ms    startUpTime=-4m7s874ms    startElapsedTime=-4m7s874ms
+    startSeq=27
+    mountMode=DEFAULT
+    lastRssTime=-4m7s878ms rssProcState=20 rssStatType=0 nextRssTime=+15m38s795ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=3 highest=3 1.0x
+    lastRequestedGc=-4m7s660ms lastLowMemory=-4m7s660ms reportLowMemory=false
+    currentHostingComponentTypes=0x200 historicalHostingComponentTypes=0x200
+    adjSeq=338 lruSeq=309
+    oom adj: max=1001 curRaw=100 setRaw=100 cur=100 set=100
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=10 mRepProcState=10 setProcState=10 lastStateTime=-4m6s968ms
+    curCapability=------- setCapability=-------
+ backgroundRestricted=true boundByNonBgRestrictedApp=false
+    cached=false empty=false
+    Services:
+      - ServiceRecord{8e9b262 u0 com.cvte.dssshare.dlna/.dmr.DssUpnpService c:com.screenshare.platform}
+    mConnections:
+      - ConnectionRecord{957b9b8 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService:@987d41b flags=0x1}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - io.sentry.android.core.SentryPerformanceProvider
+        -> ContentProviderRecord{6bbeffd u0 com.cvte.dssshare.dlna/io.sentry.android.core.SentryPerformanceProvider}
+      - io.sentry.android.core.SentryInitProvider
+        -> ContentProviderRecord{bd274f2 u0 com.cvte.dssshare.dlna/io.sentry.android.core.SentryInitProvider}
+      - com.blankj.utilcode.util.UtilsFileProvider
+        -> ContentProviderRecord{d69b743 u0 com.cvte.dssshare.dlna/com.blankj.utilcode.util.UtilsFileProvider}
+      - androidx.lifecycle.ProcessLifecycleOwnerInitializer
+        -> ContentProviderRecord{caba1c0 u0 com.cvte.dssshare.dlna/androidx.lifecycle.ProcessLifecycleOwnerInitializer}
+      - com.google.firebase.provider.FirebaseInitProvider
+        -> ContentProviderRecord{adc8ef9 u0 com.cvte.dssshare.dlna/com.google.firebase.provider.FirebaseInitProvider}
+    mReceivers:
+      - ReceiverList{80c07d0 4476 com.cvte.dssshare.dlna/10023/u0 remote:9b2ab93}
+      - ReceiverList{8499122 4476 com.cvte.dssshare.dlna/10023/u0 remote:74a1eed}
+      - ReceiverList{88597cd 4476 com.cvte.dssshare.dlna/10023/u0 remote:4aab964}
+      - ReceiverList{dd26def 4476 com.cvte.dssshare.dlna/10023/u0 remote:f1e6ace}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+    BoundClientUids:[1000]
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *APP* UID 10003 ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}
+    user #0 uid=10003 gids={3002, 3003, 3001, 50003, 20003, 9997, 1077}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    class=com.maxhub.screenshare.server.app.ReceiverApplication
+    dir=/system/priv-app/maxhub-screenshare/maxhub-screenshare.apk publicDir=/system/priv-app/maxhub-screenshare/maxhub-screenshare.apk data=/data/user/0/com.maxhub.screenshare.server.tv
+    packageList={com.maxhub.screenshare.server.tv}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@10eee3e
+    pid=4005
+    lastActivityTime=-4m6s317ms    startUpTime=-4m17s33ms    startElapsedTime=-4m17s33ms
+    startSeq=20
+    mountMode=DEFAULT
+    lastRssTime=-4m17s45ms rssProcState=20 rssStatType=0 nextRssTime=+15m38s788ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=3 highest=3 1.0x
+    lastRequestedGc=-4m16s804ms lastLowMemory=-4m16s804ms reportLowMemory=false
+    currentHostingComponentTypes=0x200 historicalHostingComponentTypes=0x220
+    adjSeq=338 lruSeq=313
+    oom adj: max=1001 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=10 mRepProcState=10 setProcState=10 lastStateTime=-4m14s64ms
+    curCapability=------- setCapability=-------
+ backgroundRestricted=true boundByNonBgRestrictedApp=false
+    cached=false empty=false
+    Services:
+      - ServiceRecord{a53e365 u0 com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService c:com.screenshare.platform}
+    mConnections:
+      - ConnectionRecord{1809cd4 u0 CR com.screenshare.platform/com.cvte.screenshare.support.BinderPoolService:@1602227 flags=0x1}
+      - ConnectionRecord{1bc8afc u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.ScreenShareService:@78bcfef flags=0x1}
+      - ConnectionRecord{290476e u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.WifiService:@373cee9 flags=0x1}
+      - ConnectionRecord{297cde7 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.ScreenRecordService:@a4defa6 flags=0x1}
+      - ConnectionRecord{2a35282 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.InputSourceService:@f9689cd flags=0x1}
+      - ConnectionRecord{2e993b8 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.PowerService:@d30d61b flags=0x1}
+      - ConnectionRecord{590e11d u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@6686d48 flags=0x1}
+      - ConnectionRecord{7096183 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.TouchEventService:@1596032 flags=0x1}
+      - ConnectionRecord{849c007 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.NotificationService:@be5d646 flags=0x1}
+      - ConnectionRecord{93f9e3b u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.ApService:@b743cca flags=0x1}
+      - ConnectionRecord{972a7e1 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@6686d48 flags=0x1}
+      - ConnectionRecord{ced2f1f u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService:@fb3b2be flags=0x1}
+      - ConnectionRecord{f7cb8f7 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.CrossSystemService:@2f65cf6 flags=0x1}
+      - ConnectionRecord{f9910d2 u0 CR com.screenshare.platform/com.cvte.screenshare.support.server.AppManagerService:@a0e0f5d flags=0x1}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.therouter.InnerTheRouterContentProvider
+        -> ContentProviderRecord{1e6849f u0 com.maxhub.screenshare.server.tv/com.therouter.InnerTheRouterContentProvider}
+      - io.sentry.android.core.SentryPerformanceProvider
+        -> ContentProviderRecord{d8919ec u0 com.maxhub.screenshare.server.tv/io.sentry.android.core.SentryPerformanceProvider}
+      - com.noober.background.BackgroundContentProvider
+        -> ContentProviderRecord{1ce21b5 u0 com.maxhub.screenshare.server.tv/com.noober.background.BackgroundContentProvider}
+      - io.sentry.android.core.SentryInitProvider
+        -> ContentProviderRecord{a07b04a u0 com.maxhub.screenshare.server.tv/io.sentry.android.core.SentryInitProvider}
+      - com.maxhub.screenshare.commonservice.widget.window.base.FloatInitializer
+        -> ContentProviderRecord{38cbbb u0 com.maxhub.screenshare.server.tv/com.maxhub.screenshare.commonservice.widget.window.base.FloatInitializer}
+      - com.blankj.utilcode.util.UtilsFileProvider
+        -> ContentProviderRecord{3e3e8d8 u0 com.maxhub.screenshare.server.tv/com.blankj.utilcode.util.UtilsFileProvider}
+      - com.maxhub.screenshare.server.contentprovider.AdProvider
+        -> ContentProviderRecord{80c2431 u0 com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.contentprovider.AdProvider}
+      - com.excshare.nfclib.ZContentProvider
+        -> ContentProviderRecord{f188716 u0 com.maxhub.screenshare.server.tv/com.excshare.nfclib.ZContentProvider}
+      - androidx.lifecycle.ProcessLifecycleOwnerInitializer
+        -> ContentProviderRecord{79e6897 u0 com.maxhub.screenshare.server.tv/androidx.lifecycle.ProcessLifecycleOwnerInitializer}
+      - me.jessyan.autosize.InitProvider
+        -> ContentProviderRecord{e1aba84 u0 com.maxhub.screenshare.server.tv/me.jessyan.autosize.InitProvider}
+      - androidx.core.content.FileProvider
+        -> ContentProviderRecord{c4dd26d u0 com.maxhub.screenshare.server.tv/androidx.core.content.FileProvider}
+      - androidx.work.impl.WorkManagerInitializer
+        -> ContentProviderRecord{8dfea2 u0 com.maxhub.screenshare.server.tv/androidx.work.impl.WorkManagerInitializer}
+      - com.liulishuo.okdownload.OkDownloadProvider
+        -> ContentProviderRecord{356f733 u0 com.maxhub.screenshare.server.tv/com.liulishuo.okdownload.OkDownloadProvider}
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->4005:com.maxhub.screenshare.server.tv/u0a3 s1/1 u0/0 +4m14s517ms
+    mReceivers:
+      - ReceiverList{1b96c8 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:14bbb6b}
+      - ReceiverList{f52b2f 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:2ccd50e}
+      - ReceiverList{20ddd63 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:cb4df92}
+      - ReceiverList{2bd62de 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:15f7219}
+      - ReceiverList{4f542a4 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:5eb7d37}
+      - ReceiverList{542f888 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:4508c2b}
+      - ReceiverList{58d3e1f 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:b9e9dbe}
+      - ReceiverList{84111b1 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:4a1c58}
+      - ReceiverList{aa0b43f 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:6db985e}
+      - ReceiverList{b424bc7 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:dfe3906}
+      - ReceiverList{b9ce540 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:30fd8c3}
+      - ReceiverList{ba71641 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:9ca1928}
+      - ReceiverList{c015b96 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:b797ab1}
+      - ReceiverList{d4fe7ae 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:768c829}
+      - ReceiverList{d821544 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:737657}
+      - ReceiverList{d98c38a 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:ff679f5}
+      - ReceiverList{e9cbde5 4005 com.maxhub.screenshare.server.tv/10003/u0 remote:31cc8dc}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+    BoundClientUids:[1000]
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *APP* UID 10014 ProcessRecord{f985dbf 4019:com.android.providers.tv/u0a14}
+    user #0 uid=10014 gids={50014, 20014, 9997}
+    mRequiredAbi=armeabi-v7a instructionSet=null
+    dir=/system/priv-app/TvProvider/TvProvider.apk publicDir=/system/priv-app/TvProvider/TvProvider.apk data=/data/user/0/com.android.providers.tv
+    packageList={com.android.providers.tv}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@7822869
+    pid=4019
+    lastActivityTime=-3m43s263ms    startUpTime=-4m16s852ms    startElapsedTime=-4m16s852ms
+    startSeq=21
+    mountMode=DEFAULT
+    lastCpuTime=0
+    lastRssTime=-4m16s866ms rssProcState=20 rssStatType=0 nextRssTime=+15m38s785ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-4m16s673ms lastLowMemory=-4m16s673ms reportLowMemory=false
+    currentHostingComponentTypes=0x40 historicalHostingComponentTypes=0xe0
+    adjSeq=342 lruSeq=362
+    oom adj: max=1001 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=19 mRepProcState=19 setProcState=19 lastStateTime=-3m43s259ms
+    curCapability=------- setCapability=-------
+
+    cached=false empty=true
+    whenUnimportant=-4m9s387ms
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.android.providers.tv.TvProvider
+        -> ContentProviderRecord{4f162ee u0 com.android.providers.tv/.TvProvider}
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->4019:com.android.providers.tv/u0a14 s1/1 u0/0 +4m16s322ms
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *APP* UID 10016 ProcessRecord{2f82e66 3310:com.cvte.tv.launcher.haumea/u0a16}
+    user #0 uid=10016 gids={3003, 50016, 20016, 9997, 1079}
+    mRequiredAbi=armeabi-v7a instructionSet=null
+    class=com.cvte.tv.launcher.haumea.LauncherApplication
+    dir=/system/priv-app/LauncherHaumea/LauncherHaumea.apk publicDir=/system/priv-app/LauncherHaumea/LauncherHaumea.apk data=/data/user/0/com.cvte.tv.launcher.haumea
+    packageList={com.cvte.tv.launcher.haumea}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@6fcd61c
+    pid=3310
+    lastActivityTime=-4m28s293ms    startUpTime=-4m29s240ms    startElapsedTime=-4m29s240ms
+    startSeq=8
+    mountMode=INSTALLER
+    lastRssTime=-4m29s242ms rssProcState=20 rssStatType=0 nextRssTime=+15m24s288ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=1 highest=1 1.0x
+    lastRequestedGc=-4m28s792ms lastLowMemory=-4m28s792ms reportLowMemory=false
+    currentHostingComponentTypes=0x10 historicalHostingComponentTypes=0x10
+    reportedInteraction=true time=-4m28s923ms
+    adjSeq=327 lruSeq=24
+    oom adj: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+    mCurSchedGroup=3 setSchedGroup=3 systemNoUi=false
+    curProcState=2 mRepProcState=2 setProcState=2 lastStateTime=-4m28s923ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    hasShownUi=false pendingUiClean=true
+    cached=false empty=false
+    foregroundActivities=true (rep=true)
+    mConnections:
+      - ConnectionRecord{2439bac u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+      - ConnectionRecord{607bcf8 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+      - ConnectionRecord{6682229 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+      - ConnectionRecord{6a383c3 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+      - ConnectionRecord{734dc5b u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@856f55f flags=0x1}
+      - ConnectionRecord{737b7e5 u0 CR com.cvte.tv.ucservice/.TvUcBlockService:@5bf6adc flags=0x1}
+      - ConnectionRecord{fb78976 u0 CR com.cvte.tv.ucservice/.TvAuthService:@5563411 flags=0x1}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - io.sentry.android.core.SentryPerformanceProvider
+        -> ContentProviderRecord{88be225 u0 com.cvte.tv.launcher.haumea/io.sentry.android.core.SentryPerformanceProvider}
+      - io.sentry.android.core.SentryInitProvider
+        -> ContentProviderRecord{14bffa u0 com.cvte.tv.launcher.haumea/io.sentry.android.core.SentryInitProvider}
+      - androidx.lifecycle.ProcessLifecycleOwnerInitializer
+        -> ContentProviderRecord{b019ab u0 com.cvte.tv.launcher.haumea/androidx.lifecycle.ProcessLifecycleOwnerInitializer}
+      - androidx.core.content.FileProvider
+        -> ContentProviderRecord{80f3808 u0 com.cvte.tv.launcher.haumea/androidx.core.content.FileProvider}
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->3310:com.cvte.tv.launcher.haumea/u0a16 s1/1 u0/0 +4m28s159ms
+    mReceivers:
+      - ReceiverList{e4de25 3310 com.cvte.tv.launcher.haumea/10016/u0 remote:d6c421c}
+      - ReceiverList{607fc4a 3310 com.cvte.tv.launcher.haumea/10016/u0 remote:fb01db5}
+      - ReceiverList{7dba6f0 3310 com.cvte.tv.launcher.haumea/10016/u0 remote:bced333}
+      - ReceiverList{811e031 3310 com.cvte.tv.launcher.haumea/10016/u0 remote:5bb14d8}
+      - ReceiverList{971b6e4 3310 com.cvte.tv.launcher.haumea/10016/u0 remote:bfc1a77}
+      - ReceiverList{ea1430c 3310 com.cvte.tv.launcher.haumea/10016/u0 remote:64f1e3f}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+    Activities:
+      - ActivityRecord{a87153 u0 com.cvte.tv.launcher.haumea/.ui.home.HomeActivity t3}
+    Recent Tasks:
+      - Task{376c024 #3 type=home A=10016:com.cvte.tv.launcher.haumea}
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} s.2 fontWeightAdjustment=0}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     mActivityStateFlags=W|V|R|VT|taskLayer=1
+  *APP* UID 10013 ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}
+    user #0 uid=10013 gids={2001, 1005, 3002, 3003, 3001, 3007, 1007, 3006, 50013, 20013, 9997}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    class=co.g.App
+    manageSpaceActivityName=co.g.Space
+    dir=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk publicDir=/data/app/~~hKZ91SPEPuYOZ_iCWf9z5Q==/com.google.android.gms-u3XWKGZmn3CBP6F93ZpOZw==/base.apk data=/data/user/0/com.google.android.gms
+    packageList={com.google.android.gms}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@fbd7ba1
+    pid=3647
+    lastActivityTime=-3m7s171ms    startUpTime=-4m25s699ms    startElapsedTime=-4m25s699ms
+    startSeq=11
+    mountMode=DEFAULT
+    lastRssTime=-4m25s704ms rssProcState=20 rssStatType=0 nextRssTime=+15m24s286ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=2 highest=2 1.0x
+    lastRequestedGc=-4m25s581ms lastLowMemory=-4m25s581ms reportLowMemory=false
+    currentHostingComponentTypes=0x280 historicalHostingComponentTypes=0x2e0
+    adjSeq=351 lruSeq=367
+    oom adj: max=1001 curRaw=200 setRaw=200 cur=200 set=200
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=8 mRepProcState=8 setProcState=8 lastStateTime=-4m22s151ms
+    curCapability=------- setCapability=-------
+
+    cached=false empty=false
+    serviceb=true serviceHighRam=false
+    hasStartedServices=true
+    Services:
+      - ServiceRecord{1c62dcc u0 com.google.android.gms/.chimera.PersistentDirectBootAwareApiService c:com.google.android.gms}
+      - ServiceRecord{26853ba u0 com.google.android.gms/com.google.android.location.geocode.GeocodeService c:android}
+      - ServiceRecord{3b80e37 u0 com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService c:com.google.android.gms}
+      - ServiceRecord{4f79eeb u0 com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService c:com.google.android.gms}
+      - ServiceRecord{7c591e0 u0 com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService c:android}
+      - ServiceRecord{8ea26d6 u0 com.google.android.gms/com.google.android.location.fused.FusedLocationService c:android}
+      - ServiceRecord{becb2bd u0 com.google.android.gms/com.google.android.location.network.NetworkLocationService c:android}
+      - ServiceRecord{f3cffa4 u0 com.google.android.gms/.gcm.nts.SchedulerService c:com.google.android.gms}
+      - ServiceRecord{fb5010d u0 com.google.android.gms/.gcm.GcmService c:com.google.android.gms}
+    mConnections:
+      - ConnectionRecord{831cc44 u0 CR WACT CAPS com.google.android.gms/.chimera.PersistentDirectBootAwareApiService:@3c3a957 flags=0x1081}
+    scheduleServiceTimeoutPending=false
+    lastProviderTime=-4m2s136ms
+    Published Providers:
+      - com.google.android.gms.auth.account.be.accountstate.AccountStateContentProvider
+        -> ContentProviderRecord{edee1c6 u0 com.google.android.gms/.auth.account.be.accountstate.AccountStateContentProvider}
+      - com.google.android.gms.security.provider.SecurityProvider
+        -> ContentProviderRecord{2d4a587 u0 com.google.android.gms/.security.provider.SecurityProvider}
+      - com.google.android.gms.fitness.sync.FitnessContentProvider
+        -> ContentProviderRecord{c63ccb4 u0 com.google.android.gms/.fitness.sync.FitnessContentProvider}
+      - com.google.android.gms.instantapps.routing.InstantAppsContentProvider
+        -> ContentProviderRecord{61530dd u0 com.google.android.gms/.instantapps.routing.InstantAppsContentProvider}
+      - com.google.android.gms.location.preferences.LocationPreferencesContentProvider
+        -> ContentProviderRecord{3d75452 u0 com.google.android.gms/.location.preferences.LocationPreferencesContentProvider}
+      - com.google.android.gms.fonts.provider.FontsProvider
+        -> ContentProviderRecord{7cc1323 u0 com.google.android.gms/.fonts.provider.FontsProvider}
+      - com.google.android.location.internal.LocationContentProvider
+        -> ContentProviderRecord{fcb0020 u0 com.google.android.gms/com.google.android.location.internal.LocationContentProvider}
+      - com.google.android.gms.common.appdoctor.AppDoctorProvider
+        -> ContentProviderRecord{c38fdd9 u0 com.google.android.gms/.common.appdoctor.AppDoctorProvider}
+      - com.google.android.gms.auth.account.be.accountstate.CredentialStateContentProvider
+        -> ContentProviderRecord{72639e u0 com.google.android.gms/.auth.account.be.accountstate.CredentialStateContentProvider}
+      - com.google.android.gms.phenotype.provider.ConfigurationProvider
+        -> ContentProviderRecord{542be7f u0 com.google.android.gms/.phenotype.provider.ConfigurationProvider}
+      - com.google.android.gms.trustagent.framework.model.be.ModelContentProvider
+        -> ContentProviderRecord{8affe4c u0 com.google.android.gms/.trustagent.framework.model.be.ModelContentProvider}
+      - com.google.android.gms.auth.account.be.legacy.AccountContentProvider
+        -> ContentProviderRecord{d329e95 u0 com.google.android.gms/.auth.account.be.legacy.AccountContentProvider}
+      - com.google.android.gms.chimera.container.GmsModuleProvider
+        -> ContentProviderRecord{71d1baa u0 com.google.android.gms/.chimera.container.GmsModuleProvider}
+      - com.google.android.location.reporting.service.utils.ReportingContentProvider
+        -> ContentProviderRecord{54ec39b u0 com.google.android.gms/com.google.android.location.reporting.service.utils.ReportingContentProvider}
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->3647:com.google.android.gms.persistent/u0a13 s1/1 u0/0 +4m22s557ms
+    mReceivers:
+      - ReceiverList{18bcb46 3647 com.google.android.gms.persistent/10013/u0 remote:5ce1b21}
+      - ReceiverList{196e9ce 3647 com.google.android.gms.persistent/10013/u0 remote:f7ffec9}
+      - ReceiverList{1f893ce 3647 com.google.android.gms.persistent/10013/u0 remote:71610c9}
+      - ReceiverList{2101096 3647 com.google.android.gms.persistent/10013/u0 remote:c6de3b1}
+      - ReceiverList{4124577 3647 com.google.android.gms.persistent/10013/u0 remote:2704b76}
+      - ReceiverList{4b2148e 3647 com.google.android.gms.persistent/10013/u0 remote:e361c89}
+      - ReceiverList{51ba124 3647 com.google.android.gms.persistent/10013/u0 remote:84e45b7}
+      - ReceiverList{5212e06 3647 com.google.android.gms.persistent/10013/u0 remote:e2450e1}
+      - ReceiverList{62bb6a3 3647 com.google.android.gms.persistent/10013/u0 remote:22955d2}
+      - ReceiverList{63579ac 3647 com.google.android.gms.persistent/10013/u0 remote:b8d8b5f}
+      - ReceiverList{7c14f5f 3647 com.google.android.gms.persistent/10013/u0 remote:d3f2bfe}
+      - ReceiverList{7f2f327 3647 com.google.android.gms.persistent/10013/u0 remote:db561e6}
+      - ReceiverList{8bba86f 3647 com.google.android.gms.persistent/10013/u0 remote:c55ff4e}
+      - ReceiverList{9119ac3 3647 com.google.android.gms.persistent/10013/u0 remote:a65b672}
+      - ReceiverList{95af845 3647 com.google.android.gms.persistent/10013/u0 remote:f1ff0bc}
+      - ReceiverList{96db63c 3647 com.google.android.gms.persistent/10013/u0 remote:465a02f}
+      - ReceiverList{ab48d2f 3647 com.google.android.gms.persistent/10013/u0 remote:c447f0e}
+      - ReceiverList{ac92615 3647 com.google.android.gms.persistent/10013/u0 remote:ef5f3cc}
+      - ReceiverList{c8391f6 3647 com.google.android.gms.persistent/10013/u0 remote:2230e91}
+      - ReceiverList{c8ff168 3647 com.google.android.gms.persistent/10013/u0 remote:8045c8b}
+      - ReceiverList{cab39d3 3647 com.google.android.gms.persistent/10013/u0 remote:d9527c2}
+      - ReceiverList{dbd8580 3647 com.google.android.gms.persistent/10013/u0 remote:b49d203}
+      - ReceiverList{dda3667 3647 com.google.android.gms.persistent/10013/u0 remote:5eeaa26}
+      - ReceiverList{e3bd4da 3647 com.google.android.gms.persistent/10013/u0 remote:400be85}
+      - ReceiverList{f54c7be 3647 com.google.android.gms.persistent/10013/u0 remote:893de79}
+      - ReceiverList{f82ce4f 3647 com.google.android.gms.persistent/10013/u0 remote:78c90ae}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+    BoundClientUids:[10013]
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *APP* UID 1000 ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    user #0 uid=1000 gids={3002, 3003, 3001, 3007, 1007, 1000, 9997, 1079, 1077}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    class=com.screenshare.platform.App
+    dir=/vendor/app/screenshare-platform/screenshare-platform.apk publicDir=/vendor/app/screenshare-platform/screenshare-platform.apk data=/data/user/0/com.screenshare.platform
+    packageList={com.screenshare.platform}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@704b338
+    pid=3802
+    lastActivityTime=-4m6s326ms    startUpTime=-4m22s349ms    startElapsedTime=-4m22s349ms
+    startSeq=15
+    mountMode=INSTALLER
+    lastRssTime=-4m22s352ms rssProcState=20 rssStatType=0 nextRssTime=+15m38s779ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=3 highest=3 1.0x
+    lastRequestedGc=-4m22s157ms lastLowMemory=-4m22s157ms reportLowMemory=false
+    currentHostingComponentTypes=0x280 historicalHostingComponentTypes=0x2a0
+    adjSeq=338 lruSeq=313
+    oom adj: max=1001 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=10 mRepProcState=10 setProcState=10 lastStateTime=-4m20s771ms
+    curCapability=------- setCapability=-------
+
+    cached=false empty=false
+    hasStartedServices=true
+    Services:
+      - ServiceRecord{c62591 u0 com.screenshare.platform/com.cvte.screenshare.support.server.PowerService c:com.maxhub.screenshare.server.tv}
+      - ServiceRecord{3093d94 u0 com.screenshare.platform/com.cvte.screenshare.support.server.ScreenRecordService c:com.maxhub.screenshare.server.tv}
+      - ServiceRecord{3838e7d u0 com.screenshare.platform/com.cvte.screenshare.support.BinderPoolService c:com.maxhub.screenshare.server.tv}
+      - ServiceRecord{539ed93 u0 com.screenshare.platform/com.cvte.screenshare.support.server.InputSourceService c:com.maxhub.screenshare.server.tv}
+      - ServiceRecord{8db9f59 u0 com.screenshare.platform/com.cvte.screenshare.support.keeplive.KeepLiveServer c:com.screenshare.platform}
+      - ServiceRecord{9069f00 u0 com.screenshare.platform/com.cvte.screenshare.support.server.TouchEventService c:com.maxhub.screenshare.server.tv}
+      - ServiceRecord{a461e0f u0 com.screenshare.platform/com.cvte.screenshare.support.server.WifiService c:com.maxhub.screenshare.server.tv}
+      - ServiceRecord{a882585 u0 com.screenshare.platform/com.cvte.screenshare.support.server.ScreenShareService c:com.maxhub.screenshare.server.tv}
+      - ServiceRecord{bb855a3 u0 com.screenshare.platform/com.cvte.screenshare.support.server.AppManagerService c:com.maxhub.screenshare.server.tv}
+      - ServiceRecord{c531534 u0 com.screenshare.platform/com.cvte.screenshare.support.server.NotificationService c:com.maxhub.screenshare.server.tv}
+      - ServiceRecord{dd7d6e5 u0 com.screenshare.platform/com.cvte.screenshare.support.server.DeviceInfoService c:com.cvte.dssshare.dlna}
+      - ServiceRecord{e803364 u0 com.screenshare.platform/com.cvte.screenshare.support.server.CrossSystemService c:com.maxhub.screenshare.server.tv}
+      - ServiceRecord{eee8958 u0 com.screenshare.platform/com.cvte.screenshare.support.server.ApService c:com.maxhub.screenshare.server.tv}
+    mConnections:
+      - ConnectionRecord{2bf9579 u0 CR com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService:@b4322cf flags=0x1}
+      - ConnectionRecord{4cb9834 u0 CR DEAD com.cvte.dssshare.dlna/.dmr.DssUpnpService:@7a04f0f flags=0x1}
+      - ConnectionRecord{b4b145c u0 CR com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService:@b4322cf flags=0x1}
+      - ConnectionRecord{bf26b9c u0 CR DEAD com.cvte.dssshare.dlna/.dmr.DssUpnpService:@7a04f0f flags=0x1}
+      - ConnectionRecord{c3cfd2d u0 CR com.cvte.dssshare.dlna/.dmr.DssUpnpService:@7a04f0f flags=0x1}
+      - ConnectionRecord{ed9d200 u0 CR DEAD com.cvte.dssshare.dlna/.dmr.DssUpnpService:@7a04f0f flags=0x1}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - io.sentry.android.core.SentryPerformanceProvider
+        -> ContentProviderRecord{eb8f11 u0 com.screenshare.platform/io.sentry.android.core.SentryPerformanceProvider}
+      - io.sentry.android.core.SentryInitProvider
+        -> ContentProviderRecord{2094876 u0 com.screenshare.platform/io.sentry.android.core.SentryInitProvider}
+      - com.blankj.utilcode.util.UtilsFileProvider
+        -> ContentProviderRecord{34bfe77 u0 com.screenshare.platform/com.blankj.utilcode.util.UtilsFileProvider}
+      - androidx.lifecycle.ProcessLifecycleOwnerInitializer
+        -> ContentProviderRecord{5edcae4 u0 com.screenshare.platform/androidx.lifecycle.ProcessLifecycleOwnerInitializer}
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->3802:com.screenshare.platform/1000 s1/1 u0/0 +4m17s124ms
+    mReceivers:
+      - ReceiverList{4043c8 3802 com.screenshare.platform/1000/u0 remote:f92fc6b}
+      - ReceiverList{7a678a3 3802 com.screenshare.platform/1000/u0 remote:9addfd2}
+      - ReceiverList{b7a10ed 3802 com.screenshare.platform/1000/u0 remote:26ee304}
+      - ReceiverList{b978c7e 3802 com.screenshare.platform/1000/u0 remote:847be39}
+      - ReceiverList{d214459 3802 com.screenshare.platform/1000/u0 remote:6a650a0}
+      - ReceiverList{ec50483 3802 com.screenshare.platform/1000/u0 remote:801af32}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+    BoundClientUids:[10003, 10023]
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *PERS* UID 1000 ProcessRecord{c98009d 2720:system/1000}
+    user #0 uid=1000 gids={}
+    mRequiredAbi=null instructionSet=null
+    dir=/system/framework/framework-res.apk publicDir=/system/framework/framework-res.apk data=/data/system
+    packageList={android, com.android.providers.settings, com.android.location.fused}
+    compat=null
+    thread=android.app.ActivityThread$ApplicationThread@a690b4d
+    pid=2720
+    lastActivityTime=-3m30s223ms    startUpTime=--    startElapsedTime=--
+    persistent=true removed=false
+    startSeq=0
+    mountMode=NONE
+    lastRssTime=-4m33s158ms rssProcState=20 rssStatType=0 nextRssTime=+15m24s280ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-- lastLowMemory=-- reportLowMemory=false
+    currentHostingComponentTypes=0x41 historicalHostingComponentTypes=0x241
+    adjSeq=268 lruSeq=1
+    oom adj: max=-900 curRaw=-900 setRaw=-900 cur=-900 set=-900
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-4m33s154ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    mConnections:
+      - ConnectionRecord{8f1253 u0 CR IMP com.android.networkstack/com.android.server.NetworkStackService:@2b71242 flags=0x41}
+      - ConnectionRecord{98a79a u0 CR IMP com.android.networkstack.tethering/.TetheringService:@4d62445 flags=0x41}
+      - ConnectionRecord{1e66ce5 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.geocode.GeocodeService:@9d3d3dc flags=0x40000005}
+      - ConnectionRecord{532d3e3 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService:@b11a012 flags=0x40000005}
+      - ConnectionRecord{632d117 u0 CR FGSA UI CAPS com.android.systemui/.wallpapers.ImageWallpaper:@134196 flags=0x22001001}
+      - ConnectionRecord{7256af1 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.fused.FusedLocationService:@d8f1298 flags=0x40000005}
+      - ConnectionRecord{982aa14 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.network.NetworkLocationService:@f991c67 flags=0x40000005}
+      - ConnectionRecord{98a817d u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.HotkeyService:@e4f7bd4 flags=0x1}
+      - ConnectionRecord{ab4c332 u0 CR IMP com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl:@198f3d flags=0x41}
+      - ConnectionRecord{d05631b u0 CR FGSA UI CAPS com.android.systemui/.wallpapers.ImageWallpaper:@a14892a flags=0x22001001}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.android.providers.settings.SettingsProvider
+        -> ContentProviderRecord{fcafaf0 u0 com.android.providers.settings/.SettingsProvider}
+      - com.android.server.textclassifier.IconsContentProvider
+        -> ContentProviderRecord{ab97602 u0 android/com.android.server.textclassifier.IconsContentProvider}
+    mReceivers:
+      - ReceiverList{61dde 2720 system/1000/u-1 local:5ba3919}
+      - ReceiverList{46df3e 2720 system/1000/u-1 local:f29a3f9}
+      - ReceiverList{7d169a 2720 system/1000/u-1 local:2daef45}
+      - ReceiverList{860266 2720 system/1000/u-1 local:5403ac1}
+      - ReceiverList{8cc8d8 2720 system/1000/u-1 local:4792bbb}
+      - ReceiverList{9175dd 2720 system/1000/u0 local:fc205b4}
+      - ReceiverList{bd55f2 2720 system/1000/u-1 local:cf1b4fd}
+      - ReceiverList{c7a519 2720 system/1000/u0 local:cdabc60}
+      - ReceiverList{cb157c 2720 system/1000/u0 local:7ebf46f}
+      - ReceiverList{d28616 2720 system/1000/u0 local:a82bf31}
+      - ReceiverList{d7e068 2720 system/1000/u0 local:7caa78b}
+      - ReceiverList{e0e49f 2720 system/1000/u0 local:ff6ce3e}
+      - ReceiverList{e5fae6 2720 system/1000/u-1 local:8bac541}
+      - ReceiverList{f1c1ad 2720 system/1000/u0 local:4a7dec4}
+      - ReceiverList{1092e0f 2720 system/1000/u0 local:d35976e}
+      - ReceiverList{11a5dca 2720 system/1000/u-1 local:2f11535}
+      - ReceiverList{11a8a99 2720 system/1000/u0 local:fbbc7e0}
+      - ReceiverList{12cba43 2720 system/1000/u0 local:683a3f2}
+      - ReceiverList{13f239b 2720 system/1000/u0 local:512fbaa}
+      - ReceiverList{147c508 2720 system/1000/u0 local:26ebaab}
+      - ReceiverList{1501cfa 2720 system/1000/u0 local:8569325}
+      - ReceiverList{1628f28 2720 system/1000/u-1 local:5abd94b}
+      - ReceiverList{16537ae 2720 system/1000/u0 local:4415829}
+      - ReceiverList{1713a76 2720 system/1000/u0 local:2140911}
+      - ReceiverList{17dc292 2720 system/1000/u0 local:c33701d}
+      - ReceiverList{18b3146 2720 system/1000/u-1 local:e335921}
+      - ReceiverList{19012fe 2720 system/1000/u0 local:94c4eb9}
+      - ReceiverList{1928193 2720 system/1000/u-1 local:571b682}
+      - ReceiverList{197b8ff 2720 system/1000/u0 local:66cb81e}
+      - ReceiverList{198f94e 2720 system/1000/u-1 local:80a9c49}
+      - ReceiverList{1e8c69f 2720 system/1000/u0 local:688f83e}
+      - ReceiverList{1eb7701 2720 system/1000/u0 local:25484e8}
+      - ReceiverList{1fc54f2 2720 system/1000/u0 local:5e14ffd}
+      - ReceiverList{204dcb1 2720 system/1000/u-1 local:8e23358}
+      - ReceiverList{205f91e 2720 system/1000/u-1 local:f2f7959}
+      - ReceiverList{20f0be9 2720 system/1000/u0 local:5b73c70}
+      - ReceiverList{223d68a 2720 system/1000/u0 local:45f8f5}
+      - ReceiverList{2359739 2720 system/1000/u0 local:39ea300}
+      - ReceiverList{250db57 2720 system/1000/u-1 local:3960cd6}
+      - ReceiverList{25ed007 2720 system/1000/u0 local:be52646}
+      - ReceiverList{26bd943 2720 system/1000/u-1 local:cdfdef2}
+      - ReceiverList{271426e 2720 system/1000/u-1 local:9fd5e9}
+      - ReceiverList{27188de 2720 system/1000/u0 local:8547019}
+      - ReceiverList{273177a 2720 system/1000/u-1 local:d96e7a5}
+      - ReceiverList{27375a1 2720 system/1000/u0 local:58da08}
+      - ReceiverList{285fb20 2720 system/1000/u0 local:2fa1a23}
+      - ReceiverList{2a03b9c 2720 system/1000/u0 local:8235f0f}
+      - ReceiverList{2adea48 2720 system/1000/u0 local:f2d2ceb}
+      - ReceiverList{2b492d9 2720 system/1000/u0 local:d53c920}
+      - ReceiverList{2d2bd3a 2720 system/1000/u0 local:83a8c65}
+      - ReceiverList{2d4c79c 2720 system/1000/u-1 local:5629b0f}
+      - ReceiverList{2d81b01 2720 system/1000/u-1 local:e3d38e8}
+      - ReceiverList{2fb07c1 2720 system/1000/u0 local:218e0a8}
+      - ReceiverList{309e2ae 2720 system/1000/u0 local:631cf29}
+      - ReceiverList{337f186 2720 system/1000/u0 local:a15f261}
+      - ReceiverList{33ca75e 2720 system/1000/u-1 local:7f6f899}
+      - ReceiverList{33d3c46 2720 system/1000/u0 local:c8ab021}
+      - ReceiverList{34d1ff5 2720 system/1000/u0 local:448292c}
+      - ReceiverList{357e51f 2720 system/1000/u-1 local:2df80be}
+      - ReceiverList{35927ca 2720 system/1000/u-1 local:324c735}
+      - ReceiverList{370f251 2720 system/1000/u-1 local:1009b78}
+      - ReceiverList{398c4b7 2720 system/1000/u0 local:e903fb6}
+      - ReceiverList{3a0559d 2720 system/1000/u0 local:dc58c74}
+      - ReceiverList{3a89010 2720 system/1000/u-1 local:5c72cd3}
+      - ReceiverList{3aa073a 2720 system/1000/u0 local:818be65}
+      - ReceiverList{3ab47ff 2720 system/1000/u-1 local:369231e}
+      - ReceiverList{3b42be0 2720 system/1000/u0 local:bb395e3}
+      - ReceiverList{3c5e3ce 2720 system/1000/u-1 local:586a0c9}
+      - ReceiverList{3e4a64b 2720 system/1000/u-1 local:871b1a}
+      - ReceiverList{4122988 2720 system/1000/u0 local:709e12b}
+      - ReceiverList{4152831 2720 system/1000/u-1 local:e1e7cd8}
+      - ReceiverList{429f848 2720 system/1000/u-1 local:3f8b2eb}
+      - ReceiverList{42dfd21 2720 system/1000/u0 local:4d2cf88}
+      - ReceiverList{4390e0c 2720 system/1000/u0 local:58b353f}
+      - ReceiverList{466a530 2720 system/1000/u0 local:249e273}
+      - ReceiverList{470621a 2720 system/1000/u0 local:7a638c5}
+      - ReceiverList{4713452 2720 system/1000/u0 local:36a90dd}
+      - ReceiverList{488da03 2720 system/1000/u0 local:cc16ab2}
+      - ReceiverList{4a6e622 2720 system/1000/u-1 local:223a7ed}
+      - ReceiverList{4a95345 2720 system/1000/u-1 local:592d7bc}
+      - ReceiverList{4adb6b0 2720 system/1000/u-1 local:e449f3}
+      - ReceiverList{4bb0870 2720 system/1000/u0 local:3f0cab3}
+      - ReceiverList{4be8014 2720 system/1000/u0 local:1a68a67}
+      - ReceiverList{4c9f696 2720 system/1000/u-1 local:be7a1b1}
+      - ReceiverList{4d0b82e 2720 system/1000/u-1 local:9208aa9}
+      - ReceiverList{4e04987 2720 system/1000/u-1 local:10295c6}
+      - ReceiverList{4e2c837 2720 system/1000/u0 local:97a2136}
+      - ReceiverList{507fdcc 2720 system/1000/u-1 local:f050bff}
+      - ReceiverList{50f6b37 2720 system/1000/u0 local:fb77036}
+      - ReceiverList{51829b4 2720 system/1000/u0 local:85c5687}
+      - ReceiverList{518a857 2720 system/1000/u0 local:a98edd6}
+      - ReceiverList{52105b9 2720 system/1000/u-1 local:370bb80}
+      - ReceiverList{526055f 2720 system/1000/u0 local:f0cf9fe}
+      - ReceiverList{55dc017 2720 system/1000/u-1 local:c688c96}
+      - ReceiverList{5662b91 2720 system/1000/u-1 local:18df1b8}
+      - ReceiverList{5664392 2720 system/1000/u0 local:e59551d}
+      - ReceiverList{5680447 2720 system/1000/u-1 local:3bd8386}
+      - ReceiverList{57eeb24 2720 system/1000/u-1 local:e6877b7}
+      - ReceiverList{5821ff6 2720 system/1000/u0 local:8eb1491}
+      - ReceiverList{5a15d06 2720 system/1000/u0 local:2dbdbe1}
+      - ReceiverList{5cc3f1f 2720 system/1000/u0 local:36502be}
+      - ReceiverList{5d67dfa 2720 system/1000/u-1 local:565d825}
+      - ReceiverList{5e69ea6 2720 system/1000/u-1 local:e0ca001}
+      - ReceiverList{5fd144b 2720 system/1000/u0 local:f24811a}
+      - ReceiverList{609d811 2720 system/1000/u0 local:9fa8038}
+      - ReceiverList{61976b8 2720 system/1000/u0 local:f76651b}
+      - ReceiverList{61efaa4 2720 system/1000/u0 local:f491537}
+      - ReceiverList{630f317 2720 system/1000/u0 local:a8cab96}
+      - ReceiverList{631ae99 2720 system/1000/u0 local:3e8fbe0}
+      - ReceiverList{639601e 2720 system/1000/u-1 local:6041c59}
+      - ReceiverList{6592929 2720 system/1000/u-1 local:30e86b0}
+      - ReceiverList{672472d 2720 system/1000/u-1 local:4690a44}
+      - ReceiverList{68118e4 2720 system/1000/u-1 local:403c477}
+      - ReceiverList{68f70a1 2720 system/1000/u0 local:1cbe108}
+      - ReceiverList{69a17f3 2720 system/1000/u-1 local:3da2a62}
+      - ReceiverList{6aae039 2720 system/1000/u0 local:e77000}
+      - ReceiverList{6b6d62f 2720 system/1000/u0 local:32e4c0e}
+      - ReceiverList{7164817 2720 system/1000/u0 local:70e3496}
+      - ReceiverList{730cadd 2720 system/1000/u0 local:ca58eb4}
+      - ReceiverList{7337ed0 2720 system/1000/u0 local:d819e93}
+      - ReceiverList{74b956e 2720 system/1000/u-1 local:ff394e9}
+      - ReceiverList{750113c 2720 system/1000/u-1 local:b3c872f}
+      - ReceiverList{76238f3 2720 system/1000/u0 local:21a2f62}
+      - ReceiverList{76de86a 2720 system/1000/u-1 local:298715b}
+      - ReceiverList{776103d 2720 system/1000/u0 local:1090d94}
+      - ReceiverList{789edaa 2720 system/1000/u0 local:ee77895}
+      - ReceiverList{7bc41b4 2720 system/1000/u0 local:d21ce87}
+      - ReceiverList{7c5fd90 2720 system/1000/u0 local:a67e053}
+      - ReceiverList{7ce2da1 2720 system/1000/u-1 local:c0b7208}
+      - ReceiverList{7cea44c 2720 system/1000/u0 local:4bc3c7f}
+      - ReceiverList{7d78dce 2720 system/1000/u0 local:18cb2c9}
+      - ReceiverList{7d81169 2720 system/1000/u0 local:f92e7f0}
+      - ReceiverList{7e583d3 2720 system/1000/u0 local:78259c2}
+      - ReceiverList{801d600 2720 system/1000/u-1 local:aa31483}
+      - ReceiverList{80b6f4c 2720 system/1000/u-1 local:e11537f}
+      - ReceiverList{8321292 2720 system/1000/u-1 local:6c7001d}
+      - ReceiverList{8528395 2720 system/1000/u0 local:7c574c}
+      - ReceiverList{86efef8 2720 system/1000/u0 local:587e65b}
+      - ReceiverList{8806278 2720 system/1000/u0 local:a3aa7db}
+      - ReceiverList{8857067 2720 system/1000/u-1 local:3ba8c26}
+      - ReceiverList{891ed31 2720 system/1000/u-1 local:92f35d8}
+      - ReceiverList{8b8122f 2720 system/1000/u-1 local:bbef80e}
+      - ReceiverList{8b88725 2720 system/1000/u0 local:110ef1c}
+      - ReceiverList{8c91836 2720 system/1000/u-1 local:dc5d1}
+      - ReceiverList{8db62f4 2720 system/1000/u0 local:92facc7}
+      - ReceiverList{8dbd461 2720 system/1000/u0 local:f407bc8}
+      - ReceiverList{8eb01a9 2720 system/1000/u0 local:cd67130}
+      - ReceiverList{8f31586 2720 system/1000/u-1 local:af72661}
+      - ReceiverList{8ffae3b 2720 system/1000/u0 local:ea8cca}
+      - ReceiverList{90ab7f2 2720 system/1000/u0 local:e6f5efd}
+      - ReceiverList{917fd67 2720 system/1000/u0 local:9fb2d26}
+      - ReceiverList{92689b8 2720 system/1000/u-1 local:f0fe41b}
+      - ReceiverList{93f9ca9 2720 system/1000/u-1 local:b809830}
+      - ReceiverList{94af78f 2720 system/1000/u0 local:a296ee}
+      - ReceiverList{978e3e3 2720 system/1000/u-1 local:b65f012}
+      - ReceiverList{99ee785 2720 system/1000/u0 local:bcd14fc}
+      - ReceiverList{9af9a4b 2720 system/1000/u0 local:b955f1a}
+      - ReceiverList{9ba46e1 2720 system/1000/u0 local:89f2848}
+      - ReceiverList{9cecfdf 2720 system/1000/u0 local:e085e7e}
+      - ReceiverList{9dbfafa 2720 system/1000/u0 local:a4f2925}
+      - ReceiverList{9e630db 2720 system/1000/u0 local:b64f5ea}
+      - ReceiverList{9e72b6d 2720 system/1000/u0 local:14dd784}
+      - ReceiverList{9f792b2 2720 system/1000/u-1 local:d6fecbd}
+      - ReceiverList{9fa8a2f 2720 system/1000/u0 local:720500e}
+      - ReceiverList{9ff2bd6 2720 system/1000/u0 local:d0763f1}
+      - ReceiverList{a0e65a3 2720 system/1000/u0 local:83d60d2}
+      - ReceiverList{a1d0903 2720 system/1000/u-1 local:e5cf5b2}
+      - ReceiverList{a2820ca 2720 system/1000/u-1 local:2600435}
+      - ReceiverList{a4674d2 2720 system/1000/u0 local:f42835d}
+      - ReceiverList{a679939 2720 system/1000/u0 local:92f6d00}
+      - ReceiverList{a7185d5 2720 system/1000/u0 local:e08fa8c}
+      - ReceiverList{a8ccca1 2720 system/1000/u-1 local:4352d08}
+      - ReceiverList{a91f37d 2720 system/1000/u-1 local:de575d4}
+      - ReceiverList{aa59c44 2720 system/1000/u0 local:b64b957}
+      - ReceiverList{ac25c93 2720 system/1000/u-1 local:65c1d82}
+      - ReceiverList{acc4a5d 2720 system/1000/u-1 local:a895c34}
+      - ReceiverList{ae59b55 2720 system/1000/u-1 local:511f60c}
+      - ReceiverList{b05ee80 2720 system/1000/u0 local:23e3f03}
+      - ReceiverList{b09af37 2720 system/1000/u0 local:be04436}
+      - ReceiverList{b20cc30 2720 system/1000/u-1 local:a884573}
+      - ReceiverList{b2285e6 2720 system/1000/u0 local:9369c41}
+      - ReceiverList{b2bc10f 2720 system/1000/u-1 local:4ca966e}
+      - ReceiverList{b3864d6 2720 system/1000/u0 local:ede0f1}
+      - ReceiverList{b3b016d 2720 system/1000/u0 local:2d34584}
+      - ReceiverList{b57ea92 2720 system/1000/u-1 local:9fd381d}
+      - ReceiverList{b5baee0 2720 system/1000/u0 local:10b44e3}
+      - ReceiverList{b72507a 2720 system/1000/u0 local:49b64a5}
+      - ReceiverList{b774d9f 2720 system/1000/u0 local:b13b3e}
+      - ReceiverList{ba2c61d 2720 system/1000/u0 local:816ef4}
+      - ReceiverList{bae522c 2720 system/1000/u0 local:77875df}
+      - ReceiverList{bb0c9c3 2720 system/1000/u0 local:a584172}
+      - ReceiverList{bc6c06a 2720 system/1000/u-1 local:d1cde55}
+      - ReceiverList{bc90f65 2720 system/1000/u0 local:9e9705c}
+      - ReceiverList{be82d20 2720 system/1000/u-1 local:c9dd423}
+      - ReceiverList{bf3d050 2720 system/1000/u0 local:db24613}
+      - ReceiverList{c00d6d2 2720 system/1000/u0 local:7c12d5d}
+      - ReceiverList{c0744ec 2720 system/1000/u0 local:e267b9f}
+      - ReceiverList{c349c2b 2720 system/1000/u0 local:da7bc7a}
+      - ReceiverList{c440f36 2720 system/1000/u0 local:f4e38d1}
+      - ReceiverList{c46d931 2720 system/1000/u-1 local:3451d8}
+      - ReceiverList{c472180 2720 system/1000/u0 local:5c85e03}
+      - ReceiverList{c48e45c 2720 system/1000/u0 local:d5632cf}
+      - ReceiverList{c4b3b36 2720 system/1000/u0 local:38694d1}
+      - ReceiverList{c4ff043 2720 system/1000/u0 local:3f9f1f2}
+      - ReceiverList{c5992ed 2720 system/1000/u-1 local:8f32d04}
+      - ReceiverList{c5f8444 2720 system/1000/u-1 local:9b54157}
+      - ReceiverList{c5fed83 2720 system/1000/u0 local:b029c32}
+      - ReceiverList{c67ce83 2720 system/1000/u0 local:2a96132}
+      - ReceiverList{c6fc3a4 2720 system/1000/u0 local:6ab6237}
+      - ReceiverList{c719a84 2720 system/1000/u-1 local:f84c897}
+      - ReceiverList{c720d68 2720 system/1000/u0 local:7ed688b}
+      - ReceiverList{c80aee7 2720 system/1000/u0 local:2b9b4a6}
+      - ReceiverList{c821c1d 2720 system/1000/u0 local:2905cf4}
+      - ReceiverList{c8ff68b 2720 system/1000/u0 local:d08845a}
+      - ReceiverList{cafdaf0 2720 system/1000/u0 local:3435733}
+      - ReceiverList{cb5d213 2720 system/1000/u-1 local:1c5f902}
+      - ReceiverList{cbbc71f 2720 system/1000/u-1 local:9bdaabe}
+      - ReceiverList{cc46518 2720 system/1000/u0 local:d1890fb}
+      - ReceiverList{cc7a9b3 2720 system/1000/u0 local:c5feb22}
+      - ReceiverList{ccac5aa 2720 system/1000/u0 local:fc4b095}
+      - ReceiverList{ccf987b 2720 system/1000/u0 local:63ab80a}
+      - ReceiverList{ce3fdc1 2720 system/1000/u-1 local:ad3eea8}
+      - ReceiverList{ce680f6 2720 system/1000/u-1 local:1905991}
+      - ReceiverList{cf2a0b0 2720 system/1000/u-1 local:e29bf3}
+      - ReceiverList{d06aa27 2720 system/1000/u0 local:67994e6}
+      - ReceiverList{d37d1c3 2720 system/1000/u-1 local:f66972}
+      - ReceiverList{d3ceef3 2720 system/1000/u-1 local:c75fd62}
+      - ReceiverList{d68f0c7 2720 system/1000/u0 local:db45206}
+      - ReceiverList{d6b5577 2720 system/1000/u-1 local:4439b76}
+      - ReceiverList{d755005 2720 system/1000/u-1 local:5d1cf7c}
+      - ReceiverList{d973bc2 2720 system/1000/u0 local:82f500d}
+      - ReceiverList{d9f7306 2720 system/1000/u0 local:e4c89e1}
+      - ReceiverList{da2e44d 2720 system/1000/u-1 local:6f367e4}
+      - ReceiverList{da33da4 2720 system/1000/u0 local:af88437}
+      - ReceiverList{dae8802 2720 system/1000/u0 local:e9f254d}
+      - ReceiverList{dbfe1ae 2720 system/1000/u0 local:8146a29}
+      - ReceiverList{dc8dec2 2720 system/1000/u0 local:7659f0d}
+      - ReceiverList{dcc43e4 2720 system/1000/u-1 local:824bb77}
+      - ReceiverList{de2dd4b 2720 system/1000/u0 local:d4fce1a}
+      - ReceiverList{df2fb4c 2720 system/1000/u-1 local:bef8f7f}
+      - ReceiverList{e00e575 2720 system/1000/u0 local:d0194ac}
+      - ReceiverList{e04be08 2720 system/1000/u0 local:28ff7ab}
+      - ReceiverList{e0cee35 2720 system/1000/u-1 local:89486c}
+      - ReceiverList{e11b0d3 2720 system/1000/u-1 local:93f1ac2}
+      - ReceiverList{e2fa536 2720 system/1000/u0 local:9f266d1}
+      - ReceiverList{e32f45d 2720 system/1000/u-1 local:a186e34}
+      - ReceiverList{e4b52d7 2720 system/1000/u-1 local:499b256}
+      - ReceiverList{e5a7bf7 2720 system/1000/u0 local:d754bf6}
+      - ReceiverList{e5ce928 2720 system/1000/u0 local:f0f5b4b}
+      - ReceiverList{e5cfe42 2720 system/1000/u0 local:e408c8d}
+      - ReceiverList{e5ea20e 2720 system/1000/u0 local:6ae7009}
+      - ReceiverList{e6eac03 2720 system/1000/u0 local:e3344b2}
+      - ReceiverList{eb88245 2720 system/1000/u-1 local:4b562bc}
+      - ReceiverList{eba9d7e 2720 system/1000/u0 local:eb87339}
+      - ReceiverList{ebdee4a 2720 system/1000/u-1 local:69e97b5}
+      - ReceiverList{ed4a389 2720 system/1000/u-1 local:47bee90}
+      - ReceiverList{ed8d0ec 2720 system/1000/u0 local:256b79f}
+      - ReceiverList{ed98bfb 2720 system/1000/u0 local:e2e498a}
+      - ReceiverList{efaee41 2720 system/1000/u-1 local:9265128}
+      - ReceiverList{f098e6b 2720 system/1000/u0 local:64c0fba}
+      - ReceiverList{f0e9814 2720 system/1000/u-1 local:1480267}
+      - ReceiverList{f2106de 2720 system/1000/u0 local:3b2619}
+      - ReceiverList{f263438 2720 system/1000/u-1 local:4f1a89b}
+      - ReceiverList{f2b733a 2720 system/1000/u-1 local:c4c5a65}
+      - ReceiverList{f53d85d 2720 system/1000/u0 local:15e6234}
+      - ReceiverList{f577ffe 2720 system/1000/u0 local:f094fb9}
+      - ReceiverList{f604442 2720 system/1000/u-1 local:bcd2a8d}
+      - ReceiverList{f67c115 2720 system/1000/u-1 local:cd21acc}
+      - ReceiverList{f696ac5 2720 system/1000/u-1 local:46e9d3c}
+      - ReceiverList{f7d3717 2720 system/1000/u0 local:c0f7f96}
+      - ReceiverList{f7d8077 2720 system/1000/u0 local:5e79276}
+      - ReceiverList{f89c3be 2720 system/1000/u0 local:ccf4a79}
+      - ReceiverList{f95ab42 2720 system/1000/u-1 local:56bcd8d}
+      - ReceiverList{f9a30eb 2720 system/1000/u0 local:307ac3a}
+      - ReceiverList{f9b8c0b 2720 system/1000/u-1 local:c56ffda}
+      - ReceiverList{f9e0721 2720 system/1000/u-1 local:b34c188}
+      - ReceiverList{fad3227 2720 system/1000/u0 local:9053ce6}
+      - ReceiverList{fadfcbf 2720 system/1000/u-1 local:b26b2de}
+      - ReceiverList{fb8ab21 2720 system/1000/u0 local:e437588}
+      - ReceiverList{fbf2271 2720 system/1000/u-1 local:926f818}
+      - ReceiverList{fc970e9 2720 system/1000/u0 local:7f81570}
+      - ReceiverList{fceccf1 2720 system/1000/u-1 local:758bc98}
+      - ReceiverList{fdc3d00 2720 system/1000/u0 local:f5ab783}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.1 s.10 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} as.1 ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.1 s.10 fontWeightAdjustment=0}
+  *APP* UID 1000 ProcessRecord{e8633d6 4253:com.cvte.tv.media/1000}
+    user #0 uid=1000 gids={3002, 3003, 3001, 3007, 1007, 1000, 9997, 1079, 1077}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    class=com.cvte.tv.media.player.MediaPlayerApplication
+    dir=/vendor/app/LiteMediaPlayer/LiteMediaPlayer.apk publicDir=/vendor/app/LiteMediaPlayer/LiteMediaPlayer.apk data=/data/user/0/com.cvte.tv.media
+    packageList={com.cvte.tv.media}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@a780b13
+    pid=4253
+    lastActivityTime=-4m11s44ms    startUpTime=-4m12s632ms    startElapsedTime=-4m12s632ms
+    startSeq=23
+    mountMode=INSTALLER
+    lastCpuTime=0
+    lastRssTime=-4m12s638ms rssProcState=20 rssStatType=0 nextRssTime=+15m38s770ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-4m12s445ms lastLowMemory=-4m12s445ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x20
+    adjSeq=338 lruSeq=280
+    oom adj: max=1001 curRaw=905 setRaw=905 cur=905 set=905
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=19 mRepProcState=19 setProcState=19 lastStateTime=-4m12s448ms
+    curCapability=------- setCapability=-------
+
+    cached=true empty=true
+    whenUnimportant=-4m47s306ms
+    mConnections:
+      - ConnectionRecord{14abb0b u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@20f4a3 flags=0x1}
+      - ConnectionRecord{1a403a0 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@20f4a3 flags=0x1}
+      - ConnectionRecord{2e11eef u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@20f4a3 flags=0x1}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - android.support.v4.content.FileProvider
+        -> ContentProviderRecord{c2eb150 u0 com.cvte.tv.media/android.support.v4.content.FileProvider}
+    mReceivers:
+      - ReceiverList{c3cd82 4253 com.cvte.tv.media/1000/u0 remote:65010cd}
+      - ReceiverList{4d9ecc9 4253 com.cvte.tv.media/1000/u0 remote:e0f94d0}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *PERS* UID 1073 ProcessRecord{28108e 3182:com.android.networkstack.process/1073}
+    user #0 uid=1073 gids={3002, 3003, 3007, 3006, 3005, 3004, 1073, 9997}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    dir=/system/priv-app/NetworkStack/NetworkStack.apk publicDir=/system/priv-app/NetworkStack/NetworkStack.apk data=/data/user_de/0/com.android.networkstack
+    packageList={com.android.networkstack, com.android.networkstack.tethering}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@dc80f49
+    pid=3182
+    lastActivityTime=-4m21s134ms    startUpTime=-4m29s600ms    startElapsedTime=-4m29s600ms
+    persistent=true removed=false
+    startSeq=2
+    mountMode=DEFAULT
+    lastRssTime=-4m29s601ms rssProcState=20 rssStatType=0 nextRssTime=+15m24s273ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-4m29s429ms lastLowMemory=-4m29s429ms reportLowMemory=false
+    currentHostingComponentTypes=0x200 historicalHostingComponentTypes=0x200
+    reportedInteraction=true time=-4m29s433ms
+    adjSeq=268 lruSeq=13
+    oom adj: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-4m29s433ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    Services:
+      - ServiceRecord{e168889 u0 com.android.networkstack/com.android.server.NetworkStackService c:android}
+      - ServiceRecord{f2c78cb u0 com.android.networkstack.tethering/.TetheringService c:android}
+    scheduleServiceTimeoutPending=false
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->3182:com.android.networkstack.process/1073 s1/1 u0/0 +4m29s239ms
+    mReceivers:
+      - ReceiverList{4486067 3182 com.android.networkstack.process/1073/u0 remote:9f33c26}
+      - ReceiverList{8b94caa 3182 com.android.networkstack.process/1073/u0 remote:9ccf395}
+      - ReceiverList{ea230d0 3182 com.android.networkstack.process/1073/u0 remote:b93d893}
+      - ReceiverList{f1c30ab 3182 com.android.networkstack.process/1073/u0 remote:8d6d2fa}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *PERS* UID 1000 ProcessRecord{1df935c 3241:com.cvte.tv.globalui/1000}
+    user #0 uid=1000 gids={3002, 3003, 3001, 3007, 1007, 1000, 9997, 1079, 1077}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    class=com.cvte.tv.globalui.TvApplication
+    dir=/vendor/app/LiteTvGlobalUI/LiteTvGlobalUI.apk publicDir=/vendor/app/LiteTvGlobalUI/LiteTvGlobalUI.apk data=/data/user/0/com.cvte.tv.globalui
+    packageList={com.cvte.tv.globalui}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@e4cf04e
+    pid=3241
+    lastActivityTime=-4m28s498ms    startUpTime=-4m29s342ms    startElapsedTime=-4m29s342ms
+    persistent=true removed=false
+    startSeq=3
+    mountMode=INSTALLER
+    lastRssTime=-4m29s348ms rssProcState=20 rssStatType=0 nextRssTime=+15m24s272ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-4m29s189ms lastLowMemory=-4m29s189ms reportLowMemory=false
+    currentHostingComponentTypes=0x102 historicalHostingComponentTypes=0x102
+    reportedInteraction=true time=-4m29s200ms
+    adjSeq=268 lruSeq=19
+    oom adj: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-4m29s199ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    mHasForegroundServices=true forcingToImportant=null
+    Services:
+      - ServiceRecord{52070e2 u0 com.cvte.tv.globalui/.OptionService c:com.cvte.tv.globalui}
+    mConnections:
+      - ConnectionRecord{4143157 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@9340c83 flags=0x1}
+      - ConnectionRecord{74b6e00 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@9340c83 flags=0x1}
+      - ConnectionRecord{ce0a92d u0 CR com.cvte.tv.ucservice/.TvAuthService:@3ebb444 flags=0x1}
+      - ConnectionRecord{d1b4381 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@9340c83 flags=0x1}
+    scheduleServiceTimeoutPending=false
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->3241:com.cvte.tv.globalui/1000 s1/1 u0/0 +4m28s426ms
+    mReceivers:
+      - ReceiverList{213d3aa 3241 com.cvte.tv.globalui/1000/u0 remote:3713695}
+      - ReceiverList{86ec2e4 3241 com.cvte.tv.globalui/1000/u0 remote:bd5d677}
+      - ReceiverList{87ba711 3241 com.cvte.tv.globalui/1000/u0 remote:e62b38}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *APP* UID 10013 ProcessRecord{9f2ddff 3721:com.google.process.gservices/u0a13}
+    user #0 uid=10013 gids={2001, 1005, 3002, 3003, 3001, 3007, 1007, 3006, 50013, 20013, 9997}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    dir=/system/priv-app/google-android-gsf/google-android-gsf.apk publicDir=/system/priv-app/google-android-gsf/google-android-gsf.apk data=/data/user/0/com.google.android.gsf
+    packageList={com.google.android.gsf}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@755927c
+    pid=3721
+    lastActivityTime=-4m2s272ms    startUpTime=-4m24s565ms    startElapsedTime=-4m24s565ms
+    startSeq=14
+    mountMode=DEFAULT
+    lastCpuTime=0
+    lastRssTime=-4m24s575ms rssProcState=20 rssStatType=0 nextRssTime=+15m38s762ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-4m24s395ms lastLowMemory=-4m24s395ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x40
+    adjSeq=330 lruSeq=342
+    oom adj: max=1001 curRaw=700 setRaw=700 cur=700 set=700
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=15 mRepProcState=15 setProcState=15 lastStateTime=-4m2s204ms
+    curCapability=------- setCapability=-------
+
+    cached=false empty=false
+    whenUnimportant=-4m2s204ms
+    scheduleServiceTimeoutPending=false
+    lastProviderTime=-4m2s204ms
+    Published Providers:
+      - com.google.android.gsf.gservices.GservicesProvider
+        -> ContentProviderRecord{a59511e u0 com.google.android.gsf/.gservices.GservicesProvider}
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->3721:com.google.process.gservices/u0a13 s1/1 u0/0 +4m24s126ms
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *PERS* UID 1000 ProcessRecord{e3ae7eb 3267:com.vendor.vnaudiomanager/1000}
+    user #0 uid=1000 gids={3002, 3003, 3001, 3007, 1007, 1000, 9997, 1079, 1077}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    class=com.vendor.vnaudiomanager.VnAudioApplication
+    dir=/system/app/VnAudioManager/VnAudioManager.apk publicDir=/system/app/VnAudioManager/VnAudioManager.apk data=/data/user_de/0/com.vendor.vnaudiomanager
+    packageList={com.vendor.vnaudiomanager}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@9f95705
+    pid=3267
+    lastActivityTime=-4m25s759ms    startUpTime=-4m29s345ms    startElapsedTime=-4m29s345ms
+    persistent=true removed=false
+    startSeq=4
+    mountMode=INSTALLER
+    lastRssTime=-4m29s347ms rssProcState=20 rssStatType=0 nextRssTime=+15m24s265ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-4m29s137ms lastLowMemory=-4m29s137ms reportLowMemory=false
+    currentHostingComponentTypes=0x2 historicalHostingComponentTypes=0x2
+    reportedInteraction=true time=-4m29s143ms
+    adjSeq=268 lruSeq=21
+    oom adj: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-4m29s142ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    Services:
+      - ServiceRecord{aaa64c3 u0 com.vendor.vnaudiomanager/.VnAudioStartupService c:com.vendor.vnaudiomanager}
+    scheduleServiceTimeoutPending=false
+    mReceivers:
+      - ReceiverList{46ac7bf 3267 com.vendor.vnaudiomanager/1000/u0 remote:afbc9de}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *PERS* UID 1000 ProcessRecord{ade17c7 3268:com.huanglong.imstandbyservice/1000}
+    user #0 uid=1000 gids={3002, 3003, 3001, 3007, 1007, 1000, 9997, 1079, 1077}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    class=com.huanglong.imstandbyservice.ImStandbyApplication
+    dir=/system/app/ImStandbyService/ImStandbyService.apk publicDir=/system/app/ImStandbyService/ImStandbyService.apk data=/data/user/0/com.huanglong.imstandbyservice
+    packageList={com.huanglong.imstandbyservice}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@a8bc35a
+    pid=3268
+    lastActivityTime=-4m20s629ms    startUpTime=-4m29s344ms    startElapsedTime=-4m29s344ms
+    persistent=true removed=false
+    startSeq=5
+    mountMode=INSTALLER
+    lastRssTime=-4m29s345ms rssProcState=20 rssStatType=0 nextRssTime=+15m24s263ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-4m29s153ms lastLowMemory=-4m29s153ms reportLowMemory=false
+    currentHostingComponentTypes=0x2 historicalHostingComponentTypes=0x2
+    reportedInteraction=true time=-4m29s155ms
+    adjSeq=268 lruSeq=20
+    oom adj: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-4m29s154ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    Services:
+      - ServiceRecord{514b9d7 u0 com.huanglong.imstandbyservice/.ImStandbyService c:com.huanglong.imstandbyservice}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{4a3c98b u0 com.huanglong.imstandbyservice/androidx.startup.InitializationProvider}
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->3268:com.huanglong.imstandbyservice/1000 s1/1 u0/0 +4m28s316ms
+    mReceivers:
+      - ReceiverList{f38541d 3268 com.huanglong.imstandbyservice/1000/u0 remote:1dc74f4}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *PERS* UID 1000 ProcessRecord{d2f8d1d 3292:com.cvte.tv.api.impl/1000}
+    user #0 uid=1000 gids={3002, 3003, 3001, 3007, 1007, 1000, 9997, 1079, 1077}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    dir=/system/app/cvte-api-service/cvte-api-service.apk publicDir=/system/app/cvte-api-service/cvte-api-service.apk data=/data/user/0/com.cvte.tv.api.impl
+    packageList={com.cvte.tv.api.impl}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@da75a68
+    pid=3292
+    lastActivityTime=-4m25s662ms    startUpTime=-4m29s343ms    startElapsedTime=-4m29s343ms
+    persistent=true removed=false
+    startSeq=6
+    mountMode=INSTALLER
+    lastRssTime=-4m29s344ms rssProcState=20 rssStatType=0 nextRssTime=+15m24s261ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-4m28s989ms lastLowMemory=-4m28s989ms reportLowMemory=false
+    currentHostingComponentTypes=0x242 historicalHostingComponentTypes=0x242
+    reportedInteraction=true time=-4m29s2ms
+    adjSeq=268 lruSeq=23
+    oom adj: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-4m29s2ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    hasClientActivities=true hasAboveClient=false treatLikeActivity=false
+    Services:
+      - ServiceRecord{69b8aa u0 com.cvte.tv.api.impl/com.cvte.tv.api.customer.CustomerService c:com.cvte.tv.api.impl}
+      - ServiceRecord{6ddc8e7 u0 com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService c:com.cvte.tv.globalui}
+      - ServiceRecord{71b6872 u0 com.cvte.tv.api.impl/com.cvte.tv.api.HotkeyService c:android}
+    mConnections:
+      - ConnectionRecord{46e4b3a u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@3f39265 flags=0x1}
+      - ConnectionRecord{71f866b u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@84ad0e5 flags=0x1}
+      - ConnectionRecord{9ef0792 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@83aa91d flags=0x1}
+      - ConnectionRecord{d0dd548 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@6bde3eb flags=0x1}
+      - ConnectionRecord{fd80560 u0 CR com.cvte.tv.api.impl/com.cvte.tv.api.TvApiService:@c00e563 flags=0x1}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.cvte.tv.api.customer.TVApiContentProvider
+        -> ContentProviderRecord{23d5e81 u0 com.cvte.tv.api.impl/com.cvte.tv.api.customer.TVApiContentProvider}
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->3292:com.cvte.tv.api.impl/1000 s1/1 u0/0 +4m27s650ms
+    mReceivers:
+      - ReceiverList{202881c 3292 com.cvte.tv.api.impl/1000/u0 remote:ea50d8f}
+      - ReceiverList{334d54b 3292 com.cvte.tv.api.impl/1000/u0 remote:d4ea61a}
+      - ReceiverList{3a5ed53 3292 com.cvte.tv.api.impl/1000/u0 remote:8c47942}
+      - ReceiverList{4025237 3292 com.cvte.tv.api.impl/1000/u0 remote:e999336}
+      - ReceiverList{424cf0c 3292 com.cvte.tv.api.impl/1000/u0 remote:b95a3f}
+      - ReceiverList{46ef3ab 3292 com.cvte.tv.api.impl/1000/u0 remote:67ec1fa}
+      - ReceiverList{47e6297 3292 com.cvte.tv.api.impl/1000/u0 remote:7f42916}
+      - ReceiverList{4d40c41 3292 com.cvte.tv.api.impl/1000/u0 remote:4592728}
+      - ReceiverList{5ad8dd4 3292 com.cvte.tv.api.impl/1000/u0 remote:1563727}
+      - ReceiverList{706ded5 3292 com.cvte.tv.api.impl/1000/u0 remote:ea8178c}
+      - ReceiverList{724e78e 3292 com.cvte.tv.api.impl/1000/u0 remote:8345b89}
+      - ReceiverList{87979cf 3292 com.cvte.tv.api.impl/1000/u0 remote:fccba2e}
+      - ReceiverList{8852078 3292 com.cvte.tv.api.impl/1000/u0 remote:4839ddb}
+      - ReceiverList{967a7d9 3292 com.cvte.tv.api.impl/1000/u0 remote:3421220}
+      - ReceiverList{983512f 3292 com.cvte.tv.api.impl/1000/u0 remote:5c3d30e}
+      - ReceiverList{c803030 3292 com.cvte.tv.api.impl/1000/u0 remote:9f6b973}
+      - ReceiverList{d83315f 3292 com.cvte.tv.api.impl/1000/u0 remote:f3355fe}
+      - ReceiverList{e5ae337 3292 com.cvte.tv.api.impl/1000/u0 remote:9a5c836}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+    BoundClientUids:[10016, 1000, 10003]
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *APP* UID 10040 ProcessRecord{a939f71 3621:com.android.providers.media.module/u0a40}
+    user #0 uid=10040 gids={3007, 50040, 20040, 9997, 1015, 1078, 1079, 1023, 1077}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    class=com.android.providers.media.MediaApplication
+    dir=/apex/com.android.mediaprovider/priv-app/MediaProvider@AP3A.240905.015.A2/MediaProvider.apk publicDir=/apex/com.android.mediaprovider/priv-app/MediaProvider@AP3A.240905.015.A2/MediaProvider.apk data=/data/user/0/com.android.providers.media.module
+    packageList={com.android.providers.media.module}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@fb2bb26
+    pid=3621
+    lastActivityTime=-4m10s792ms    startUpTime=-4m26s5ms    startElapsedTime=-4m26s5ms
+    startSeq=9
+    mountMode=PASS_THROUGH
+    lastRssTime=-4m26s16ms rssProcState=20 rssStatType=0 nextRssTime=+15m24s259ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-4m25s739ms lastLowMemory=-4m25s739ms reportLowMemory=false
+    currentHostingComponentTypes=0x200 historicalHostingComponentTypes=0x260
+    reportedInteraction=true time=-4m24s30ms
+    adjSeq=328 lruSeq=286
+    oom adj: max=1001 curRaw=-700 setRaw=-700 cur=-700 set=-700
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=false
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-4m24s29ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    Services:
+      - ServiceRecord{794e239 u0 com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl c:android}
+    scheduleServiceTimeoutPending=false
+    lastProviderTime=-4m2s216ms
+    Published Providers:
+      - com.android.providers.media.photopicker.PhotoPickerProvider
+        -> ContentProviderRecord{9837367 u0 com.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerProvider}
+      - com.android.providers.media.MediaDocumentsProvider
+        -> ContentProviderRecord{2cbb514 u0 com.android.providers.media.module/com.android.providers.media.MediaDocumentsProvider}
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{36061bd u0 com.android.providers.media.module/androidx.startup.InitializationProvider}
+      - com.android.providers.media.MediaProvider
+        -> ContentProviderRecord{595cba9 u0 com.android.providers.media.module/com.android.providers.media.MediaProvider}
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->3621:com.android.providers.media.module/u0a40 s1/1 u0/0 +4m25s6ms
+    mReceivers:
+      - ReceiverList{d106201 3621 com.android.providers.media.module/10040/u0 remote:e9e3be8}
+      - ReceiverList{f1068da 3621 com.android.providers.media.module/10040/u0 remote:fbb2285}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *PERS* UID 10036 ProcessRecord{2b9e122 3120:com.android.systemui/u0a36}
+    user #0 uid=10036 gids={1065, 3002, 3001, 3006, 50036, 20036, 9997, 1077}
+    mRequiredAbi=armeabi-v7a instructionSet=null
+    class=com.android.systemui.SystemUIApplication
+    dir=/system/system_ext/priv-app/TvSystemUI/TvSystemUI.apk publicDir=/system/system_ext/priv-app/TvSystemUI/TvSystemUI.apk data=/data/user_de/0/com.android.systemui
+    packageList={com.android.systemui}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@2ff63b2
+    pid=3120
+    lastActivityTime=-17s787ms    startUpTime=-4m29s976ms    startElapsedTime=-4m29s976ms
+    persistent=true removed=false
+    startSeq=1
+    mountMode=DEFAULT
+    lastRssTime=-4m29s979ms rssProcState=20 rssStatType=0 nextRssTime=+15m24s257ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-4m29s800ms lastLowMemory=-4m29s800ms reportLowMemory=false
+    currentHostingComponentTypes=0x202 historicalHostingComponentTypes=0x202
+    reportedInteraction=true time=-4m29s802ms
+    adjSeq=268 lruSeq=7
+    oom adj: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-4m29s802ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    Services:
+      - ServiceRecord{3be2db6 u0 com.android.systemui/.dump.SystemUIAuxiliaryDumpService c:com.android.systemui}
+      - ServiceRecord{e223904 u0 com.android.systemui/.wallpapers.ImageWallpaper c:android}
+      - ServiceRecord{f32b7cb u0 com.android.systemui/.SystemUIService c:android}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{4c9df03 u0 com.android.systemui/androidx.startup.InitializationProvider}
+      - androidx.core.content.FileProvider
+        -> ContentProviderRecord{b390e80 u0 com.android.systemui/androidx.core.content.FileProvider}
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->3120:com.android.systemui/u0a36 s1/1 u0/0 +4m29s372ms
+    mReceivers:
+      - ReceiverList{67b938 3120 com.android.systemui/10036/u-1 remote:5e2219b}
+      - ReceiverList{7c5d9a 3120 com.android.systemui/10036/u0 remote:7bef245}
+      - ReceiverList{9793a1 3120 com.android.systemui/10036/u0 remote:a22b008}
+      - ReceiverList{e61fa3 3120 com.android.systemui/10036/u0 remote:d17c2d2}
+      - ReceiverList{12062f7 3120 com.android.systemui/10036/u0 remote:f966ef6}
+      - ReceiverList{12b1eaf 3120 com.android.systemui/10036/u-1 remote:61c668e}
+      - ReceiverList{1421f7e 3120 com.android.systemui/10036/u-1 remote:484bd39}
+      - ReceiverList{142684a 3120 com.android.systemui/10036/u0 remote:ae0b9b5}
+      - ReceiverList{1c6e740 3120 com.android.systemui/10036/u-1 remote:378a2c3}
+      - ReceiverList{1d8a056 3120 com.android.systemui/10036/u-1 remote:443da71}
+      - ReceiverList{212152f 3120 com.android.systemui/10036/u-1 remote:803270e}
+      - ReceiverList{251f734 3120 com.android.systemui/10036/u0 remote:14eea07}
+      - ReceiverList{273dd26 3120 com.android.systemui/10036/u0 remote:4a5c881}
+      - ReceiverList{27d9446 3120 com.android.systemui/10036/u0 remote:9b56821}
+      - ReceiverList{2b63b07 3120 com.android.systemui/10036/u0 remote:9b5d46}
+      - ReceiverList{2b68c54 3120 com.android.systemui/10036/u0 remote:2021fa7}
+      - ReceiverList{2bb6551 3120 com.android.systemui/10036/u0 remote:bf0fa78}
+      - ReceiverList{3522f01 3120 com.android.systemui/10036/u-1 remote:2c31ce8}
+      - ReceiverList{35b7dd2 3120 com.android.systemui/10036/u0 remote:4d2105d}
+      - ReceiverList{3a12080 3120 com.android.systemui/10036/u0 remote:5ef903}
+      - ReceiverList{3f6926f 3120 com.android.systemui/10036/u0 remote:962514e}
+      - ReceiverList{40585e5 3120 com.android.systemui/10036/u-1 remote:d0bb0dc}
+      - ReceiverList{40de713 3120 com.android.systemui/10036/u0 remote:fcd4202}
+      - ReceiverList{43e716c 3120 com.android.systemui/10036/u-1 remote:a448a1f}
+      - ReceiverList{4a4fcda 3120 com.android.systemui/10036/u0 remote:b358685}
+      - ReceiverList{4e56bbd 3120 com.android.systemui/10036/u0 remote:676a714}
+      - ReceiverList{4eaacad 3120 com.android.systemui/10036/u-1 remote:89595c4}
+      - ReceiverList{5215c9f 3120 com.android.systemui/10036/u0 remote:38e263e}
+      - ReceiverList{5400c21 3120 com.android.systemui/10036/u0 remote:bb7ba88}
+      - ReceiverList{598fe1d 3120 com.android.systemui/10036/u0 remote:c0d86f4}
+      - ReceiverList{5e6dee0 3120 com.android.systemui/10036/u0 remote:f0534e3}
+      - ReceiverList{5f35b5b 3120 com.android.systemui/10036/u-1 remote:91a3a6a}
+      - ReceiverList{641f158 3120 com.android.systemui/10036/u0 remote:59fa63b}
+      - ReceiverList{6865a9e 3120 com.android.systemui/10036/u0 remote:4d670d9}
+      - ReceiverList{6a105f2 3120 com.android.systemui/10036/u0 remote:25624fd}
+      - ReceiverList{6a55955 3120 com.android.systemui/10036/u-1 remote:921ec0c}
+      - ReceiverList{7345480 3120 com.android.systemui/10036/u-1 remote:e2e7d03}
+      - ReceiverList{753d24e 3120 com.android.systemui/10036/u0 remote:f53949}
+      - ReceiverList{7bd97a8 3120 com.android.systemui/10036/u-1 remote:ce3b3cb}
+      - ReceiverList{7ea218d 3120 com.android.systemui/10036/u0 remote:d885224}
+      - ReceiverList{8384a30 3120 com.android.systemui/10036/u-1 remote:376fb73}
+      - ReceiverList{8ca6bfd 3120 com.android.systemui/10036/u0 remote:54a8054}
+      - ReceiverList{8d86b17 3120 com.android.systemui/10036/u0 remote:9c70396}
+      - ReceiverList{8f79b91 3120 com.android.systemui/10036/u0 remote:bbf21b8}
+      - ReceiverList{912d5b8 3120 com.android.systemui/10036/u0 remote:d0de01b}
+      - ReceiverList{9c94678 3120 com.android.systemui/10036/u0 remote:9489bdb}
+      - ReceiverList{9e3390a 3120 com.android.systemui/10036/u0 remote:cb35575}
+      - ReceiverList{a278668 3120 com.android.systemui/10036/u0 remote:799258b}
+      - ReceiverList{a6981d4 3120 com.android.systemui/10036/u0 remote:c797b27}
+      - ReceiverList{a805305 3120 com.android.systemui/10036/u-1 remote:1eafe7c}
+      - ReceiverList{a9e2fb2 3120 com.android.systemui/10036/u-1 remote:64addbd}
+      - ReceiverList{aae30be 3120 com.android.systemui/10036/u-1 remote:73d4b79}
+      - ReceiverList{abfb284 3120 com.android.systemui/10036/u0 remote:c5c4097}
+      - ReceiverList{b1bfd44 3120 com.android.systemui/10036/u0 remote:e23fe57}
+      - ReceiverList{b28feac 3120 com.android.systemui/10036/u-1 remote:7b8045f}
+      - ReceiverList{b8a1f85 3120 com.android.systemui/10036/u-1 remote:2022cfc}
+      - ReceiverList{b8b3a1e 3120 com.android.systemui/10036/u0 remote:c6d1e59}
+      - ReceiverList{bb03c31 3120 com.android.systemui/10036/u0 remote:da960d8}
+      - ReceiverList{bd13310 3120 com.android.systemui/10036/u-1 remote:6707bd3}
+      - ReceiverList{bd4b8b4 3120 com.android.systemui/10036/u0 remote:f05c187}
+      - ReceiverList{bdfde7a 3120 com.android.systemui/10036/u0 remote:f2e6aa5}
+      - ReceiverList{be1df38 3120 com.android.systemui/10036/u-1 remote:3f51f9b}
+      - ReceiverList{bf2ef23 3120 com.android.systemui/10036/u-1 remote:f202052}
+      - ReceiverList{c2324dc 3120 com.android.systemui/10036/u-1 remote:427254f}
+      - ReceiverList{c728f67 3120 com.android.systemui/10036/u-1 remote:2bcc726}
+      - ReceiverList{c774624 3120 com.android.systemui/10036/u-1 remote:ced5eb7}
+      - ReceiverList{ca0ab8f 3120 com.android.systemui/10036/u-1 remote:1ae9aee}
+      - ReceiverList{ca71f87 3120 com.android.systemui/10036/u0 remote:ee703c6}
+      - ReceiverList{cd7a38b 3120 com.android.systemui/10036/u0 remote:a1ec55a}
+      - ReceiverList{d46a6ef 3120 com.android.systemui/10036/u0 remote:94be7ce}
+      - ReceiverList{d487087 3120 com.android.systemui/10036/u0 remote:ce6f8c6}
+      - ReceiverList{dc2b879 3120 com.android.systemui/10036/u0 remote:7128140}
+      - ReceiverList{dc772f0 3120 com.android.systemui/10036/u0 remote:21a4f33}
+      - ReceiverList{dd088fb 3120 com.android.systemui/10036/u-1 remote:4df1a8a}
+      - ReceiverList{de8918e 3120 com.android.systemui/10036/u0 remote:a746d89}
+      - ReceiverList{e328482 3120 com.android.systemui/10036/u0 remote:3fb43cd}
+      - ReceiverList{e5bfcd0 3120 com.android.systemui/10036/u-1 remote:a255493}
+      - ReceiverList{e6513f9 3120 com.android.systemui/10036/u0 remote:9f1ac0}
+      - ReceiverList{e8866ce 3120 com.android.systemui/10036/u0 remote:d854fc9}
+      - ReceiverList{eafaff7 3120 com.android.systemui/10036/u-1 remote:9cecff6}
+      - ReceiverList{f42b2da 3120 com.android.systemui/10036/u0 remote:7805485}
+      - ReceiverList{fbb22ec 3120 com.android.systemui/10036/u0 remote:ee7119f}
+      - ReceiverList{fc84715 3120 com.android.systemui/10036/u0 remote:3e8f8cc}
+      - ReceiverList{fc9db52 3120 com.android.systemui/10036/u0 remote:db173dd}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.9 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.9 fontWeightAdjustment=0}
+  *APP* UID 10005 ProcessRecord{8111a9d 3694:android.process.media/u0a5}
+    user #0 uid=10005 gids={2001, 3003, 3007, 50005, 20005, 9997, 1015, 1078, 1079, 1077}
+    mRequiredAbi=armeabi-v7a instructionSet=null
+    dir=/system/priv-app/DownloadProvider/DownloadProvider.apk publicDir=/system/priv-app/DownloadProvider/DownloadProvider.apk data=/data/user/0/com.android.providers.downloads
+    packageList={com.android.providers.downloads}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@b65cb9
+    pid=3694
+    lastActivityTime=-4m10s983ms    startUpTime=-4m25s142ms    startElapsedTime=-4m25s142ms
+    startSeq=13
+    mountMode=ANDROID_WRITABLE
+    lastCpuTime=0
+    lastRssTime=-4m25s149ms rssProcState=20 rssStatType=0 nextRssTime=+15m38s750ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-4m24s652ms lastLowMemory=-4m24s652ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x60
+    adjSeq=318 lruSeq=281
+    oom adj: max=1001 curRaw=700 setRaw=700 cur=700 set=700
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=15 mRepProcState=15 setProcState=15 lastStateTime=-4m2s244ms
+    curCapability=------- setCapability=-------
+
+    cached=false empty=false
+    whenUnimportant=-4m2s244ms
+    scheduleServiceTimeoutPending=false
+    lastProviderTime=-4m2s244ms
+    Published Providers:
+      - com.android.providers.downloads.DownloadStorageProvider
+        -> ContentProviderRecord{dfc08fe u0 com.android.providers.downloads/.DownloadStorageProvider}
+      - com.android.providers.downloads.DownloadProvider
+        -> ContentProviderRecord{1a4574 u0 com.android.providers.downloads/.DownloadProvider}
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->3694:android.process.media/u0a5 s1/1 u0/0 +4m24s407ms
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *PERS* UID 1000 ProcessRecord{bac1b92 3303:com.cvte.tv.ucservice/1000}
+    user #0 uid=1000 gids={3002, 3003, 3001, 3007, 1007, 1000, 9997, 1079, 1077}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    class=com.cvte.tv.ucservice.UserCenterApplication
+    dir=/vendor/app/UCService2/UCService2.apk publicDir=/vendor/app/UCService2/UCService2.apk data=/data/user/0/com.cvte.tv.ucservice
+    packageList={com.cvte.tv.ucservice}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@181685f
+    pid=3303
+    lastActivityTime=-4m27s810ms    startUpTime=-4m29s347ms    startElapsedTime=-4m29s347ms
+    persistent=true removed=false
+    startSeq=7
+    mountMode=INSTALLER
+    lastRssTime=-4m29s348ms rssProcState=20 rssStatType=0 nextRssTime=+15m24s254ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-4m29s40ms lastLowMemory=-4m29s40ms reportLowMemory=false
+    currentHostingComponentTypes=0x202 historicalHostingComponentTypes=0x202
+    reportedInteraction=true time=-4m29s49ms
+    adjSeq=268 lruSeq=22
+    oom adj: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-4m29s47ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    hasClientActivities=true hasAboveClient=false treatLikeActivity=false
+    Services:
+      - ServiceRecord{44bab77 u0 com.cvte.tv.ucservice/.TvAuthService c:com.cvte.tv.launcher.haumea}
+      - ServiceRecord{fdc733d u0 com.cvte.tv.ucservice/.TvUcBlockService c:com.cvte.tv.ucservice}
+    scheduleServiceTimeoutPending=false
+    Connected Providers:
+      - 23d5e81/com.cvte.tv.api.impl/com.cvte.tv.api.customer.TVApiContentProvider->3303:com.cvte.tv.ucservice/1000 s0/0 u1/1 +4m21s98ms
+    mReceivers:
+      - ReceiverList{5165730 3303 com.cvte.tv.ucservice/1000/u0 remote:2011c73}
+      - ReceiverList{712c006 3303 com.cvte.tv.ucservice/1000/u0 remote:578eae1}
+      - ReceiverList{d41b65c 3303 com.cvte.tv.ucservice/1000/u0 remote:a470ccf}
+      - ReceiverList{ddb0804 3303 com.cvte.tv.ucservice/1000/u0 remote:7217c17}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+    BoundClientUids:[10016, 1000]
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  *APP* UID 10013 ProcessRecord{f09e182 3875:com.google.process.gapps/u0a13}
+    user #0 uid=10013 gids={2001, 1005, 3002, 3003, 3001, 3007, 1007, 3006, 50013, 20013, 9997}
+    mRequiredAbi=armeabi-v7a instructionSet=arm
+    dir=/system/priv-app/google-android-gsf/google-android-gsf.apk publicDir=/system/priv-app/google-android-gsf/google-android-gsf.apk data=/data/user/0/com.google.android.gsf
+    packageList={com.google.android.gsf}
+    compat={240dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@a6092ac
+    pid=3875
+    lastActivityTime=-4m2s289ms    startUpTime=-4m20s822ms    startElapsedTime=-4m20s822ms
+    startSeq=16
+    mountMode=DEFAULT
+    lastCpuTime=0
+    lastRssTime=-4m20s835ms rssProcState=20 rssStatType=0 nextRssTime=+15m38s745ms
+    lastRss=0,00 lastCachedRss=0,00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-4m20s668ms lastLowMemory=-4m20s668ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x40
+    adjSeq=326 lruSeq=342
+    oom adj: max=1001 curRaw=700 setRaw=700 cur=700 set=700
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=15 mRepProcState=15 setProcState=15 lastStateTime=-4m2s214ms
+    curCapability=------- setCapability=-------
+
+    cached=false empty=false
+    whenUnimportant=-4m2s214ms
+    scheduleServiceTimeoutPending=false
+    lastProviderTime=-4m2s214ms
+    Published Providers:
+      - com.google.android.gsf.settings.GoogleSettingsProvider
+        -> ContentProviderRecord{51f4cd u0 com.google.android.gsf/.settings.GoogleSettingsProvider}
+      - com.android.car.ui.core.CarUiInstaller
+        -> ContentProviderRecord{4d70b75 u0 com.google.android.gsf/com.android.car.ui.core.CarUiInstaller}
+      - com.google.android.gsf.subscribedfeeds.SubscribedFeedsProvider
+        -> ContentProviderRecord{68bb70a u0 com.google.android.gsf/.subscribedfeeds.SubscribedFeedsProvider}
+    Connected Providers:
+      - fcafaf0/com.android.providers.settings/.SettingsProvider->3875:com.google.process.gapps/u0a13 s1/1 u0/0 +4m20s259ms
+    mReceivers:
+      - ReceiverList{50ccb2 3875 com.google.process.gapps/10013/u0 remote:e1cebd}
+      - ReceiverList{7bdde8b 3875 com.google.process.gapps/10013/u0 remote:21d0c5a}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+
+  OOM levels:
+    -900: SYSTEM_ADJ (   73,728K)
+    -800: PERSISTENT_PROC_ADJ (   73,728K)
+    -700: PERSISTENT_SERVICE_ADJ (   73,728K)
+      0: FOREGROUND_APP_ADJ (   73,728K)
+     100: VISIBLE_APP_ADJ (   92,160K)
+     200: PERCEPTIBLE_APP_ADJ (  110,592K)
+     225: PERCEPTIBLE_MEDIUM_APP_ADJ (  129,024K)
+     250: PERCEPTIBLE_LOW_APP_ADJ (  129,024K)
+     300: BACKUP_APP_ADJ (  147,456K)
+     400: HEAVY_WEIGHT_APP_ADJ (  147,456K)
+     500: SERVICE_ADJ (  147,456K)
+     600: HOME_APP_ADJ (  147,456K)
+     700: PREVIOUS_APP_ADJ (  147,456K)
+     800: SERVICE_B_ADJ (  147,456K)
+     900: CACHED_APP_MIN_ADJ (  147,456K)
+     999: CACHED_APP_MAX_ADJ (  184,320K)
+
+  Process OOM control (19 total, non-act at 0, non-svc at 0):
+    PERS #18: sys    F/ /PER  LCMNFUA  t: 0 2720:system/1000 (fixed)
+        oom: max=-900 curRaw=-900 setRaw=-900 cur=-900 set=-900
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #17: pers   F/ /PER  LCMNFUA  t: 0 3120:com.android.systemui/u0a36 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #16: pers   F/ /PER  LCMNFUA  t: 0 3182:com.android.networkstack.process/1073 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #15: pers   F/S/PER  LCMNFUA  t: 0 3241:com.cvte.tv.globalui/1000 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #14: pers   F/ /PER  LCMNFUA  t: 0 3268:com.huanglong.imstandbyservice/1000 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #13: pers   F/ /PER  LCMNFUA  t: 0 3267:com.vendor.vnaudiomanager/1000 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #12: pers   F/ /PER  LCMNFUA  t: 0 3303:com.cvte.tv.ucservice/1000 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    PERS #11: pers   F/ /PER  LCMNFUA  t: 0 3292:com.cvte.tv.api.impl/1000 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 6: pers   b/ /SVC  -------  t: 0 4005:com.maxhub.screenshare.server.tv/u0a3 (service)
+        com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService<=Proc{3802:com.screenshare.platform/1000}
+        oom: max=1001 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=SVC  set=SVC  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 5: pers   b/ /SVC  -------  t: 0 3802:com.screenshare.platform/1000 (started-services)
+        oom: max=1001 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=SVC  set=SVC  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 1: pers   b/ /CEM  -------  t: 0 4019:com.android.providers.tv/u0a14 (cch-empty)
+        oom: max=1001 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=CEM  set=CEM  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=true hasAboveClient=false
+    Proc # 7: psvc   F/ /PER  LCMNFUA  t: 0 3621:com.android.providers.media.module/u0a40 (service)
+        com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl<=Proc{2720:system/1000}
+        oom: max=1001 curRaw=-700 setRaw=-700 cur=-700 set=-700
+        state: cur=PER  set=PER  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc #10: fg     T/A/TOP  LCMNFUA  t: 0 3310:com.cvte.tv.launcher.haumea/u0a16 (top-activity)
+        oom: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+        state: cur=TOP  set=TOP  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 4: vis    b/ /SVC  -------  t: 0 4476:com.cvte.dssshare.dlna/u0a23 (service)
+        com.cvte.dssshare.dlna/.dmr.DssUpnpService<=Proc{3802:com.screenshare.platform/1000}
+        oom: max=1001 curRaw=100 setRaw=100 cur=100 set=100
+        state: cur=SVC  set=SVC  lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 0: prcp   b/ /TRNB -------  t: 0 3647:com.google.android.gms.persistent/u0a13 (service)
+        com.google.android.gms/com.google.android.location.network.NetworkLocationService<=Proc{2720:system/1000}
+        oom: max=1001 curRaw=200 setRaw=200 cur=200 set=200
+        state: cur=TRNB set=TRNB lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 8: prev   b/ /LAST -------  t: 0 3694:android.process.media/u0a5 (recent-provider)
+        oom: max=1001 curRaw=700 setRaw=700 cur=700 set=700
+        state: cur=LAST set=LAST lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 3: prev   b/ /LAST -------  t: 0 3721:com.google.process.gservices/u0a13 (recent-provider)
+        oom: max=1001 curRaw=700 setRaw=700 cur=700 set=700
+        state: cur=LAST set=LAST lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 2: prev   b/ /LAST -------  t: 0 3875:com.google.process.gapps/u0a13 (recent-provider)
+        oom: max=1001 curRaw=700 setRaw=700 cur=700 set=700
+        state: cur=LAST set=LAST lastRss=0,00 lastCachedRss=0,00
+        cached=false empty=false hasAboveClient=false
+    Proc # 9: cch+ 5 b/ /CEM  -------  t: 0 4253:com.cvte.tv.media/1000 (cch-empty)
+        oom: max=1001 curRaw=905 setRaw=905 cur=905 set=905
+        state: cur=CEM  set=CEM  lastRss=0,00 lastCachedRss=0,00
+        cached=true empty=true hasAboveClient=false
+
+  mHomeProcess: ProcessRecord{2f82e66 3310:com.cvte.tv.launcher.haumea/u0a16}
+  mPreviousProcess: null
+
+  UID states:
+    UID 1000: UidRecord{79a2d98 1000 PER  fgServices change:procadj procs:0 seq(433,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+      proc=ProcessRecord{e8633d6 4253:com.cvte.tv.media/1000}
+      proc=ProcessRecord{e3ae7eb 3267:com.vendor.vnaudiomanager/1000}
+      proc=ProcessRecord{d2f8d1d 3292:com.cvte.tv.api.impl/1000}
+      proc=ProcessRecord{c98009d 2720:system/1000}
+      proc=ProcessRecord{bac1b92 3303:com.cvte.tv.ucservice/1000}
+      proc=ProcessRecord{ade17c7 3268:com.huanglong.imstandbyservice/1000}
+      proc=ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+      proc=ProcessRecord{1df935c 3241:com.cvte.tv.globalui/1000}
+    UID 1073: UidRecord{219e9f1 1073 PER  change:active|uncached|procstate|procadj procs:0 seq(341,4)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+      proc=ProcessRecord{28108e 3182:com.android.networkstack.process/1073}
+    UID u0a3: UidRecord{bb639d6 u0a3 SVC  bg:+3m54s49ms idle change:idle|procstate procs:0 seq(432,235)} caps=-------
+      curProcState=10 curCapability=-------
+      proc=ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}
+    UID u0a5: UidRecord{3ba0457 u0a5 LAST bg:+4m2s257ms idle change:idle|procstate procs:0 seq(409,409)} caps=-------
+      curProcState=15 curCapability=-------
+      proc=ProcessRecord{8111a9d 3694:android.process.media/u0a5}
+    UID u0a13: UidRecord{5d08b44 u0a13 TRNB bg:+4m3s413ms idle change:idle|procstate procs:0 seq(446,301)} caps=-------
+      curProcState=8 curCapability=-------
+      proc=ProcessRecord{f09e182 3875:com.google.process.gapps/u0a13}
+      proc=ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}
+      proc=ProcessRecord{9f2ddff 3721:com.google.process.gservices/u0a13}
+    UID u0a14: UidRecord{ed2342d u0a14 CEM  bg:+3m56s290ms idle change:idle|procstate procs:0 seq(437,437)} caps=-------
+      curProcState=19 curCapability=-------
+      proc=ProcessRecord{f985dbf 4019:com.android.providers.tv/u0a14}
+    UID u0a16: UidRecord{3341d62 u0a16 TOP  change:active|uncached|procstate|procadj procs:0 seq(418,18)} caps=LCMNFUA
+      curProcState=2 curCapability=LCMNFUA
+      proc=ProcessRecord{2f82e66 3310:com.cvte.tv.launcher.haumea/u0a16}
+    UID u0a23: UidRecord{9f08ef3 u0a23 SVC  bg:+4m7s741ms idle change:idle|procstate procs:0 seq(431,364)} caps=-------
+      curProcState=10 curCapability=-------
+      proc=ProcessRecord{70934b0 4476:com.cvte.dssshare.dlna/u0a23}
+    UID u0a36: UidRecord{9ed17b0 u0a36 PER  change:active|uncached|procstate|procadj procs:0 seq(335,3)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+      proc=ProcessRecord{2b9e122 3120:com.android.systemui/u0a36}
+    UID u0a40: UidRecord{94ae629 u0a40 PER  change:active|uncached|procstate|procadj procs:0 seq(419,53)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+      proc=ProcessRecord{a939f71 3621:com.android.providers.media.module/u0a40}
+
+  UID validation:
+    UID 1000: UidRecord{3baadae 1000 PER  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+    UID 1073: UidRecord{9fb274f 1073 PER  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+    UID u0a3: UidRecord{c03fedc u0a3 SVC  idle procs:0 seq(0,0)} caps=-------
+      curProcState=10 curCapability=-------
+    UID u0a5: UidRecord{f82bbe5 u0a5 LAST idle procs:0 seq(0,0)} caps=-------
+      curProcState=15 curCapability=-------
+    UID u0a13: UidRecord{807f6ba u0a13 TRNB idle procs:0 seq(0,0)} caps=-------
+      curProcState=8 curCapability=-------
+    UID u0a14: UidRecord{66ce96b u0a14 CEM  idle procs:0 seq(0,0)} caps=-------
+      curProcState=19 curCapability=-------
+    UID u0a16: UidRecord{f402cc8 u0a16 TOP  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=2 curCapability=LCMNFUA
+    UID u0a23: UidRecord{6a83161 u0a23 SVC  idle procs:0 seq(0,0)} caps=-------
+      curProcState=10 curCapability=-------
+    UID u0a36: UidRecord{6aec486 u0a36 PER  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+    UID u0a40: UidRecord{deeb147 u0a40 PER  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+
+  Raw LRU list (dumpsys activity lru):
+    Other:
+    #18: prcp   TRNB ------- 3647:com.google.android.gms.persistent/u0a13
+    #17: pers   CEM  ------- 4019:com.android.providers.tv/u0a14
+    #16: prev   LAST ------- 3875:com.google.process.gapps/u0a13
+    #15: prev   LAST ------- 3721:com.google.process.gservices/u0a13
+    #14: vis    SVC  ------- 4476:com.cvte.dssshare.dlna/u0a23
+    #13: pers   SVC  ------- 3802:com.screenshare.platform/1000
+    #12: pers   SVC  ------- 4005:com.maxhub.screenshare.server.tv/u0a3
+    #11: psvc   PER  LCMNFUA 3621:com.android.providers.media.module/u0a40
+    #10: prev   LAST ------- 3694:android.process.media/u0a5
+    # 9: cch+ 5 CEM  ------- 4253:com.cvte.tv.media/1000
+    # 8: fg     TOP  LCMNFUA 3310:com.cvte.tv.launcher.haumea/u0a16 act:activities|recents
+    # 7: pers   PER  LCMNFUA 3292:com.cvte.tv.api.impl/1000 act:client
+    # 6: pers   PER  LCMNFUA 3303:com.cvte.tv.ucservice/1000 act:client
+    # 5: pers   PER  LCMNFUA 3267:com.vendor.vnaudiomanager/1000
+    # 4: pers   PER  LCMNFUA 3268:com.huanglong.imstandbyservice/1000
+    # 3: pers   PER  LCMNFUA 3241:com.cvte.tv.globalui/1000
+    # 2: pers   PER  LCMNFUA 3182:com.android.networkstack.process/1073
+    # 1: pers   PER  LCMNFUA 3120:com.android.systemui/u0a36
+    # 0: sys    PER  LCMNFUA 2720:system/1000
+
+  Process LRU list (sorted by oom_adj, 19 total, non-act at 0, non-svc at 0):
+    PERS #18: sys    F/ /PER  LCMNFUA  t: 0 2720:system/1000 (fixed)
+    PERS #17: pers   F/ /PER  LCMNFUA  t: 0 3120:com.android.systemui/u0a36 (fixed)
+    PERS #16: pers   F/ /PER  LCMNFUA  t: 0 3182:com.android.networkstack.process/1073 (fixed)
+    PERS #15: pers   F/S/PER  LCMNFUA  t: 0 3241:com.cvte.tv.globalui/1000 (fixed)
+    PERS #14: pers   F/ /PER  LCMNFUA  t: 0 3268:com.huanglong.imstandbyservice/1000 (fixed)
+    PERS #13: pers   F/ /PER  LCMNFUA  t: 0 3267:com.vendor.vnaudiomanager/1000 (fixed)
+    PERS #12: pers   F/ /PER  LCMNFUA  t: 0 3303:com.cvte.tv.ucservice/1000 (fixed)
+    PERS #11: pers   F/ /PER  LCMNFUA  t: 0 3292:com.cvte.tv.api.impl/1000 (fixed)
+    Proc # 6: pers   b/ /SVC  -------  t: 0 4005:com.maxhub.screenshare.server.tv/u0a3 (service)
+        com.maxhub.screenshare.server.tv/com.maxhub.screenshare.server.service.KeepAliveService<=Proc{3802:com.screenshare.platform/1000}
+    Proc # 5: pers   b/ /SVC  -------  t: 0 3802:com.screenshare.platform/1000 (started-services)
+    Proc # 1: pers   b/ /CEM  -------  t: 0 4019:com.android.providers.tv/u0a14 (cch-empty)
+    Proc # 7: psvc   F/ /PER  LCMNFUA  t: 0 3621:com.android.providers.media.module/u0a40 (service)
+        com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl<=Proc{2720:system/1000}
+    Proc #10: fg     T/A/TOP  LCMNFUA  t: 0 3310:com.cvte.tv.launcher.haumea/u0a16 (top-activity)
+    Proc # 4: vis    b/ /SVC  -------  t: 0 4476:com.cvte.dssshare.dlna/u0a23 (service)
+        com.cvte.dssshare.dlna/.dmr.DssUpnpService<=Proc{3802:com.screenshare.platform/1000}
+    Proc # 0: prcp   b/ /TRNB -------  t: 0 3647:com.google.android.gms.persistent/u0a13 (service)
+        com.google.android.gms/com.google.android.location.network.NetworkLocationService<=Proc{2720:system/1000}
+    Proc # 8: prev   b/ /LAST -------  t: 0 3694:android.process.media/u0a5 (recent-provider)
+    Proc # 3: prev   b/ /LAST -------  t: 0 3721:com.google.process.gservices/u0a13 (recent-provider)
+    Proc # 2: prev   b/ /LAST -------  t: 0 3875:com.google.process.gapps/u0a13 (recent-provider)
+    Proc # 9: cch+ 5 b/ /CEM  -------  t: 0 4253:com.cvte.tv.media/1000 (cch-empty)
+
+  PID mappings:
+    PID #2720: ProcessRecord{c98009d 2720:system/1000}
+    PID #3120: ProcessRecord{2b9e122 3120:com.android.systemui/u0a36}
+    PID #3182: ProcessRecord{28108e 3182:com.android.networkstack.process/1073}
+    PID #3241: ProcessRecord{1df935c 3241:com.cvte.tv.globalui/1000}
+    PID #3267: ProcessRecord{e3ae7eb 3267:com.vendor.vnaudiomanager/1000}
+    PID #3268: ProcessRecord{ade17c7 3268:com.huanglong.imstandbyservice/1000}
+    PID #3292: ProcessRecord{d2f8d1d 3292:com.cvte.tv.api.impl/1000}
+    PID #3303: ProcessRecord{bac1b92 3303:com.cvte.tv.ucservice/1000}
+    PID #3310: ProcessRecord{2f82e66 3310:com.cvte.tv.launcher.haumea/u0a16}
+    PID #3621: ProcessRecord{a939f71 3621:com.android.providers.media.module/u0a40}
+    PID #3647: ProcessRecord{d6be0b2 3647:com.google.android.gms.persistent/u0a13}
+    PID #3694: ProcessRecord{8111a9d 3694:android.process.media/u0a5}
+    PID #3721: ProcessRecord{9f2ddff 3721:com.google.process.gservices/u0a13}
+    PID #3802: ProcessRecord{23dfa99 3802:com.screenshare.platform/1000}
+    PID #3875: ProcessRecord{f09e182 3875:com.google.process.gapps/u0a13}
+    PID #4005: ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}
+    PID #4019: ProcessRecord{f985dbf 4019:com.android.providers.tv/u0a14}
+    PID #4253: ProcessRecord{e8633d6 4253:com.cvte.tv.media/1000}
+    PID #4476: ProcessRecord{70934b0 4476:com.cvte.dssshare.dlna/u0a23}
+
+  mHomeProcess: ProcessRecord{2f82e66 3310:com.cvte.tv.launcher.haumea/u0a16}
+  mPreviousProcessVisibleTime: 0
+  mGlobalConfiguration: {1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  Display override configurations:
+    0: {1.0 ?mcc0mnc [fr_FR] ldltr sw720dp w1280dp h720dp 240dpi xlrg long land television finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mMaxBounds=Rect(0, 0 - 1920, 1080) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+  mConfigWillChange: false
+  mWakefulness=Awake
+  mSleepTokens={}
+  mSleeping=false
+  mShuttingDown=false mTestPssMode=false
+  mVrController=[VrState=0x0,VrRenderThreadTid=0]
+  mGoingToSleepWakeLock=WakeLock{c8f4d74 held=false, refCount=0}
+  mLaunchingActivityWakeLock=WakeLock{e55829d held=false, refCount=0}
+  mUidObservers:
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=14)
+      Last 1073: 0
+      Last u0a3: 10
+      Last u0a5: 15
+      Last u0a13: 8
+      Last u0a14: 19
+      Last u0a16: 2
+      Last u0a23: 10
+      Last u0a36: 0
+      Last u0a40: 0
+    1000 null com.android.server.pm.ShortcutService$4: GONE STATE (cut=-1)
+    1013 mediaserver android.app.IUidObserver$Stub$Proxy: GONE
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=2)
+      Last 1073: 0
+      Last u0a3: 19
+      Last u0a5: 19
+      Last u0a13: 19
+      Last u0a14: 19
+      Last u0a16: 2
+      Last u0a23: 19
+      Last u0a36: 0
+      Last u0a40: 0
+    1041 audioserver android.app.IUidObserver$Stub$Proxy: IDLE ACT GONE STATE (cut=-1)
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=2)
+      Last 1073: 0
+      Last u0a3: 19
+      Last u0a5: 19
+      Last u0a13: 19
+      Last u0a14: 19
+      Last u0a16: 2
+      Last u0a23: 19
+      Last u0a36: 0
+      Last u0a40: 0
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=4)
+      Last 1073: 0
+      Last u0a3: 19
+      Last u0a5: 19
+      Last u0a13: 19
+      Last u0a14: 19
+      Last u0a16: 2
+      Last u0a23: 19
+      Last u0a36: 0
+      Last u0a40: 0
+    1000 android com.android.server.net.NetworkPolicyManagerService$4: GONE CAP STATE (cut=-1)
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=2)
+      Last 1073: 0
+      Last u0a3: 19
+      Last u0a5: 19
+      Last u0a13: 19
+      Last u0a14: 19
+      Last u0a16: 2
+      Last u0a23: 19
+      Last u0a36: 0
+      Last u0a40: 0
+    1000 null com.android.server.job.JobSchedulerService$4: IDLE ACT GONE STATE (cut=-1)
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=4)
+      Last 1073: 0
+      Last u0a3: 19
+      Last u0a5: 19
+      Last u0a13: 19
+      Last u0a14: 19
+      Last u0a16: 2
+      Last u0a23: 19
+      Last u0a36: 0
+      Last u0a40: 0
+    1000 null com.android.server.usage.UsageStatsService$3: GONE STATE (cut=-1)
+    1000 android com.android.server.am.AppRestrictionController$5: IDLE ACT GONE STATE (cut=4)
+      Last 1073: 0
+      Last u0a3: 19
+      Last u0a5: 19
+      Last u0a13: 19
+      Last u0a14: 19
+      Last u0a16: 2
+      Last u0a23: 19
+      Last u0a36: 0
+      Last u0a40: 0
+    1000 null com.android.server.job.controllers.QuotaController$QcUidObserver: STATE (cut=2)
+      Last 1073: 0
+      Last u0a3: 19
+      Last u0a5: 19
+      Last u0a13: 19
+      Last u0a14: 19
+      Last u0a16: 2
+      Last u0a23: 19
+      Last u0a36: 0
+      Last u0a40: 0
+    1000 null com.android.server.AppStateTrackerImpl$UidObserver: IDLE ACT GONE
+    1000 null com.android.server.power.hint.HintManagerService$MyUidObserver: GONE STATE (cut=-1)
+    1000 null com.android.server.job.controllers.QuotaController$QcUidObserver: STATE (cut=4)
+      Last 1073: 0
+      Last u0a3: 19
+      Last u0a5: 19
+      Last u0a13: 19
+      Last u0a14: 19
+      Last u0a16: 2
+      Last u0a23: 19
+      Last u0a36: 0
+      Last u0a40: 0
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=4)
+      Last 1073: 0
+      Last u0a3: 19
+      Last u0a5: 19
+      Last u0a13: 19
+      Last u0a14: 19
+      Last u0a16: 2
+      Last u0a23: 19
+      Last u0a36: 0
+      Last u0a40: 0
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=2)
+      Last 1073: 0
+      Last u0a3: 19
+      Last u0a5: 19
+      Last u0a13: 19
+      Last u0a14: 19
+      Last u0a16: 2
+      Last u0a23: 19
+      Last u0a36: 0
+      Last u0a40: 0
+    1000 android com.android.server.am.BroadcastQueueModernImpl$1: STATE (cut=2)
+      Last 1073: 0
+      Last u0a3: 19
+      Last u0a5: 19
+      Last u0a13: 19
+      Last u0a14: 19
+      Last u0a16: 2
+      Last u0a23: 19
+      Last u0a36: 0
+      Last u0a40: 0
+
+  mUidChangeDispatchCount=156
+  Slow UID dispatches:
+    android.app.ActivityManager$MyUidObserver: 0 / Max 5ms
+    com.android.server.pm.ShortcutService$4: 0 / Max 5ms
+    android.app.IUidObserver$Stub$Proxy: 0 / Max 3ms
+    android.app.ActivityManager$MyUidObserver: 0 / Max 1ms
+    android.app.IUidObserver$Stub$Proxy: 0 / Max 6ms
+    android.app.ActivityManager$MyUidObserver: 0 / Max 5ms
+    android.app.ActivityManager$MyUidObserver: 1 / Max 69ms
+    com.android.server.net.NetworkPolicyManagerService$4: 0 / Max 7ms
+    android.app.ActivityManager$MyUidObserver: 0 / Max 6ms
+    com.android.server.job.JobSchedulerService$4: 0 / Max 2ms
+    android.app.ActivityManager$MyUidObserver: 0 / Max 2ms
+    com.android.server.usage.UsageStatsService$3: 0 / Max 7ms
+    com.android.server.am.AppRestrictionController$5: 0 / Max 1ms
+    com.android.server.job.controllers.QuotaController$QcUidObserver: 0 / Max 1ms
+    com.android.server.AppStateTrackerImpl$UidObserver: 0 / Max 6ms
+    com.android.server.power.hint.HintManagerService$MyUidObserver: 0 / Max 3ms
+    com.android.server.job.controllers.QuotaController$QcUidObserver: 0 / Max 1ms
+    android.app.ActivityManager$MyUidObserver: 0 / Max 3ms
+    android.app.ActivityManager$MyUidObserver: 0 / Max 3ms
+    com.android.server.am.BroadcastQueueModernImpl$1: 0 / Max 1ms
+  mDeviceIdleAllowlist=[2000, 10005, 10013]
+  mDeviceIdleExceptIdleAllowlist=[2000, 10005, 10007, 10012, 10013]
+  mDeviceIdleTempAllowlist=[]
+  mFgsStartTempAllowList:
+  Processes that are in background restricted:
+     # 0: ProcessRecord{70934b0 4476:com.cvte.dssshare.dlna/u0a23}
+     # 1: ProcessRecord{a1ec83a 4005:com.maxhub.screenshare.server.tv/u0a3}
+  mAllowSpecifiedFifoScheduling=true
+  Total persistent processes: 8
+  mProcessesReady=true mSystemReady=true mBooted=true mFactoryTest=0
+  mBooting=false mCallFinishBooting=false mBootAnimationComplete=true
+  mLastPowerCheckUptime=0
+  mAdjSeq=353 mLruSeq=377
+  mNumNonCachedProcs=17 (19 total) mNumCachedHiddenProcs=0 mNumServiceProcs=4 mNewNumServiceProcs=4
+  mAllowLowerMemLevel=false mLastMemoryLevel=0 mLastNumProcesses=20
+  mLastIdleTime=+4m35s770ms mLowRamSinceLastIdle=0
+
+  ServiceManager statistics:
+    Stats:
+      getService(): count=1113, total=1316,1ms, avg=1,182ms, max calls/s=106 max dur/s=255,9ms max time=57,4ms
+
+  mForceBackgroundCheck=false

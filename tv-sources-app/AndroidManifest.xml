@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.local.tvsources"
+    android:versionCode="2"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="34" />
+
+    <!-- only to reach the input-switch helper on 127.0.0.1 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- prayer reminder banner and its alarms -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <queries>
+        <package android:name="com.spocky.projengmenu" />
+    </queries>
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:label="Sources"
+        android:icon="@drawable/icon"
+        android:banner="@drawable/banner"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"
+        android:allowBackup="false"
+        android:supportsRtl="true">
+
+        <!-- the hub: all inputs, USB drives while plugged in, TV settings -->
+        <activity android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Projectivy wallpaper plugin: black / gray set, rotated by Projectivy -->
+        <service android:name=".WallpaperProvider"
+            android:exported="true"
+            android:label="Noir et gris">
+            <intent-filter>
+                <action android:name="tv.projectivy.plugin.WALLPAPER_PROVIDER" />
+            </intent-filter>
+            <meta-data android:name="apiVersion" android:value="1" />
+            <meta-data android:name="uuid" android:value="978b2ca7-73d8-426a-80ca-a89ab11b8230" />
+            <meta-data android:name="name" android:value="Noir et gris" />
+            <meta-data android:name="settingsActivity" android:value=".MainActivity" />
+            <meta-data android:name="itemsCacheDurationMillis" android:value="86400000" />
+            <!-- 1 = TIME_ELAPSED only: no per-focus calls, cheapest mode -->
+            <meta-data android:name="updateMode" android:value="1" />
+        </service>
+
+        <!-- prayer reminder (Rabat-Salé): re-armed at boot, on update, after each prayer -->
+        <receiver android:name=".PrayerReminder" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- screensaver: clock, French date, Hijri date, prayer times -->
+        <service android:name=".ClockDream"
+            android:exported="true"
+            android:label="Horloge et prières (Rabat-Salé)"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
+        <!-- Paramètres: opened by the "Paramètres" home tile (com.local.tile.settings) -->
+        <activity android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="Paramètres"
+            android:screenOrientation="landscape" />
+
+    </application>
+</manifest>

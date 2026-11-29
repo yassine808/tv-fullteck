@@ -1,0 +1,93 @@
+/data/app:
+total 80
+drwxrwx--x 20 system system 4096 2026-11-28 17:01 .
+drwxrwx--x 54 system system 4096 2026-11-28 17:22 ..
+drwxrwxr-x  2 system system 4096 2026-11-27 21:58 vmdl1391081593.tmp
+drwxrwxr-x  2 system system 4096 2026-11-27 22:13 vmdl1420995097.tmp
+drwxrwxr-x  2 system system 4096 2026-11-27 22:20 vmdl1632639073.tmp
+drwxrwxr-x  2 system system 4096 2026-11-27 22:14 vmdl1812038501.tmp
+drwxrwxr-x  2 system system 4096 2026-11-27 22:22 vmdl2010984237.tmp
+drwxrwxr-x  2 system system 4096 2026-11-27 22:23 vmdl390826719.tmp
+drwxrwxr-x  2 system system 4096 2026-11-27 22:17 vmdl545918804.tmp
+drwxrwxr-x  2 system system 4096 2026-11-27 22:16 vmdl636066217.tmp
+drwxrwxr-x  2 system system 4096 2026-11-27 22:16 vmdl963057944.tmp
+drwxrwxr-x  2 system system 4096 2026-11-27 22:01 vmdl999049399.tmp
+drwxrwx--x  3 system system 4096 2026-11-26 16:59 ~~-yp_UGzkGbGbCcuarlY1cA==
+drwxrwx--x  3 system system 4096 2026-11-27 22:52 ~~IHIw54zGNrxvdPv3ORL30A==
+drwxrwx--x  3 system system 4096 2026-11-28 16:24 ~~XlL5f0xg_hM9MS7Pzh-M9A==
+drwxrwx--x  3 system system 4096 2026-11-14 10:55 ~~azqule2W2XE54NTHxLPdwg==
+drwxrwx--x  3 system system 4096 2026-11-23 20:30 ~~b9kzLaQWOwzvUZf4Ljnf9w==
+drwxrwx--x  3 system system 4096 2026-11-27 20:54 ~~cj_Ld75svzL6joxLXjpdPw==
+drwxrwx--x  3 system system 4096 2026-11-12 16:13 ~~hKZ91SPEPuYOZ_iCWf9z5Q==
+drwxrwx--x  3 system system 4096 2026-11-26 18:27 ~~r3QW5wdPawDCyI99Rm31YA==
+
+/data/app-staging:
+total 8
+drwxr-x--x  2 system system 4096 1970-01-01 01:00 .
+drwxrwx--x 54 system system 4096 2026-11-28 17:22 ..
+
+/data/local/tmp:
+total 36156
+drwxrwx--x 3 shell  shell      4096 2026-11-28 17:27 .
+drwxr-x--x 5 root   root       4096 1970-01-01 01:00 ..
+-rw-rw---- 1 u0_a32 u0_a32      979 2026-11-28 16:20 AD_SDK_SP.xml.orig
+-rw-r--r-- 1 root   root     571453 2026-11-28 11:33 alb
+-rw-rw---- 1 root   root      53248 2026-11-27 23:11 appStore.db
+-rw-r--r-- 1 root   root        148 2026-11-28 10:18 bootvideo.rc.orig
+-rw-r--r-- 1 root   root    4864504 2026-11-28 15:51 gu.apk
+-rw-r--r-- 1 root   root        123 2026-11-27 23:43 hosts.bak.20261127
+-rw-r--r-- 1 root   root       1369 2026-11-28 09:35 hosts.bak.20261128
+-rw-r--r-- 1 root   root       1369 2026-11-28 09:35 hosts.bak.20261128-pre-fw
+-rw-r--r-- 1 root   root       1082 2026-11-28 09:35 hosts.bak2.20261128
+drwxrwxrwx 2 root   root       4096 2026-11-28 17:27 hunt
+-rw-rw-rw- 1 root   root       3874 2026-11-28 17:27 hunt.sh
+-rw-r--r-- 1 root   root    4290869 2026-11-28 10:11 industries.apk
+-rw-r--r-- 1 root   root       2591 2025-12-22 11:31 init.cvteat.rc.orig
+-rw-r--r-- 1 root   root        436 2026-11-28 10:18 init.installapk.rc.orig
+-rw-r--r-- 1 root   root        277 2026-11-28 10:12 init.tvapiservice.rc.orig
+-rw-r--r-- 1 root   root   14530455 2026-11-28 15:34 lts.apk
+-rw-r--r-- 1 root   root        903 2026-11-28 11:01 nobootanim.rc
+-rw-r--r-- 1 root   root     809206 2026-11-28 10:21 preloaded-classes.orig
+-rw-rw-rw- 1 root   root        791 2026-11-28 17:00 rmtest.sh
+-rw-rw-rw- 1 root   root          0 2026-11-28 17:04 se_keep
+-rw-rw-rw- 1 root   root          0 2026-11-28 17:08 se_keep2
+-rw-rw-rw- 1 root   root          0 2026-11-28 17:13 se_keep3
+-rw-rw-rw- 1 root   root          0 2026-11-28 17:17 se_keep4
+-rw-rw-rw- 1 root   root          0 2026-11-28 17:19 se_keep5
+-rw-rw-rw- 1 root   root        281 2026-11-28 17:03 se_pids_before
+-rw-rw-rw- 1 root   root      38145 2026-11-28 17:18 st.txt
+-rw-rw-r-- 1 root   root    3687229 2026-11-28 17:16 t10_yt.png
+-rw-rw-r-- 1 root   root     137504 2026-11-28 17:17 t11.png
+-rw-rw-r-- 1 root   root     145013 2026-11-28 17:17 t12.png
+-rw-rw-r-- 1 root   root     142131 2026-11-28 17:17 t13.png
+-rw-rw-r-- 1 root   root     142131 2026-11-28 17:18 t14.png
+-rw-rw-r-- 1 root   root     142131 2026-11-28 17:18 t15.png
+-rw-rw-r-- 1 root   root    1980657 2026-11-28 17:07 t1_home.png
+-rw-rw-r-- 1 root   root    1397938 2026-11-28 17:08 t2_vol.png
+-rw-rw-r-- 1 root   root     170981 2026-11-28 17:08 t3_src.png
+-rw-rw-r-- 1 root   root     167030 2026-11-28 17:08 t4_set.png
+-rw-rw-r-- 1 root   root     208939 2026-11-28 17:14 t5_src.png
+-rw-rw-r-- 1 root   root     137338 2026-11-28 17:14 t6_pic.png
+-rw-rw-r-- 1 root   root     136764 2026-11-28 17:14 t7_dbc.png
+-rw-rw-r-- 1 root   root     136764 2026-11-28 17:15 t8.png
+-rw-rw-r-- 1 root   root     136764 2026-11-28 17:15 t9.png
+-rw-rw-rw- 1 root   root    1105227 2026-11-28 11:36 wallpaper.new
+-rw-r--r-- 1 root   root     885751 2026-11-28 11:36 wallpaper.orig
+-rw-r--r-- 1 root   root       1758 2026-11-28 11:36 wallpaper_info.xml.orig
+-rw-r--r-- 1 root   root     885751 2026-11-28 11:36 wallpaper_orig.orig
+
+/data/media/0/Download:
+total 15444
+drwxrws---  2 u0_a40   media_rw     4096 2026-11-20 23:37 .
+drwxrws--- 12 media_rw media_rw     4096 2026-11-27 23:17 ..
+-rw-rw----  1 u0_a40   media_rw 15798356 2026-11-20 23:37 uptodown-de.szalkowski.activitylauncher.apk
+
+/data/media/0/StarkStore:
+total 12
+drwxrws---  3 u0_a40   media_rw 4096 2026-11-14 17:10 .
+drwxrws--- 12 media_rw media_rw 4096 2026-11-27 23:17 ..
+drwxrws---  3 u0_a40   media_rw 4096 2026-11-27 22:53 download
+
+/sdcard/Download:
+total 15436
+-rw-rw---- 1 u0_a40 media_rw 15798356 2026-11-20 23:37 uptodown-de.szalkowski.activitylauncher.apk

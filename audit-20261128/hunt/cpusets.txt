@@ -1,0 +1,6 @@
+/dev/cpuset/background/ 0-7 tasks=256
+/dev/cpuset/camera-daemon/ 0-7 tasks=0
+/dev/cpuset/foreground/ 0-7 tasks=487
+/dev/cpuset/restricted/ 3 tasks=0
+/dev/cpuset/system-background/ 0-7 tasks=47
+/dev/cpuset/top-app/ 0-7 tasks=61

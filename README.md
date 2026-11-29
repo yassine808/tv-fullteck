@@ -1,0 +1,1422 @@
+﻿# Fulltech TV-E6W — Full Backup Project
+
+Restore point for a **Fulltech TV-E6W** (CVTE board `TPSK759S.PC822`, HiSilicon
+`Hi3751V570`, Android 15), reachable over ADB at `192.168.1.22:5555`.
+
+Goal: capture every readable byte of the device so any failure — bad setting,
+failed flash, corrupted partition, bricked boot — can be walked back.
+
+## Status: complete and verified
+
+Taken 2026-11-27 between 18:41 and 19:47 over a direct Ethernet cable.
+
+| Metric | Value |
+|---|---|
+| Images | **56** (52 partitions + raw disk head/tail + `mmcblk0boot0/1`) |
+| Total size | **7.29 GB** raw, byte-exact |
+| SHA-256 checks | 52 verified, **0 corrupt, 0 missing** (`verify.ps1`) |
+| Disk coverage | **100.0 %** of `mmcblk0` — 52/52 partitions, no unpartitioned gaps |
+| Portable seal | `meta\SHA256SUMS.txt` (standard `sha256sum -c` format, all 56 images) |
+| Manifests | `manifest_critical.csv` (46), `manifest_system.csv` (5), `manifest_userdata.csv` (1), `manifest_raw.csv` (4) |
+| System metadata | `meta\` — getprop, meminfo, cpuinfo, mounts, partitions, package list, settings global/secure/system, dumpsys window/activity/display, Wi-Fi + Bluetooth configs, accounts DBs |
+| Throughput | 6.8 MB/s over direct LAN (vs 1.6 MB/s over Wi-Fi) |
+
+The dump covers every partition on `mmcblk0`; nothing on the device was left
+unread. `securestore` and `trustedcore` are included as read — see
+[Known limitations](#known-limitations) for what the TEE will not expose.
+
+---
+
+## Device identity
+
+| Field | Value |
+|---|---|
+| Model | `SMART_TV` (marketing: TV-E6W) |
+| Board | `TPSK759S.PC822` |
+| SoC | HiSilicon Hi3751V570, `armeabi-v7a` |
+| Android | 15 / API 35 / `AP3A.240905.015.A2` |
+| Build | `tv_hi3751v570-userdebug 15 AP3A.240905.015.A2 eng.builde.00000000.000000 dev-keys` |
+| Storage | 7.28 GB eMMC (`mmcblk0`, 7634944 sectors) |
+| RAM | 1.5 GB + 768 MB zram |
+| Serial | `J25110522-0A00144` |
+| Ethernet MAC | `E4:04:29:3C:B2:01` |
+| Region | `MA` (Morocco), locale `fr-FR` |
+| Firmware | `allupgrade_hisi570_an15_8G_1P5G_ref60.bin` |
+| ADB over Wi-Fi | `192.168.1.22:5555` (2.4 GHz extender, ~1.6 MB/s) |
+| ADB over LAN | `192.168.42.2:5555` (direct cable, ~6.8 MB/s) |
+
+---
+
+## Partition map
+
+`mmcblk0` — 15,269,888 sectors × 512 B = 7.28 GiB (7,634,944 KiB).
+
+The 52 partitions tile the disk exactly: **every sector belongs to a partition,
+with no gaps between them** (verified against `/sys/class/block/mmcblk0p*/start`
+and `size`). Capturing all 52 plus `boot0/1` therefore captures the entire device.
+
+### There is no GPT on this disk
+
+This is a HiSilicon `blkdevparts` layout, not a GUID partition table. The kernel
+builds `mmcblk0p1..p52` from the command line:
+
+```
+blkdevparts=mmcblk0:1M(fastboot),1M(bootargs),...,16M(metadata),-(userdata)
+```
+
+So LBA 0 holds the bootloader header (`fe 70 00 ea`), not an `EFI PART`
+signature, and the last 33 sectors are zeros rather than a secondary GPT. Both
+regions are still captured for completeness as `disk_head_34sectors.img` and
+`disk_tail_33sectors.img` — do not treat them as GPT backups, `sgdisk` will
+reject them.
+
+The authoritative map is `meta\partition_table.csv` (index, name, start LBA,
+sectors, bytes, image, SHA-256) together with `meta\cmdline.txt`, which preserves
+the `blkdevparts` string verbatim. That pair is what a restore needs; no GPT
+reconstruction is involved.
+
+| # | Name | Size | Role |
+|---|---|---|---|
+| p1 | fastboot | 1 MB | bootloader stub |
+| p2–3 | bootargs / bak | 1 MB | kernel command line |
+| p4–5 | sbl / bak | 4 MB | secondary bootloader |
+| p6 | batt_nv | 1 MB | battery/NV data |
+| p7 | ddrparam | 1 MB | DDR training parameters |
+| p8–9 | dtbo / bak | 10 MB | device tree overlays |
+| p10 | hrf | 1 MB | HiSilicon RF data |
+| p11 | sensorhub | 1 MB | sensor firmware |
+| p12 | dmcu | 4 MB | display MCU firmware |
+| p13–14 | slaveboot / bak | 4 MB | secondary core boot |
+| p15 | reserved1 | 3 MB | — |
+| p16–17 | atf / bak | 2 MB | ARM Trusted Firmware |
+| p18–19 | hhee / bak | 3 MB | secure execution env |
+| p20–21 | trustedcore / bak | 10 MB | TEE |
+| p22 | boot | 60 MB | kernel + ramdisk |
+| p23 | ramdisk | 3 MB | recovery ramdisk |
+| p24–25 | recovery / bak | 60 MB | recovery |
+| p26 | reserved2 | 49 MB | — |
+| p27 | deviceinfo | 2 MB | **serial, MAC, model** |
+| p28 | misc | 1 MB | boot slot / BCB |
+| p29 | versioninfo | 1 MB | version block |
+| p30 | logo | 40 MB | boot logo |
+| p31–32 | bootmusic / sec | 10 MB | startup sound |
+| p33–34 | panel / bak | 48 MB | **panel calibration** |
+| p35 | demura | 4 MB | **panel uniformity compensation** |
+| p36 | baseparam | 8 MB | factory base parameters |
+| p37 | factorydata | 10 MB | **factory menu values** |
+| p38 | cdata | 300 MB | carrier/customer data |
+| p39 | reserved3 | 30 MB | — |
+| p40–41 | vbmeta_system / vendor | 1 MB | AVB metadata |
+| p42 | system | 2000 MB | Android system (erofs) |
+| p43 | vendor | 740 MB | vendor (erofs) |
+| p44 | product | 400 MB | product (erofs) |
+| p45 | odm | 54 MB | odm (erofs) |
+| p46 | cache | 10 MB | cache |
+| p47 | securestore | 8 MB | **keys / secure storage** |
+| p48 | dfx | 16 MB | diagnostics |
+| p49 | eng | 50 MB | engineering |
+| p50 | reserved4 | 53 MB | — |
+| p51 | metadata | 16 MB | encryption metadata |
+| p52 | userdata | 3283 MB | **all user data** |
+
+Also dumped separately: raw disk head (34 sectors) and tail (33 sectors) —
+captured as evidence, not as GPT backups — plus `mmcblk0boot0` and
+`mmcblk0boot1` (4 MB each).
+
+---
+
+## Layout
+
+```
+tv-backup\
+  backup.ps1        phased dumper (resume + stall watchdog, -Serial to pick the link)
+  restore.ps1       write one partition back, size-checked
+  verify.ps1        re-hash everything against the manifests
+  watch.ps1         live terminal progress bar (reads meta\progress.json only)
+  progress.ps1      optional graphical dashboard, same data
+  images\           <partition>.img  (raw, byte-exact)
+  meta\             manifest_<phase>.csv + system metadata dumps + progress.json
+  logs\             one log per run
+```
+
+### Phases
+
+| Phase | Contents | Size | Time @1.6 MB/s (Wi-Fi) | Time @6.8 MB/s (LAN) |
+|---|---|---|---|---|
+| `critical` | boot0/1, raw disk head/tail, all partitions up to 100 MB, panel, demura, deviceinfo, factorydata, securestore | ~680 MB | ~15 min | ~2 min |
+| `system` | system, vendor, product, odm, cdata | ~3.5 GB | ~36 min | ~9 min |
+| `userdata` | userdata | ~3.3 GB | ~34 min | ~8 min |
+| `meta` | props, settings DBs, package list, wifi/bt configs, dumpsys | small | ~1 min | ~1 min |
+
+Run in order:
+
+```powershell
+powershell -File backup.ps1 -Phase critical
+powershell -File backup.ps1 -Phase system
+powershell -File backup.ps1 -Phase userdata
+powershell -File backup.ps1 -Phase meta
+powershell -File verify.ps1
+```
+
+Re-running any phase is safe: complete images are skipped, truncated ones are
+resumed from the last whole megabyte already on disk (`dd skip=N` + append), and
+a 45 s no-bytes watchdog kills the dead adb stream, reconnects and resumes — up
+to 5 attempts per partition. Every image is SHA-256 hashed into
+`meta\manifest_<phase>.csv`, and partitions under 100 MB are additionally
+verified against the device's own `sha256sum`.
+
+### Live progress
+
+```powershell
+powershell -File watch.ps1
+```
+
+Redraws one screen in place every 500 ms from `meta\progress.json`: bar,
+current partition, MB/s, ETA, phase total, and a line per finished partition
+with its SHA-256 and how it was checked. It is read-only and can be closed and
+reopened at any time without disturbing a running dump. `progress.ps1` is the
+same data in a borderless dark GUI window.
+
+### Direct LAN link (fast path)
+
+Wi-Fi through the 2.4 GHz extender measures ~1.6 MB/s; a cable straight from the
+TV to the PC measures ~6.8 MB/s (the TV's SoC caps adb below the 100 Mbps link).
+There is no DHCP on a direct cable, so both ends get static addresses:
+
+```powershell
+# TV side, over any working adb connection
+adb shell "ip addr add 192.168.42.2/24 dev eth0; ip link set eth0 up"
+adb shell "ip rule add from 192.168.42.2 lookup main pref 14000"
+
+# PC side, elevated
+New-NetIPAddress -InterfaceAlias 'Ethernet' -IPAddress 192.168.42.1 -PrefixLength 24
+
+adb connect 192.168.42.2:5555
+powershell -File backup.ps1 -Phase system -Serial 192.168.42.2:5555
+```
+
+The `ip rule` matters: without it replies leave via `wlan0` and the connection
+dies. The Wi-Fi address stays usable as a control path while the dump runs over
+the cable.
+
+---
+
+## Restore
+
+### Class A — unmounted partitions (safe with `restore.ps1`)
+
+`boot`, `recovery`, `bootargs`, `sbl`, `atf`, `hhee`, `trustedcore`, `dtbo`,
+`panel`, `panelbak`, `demura`, `baseparam`, `factorydata`, `deviceinfo`,
+`misc`, `versioninfo`, `logo`, `bootmusic`, `vbmeta_*`, `cache`, `securestore`,
+`dfx`, `eng`, `metadata`, and all `reserved*`.
+
+```powershell
+powershell -File restore.ps1 -Partition panel -Image images\panel.img
+```
+
+The script refuses unless the image size exactly equals the partition size,
+refuses if the partition is mounted, requires you to type `RESTORE <name>`, and
+verifies the SHA-256 read back from the device afterwards.
+
+### Class B — mounted partitions (recovery only)
+
+`system`, `vendor`, `product`, `odm`, `cdata`, `userdata`.
+
+These are mounted (erofs / f2fs) while Android runs, so `dd` over them
+corrupts the filesystem. Restore them from recovery:
+
+1. `adb reboot recovery` (or the hardware combo: hold **Power** on the TV body
+   while plugging in).
+2. In recovery, ADB may come up as `shell` not `root` — check `adb shell id`.
+3. `adb shell dd if=/dev/block/by-name/system of=...` is not possible without a
+   path to the image, so push the image to `/tmp` first:
+   `adb push images\system.img /tmp/system.img`
+   then `adb shell "dd if=/tmp/system.img of=/dev/block/by-name/system bs=4M"`.
+4. `userdata` needs `mkfs.f2fs` afterwards or Android will reformat on boot.
+
+### Class C — nuclear option
+
+The stock firmware `allupgrade_hisi570_an15_8G_1P5G_ref60.bin` (name confirmed
+in the factory menu) reflashes everything over USB. This is the guaranteed
+recovery path if the boot chain is damaged beyond `restore.ps1`'s reach. Keep a
+copy of that file next to this project.
+
+---
+
+## Blank partitions (expected, not corruption)
+
+23 of the 56 images are entirely zero-filled — 240 MB total. This is what the
+device actually holds: the TV's own `sha256sum` returns the identical hash for
+each one, so the reads are genuine, not short or failed dumps. Do not mistake
+them for broken backups.
+
+| Partition | Size | Why it is empty |
+|---|---|---|
+| `atf`, `atfbak` | 2 MB each | ATF is carried inside `sbl`, not in its own partition |
+| `vbmeta_system`, `vbmeta_vendor` | 1 MB each | AVB not enforced on this `userdebug` build |
+| `versioninfo` | 1 MB | version block unused; build string lives in `deviceinfo`/props |
+| `batt_nv`, `ddrparam`, `hrf` | 1 MB each | factory NV/DDR/RF blobs never written on this unit |
+| `demura`, `dmcu` | 4 MB each | panel compensation not stored here (`panel`/`baseparam` hold it) |
+| `bootmusic`, `bootmusicsec` | 10 MB each | no startup sound shipped |
+| `eng` | 50 MB | engineering partition unused in production |
+| `hhee`, `hheebak` | 3 MB each | secure execution env unused |
+| `ramdisk` | 3 MB | ramdisk lives inside `boot` |
+| `mmcblk0boot0`, `mmcblk0boot1` | 4 MB each | bootloader resides in the user area (`fastboot`, `sbl`) |
+| `reserved1..4` | 3/49/30/53 MB | reserved by definition |
+| `disk_tail_33sectors` | 33 sectors | no secondary GPT exists — this disk uses `blkdevparts` |
+
+Everything else — 33 images including `boot`, `recovery`, `panel`, `baseparam`,
+`factorydata`, `deviceinfo`, `misc`, `securestore`, `metadata`, `cache`, `dfx`,
+`system`, `vendor`, `product`, `odm`, `cdata`, `userdata` — carries real data.
+
+Restoring a blank image writes zeros, which is exactly the state the device was
+in. It is a no-op in practice, and harmless.
+
+---
+
+## Known limitations
+
+- **`securestore` / `trustedcore`** may read back partially or fail — some
+  blocks are gated by the TEE. A dump is attempted; do not rely on it.
+- **DRM keys** (Widevine, HDCP) live in protected storage. The factory menu
+  shows `HDCP1.4/2.2` as `BURN`, meaning they are fused. These cannot be
+  copied and cannot be restored — only the vendor reflash path restores them.
+- **`userdata`** is captured raw. Restoring it onto a different unit will not
+  work (encryption keys are per-device).
+- **eMMC health** is not captured. Check `cat /sys/block/mmcblk0/device/life_time`
+  if the TV starts misbehaving.
+- Images are **uncompressed** for byte-exactness. Compress with 7-Zip for
+  archival storage if space matters — `system`/`vendor` are erofs and barely
+  compress, `userdata` and the reserved partitions compress well.
+
+---
+
+## Post-backup changes (2026-11-27)
+
+The device has been modified since the dump. `images\system.img` remains the
+rollback for `/system` edits; user-space changes and their reverts are below.
+
+### Genuine YouTube + fake-reinstall block
+
+- Replaced the preinstalled fake `com.google.android.youtube.tv` (WebTube stub)
+  with genuine YouTube TV **5.30.340** (versionCode 530340320), installed by
+  `com.android.vending`. The original fake APK is kept at
+  `apks-original\com.google.android.youtube.tv-fake-webtube.apk`.
+- `/system/etc/hosts` blocks the launcher's update sources:
+
+  ```text
+  127.0.0.1 myou.cvte.com
+  127.0.0.1 friday-tx-sgp.cvtapi.com
+  127.0.0.1 appstore.cvtapi.com
+  ```
+
+  `appstore.cvtapi.com` is the launcher's `StarkAppStoreDataSource` update
+  check; without it the launcher never fetches or installs the fake APK.
+- Stark Store's silent fake-APK download is blocked by an immutable directory
+  at `/data/media/0/StarkStore/download/com.google.android.youtube.tv-2464.apk`
+  (`chattr +i`). Stark writes a `.download` fallback and fails silently; the
+  App Store and app grid remain functional.
+- On this unit `/system` mounts as **ext4**, not erofs, and `adb remount`
+  succeeded without overlayfs. The hosts edit persists across reboot; the
+  partition remounts read-only but the file content does not revert.
+- Revert: `adb remount`, delete the three hosts lines (or restore
+  `images\system.img`), then `chattr -i` and `rmdir` the Stark path.
+
+### Package state
+
+- `com.android.vending` — **re-enabled** and held enabled by a watchdog (see
+  below); Play Store opens and is signed in.
+- `com.zeasn.services.general` — left enabled. Disabling it produced
+  `Failed to find provider info` errors and freed only ~2 MB; reverted.
+- `com.seraphic.openinet.cvte` — uninstalled for user 0 (system priv-app).
+- `com.tcl.browser` — **uninstalled** (user app, Play-installed). APK + splits
+  backed up at `apks-original\tcl-browser\`. It was the only `ACTION_VIEW`
+  handler for `https://` on the device, so external web links no longer open
+  anywhere. Reinstall from Play or with `adb install-multiple`.
+- `com.invicttusx.developeroptions_v1_sca_ut_gtv` — **uninstalled** (shortcut
+  app, 3.2 MB). Backup at `apks-original\dev-options\`. Developer options are
+  still reachable through Settings.
+- `com.cvte.tv.systemupgrade` — APK renamed to
+  `/system/priv-app/SystemUpgrade/SystemUpgrade.apk.bak`; the package is no
+  longer scanned (measured ~61 MB RSS plus the 5.9 MB APK, vendor OTA blocked).
+  Revert by renaming back and rebooting.
+- `com.cvte.factory.at`, `com.cvte.factory.service` — vendor default state.
+- Animation scales: window `0.0`, transition `0.0`, animator `0.5`.
+
+**Important:** `com.screenshare.platform` (uid 1000) calls
+`setApplicationEnabledSetting` at boot and resets `pm disable-user` / `pm hide`
+states. Package-state disables do not survive a reboot; renaming the APK is the
+durable method. `pm uninstall --user 0` is a different state and *does* survive
+(proven with Seraphic and the Tier 1 removals below).
+
+### Play Store was being disabled by the vendor
+
+`com.android.vending` was repeatedly set to `DISABLED_USER`
+(`enabled=3`, `enabledCaller="android"` — i.e. called from inside
+`system_server`) with no UI hint; the store simply stopped opening. Timing was
+not a plain boot policy: it fired ~3.5 min after one boot and not at all on the
+next, so it is triggered by a runtime event, not by boot itself.
+
+`pm enable` fixes it until the next occurrence, so the fix is an init service
+that watches the package:
+
+- `/system/bin/playstore_guard.sh` — every 180 s, `pm list packages -e
+  com.android.vending`; if the package is missing from the enabled list, run
+  `pm enable` and log to `PlayStoreGuard`.
+- `/system/etc/init/playstore_guard.rc` — `class late_start`, `user root`,
+  `seclabel u:r:shell:s0`, no `oneshot` so init restarts it if it ever exits.
+
+Verified: manual `pm disable-user com.android.vending` at 23:35:00 was reverted
+by the guard at 23:37:54 (`PlayStoreGuard: re-enabled com.android.vending
+(check #1)`), and the store launched to `TvMainActivity` afterwards.
+
+Revert: `adb remount`, delete both files, reboot. SELinux is `Permissive` on
+this build, so the init exec is not blocked.
+
+### Package audit and Tier 1 removals (2026-11-28)
+
+Full per-package verdicts with evidence are in `PACKAGE-AUDIT.md`. Five packages
+were inert — no activities, no boot receivers, nothing bound at runtime — and
+were removed for user 0 with `pm uninstall --user 0`:
+
+| Package | Role | APK still on `/system` |
+|---|---|---|
+| `com.google.android.feedback` | Google bug-report client | yes |
+| `com.cvte.license.at` | license-info menu, `DEBUGGABLE`, 0 components | yes |
+| `com.cvte.CleanupStub` | placeholder stub, 0 components | yes |
+| `com.android.cameraextensions` | camera extension proxy, TV has no camera | yes |
+| `com.android.providers.contactkeys` | E2EE contact keys, no contacts on TV | yes |
+
+Revert: `adb shell pm install-existing --user 0 <package>`.
+
+### Tier 2 removals (2026-11-28, second pass)
+
+Two more packages were removed for user 0 after checking that nothing on the
+device calls them:
+
+| Package | Role | Verification |
+|---|---|---|
+| `com.google.android.apps.restore` | Google cloud-restore client, only used during initial setup | 9 activities, 5 receivers, 0 running processes, 0 bound services |
+| `com.cvte.tv.steward` | CVTE "LiteTvAssistant" — app management, deep clean, network test | 0 running processes; `com.cvte.tv.setting` and `com.cvte.tv.launcher.haumea` dex contain **no** reference to the package or its `APP_MANAGEMENT` / `DEEP_CLEAN` / `NET_CHECK` actions |
+
+`com.cvte.tv.steward` had `BOOT_COMPLETED` and `SCREEN_ON` receivers, so removing
+it also drops two wake-up paths. Revert: `adb shell pm install-existing --user 0
+<pkg>`.
+
+The audit's conclusion: the install is not bloated in the usual sense. ~76 of
+84 packages are Android platform or vendor services that other processes bind
+to; the RSS weight sits in the vendor stack (Stark 173 MB, launcher 126 MB,
+maxhub 107 MB, API service 78 MB, globalui 76 MB), not in removable apps.
+`com.cvte.tv.pictorial` (screensaver, `INTERNET`, 13 receivers) turned out to be
+the only real ad surface — it bundles Seraphic, Zeasn, Metax, Huawei Ads,
+SpringServe and Aniview SDKs — so its ad hosts were blocked instead of removing
+the screensaver (next section).
+
+### Screensaver ad stack blocked (2026-11-28)
+
+`com.cvte.tv.pictorial` is the idle screensaver *and* an ad platform: its
+services include `com.seraphic.ad.AdWebService`,
+`com.zeasn.ad.connector.ConnectorService` and
+`com.zeasn.ad.connector.access.ABService` (an accessibility connector, never
+enabled: `enabled_accessibility_services=null`). Its dex/resources reference
+Seraphic, Zeasn SSP, SystemAdSolution, Metax, Huawei Ads, SpringServe, Aniview
+and Sensors hosts.
+
+Those hosts are mapped to `127.0.0.1` in `/system/etc/hosts`. Google ad hosts
+are deliberately **not** blocked, so YouTube and Play Store are unchanged.
+
+The four ad services inside the app are additionally disabled at the component
+level, so they never start at all:
+
+```text
+com.seraphic.ad.AdWebService
+com.zeasn.ad.connector.ConnectorService
+com.zeasn.ad.connector.access.ABService
+com.zeasn.dynamic.plugin.CompanionService
+```
+
+Method note: `pm disable-user` on a *component* is silently normalised back to
+`default` on this build; `pm disable` (state 2) works and persists:
+
+```powershell
+adb root
+adb shell pm disable --user 0 com.cvte.tv.pictorial/com.seraphic.ad.AdWebService
+```
+
+They show up under `disabledComponents` in `dumpsys package` and survived two
+reboots. Re-enable with `pm enable`.
+
+### Other vendor ad kits blocked (2026-11-28)
+
+Dex scans of the remaining vendor apps found ad SDKs outside the screensaver:
+
+| App | Kit / endpoint |
+|---|---|
+| `com.cvte.tv.launcher.haumea` | `com.cvte.kit.leiniao` (Huawei Ads SSP), `euads-o.api.leiniao.com` |
+| `com.zeasn.services.general` | `tv.ads.spotx.tv` |
+| `com.maxhub.screenshare.server.tv` | `ads.aralego.com` |
+
+All three are now in `/system/etc/hosts`, bringing the file to **39 lines /
+23 blocked hosts** (20 ad/SSP endpoints + the 3 launcher update sources). Nothing was removed from these apps — they are
+load-bearing (launcher, Zeasn provider layer, cast server), so only the ad
+traffic is cut.
+
+Verified after reboot: every blocked host resolves to `127.0.0.1`,
+`www.google.com` still resolves publicly, `ClockSaverActivity` renders, and no
+ad service is running (`dumpsys activity services com.cvte.tv.pictorial` is
+empty). Revert: restore `/system/etc/hosts` from
+`/data/local/tmp/hosts.bak.20261127` (pre-block) or
+`/data/local/tmp/hosts.bak.20261128` (31-line state).
+
+Revert commands:
+
+```powershell
+adb shell pm enable --user 0 com.android.vending
+adb shell cmd package install-existing --user 0 com.seraphic.openinet.cvte
+# OTA package (requires adb remount, then reboot):
+adb shell "mv /system/priv-app/SystemUpgrade/SystemUpgrade.apk.bak /system/priv-app/SystemUpgrade/SystemUpgrade.apk"
+```
+
+### Restore drill: `logo` partition (2026-11-27)
+
+The write path was exercised for real, not just described. `logo`
+(`mmcblk0p30`, 41,943,040 bytes, partition 30) was used because it is raw,
+unmounted, and 40 MB — large enough to be meaningful, small enough to be safe.
+
+| Step | Result |
+|---|---|
+| Read `logo` → `/data/local/tmp/logo-before.img` | `d126b3fd…` (matches backup) |
+| Push `images\logo.img` to device | 41,943,040 bytes |
+| Hash pushed file on device | `d126b3fd…` |
+| `dd` backup → `/dev/block/by-name/logo` | 40 MB, 196 MB/s, `sync` |
+| Read back → `logo-after.img` | `d126b3fd…` |
+| Pull + independent local SHA-256 | `d126b3fd…`, match `True` |
+| Reboot | `sys.boot_completed=1`, logo intact, home focused |
+
+The drill proves the full chain — backup image → push → raw write → read-back →
+independent hash — on real hardware. The same `dd` path is what `restore.ps1`
+uses for Class A partitions.
+
+### Deep audit: nothing left worth removing (2026-11-28)
+
+Full report in `DEEP-AUDIT.md`. Live dumps, not manifest guesses: package,
+cpuinfo, meminfo, alarm, power, jobscheduler, activity services, deviceidle,
+`/proc/*/task`, logcat.
+
+What it found:
+
+- **No inert package remains.** 13 packages declare zero components; all are
+  RRO overlays, shared libraries or providers loaded by other processes. The
+  genuinely inert ones were already removed in Tiers 1–2.
+- **No app alarms, no app jobs, no wakelocks.** Only `system_server` and
+  `networkstack` schedule anything.
+- **Load average ~12 is cosmetic.** Nine HiSilicon threads sit in `D`
+  permanently (`mntn_thread`, `bbox_main`, `HDMIRX`, `CEC`, thermal). Real CPU
+  pressure is PSI `some ≈ 5.8%` — the SoC is ~94% idle.
+- **The real cost is memory churn under load**: ~150 process kills/hour, worst
+  under YouTube + store + screensaver together. At idle there is no pressure
+  (`MemAvailable` ~713 MB).
+- **The clock is not a dream.** `mDreamsEnabledSetting=false`, yet
+  `com.cvte.screensaver.service.ScreenSaverService` (a foreground service in
+  `pictorial`) launches `ClockSaverActivity` directly, re-launching it after LMK
+  kills it. `HOME` dismisses it and it stays down.
+
+Three removal candidates were tested and rejected:
+
+| Candidate | Why rejected |
+|---|---|
+| revert `pictorial` 7.7.2 → system 6.3.2.46 | both APKs bundle the same Seraphic/Zeasn/AdMob SDKs; the update only adds `libxcrash` |
+| remove `com.huanglong.miracast` | `miracast` is compiled into `apiimpl` and `maxhub`; 9 MB that never runs |
+| remove the 4 streaming apps | all in `/data/app` — they are user apps, not vendor bloat |
+
+The remaining costs are architectural (a vendor SDK poll thread in 7 processes,
+the cast stack, the screensaver) and each is the price of a visible feature.
+
+### Final measured state (post-reboot)
+
+| Metric | Value |
+|---|---|
+| Idle `MemAvailable` | 530–740 MB (varies with screensaver/scrcpy/launcher state) |
+| `SwapFree` | 600–767 MB of 768 MB (zram, no thrash) |
+| Storage `/data` | 0.9 GB used, 1.9 GB free (33%) |
+| Install attempts since boot | **0** |
+| Fake-APK downloads | none |
+| OTA package | absent |
+| Seraphic | absent for user 0 |
+| Zeasn | present, running, no provider errors |
+| Play Store | enabled, signed in, held by `playstore_guard` |
+| YouTube TV | 5.30.340 genuine, plays |
+| Tier 1 removals | 5 packages `installed=false` for user 0, persisted across reboot |
+| Tier 2 removals | `com.google.android.apps.restore`, `com.cvte.tv.steward` — `installed=false`, persisted |
+| Screensaver ad services | 4 components `disabled`, persisted across reboot |
+| Blocked ad hosts | 20 (39-line hosts file) |
+| Installed packages | 76 (was 84) |
+| Deep audit | complete — no further removals justified (`DEEP-AUDIT.md`) |
+| Default HOME | **Projectivy Launcher** (`com.spocky.projengmenu`), vendor launcher kept installed as fallback |
+| Display refresh rate | **60 Hz** (was pinned at 20 Hz — biggest smoothness fix of the session) |
+| Boot to first frame | **20.06 s median** (was 21.10 s), best 19.47 s |
+| Boot animation | skipped — `nobootanim.rc`, was drawing black for 13 s |
+
+### Display was running at 20 Hz — fixed to 60 Hz (2026-11-28)
+
+The largest smoothness defect on this unit, and it was not a performance problem
+at all: **the panel was being driven at 1080p20.**
+
+Evidence from the vendor stack, before the fix:
+
+```
+mActiveModeId=2                 # 1920x1080 @ 20 Hz
+mUserPreferredModeId=-1         # nobody had set a preference
+mDefaultModeId=8                # 1920x1080 @ 120 Hz
+SurfaceFlinger: activeMode vsyncRate=20.00 Hz
+HWC: peak-refresh-rate 20.00 Hz
+```
+
+Every animation, scroll and transition on the TV was capped at 20 fps while the
+panel advertised 20/30/60/120. The DisplayModeDirector's own votes allowed up to
+60 Hz (`PRIORITY_DEFAULT_REFRESH_RATE -> max 60.0`), so the pin was below
+DisplayManager — the HWC's preferred config — not an app request.
+
+Fix (one command, persisted by `DisplayManagerSettings`):
+
+```
+adb shell cmd display set-user-preferred-display-mode 1920 1080 60
+```
+
+After: `mActiveModeId=6`, `mUserPreferredModeId=6`, `vsyncRate=60.00 Hz`.
+
+**Measured result** on the launcher, foreground, 60 Hz:
+
+| | 20 Hz | 60 Hz |
+|---|---|---|
+| Frames sampled | — | 417 |
+| Janky frames | — | 1 (0.24 %) |
+| 50th percentile draw | — | 12 ms |
+| 90th percentile | — | 13 ms |
+| 95th percentile | — | 14 ms |
+
+12 ms median against a 16.7 ms budget, so the launcher genuinely sustains 60 fps.
+At 20 Hz it had a 50 ms budget, which is why the defect was invisible to every
+frame-statistic check and only showed up as "the TV feels sluggish".
+
+Persistence verified across a full reboot, across the clock screensaver taking
+foreground, and across a screen-off/on cycle. `mUserPreferredModeId` stays 6.
+
+Revert: `adb shell cmd display set-user-preferred-display-mode 1920 1080 20`
+(or `... 120` for the vendor default). This is a user preference, not a system
+file — nothing to back up and no boot risk.
+
+Note: `ignore_app_preferred_refresh_rate_request` is `true` on this build, so
+apps cannot switch the panel themselves. Everything now runs at a fixed 60 Hz,
+which also means 24p video plays with normal 3:2 pulldown instead of a mode
+switch.
+
+### Boot optimisation (2026-11-28)
+
+Boot time reduced **21096 → 20060 ms (−1036 ms, −4.9 %)**, median of three boots,
+best observed 19473 ms. Full method and every rejected experiment in
+`BOOT-AUDIT.md` §8.
+
+Two things survived measurement:
+
+**1. Boot animation skipped.** There is no `/product/media/bootanimation.zip` on
+this unit — `ro.prop.bootanim.path` points at a file that does not exist — so
+`bootanim` was running a 60 fps black-screen render loop from 8.85 s to 22.3 s
+at `ioprio rt 0` / `MaxPerformance`, competing with PMS scan and the launcher
+draw. New file `/system/etc/init/nobootanim.rc`:
+
+```
+on init
+    setprop debug.sf.nobootanimation 1
+
+on boot
+    setprop service.bootanim.exit 1
+```
+
+Backup: `vendor-rc\nobootanim.rc`. Revert: delete the file, reboot. Visually
+identical — the animation was already drawing black.
+
+**2. Fresh vdex for the launcher and SystemUI** (`cmd package compile -m verify
+-f`). Not a tweak but a repair: see the trap below. This alone moved the median
+from 21096 to 20426.
+
+Rejected, each measured over 3 boots: `bootvideo` removal (22334 ms, slower),
+CPU governor pinned to `performance` during boot (21071 ms, neutral),
+`preloaded-classes` removal (unused by ART), `speed` AOT on launcher + SystemUI
+(launcher 2153 → 2321 ms), and block I/O tuning with `read_ahead_kb=2048` +
+scheduler `none` (22729 ms, clear regression — the vendor's `read_ahead=128` is
+already correct).
+
+Boot is now 5.3 s kernel, ~4 s zygote preload, ~3.7 s package scan, ~3.3 s system
+services, ~3.0 s launcher. Remaining blocks are inside the boot image, inside
+`system_server`, or bound by cold-cache reads on a 1.2 GHz A55.
+
+### ART compilation: do not force full AOT
+
+`cmd package compile -m speed` was measured on YouTube TV and Stark Store and
+was **slower** in both cases (YouTube 1053–1160 ms vs 898–1120 ms; Stark grid
+800–958 ms vs 637–784 ms cold start). On this eMMC the larger native image
+costs more in page faults than it saves in JIT work. YouTube was returned to
+`speed-profile`; Stark was reset to `verify`. Leave the vendor's compile
+filters alone.
+
+The same was confirmed on the boot path: `speed` on the launcher produced a
+21.9 MB odex against a 111 KB stock one and made first frame **1.4 s slower**
+(2153 → 2321 ms).
+
+**Never delete an `oat/` directory.** It also holds the `.vdex`, the cached
+verified dex. Removing it makes ART re-verify the whole APK on every launch —
+measured as **+1.4 s** on the launcher (2153 → 3625 ms), with `dumpsys package`
+showing no compiler filter and therefore looking correctly reverted.
+
+Always revert a compile-filter change with:
+
+```
+adb shell cmd package compile -m verify -f <package>
+```
+
+This device ships 120 `.odex` files in `/system`; the launcher and SystemUI are
+among the few that ship without one, which is why they are the slowest cold
+starts and the only ones worth touching.
+
+### Firmware audit (2026-11-28, read-only)
+
+Full report in `FIRMWARE-AUDIT.md`, raw captures in `audit-20261128\`. Nothing
+was changed. Headline findings: ADB is open on Wi-Fi as root with no auth; a
+factory root binder service `cvte.at_sudo` is running with SELinux permissive;
+`mmcblk0p50` is world-writable; Zeasn keeps a silent install/uninstall channel
+whose hosts are not blocked; security patch 2024-09-05 and WebView 124 cannot
+be updated; and the fake battery (`AC=false, level=0`) means background dexopt
+and all platform maintenance jobs never run.
+
+Fixes applied the same day (see the "Applied fixes" table in `FIRMWARE-AUDIT.md`):
+ADB 5555 now accepts only the owner PC's MAC, the cable port and loopback
+(`adb_guard`); `at_sudo` and the `chmod 777` lines are disabled; 16 more
+vendor push/telemetry hosts are blocked (hosts file now 57 lines); the fake
+battery reports mains power at boot (`battery_fix`); the camera log flood is
+muted.
+
+Round 2 (same day): ADB lock removed and adbd comes up as root on every boot;
+**SELinux switches to enforcing 60 s after boot** (`selinux_enforce`);
+Zeasn, Stark store, `cvte.industries` and the factory AT apps were removed for
+user 0; `com.tvhome.modern`'s Home component was disabled so the Home key no
+longer shows a chooser.
+
+**Warning: black-screen boot.** If the vendor HomeActivity is disabled and
+no other app resolves for `HOME` + `COMMON_HOME`, the boot hangs behind a black
+screen with no Wi-Fi. Recover over the direct cable: give the TV an address
+by DHCP (its Ethernet MAC is `B4:04:29:3C:B2:01`, not `E4:…`), then run
+`adb root` and `pm enable com.cvte.tv.launcher.haumea/.ui.home.HomeActivity`.
+Details are in the incident note in `FIRMWARE-AUDIT.md`.
+
+### Projectivy Launcher as system HOME, with direct-boot bridge (2026-11-28)
+
+The TV now boots to and returns to **Projectivy Launcher** (`com.spocky.projengmenu`,
+v4.74) instead of the CVTE launcher (`com.cvte.tv.launcher.haumea`). The vendor
+launcher stays installed and enabled as a fallback.
+
+A plain "set default launcher" was not enough. CVTE's
+`CvteHomeManager.getRealHomeIntent()` builds the HOME intent as
+`MAIN + HOME + COMMON_HOME`, and only the vendor launcher declares
+`android.intent.category.COMMON_HOME`. Projectivy does not, so it was never a
+candidate no matter what the preferred activity or HOME role said. The visible
+effect was the vendor launcher starting first, then Projectivy catching the
+`com.cvte.tv.launcher.home` broadcast ~350 ms later and relaunching itself on
+top.
+
+Fix, two parts:
+
+1. `/cdata/project_id/1/cvte.prop` line 87: `ro.CVT_EN_COMMON_HOME_INTENT=1` → `0`.
+   That is the only definition of the prop on the device; init reads it at boot,
+   so the vendor framework now builds `MAIN + HOME` without the extra category.
+2. Point the preferred activity and the HOME role at Projectivy:
+
+   ```powershell
+   adb shell cmd package set-home-activity com.spocky.projengmenu/.ui.home.MainActivity
+   ```
+
+Result after part 1 + 2:
+
+| Check | Before | After |
+|---|---|---|
+| `getprop ro.CVT_EN_COMMON_HOME_INTENT` | 1 | 0 |
+| `cmd role get-role-holders android.app.role.HOME` | `com.cvte.tv.launcher.haumea` | `com.spocky.projengmenu` |
+| `resolve-activity -a MAIN -c HOME` | `com.cvte.tv.launcher.haumea/.ui.home.HomeActivity` | `com.halah.homebridge/.BootHomeActivity` |
+| HOME key from YouTube (logcat) | vendor START, then Projectivy START from uid 10004 | one START to Projectivy from uid 1000 |
+
+That fixed the HOME key but **not the boot**. The framework starts the home
+activity ~0.26 s after `ssm_user_starting`, about 3.3 s *before* user 0 is
+unlocked, and during that window only `directBootAware` HOME activities are
+candidates. Projectivy is not direct-boot aware, so it was not in the list at
+all and the stored preference was never consulted — the vendor launcher won by
+default and painted the first frame of every boot.
+
+Part 3, the boot gap: `com.halah.homebridge`, a small privileged system app at
+`/system/priv-app/HomeBridge/HomeBridge.apk` (source and build pipeline in
+`homebridge\`). Its `BootHomeActivity` is `directBootAware` with a `MAIN` +
+`HOME` + `DEFAULT` filter at `priority=1000`, so it is the first candidate
+during the locked phase and wins that resolution. The activity draws nothing —
+its window is translucent and `FLAG_NOT_FOCUSABLE` — and forwards to Projectivy
+the moment `ACTION_USER_UNLOCKED` arrives.
+
+Priority 1000 is required, not cosmetic: `chooseBestActivity()` returns the top
+candidate without consulting the stored preferred activity whenever the top two
+differ in priority, so a non-privileged app (priority clamped to 0) cannot win
+the locked phase against the vendor launcher, and a bridge that ties at 0 loses
+to it. The consequence is that the bridge also wins the post-unlock resolution,
+which is why it forwards again on every HOME press instead of finishing. The
+round trip is a few milliseconds, the window is invisible, and because it is not
+focusable the keys keep going to Projectivy underneath.
+
+Boot timeline after the fix (cold boot, 2026-11-28 23:35):
+
+```
+23:35:51.595  ssm_user_starting
+23:35:51.855  wm_create_activity com.halah.homebridge/.BootHomeActivity
+23:35:53.229  Unlocked CE storage for unsecured user 0
+23:35:54.111  wm_create_activity com.spocky.projengmenu/.ui.home.MainActivity
+```
+
+No vendor activity is created at any point. Verified over two cold boots, plus
+HOME from Settings and from a running app: `topResumedActivity` is Projectivy,
+`mCurrentFocus` is Projectivy, and D-pad input moves Projectivy's selection
+while the bridge sits in the home task.
+
+The vendor launcher remains `installed=true`, `enabled=0` (default): launching it
+manually still works and it still renders. If Projectivy is ever uninstalled the
+bridge falls back to the first other HOME candidate, which is the vendor
+launcher. One edge case: CVTE's `startTVOrHome()` returns early when its own
+package is the top activity, so if the vendor launcher is ever opened explicitly,
+HOME keeps it there until you leave it (BACK or launch another app). Normal
+paths — boot and apps → HOME — go to Projectivy.
+
+`home-projectivy.ps1` applies or reverts the whole thing:
+
+```powershell
+powershell -File home-projectivy.ps1            # apply (prop + bridge + preference)
+powershell -File home-projectivy.ps1 -Status    # read-only check
+powershell -File home-projectivy.ps1 -Revert    # vendor launcher, prop back to 1, bridge removed
+```
+
+Rebuild the bridge after changing its source:
+
+```powershell
+powershell -File homebridge\build.ps1
+```
+
+Revert manually:
+
+```powershell
+adb shell mount -o remount,rw /cdata
+adb shell "sed -i 's/^ro.CVT_EN_COMMON_HOME_INTENT=0$/ro.CVT_EN_COMMON_HOME_INTENT=1/' /cdata/project_id/1/cvte.prop"
+adb shell "mount -o remount,ro /cdata; sync"
+adb shell mount -o remount,rw /
+adb shell "rm -rf /system/priv-app/HomeBridge; sync"
+adb shell mount -o remount,ro /
+adb shell cmd package set-home-activity com.cvte.tv.launcher.haumea/.ui.home.HomeActivity
+adb reboot
+```
+
+`/` is ext4 on `mmcblk0p42`, mounted `rw`, so the privileged install persists
+across reboots but not across a firmware update.
+
+The bridge targets Projectivy by component name (`BootHomeActivity.PROJECTIVY`).
+If you ever switch to a different launcher, edit that constant, rerun
+`homebridge\build.ps1`, and re-apply. Picking another launcher in Settings →
+Home app alone will not stick, because the bridge is still the highest-priority
+HOME candidate.
+
+Original prop backup: `audit-home\cvte.prop.orig` (md5
+`2bff38d390d90722e25edaef70594b71`), also on the device at
+`/data/local/tmp/cvte.prop.bak`.
+
+### Seal re-verification
+
+`verify.ps1` was re-run after all post-backup changes: **56 verified, 0 corrupt,
+0 missing**.
+## YouTube TV ad-blocking attempt (2026-11-29) - outcome: blocked by design
+## YouTube TV ad blocking (2026-11-29) - working
+
+Goal: strip the pre-roll from the official app (com.google.android.youtube.tv
+5.30.340) on the wire, without replacing the app.
+
+Supersedes the earlier "blocked by design" note: the trust problem was solved,
+and the pre-roll is now removed end to end.
+
+### Trust: Cobalt reads its own bundled roots
+
+libcobalt.so does not use any Android CA store. It loads PEM roots from
+`assets/ssl/certs/*.0` **inside its own base.apk** (133 files). That is why
+`/system/etc/security/cacerts` and `/apex/.../cacerts` changed nothing for it.
+
+Fix: rebuild base.apk with the lab CA added to `assets/ssl/certs` and
+**bind-mount it over the installed base.apk**:
+
+```
+mount --bind /data/local/tmp/base-labca.apk <pm path base.apk>
+```
+
+PackageManager keeps the cached Google signature (it never re-reads the
+replaced file), so GMS and the package manager stay satisfied. The asset
+reader sees the extra root. `yt-patch\mkasset.ps1` rebuilds the APK
+(`resources.arsc` and `classes.dex` must stay STORED and 4-byte aligned,
+`zipalign -f -p 4` afterwards).
+
+Controls: `base-nocerts.apk` (roots removed) aborts with SIGABRT inside
+libcobalt.so; `base-labca.apk` completes every handshake.
+
+### Where the pre-roll lives
+
+The player is Cobalt using onesie/UMP over `POST /initplayback` and SABR
+`POST /videoplayback`. There is no separate ad call to block:
+
+- `POST /initplayback` returns `application/vnd.yt-ump` with the content
+  streams (0-3) **and the pre-roll** (streams 4-8, a different video id, plus
+  its own `MEDIA_HEADER`/`MEDIA`/`MEDIA_END`, `PLAYBACK_START_POLICY`,
+  `NEXT_REQUEST_POLICY` and format metadata).
+- Later SABR responses re-inject the ad on their own onesie session
+  (`id=o-...`, `ctier=L`), independent of the content session.
+- The ad is decided server-side: the initplayback request protobuf (6125 B)
+  has no client-side ad switch, and stripping `oad`/`ovd`/`oaad`/`oavd` from
+  the URL changes nothing.
+
+UMP framing is `[type varint][size varint][payload]`. Types seen: 10
+ONESIE_HEADER, 11 ONESIE_DATA, 12 onesie data variant, 20 MEDIA_HEADER,
+21 MEDIA, 22 MEDIA_END, 35 NEXT_REQUEST_POLICY, 42 FORMAT_INITIALIZATION_METADATA,
+47 PLAYBACK_START_POLICY, 52/53/58 server state. MEDIA_HEADER payload is
+protobuf `1=stream index, 2=video id, 3=itag`; MEDIA/MEDIA_END payloads start
+with the 1-byte stream index.
+
+### The filter
+
+`Mitm.filterUmp(byte[], anchor, mediaMode)` in
+`yt-inspect\proxy\src\Mitm.java`:
+
+- parses the whole body into parts, resolves the content video id (from
+  initplayback's first MEDIA_HEADER, then from the id learned at
+  initplayback for every SABR response);
+- treats every MEDIA_HEADER whose video id differs as an ad stream;
+- `mediaMode=false` (initplayback): drops ad headers, media, end markers and
+  every policy/format part that mentions an ad id;
+- `mediaMode=true` with `-Dumpmedia=dropstream`: drops the ad stream
+  completely (header, media, end) plus ad-referencing policy parts. The
+  response that carried only the ad becomes the policy-only tail
+  (35/47/52/53/58), which the client tolerates.
+- `-Dumpmedia=dropmedia` (header+end kept, media dropped) makes the client
+  abort playback after ~9 s - do not use it.
+
+Because the client retries the ad request ~10-40 times, the proxy remembers
+the ad onesie id and serves the cached policy-only body from memory
+(`AD_SESSIONS`), so only the first ad response is downloaded. The cache is
+cleared whenever a new content id is learned.
+
+### Verified result
+
+- Pre-roll dropped, content starts immediately, `el=adunit` stats = **0**.
+- `dQw4w9WgXcQ` played 0 -> 252.2 s (full duration), then auto-advanced;
+  the next video (`__6sIqZk-DA`) also started with its ad dropped.
+- In-feed/search ads are stripped separately from the JSON responses
+  (`stripAds`, `removeAdItems`).
+- 2160p/HDR10 playback still works; media is relayed, not re-encoded.
+
+### Operating it (since 2026-11-29 14:00: runs on the TV, PC not needed)
+
+The first version redirected TCP 443 of **every app** to a proxy on the PC
+(adb reverse). When the PC proxy was gone, every app on the TV lost HTTPS
+(ECONNREFUSED) while Wi-Fi looked fine. Replaced by:
+
+- **Proxy on the TV**: `Mitm` dexed (`ao2/classes.dex`, javac --release 8 +
+  d8 35) and run with `app_process` from `/data/local/yt-adblock/`.
+- **Only YouTube is redirected**: the kernel has no `xt_owner` and the BPF
+  loader is disabled, so `ip rule pref 9000 uidrange <yt uid> lookup 777`
+  sends YouTube's packets through table 777 whose routes carry `realm 7`;
+  `iptables -t nat ... -m realm --realm 7 --dport 443 -j REDIRECT 8080` and a
+  realm-7 UDP/443 REJECT (QUIC off) apply to YouTube only.
+- **Fail-open supervisor** `yt-inspect/device/yt_adblock.sh` (5 s loop):
+  rules exist only while the proxy answers and the patched apk is mounted;
+  restarts a dead proxy; mirrors the current default route into table 777;
+  if base.apk is neither stock (8262729) nor patched size (YouTube updated)
+  it stays idle and YouTube runs stock. Kill switch:
+  `touch /data/local/yt-adblock/disabled`.
+
+Proxy fixes made for Android: `serveTls` closed the client socket while the
+bridge pump still had data in flight (large HTML/JS truncated at 224 KiB ->
+"Impossible de se connecter" / grey screen); `removeKey` deleted the commas
+on both sides of a middle member (invalid JSON); stripped JSON is now checked
+with org.json and passed through unmodified if it does not parse.
+
+```
+D:\projects\tv-backup\yt-adblock.ps1 deploy        # build dex, push, restart service
+D:\projects\tv-backup\yt-adblock.ps1 start | stop | status
+D:\projects\tv-backup\yt-adblock.ps1 install-boot  # /system/bin + /system/etc/init (start at boot)
+```
+
+Without `install-boot` the service runs from /data until the next reboot.
+
+### Restore drill: `logo` partition (2026-11-27)
+
+The write path was exercised for real, not just described. `logo`
+(`mmcblk0p30`, 41,943,040 bytes, partition 30) was used because it is raw,
+unmounted, and 40 MB — large enough to be meaningful, small enough to be safe.
+
+| Step | Result |
+|---|---|
+| Read `logo` → `/data/local/tmp/logo-before.img` | `d126b3fd…` (matches backup) |
+| Push `images\logo.img` to device | 41,943,040 bytes |
+| Hash pushed file on device | `d126b3fd…` |
+| `dd` backup → `/dev/block/by-name/logo` | 40 MB, 196 MB/s, `sync` |
+| Read back → `logo-after.img` | `d126b3fd…` |
+| Pull + independent local SHA-256 | `d126b3fd…`, match `True` |
+| Reboot | `sys.boot_completed=1`, logo intact, home focused |
+
+The drill proves the full chain — backup image → push → raw write → read-back →
+independent hash — on real hardware. The same `dd` path is what `restore.ps1`
+uses for Class A partitions.
+
+### Deep audit: nothing left worth removing (2026-11-28)
+
+Full report in `DEEP-AUDIT.md`. Live dumps, not manifest guesses: package,
+cpuinfo, meminfo, alarm, power, jobscheduler, activity services, deviceidle,
+`/proc/*/task`, logcat.
+
+What it found:
+
+- **No inert package remains.** 13 packages declare zero components; all are
+  RRO overlays, shared libraries or providers loaded by other processes. The
+  genuinely inert ones were already removed in Tiers 1–2.
+- **No app alarms, no app jobs, no wakelocks.** Only `system_server` and
+  `networkstack` schedule anything.
+- **Load average ~12 is cosmetic.** Nine HiSilicon threads sit in `D`
+  permanently (`mntn_thread`, `bbox_main`, `HDMIRX`, `CEC`, thermal). Real CPU
+  pressure is PSI `some ≈ 5.8%` — the SoC is ~94% idle.
+- **The real cost is memory churn under load**: ~150 process kills/hour, worst
+  under YouTube + store + screensaver together. At idle there is no pressure
+  (`MemAvailable` ~713 MB).
+- **The clock is not a dream.** `mDreamsEnabledSetting=false`, yet
+  `com.cvte.screensaver.service.ScreenSaverService` (a foreground service in
+  `pictorial`) launches `ClockSaverActivity` directly, re-launching it after LMK
+  kills it. `HOME` dismisses it and it stays down.
+
+Three removal candidates were tested and rejected:
+
+| Candidate | Why rejected |
+|---|---|
+| revert `pictorial` 7.7.2 → system 6.3.2.46 | both APKs bundle the same Seraphic/Zeasn/AdMob SDKs; the update only adds `libxcrash` |
+| remove `com.huanglong.miracast` | `miracast` is compiled into `apiimpl` and `maxhub`; 9 MB that never runs |
+| remove the 4 streaming apps | all in `/data/app` — they are user apps, not vendor bloat |
+
+The remaining costs are architectural (a vendor SDK poll thread in 7 processes,
+the cast stack, the screensaver) and each is the price of a visible feature.
+
+### Final measured state (post-reboot)
+
+| Metric | Value |
+|---|---|
+| Idle `MemAvailable` | 530–740 MB (varies with screensaver/scrcpy/launcher state) |
+| `SwapFree` | 600–767 MB of 768 MB (zram, no thrash) |
+| Storage `/data` | 0.9 GB used, 1.9 GB free (33%) |
+| Install attempts since boot | **0** |
+| Fake-APK downloads | none |
+| OTA package | absent |
+| Seraphic | absent for user 0 |
+| Zeasn | present, running, no provider errors |
+| Play Store | enabled, signed in, held by `playstore_guard` |
+| YouTube TV | 5.30.340 genuine, plays |
+| Tier 1 removals | 5 packages `installed=false` for user 0, persisted across reboot |
+| Tier 2 removals | `com.google.android.apps.restore`, `com.cvte.tv.steward` — `installed=false`, persisted |
+| Screensaver ad services | 4 components `disabled`, persisted across reboot |
+| Blocked ad hosts | 20 (39-line hosts file) |
+| Installed packages | 76 (was 84) |
+| Deep audit | complete — no further removals justified (`DEEP-AUDIT.md`) |
+| Default HOME | **Projectivy Launcher** (`com.spocky.projengmenu`), vendor launcher kept installed as fallback |
+| Display refresh rate | **60 Hz** (was pinned at 20 Hz — biggest smoothness fix of the session) |
+| Boot to first frame | **20.06 s median** (was 21.10 s), best 19.47 s |
+| Boot animation | skipped — `nobootanim.rc`, was drawing black for 13 s |
+
+### Display was running at 20 Hz — fixed to 60 Hz (2026-11-28)
+
+The largest smoothness defect on this unit, and it was not a performance problem
+at all: **the panel was being driven at 1080p20.**
+
+Evidence from the vendor stack, before the fix:
+
+```
+mActiveModeId=2                 # 1920x1080 @ 20 Hz
+mUserPreferredModeId=-1         # nobody had set a preference
+mDefaultModeId=8                # 1920x1080 @ 120 Hz
+SurfaceFlinger: activeMode vsyncRate=20.00 Hz
+HWC: peak-refresh-rate 20.00 Hz
+```
+
+Every animation, scroll and transition on the TV was capped at 20 fps while the
+panel advertised 20/30/60/120. The DisplayModeDirector's own votes allowed up to
+60 Hz (`PRIORITY_DEFAULT_REFRESH_RATE -> max 60.0`), so the pin was below
+DisplayManager — the HWC's preferred config — not an app request.
+
+Fix (one command, persisted by `DisplayManagerSettings`):
+
+```
+adb shell cmd display set-user-preferred-display-mode 1920 1080 60
+```
+
+After: `mActiveModeId=6`, `mUserPreferredModeId=6`, `vsyncRate=60.00 Hz`.
+
+**Measured result** on the launcher, foreground, 60 Hz:
+
+| | 20 Hz | 60 Hz |
+|---|---|---|
+| Frames sampled | — | 417 |
+| Janky frames | — | 1 (0.24 %) |
+| 50th percentile draw | — | 12 ms |
+| 90th percentile | — | 13 ms |
+| 95th percentile | — | 14 ms |
+
+12 ms median against a 16.7 ms budget, so the launcher genuinely sustains 60 fps.
+At 20 Hz it had a 50 ms budget, which is why the defect was invisible to every
+frame-statistic check and only showed up as "the TV feels sluggish".
+
+Persistence verified across a full reboot, across the clock screensaver taking
+foreground, and across a screen-off/on cycle. `mUserPreferredModeId` stays 6.
+
+Revert: `adb shell cmd display set-user-preferred-display-mode 1920 1080 20`
+(or `... 120` for the vendor default). This is a user preference, not a system
+file — nothing to back up and no boot risk.
+
+Note: `ignore_app_preferred_refresh_rate_request` is `true` on this build, so
+apps cannot switch the panel themselves. Everything now runs at a fixed 60 Hz,
+which also means 24p video plays with normal 3:2 pulldown instead of a mode
+switch.
+
+### Boot optimisation (2026-11-28)
+
+Boot time reduced **21096 → 20060 ms (−1036 ms, −4.9 %)**, median of three boots,
+best observed 19473 ms. Full method and every rejected experiment in
+`BOOT-AUDIT.md` §8.
+
+Two things survived measurement:
+
+**1. Boot animation skipped.** There is no `/product/media/bootanimation.zip` on
+this unit — `ro.prop.bootanim.path` points at a file that does not exist — so
+`bootanim` was running a 60 fps black-screen render loop from 8.85 s to 22.3 s
+at `ioprio rt 0` / `MaxPerformance`, competing with PMS scan and the launcher
+draw. New file `/system/etc/init/nobootanim.rc`:
+
+```
+on init
+    setprop debug.sf.nobootanimation 1
+
+on boot
+    setprop service.bootanim.exit 1
+```
+
+Backup: `vendor-rc\nobootanim.rc`. Revert: delete the file, reboot. Visually
+identical — the animation was already drawing black.
+
+**2. Fresh vdex for the launcher and SystemUI** (`cmd package compile -m verify
+-f`). Not a tweak but a repair: see the trap below. This alone moved the median
+from 21096 to 20426.
+
+Rejected, each measured over 3 boots: `bootvideo` removal (22334 ms, slower),
+CPU governor pinned to `performance` during boot (21071 ms, neutral),
+`preloaded-classes` removal (unused by ART), `speed` AOT on launcher + SystemUI
+(launcher 2153 → 2321 ms), and block I/O tuning with `read_ahead_kb=2048` +
+scheduler `none` (22729 ms, clear regression — the vendor's `read_ahead=128` is
+already correct).
+
+Boot is now 5.3 s kernel, ~4 s zygote preload, ~3.7 s package scan, ~3.3 s system
+services, ~3.0 s launcher. Remaining blocks are inside the boot image, inside
+`system_server`, or bound by cold-cache reads on a 1.2 GHz A55.
+
+### ART compilation: do not force full AOT
+
+`cmd package compile -m speed` was measured on YouTube TV and Stark Store and
+was **slower** in both cases (YouTube 1053–1160 ms vs 898–1120 ms; Stark grid
+800–958 ms vs 637–784 ms cold start). On this eMMC the larger native image
+costs more in page faults than it saves in JIT work. YouTube was returned to
+`speed-profile`; Stark was reset to `verify`. Leave the vendor's compile
+filters alone.
+
+The same was confirmed on the boot path: `speed` on the launcher produced a
+21.9 MB odex against a 111 KB stock one and made first frame **1.4 s slower**
+(2153 → 2321 ms).
+
+**Never delete an `oat/` directory.** It also holds the `.vdex`, the cached
+verified dex. Removing it makes ART re-verify the whole APK on every launch —
+measured as **+1.4 s** on the launcher (2153 → 3625 ms), with `dumpsys package`
+showing no compiler filter and therefore looking correctly reverted.
+
+Always revert a compile-filter change with:
+
+```
+adb shell cmd package compile -m verify -f <package>
+```
+
+This device ships 120 `.odex` files in `/system`; the launcher and SystemUI are
+among the few that ship without one, which is why they are the slowest cold
+starts and the only ones worth touching.
+
+### Firmware audit (2026-11-28, read-only)
+
+Full report in `FIRMWARE-AUDIT.md`, raw captures in `audit-20261128\`. Nothing
+was changed. Headline findings: ADB is open on Wi-Fi as root with no auth; a
+factory root binder service `cvte.at_sudo` is running with SELinux permissive;
+`mmcblk0p50` is world-writable; Zeasn keeps a silent install/uninstall channel
+whose hosts are not blocked; security patch 2024-09-05 and WebView 124 cannot
+be updated; and the fake battery (`AC=false, level=0`) means background dexopt
+and all platform maintenance jobs never run.
+
+Fixes applied the same day (see the "Applied fixes" table in `FIRMWARE-AUDIT.md`):
+ADB 5555 now accepts only the owner PC's MAC, the cable port and loopback
+(`adb_guard`); `at_sudo` and the `chmod 777` lines are disabled; 16 more
+vendor push/telemetry hosts are blocked (hosts file now 57 lines); the fake
+battery reports mains power at boot (`battery_fix`); the camera log flood is
+muted.
+
+Round 2 (same day): ADB lock removed and adbd comes up as root on every boot;
+**SELinux switches to enforcing 60 s after boot** (`selinux_enforce`);
+Zeasn, Stark store, `cvte.industries` and the factory AT apps were removed for
+user 0; `com.tvhome.modern`'s Home component was disabled so the Home key no
+longer shows a chooser.
+
+**Warning: black-screen boot.** If the vendor HomeActivity is disabled and
+no other app resolves for `HOME` + `COMMON_HOME`, the boot hangs behind a black
+screen with no Wi-Fi. Recover over the direct cable: give the TV an address
+by DHCP (its Ethernet MAC is `B4:04:29:3C:B2:01`, not `E4:…`), then run
+`adb root` and `pm enable com.cvte.tv.launcher.haumea/.ui.home.HomeActivity`.
+Details are in the incident note in `FIRMWARE-AUDIT.md`.
+
+### Projectivy Launcher as system HOME, with direct-boot bridge (2026-11-28)
+
+The TV now boots to and returns to **Projectivy Launcher** (`com.spocky.projengmenu`,
+v4.74) instead of the CVTE launcher (`com.cvte.tv.launcher.haumea`). The vendor
+launcher stays installed and enabled as a fallback.
+
+A plain "set default launcher" was not enough. CVTE's
+`CvteHomeManager.getRealHomeIntent()` builds the HOME intent as
+`MAIN + HOME + COMMON_HOME`, and only the vendor launcher declares
+`android.intent.category.COMMON_HOME`. Projectivy does not, so it was never a
+candidate no matter what the preferred activity or HOME role said. The visible
+effect was the vendor launcher starting first, then Projectivy catching the
+`com.cvte.tv.launcher.home` broadcast ~350 ms later and relaunching itself on
+top.
+
+Fix, two parts:
+
+1. `/cdata/project_id/1/cvte.prop` line 87: `ro.CVT_EN_COMMON_HOME_INTENT=1` → `0`.
+   That is the only definition of the prop on the device; init reads it at boot,
+   so the vendor framework now builds `MAIN + HOME` without the extra category.
+2. Point the preferred activity and the HOME role at Projectivy:
+
+   ```powershell
+   adb shell cmd package set-home-activity com.spocky.projengmenu/.ui.home.MainActivity
+   ```
+
+Result after part 1 + 2:
+
+| Check | Before | After |
+|---|---|---|
+| `getprop ro.CVT_EN_COMMON_HOME_INTENT` | 1 | 0 |
+| `cmd role get-role-holders android.app.role.HOME` | `com.cvte.tv.launcher.haumea` | `com.spocky.projengmenu` |
+| `resolve-activity -a MAIN -c HOME` | `com.cvte.tv.launcher.haumea/.ui.home.HomeActivity` | `com.halah.homebridge/.BootHomeActivity` |
+| HOME key from YouTube (logcat) | vendor START, then Projectivy START from uid 10004 | one START to Projectivy from uid 1000 |
+
+That fixed the HOME key but **not the boot**. The framework starts the home
+activity ~0.26 s after `ssm_user_starting`, about 3.3 s *before* user 0 is
+unlocked, and during that window only `directBootAware` HOME activities are
+candidates. Projectivy is not direct-boot aware, so it was not in the list at
+all and the stored preference was never consulted — the vendor launcher won by
+default and painted the first frame of every boot.
+
+Part 3, the boot gap: `com.halah.homebridge`, a small privileged system app at
+`/system/priv-app/HomeBridge/HomeBridge.apk` (source and build pipeline in
+`homebridge\`). Its `BootHomeActivity` is `directBootAware` with a `MAIN` +
+`HOME` + `DEFAULT` filter at `priority=1000`, so it is the first candidate
+during the locked phase and wins that resolution. The activity draws nothing —
+its window is translucent and `FLAG_NOT_FOCUSABLE` — and forwards to Projectivy
+the moment `ACTION_USER_UNLOCKED` arrives.
+
+Priority 1000 is required, not cosmetic: `chooseBestActivity()` returns the top
+candidate without consulting the stored preferred activity whenever the top two
+differ in priority, so a non-privileged app (priority clamped to 0) cannot win
+the locked phase against the vendor launcher, and a bridge that ties at 0 loses
+to it. The consequence is that the bridge also wins the post-unlock resolution,
+which is why it forwards again on every HOME press instead of finishing. The
+round trip is a few milliseconds, the window is invisible, and because it is not
+focusable the keys keep going to Projectivy underneath.
+
+Boot timeline after the fix (cold boot, 2026-11-28 23:35):
+
+```
+23:35:51.595  ssm_user_starting
+23:35:51.855  wm_create_activity com.halah.homebridge/.BootHomeActivity
+23:35:53.229  Unlocked CE storage for unsecured user 0
+23:35:54.111  wm_create_activity com.spocky.projengmenu/.ui.home.MainActivity
+```
+
+No vendor activity is created at any point. Verified over two cold boots, plus
+HOME from Settings and from a running app: `topResumedActivity` is Projectivy,
+`mCurrentFocus` is Projectivy, and D-pad input moves Projectivy's selection
+while the bridge sits in the home task.
+
+The vendor launcher remains `installed=true`, `enabled=0` (default): launching it
+manually still works and it still renders. If Projectivy is ever uninstalled the
+bridge falls back to the first other HOME candidate, which is the vendor
+launcher. One edge case: CVTE's `startTVOrHome()` returns early when its own
+package is the top activity, so if the vendor launcher is ever opened explicitly,
+HOME keeps it there until you leave it (BACK or launch another app). Normal
+paths — boot and apps → HOME — go to Projectivy.
+
+`home-projectivy.ps1` applies or reverts the whole thing:
+
+```powershell
+powershell -File home-projectivy.ps1            # apply (prop + bridge + preference)
+powershell -File home-projectivy.ps1 -Status    # read-only check
+powershell -File home-projectivy.ps1 -Revert    # vendor launcher, prop back to 1, bridge removed
+```
+
+Rebuild the bridge after changing its source:
+
+```powershell
+powershell -File homebridge\build.ps1
+```
+
+Revert manually:
+
+```powershell
+adb shell mount -o remount,rw /cdata
+adb shell "sed -i 's/^ro.CVT_EN_COMMON_HOME_INTENT=0$/ro.CVT_EN_COMMON_HOME_INTENT=1/' /cdata/project_id/1/cvte.prop"
+adb shell "mount -o remount,ro /cdata; sync"
+adb shell mount -o remount,rw /
+adb shell "rm -rf /system/priv-app/HomeBridge; sync"
+adb shell mount -o remount,ro /
+adb shell cmd package set-home-activity com.cvte.tv.launcher.haumea/.ui.home.HomeActivity
+adb reboot
+```
+
+`/` is ext4 on `mmcblk0p42`, mounted `rw`, so the privileged install persists
+across reboots but not across a firmware update.
+
+The bridge targets Projectivy by component name (`BootHomeActivity.PROJECTIVY`).
+If you ever switch to a different launcher, edit that constant, rerun
+`homebridge\build.ps1`, and re-apply. Picking another launcher in Settings →
+Home app alone will not stick, because the bridge is still the highest-priority
+HOME candidate.
+
+Original prop backup: `audit-home\cvte.prop.orig` (md5
+`2bff38d390d90722e25edaef70594b71`), also on the device at
+`/data/local/tmp/cvte.prop.bak`.
+
+### Seal re-verification
+
+`verify.ps1` was re-run after all post-backup changes: **56 verified, 0 corrupt,
+0 missing**.
+## YouTube TV ad-blocking attempt (2026-11-29) - outcome: blocked by design
+## YouTube TV ad blocking (2026-11-29) - working
+
+Goal: strip the pre-roll from the official app (com.google.android.youtube.tv
+5.30.340) on the wire, without replacing the app.
+
+Supersedes the earlier "blocked by design" note: the trust problem was solved,
+and the pre-roll is now removed end to end.
+
+### Trust: Cobalt reads its own bundled roots
+
+libcobalt.so does not use any Android CA store. It loads PEM roots from
+`assets/ssl/certs/*.0` **inside its own base.apk** (133 files). That is why
+`/system/etc/security/cacerts` and `/apex/.../cacerts` changed nothing for it.
+
+Fix: rebuild base.apk with the lab CA added to `assets/ssl/certs` and
+**bind-mount it over the installed base.apk**:
+
+```
+mount --bind /data/local/tmp/base-labca.apk <pm path base.apk>
+```
+
+PackageManager keeps the cached Google signature (it never re-reads the
+replaced file), so GMS and the package manager stay satisfied. The asset
+reader sees the extra root. `yt-patch\mkasset.ps1` rebuilds the APK
+(`resources.arsc` and `classes.dex` must stay STORED and 4-byte aligned,
+`zipalign -f -p 4` afterwards).
+
+Controls: `base-nocerts.apk` (roots removed) aborts with SIGABRT inside
+libcobalt.so; `base-labca.apk` completes every handshake.
+
+### Where the pre-roll lives
+
+The player is Cobalt using onesie/UMP over `POST /initplayback` and SABR
+`POST /videoplayback`. There is no separate ad call to block:
+
+- `POST /initplayback` returns `application/vnd.yt-ump` with the content
+  streams (0-3) **and the pre-roll** (streams 4-8, a different video id, plus
+  its own `MEDIA_HEADER`/`MEDIA`/`MEDIA_END`, `PLAYBACK_START_POLICY`,
+  `NEXT_REQUEST_POLICY` and format metadata).
+- Later SABR responses re-inject the ad on their own onesie session
+  (`id=o-...`, `ctier=L`), independent of the content session.
+- The ad is decided server-side: the initplayback request protobuf (6125 B)
+  has no client-side ad switch, and stripping `oad`/`ovd`/`oaad`/`oavd` from
+  the URL changes nothing.
+
+UMP framing is `[type varint][size varint][payload]`. Types seen: 10
+ONESIE_HEADER, 11 ONESIE_DATA, 12 onesie data variant, 20 MEDIA_HEADER,
+21 MEDIA, 22 MEDIA_END, 35 NEXT_REQUEST_POLICY, 42 FORMAT_INITIALIZATION_METADATA,
+47 PLAYBACK_START_POLICY, 52/53/58 server state. MEDIA_HEADER payload is
+protobuf `1=stream index, 2=video id, 3=itag`; MEDIA/MEDIA_END payloads start
+with the 1-byte stream index.
+
+### The filter
+
+`Mitm.filterUmp(byte[], anchor, mediaMode)` in
+`yt-inspect\proxy\src\Mitm.java`:
+
+- parses the whole body into parts, resolves the content video id (from
+  initplayback's first MEDIA_HEADER, then from the id learned at
+  initplayback for every SABR response);
+- treats every MEDIA_HEADER whose video id differs as an ad stream;
+- `mediaMode=false` (initplayback): drops ad headers, media, end markers and
+  every policy/format part that mentions an ad id;
+- `mediaMode=true` with `-Dumpmedia=dropstream`: drops the ad stream
+  completely (header, media, end) plus ad-referencing policy parts. The
+  response that carried only the ad becomes the policy-only tail
+  (35/47/52/53/58), which the client tolerates.
+- `-Dumpmedia=dropmedia` (header+end kept, media dropped) makes the client
+  abort playback after ~9 s - do not use it.
+
+Because the client retries the ad request ~10-40 times, the proxy remembers
+the ad onesie id and serves the cached policy-only body from memory
+(`AD_SESSIONS`), so only the first ad response is downloaded. The cache is
+cleared whenever a new content id is learned.
+
+### Verified result
+
+- Pre-roll dropped, content starts immediately, `el=adunit` stats = **0**.
+- `dQw4w9WgXcQ` played 0 -> 252.2 s (full duration), then auto-advanced;
+  the next video (`__6sIqZk-DA`) also started with its ad dropped.
+- In-feed/search ads are stripped separately from the JSON responses
+  (`stripAds`, `removeAdItems`).
+- 2160p/HDR10 playback still works; media is relayed, not re-encoded.
+
+### Operating it
+
+```
+D:\projects\tv-backup\yt-adblock.ps1 start    # proxy + adb reverse + CA + bind mount + iptables + restart app
+D:\projects\tv-backup\yt-adblock.ps1 status
+D:\projects\tv-backup\yt-adblock.ps1 stop     # full stock restore
+```
+
+`start` is idempotent and re-applies everything that does not survive a
+reboot (iptables redirect, adb reverse, the bind mount, the proxy process).
+The CA files in `/system` and `/apex` do persist.
+
+Requirements: PC on, TV reachable at 192.168.1.45:5555 with adbd root,
+`yt-patch\base-labca.apk` present at `/data/local/tmp/base-labca.apk`,
+`/data/local/tmp/ca.pem` present, proxy classes compiled
+(`javac -d classes src\Mitm.java`).
+
+### Restore
+
+`yt-adblock.ps1 stop` returns the device to stock: nat table flushed, udp/443
+reject removed, CA files deleted from both stores and the user keychain,
+base.apk unmounted, http_proxy cleared, adb reverse removed, proxy stopped.
+`yt-patch\restore-final.sh` does the same from the device side and prints the
+verification counters (sys=145 apex=145, user=0, proxy=null, redirects=0,
+base.apk=8262729 bytes).
