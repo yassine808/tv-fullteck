@@ -1,0 +1,1272 @@
+REQUEST POST /youtubei/v1/player HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 6457
+content-type: application/json
+x-goog-visitor-id: Cgs2VVdEVGczd2lENCiNp7DYBjIKCgJNQRIEGgAgPUgBYqsCCqgCQ3RzQkNBVVNqUUVCREI2UERQb2hsdzNWemI4M0N6RFRnU1Z6QTJaRjBUbGtBNjJnY0U1b00wNmhuZEZJT3MwRlpWZEZZSFV1MFR1ekFwREUxQnBrQndJRExuNlhCeFlqbmNQcFhuMzY1ekdDOVVURWh2bHpPZE9Zd1g2bGU1UlBaN25NTGhEem5kVUFycEtpWGJyV29MeTdmMnVvMmU4QnltNDFDQlVlTnNDZ2JyOWRQNnpLWGpoSE9FbnJKOWlFRnhUMEhCWW9CVEpGQVJ4WTlXcGZXemM3Vzh3a01RdjdHejk5cG81TV94OVFPeWJLUUh5ZjJHZHVLY01fZFlxRHlJSVZmcUZ1cnVKWm5ua3AyeFVJTy1MenROR2dMWEZxNi1NWnR4b08%3D
+x-youtube-bootstrap-logged-in: false
+x-youtube-client-name: 7
+x-youtube-client-version: 7.20261123.19.00
+x-youtube-lava-device-context: Cg4yMDI2MTExN18wMF8wMBIxCAAQABgBIAEoATABOABAAUgAUAFYAGABaANwAHoAgQEAAAAAAAAAAIgBAJABAJgBABoGCAYSAhAOGgcIBxIDEI8L
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxic1MX9ha2YAw%3D%3D; __Secure-YT_TVFAS=t=498875&s=3; VISITOR_INFO1_LIVE=6UWDTg3wiD4; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgPQ%3D%3D; __Secure-YNID=CtsBCAUSjQEBDB6PDPohlw3Vzb83CzDTgSVzA2ZF0TlkA62gcE5oM06hndFIOs0FZVdFYHUu0TuzApDE1BpkBwIDLn6XBxYjncPpXn365zGC9UTEhvlzOdOYwX6le5RPZ7nMLhDzndUArpKiXbrWoLy7f2uo2e8Bym41CBUeNsCgbr9dP6zKXjhHOEnrJ9iEFxT0HBYoBTJFARxY9WpfWzc7W8wkMQv7Gz99po5M_x9QOybKQHyf2GduKcM_dYqDyIIVfqFuruJZnnkp2xUIO-LztNGgLXFq6-MZtxoO; DEVICE_INFO=ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09EMmisNgGGI+QsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795953550,"aA":1795953550,"It":0}; S=youtube_lounge_remote=nnZ24ILJ4LB8tSuUD-EIfYYxZjOUqxgx3Q2oFQ_rg7E
+
+
+BODY
+{"videoId":"fcnDmrtj6Sk","context":{"client":{"hl":"fr","gl":"MA","remoteHost":"196.75.93.88","deviceMake":"huanglong","deviceModel":"SMART_TV","visitorData":"Cgs2VVdEVGczd2lENCiNp7DYBjIKCgJNQRIEGgAgPUgBYqsCCqgCQ3RzQkNBVVNqUUVCREI2UERQb2hsdzNWemI4M0N6RFRnU1Z6QTJaRjBUbGtBNjJnY0U1b00wNmhuZEZJT3MwRlpWZEZZSFV1MFR1ekFwREUxQnBrQndJRExuNlhCeFlqbmNQcFhuMzY1ekdDOVVURWh2bHpPZE9Zd1g2bGU1UlBaN25NTGhEem5kVUFycEtpWGJyV29MeTdmMnVvMmU4QnltNDFDQlVlTnNDZ2JyOWRQNnpLWGpoSE9FbnJKOWlFRnhUMEhCWW9CVEpGQVJ4WTlXcGZXemM3Vzh3a01RdjdHejk5cG81TV94OVFPeWJLUUh5ZjJHZHVLY01fZFlxRHlJSVZmcUZ1cnVKWm5ua3AyeFVJTy1MenROR2dMWEZxNi1NWnR4b08%3D","userAgent":"Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340,gzip(gfe)","clientName":"TVHTML5","clientVersion":"7.20261123.19.00","osName":"Android","osVersion":"15","originalUrl":"https://www.youtube.com/tv","theme":"CLASSIC","screenPixelDensity":1,"platform":"TV","clientFormFactor":"UNKNOWN_FORM_FACTOR","webpSupport":false,"configInfo":{"appInstallData":"CI2nsNgGEPaMuCIQuIy4IhDqjNMcEL7-0hwQuoy4IhDq1tMcEPvQ0xwQ_Iy4IioQQ0FNU0NCVURvZW5fSHgwSDAA","hotHashData":"CI6nsNgGEhQxNjA0OTI3MDk3Nzg4NDQ1MjIwNxiOp7DYBjoyQUhocUFpM0lDbmxKaDdmaC00SmNGNUpMR3g1MGNOTXdwdWhYZUpjNUQtRE1NSEwzX1E%3D"},"screenDensityFloat":1,"tvAppInfo":{"appQuality":"TV_APP_QUALITY_FULL_ANIMATION","jsEngineString":"v8/8.8.278.17-jit","systemIntegrator":"hl20","releaseVehicle":"COBALT_RELEASE_VEHICLE_ANDROID_TV","androidOsExperience":"ANDROID_OS_EXPERIENCE_WATSON","androidBuildFingerprint":"MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys","cobaltAppVersion":"5.30.340","cobaltStarboardVersion":"16","androidPlayServicesVersion":"214857033","voiceCapability":{"hasSoftMicSupport":true,"hasHardMicSupport":true,"useHoldToTalkPrompt":false},"signedInAccountCount":0,"supportsNativeScrolling":false,"watchPageInfo":{"watchPageVersion":"WATCH_PAGE_VERSION_V2025","combineChannelSdEntrypoints":false,"enableDirectToChannelPage":false,"disableSpeedBumps":false,"enablePivotHeaderNavigationButtons":false},"livingRoomAppMode":"LIVING_ROOM_APP_MODE_UNSPECIFIED","livingRoomPoTokenId":"dqKiLJOqprU="},"browserName":"Cobalt","browserVersion":"25.lts.30.1034943-gold","platformDetail":"PLATFORM_DETAIL_ATV","chipset":"huanglong_0","firmwareVersion":"240905.015.A2","deviceExperimentId":"ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09EI2nsNgGGI-QsNgG","rolloutToken":"CNWFiM7nyL_0ARCYsYSMha2YAxic1MX9ha2YAw%3D%3D","screenWidthPoints":1920,"screenHeightPoints":1080,"utcOffsetMinutes":0,"userInterfaceTheme":"USER_INTERFACE_THEME_DARK","applicationState":"ACTIVE","playerType":"UNIPLAYER","clientScreen":"WATCH"},"user":{"lockedSafetyMode":false},"request":{"useSsl":true,"internalExperimentFlags":[],"consistencyTokenJars":[]},"adSignalsInfo":{"params":[{"key":"dt","value":"1795953551318"},{"key":"flash","value":"0"},{"key":"frm","value":"0"},{"key":"u_tz","value":"0"},{"key":"u_his","value":"0"},{"key":"u_h","value":"1080"},{"key":"u_w","value":"1920"},{"key":"u_ah","value":"1080"},{"key":"u_aw","value":"1920"},{"key":"u_cd","value":"24"},{"key":"bc","value":"24"},{"key":"bih","value":"1080"},{"key":"biw","value":"1920"},{"key":"brdim","value":",,0,0,1920,,1920,1080,1920,1080"},{"key":"vis","value":"1"},{"key":"wgl","value":"false"},{"key":"ca_type","value":"image"}],"advertisingId":"2f30a1a8-2036-45a2-8635-b5513081ab28","advertisingIdSignalType":"DEVICE_ID_TYPE_CONNECTED_TV_IFA","limitAdTracking":false},"clientScreenNonce":"90V-5m66TyUDp6uF","clickTracking":{"clickTrackingParams":"CCoQhbwCGAAiEwjH3Zy_kK2YAxWEG14BHRX-BdkyC2ctdG9waWMtcmVjWg9GRXdoYXRfdG9fd2F0Y2iaAQYQjh4YngHKAQQS_ETn"}},"playbackContext":{"contentPlaybackContext":{"html5Preference":"HTML5_PREF_WANTS","lactMilliseconds":"15500","referer":"https://www.youtube.com/tv#/","signatureTimestamp":20779,"autonav":true,"autoCaptionsDefaultOn":false,"autoplay":true,"isInlinePlaybackNoAd":true,"mdxContext":{},"playerWidthPixels":1920,"playerHeightPixels":1080,"vis":5},"devicePlaybackCapabilities":{"supportsVp9Encoding":true,"supportXhr":true}},"cpn":"LWKycHQiT3SRygnf","params":"YAGiBhUBAym6i41WuXYKzfTfTVKAvuQG_-b4BwE%3D","captionParams":{},"serviceIntegrityDimensions":{"poToken":"KooMH1RUTTpJbnZhbGlkOjpFcnJvcgogICAgYXQgbmV3IEVHIChodHRwczovL3d3dy55b3V0dWJlLmNvbS9zL18va2FidWtpL18vanMvaz1rYWJ1a2kuYmFzZV9jci5lbl9VUy53SDFxWFZpLWNnOC5lczYuTy9jaz1rYWJ1a2kuYmFzZV9jci4waXBZeGpldmpOUS5MLkNPLk8vYW09QUFBQUFBQ2dJUUNvSUFBUUFaZ0JDb0tHQWcvZD0xL2V4bT1IcEpoZCxJU1hyeWQsYmFzZSxtYWluL2V4Y209bWFpbi9lZD0xL3JzPUFOalJoVmtfeDdOTlZxNXNIQXZpM3ZJUE1qMmhDMjlKbXcvbT1keG9QYmY6ODM6MzMwKQogICAgYXQgamZiIChodHRwczovL3d3dy55b3V0dWJlLmNvbS9zL18va2FidWtpL18vanMvaz1rYWJ1a2kuYmFzZV9jci5lbl9VUy53SDFxWFZpLWNnOC5lczYuTy9jaz1rYWJ1a2kuYmFzZV9jci4waXBZeGpldmpOUS5MLkNPLk8vYW09QUFBQUFBQ2dJUUNvSUFBUUFaZ0JDb0tHQWcvZD0xL2V4bT1IcEpoZCxJU1hyeWQsYmFzZSxtYWluL2V4Y209bWFpbi9lZD0xL3JzPUFOalJoVmtfeDdOTlZxNXNIQXZpM3ZJUE1qMmhDMjlKbXcvbT1keG9QYmY6OTg6NDEyKQogICAgYXQgaHR0cHM6Ly93d3cueW91dHViZS5jb20vcy9fL2thYnVraS9fL2pzL2s9a2FidWtpLmJhc2VfY3IuZW5fVVMud0gxcVhWaS1jZzguZXM2Lk8vY2s9a2FidWtpLmJhc2VfY3IuMGlwWXhqZXZqTlEuTC5DTy5PL2FtPUFBQUFBQUNnSVFDb0lBQVFBWmdCQ29LR0FnL2Q9MS9leG09SHBKaGQsSVNYcnlkLGJhc2UsbWFpbi9leGNtPW1haW4vZWQ9MS9ycz1BTmpSaFZrX3g3Tk5WcTVzSEF2aTN2SVBNajJoQzI5Sm13L209ZHhvUGJmOjk3OjgwCiAgICBhdCBPYmplY3QuXy55RyAoaHR0cHM6Ly93d3cueW91dHViZS5jb20vcy9fL2thYnVraS9fL2pzL2s9a2FidWtpLmJhc2VfY3IuZW5fVVMud0gxcVhWaS1jZzguZXM2Lk8vY2s9a2FidWtpLmJhc2VfY3IuMGlwWXhqZXZqTlEuTC5DTy5PL2FtPUFBQUFBQUNnSVFDb0lBQVFBWmdCQ29LR0FnL2Q9MS9leG09SHBKaGQsSVNYcnlkLGJhc2UsbWFpbi9leGNtPW1haW4vZWQ9MS9ycz1BTmpSaFZrX3g3Tk5WcTVzSEF2aTN2SVBNajJoQzI5Sm13L209ZHhvUGJmOjQ0OjEzMDUpCiAgICBhdCBodHRwczovL3d3dy55b3V0dWJlLmNvbS9zL18va2FidWtpL18vanMvaz1rYWJ1a2kuYmFzZV9jci5lbl9VUy53SDFxWFZpLWNnOC5lczYuTy9jaz1rYWJ1a2kuYmFzZV9jci4waXBZeGpldmpOUS5MLkNPLk8vYW09QUFBQUFBQ2dJUUNvSUFBUUFaZ0JDb0tHQWcvZD0xL2V4bT1IcEpoZCxJU1hyeWQsYmFzZSxtYWluL2V4Y209bWFpbi9lZD0xL3JzPUFOalJoVmtfeDdOTlZxNXNIQXZpM3ZJUE1qMmhDMjlKbXcvbT1keG9QYmY6OTc6NjQKICAgIGF0IEdlbmVyYXRvci5uZXh0ICg8YW5vbnltb3VzPikKICAgIGF0IGIgKGh0dHBzOi8vd3d3LnlvdXR1YmUuY29tL3MvXy9rYWJ1a2kvXy9qcy9rPWthYnVraS5iYXNlX2NyLmVuX1VTLndIMXFYVmktY2c4LmVzNi5PL2FtPUFBQUFBQUNnSVFDb0lBQVFBWmdCQ29LR0FnL2Q9MS9leGNtPW1haW4vcnM9QU5qUmhWa19mU2FPZHNfdXVQZnNsbzBKcXdueVgtSkZ3dy9tPWJhc2U6OTYzOjQwKQ=="},"attestationRequest":{"omitBotguardData":true}}
+
+RESPONSE HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+vary: Referer
+content-encoding: gzip
+date: Sun, 29 Nov 2026 12:00:07 GMT
+server: scaffolding on HTTPServer2
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+{
+  "responseContext": {
+    "serviceTrackingParams": [
+      {
+        "service": "GFEEDBACK",
+        "params": [
+          {
+            "key": "ipcc",
+            "value": "0"
+          },
+          {
+            "key": "is_viewed_live",
+            "value": "False"
+          },
+          {
+            "key": "is_alc_surface",
+            "value": "false"
+          },
+          {
+            "key": "wh_paused",
+            "value": "0"
+          },
+          {
+            "key": "logged_in",
+            "value": "0"
+          }
+        ]
+      }
+    ],
+    "maxAgeSeconds": 0,
+    "responseId": "IhMIoOLJxpCtmAMVZ5R8Bh0ssxus"
+  },
+  "playabilityStatus": {
+    "status": "OK",
+    "playableInEmbed": true,
+    "audioOnlyPlayability": {
+      "audioOnlyPlayabilityRenderer": {
+        "trackingParams": "CAYQx2kiEwig4snGkK2YAxVnlHwGHSyzG6w=",
+        "audioOnlyAvailability": "FEATURE_AVAILABILITY_ALLOWED"
+      }
+    },
+    "miniplayer": {
+      "miniplayerRenderer": {
+        "playbackMode": "PLAYBACK_MODE_ALLOW"
+      }
+    },
+    "contextParams": "Q0FFU0FnZ0I="
+  },
+  "streamingData": {
+    "expiresInSeconds": "21540",
+    "formats": [
+      {
+        "itag": 18,
+        "mimeType": "video/mp4; codecs=\"avc1.42001E, mp4a.40.2\"",
+        "bitrate": 671598,
+        "width": 640,
+        "height": 360,
+        "lastModified": "1779555149180205",
+        "contentLength": "20157522",
+        "quality": "medium",
+        "fps": 24,
+        "qualityLabel": "360p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 671461,
+        "audioQuality": "AUDIO_QUALITY_LOW",
+        "approxDurationMs": "240163",
+        "audioSampleRate": "44100",
+        "audioChannels": 2,
+        "signatureCipher": "s=NAE0s2JYwAAIgXKNEoWFafCLW6d_xRO1GXHjYco5HtVT29ld1AMiK1K4CIpDWvCjqX_nHLg3LBC0XmJFvNpBKUgRUuFk7gCEc2Ogw&sp=sig&url=https://rr2---sn-p5h-gc5e7.googlevideo.com/videoplayback%3Fexpire%3D1795975207%26ei%3DxxMMa-DiLOeo8uMPrObu4Ao%26ip%3D196.75.93.88%26id%3Do-AAfjw3l_u44h5g3XgKQ4PceURNYia6MBF6D3elzE1ldC%26itag%3D18%26source%3Dyoutube%26requiressl%3Dyes%26xpc%3DEgVo2aDSNQ%253D%253D%26cps%3D1458%26met%3D1795953607%252C%26mh%3D4I%26mm%3D18%252C26%26mn%3Dsn-p5h-gc5e7%252Csn-apn7en7e%26ms%3Daub%252Conr%26mv%3Dm%26mvi%3D2%26pl%3D21%26rms%3Daub%252Caub%26pcm2%3Dno%26gcr%3Dma%26initcwndbps%3D1216375%26bui%3DAZFAFb_xLt6DPMD4ynUXzMvGKePzqGN4zft8UAdf834JtTX8sdbi9-bwxlzSHswLm6cn7Wk-td1nvW1R%26spc%3DnfZ8ZmUsSY-rveIupmCEE59_PaRn1n7T_0vFMI3VMixEXMusfPNSxEe8HI0%26vprv%3D1%26svpuc%3D1%26mime%3Dvideo%252Fmp4%26ns%3DujmyhVa-aIsh1huJp6GnbU4a%26rqh%3D1%26gir%3Dyes%26clen%3D20157522%26ratebypass%3Dyes%26dur%3D240.163%26lmt%3D1779555149180205%26mt%3D1795952939%26fvip%3D4%26epbp%3D1%26lmw%3D1%26fexp%3D51565116%252C52340825%26c%3DTVHTML5%26sefc%3D1%26txp%3D4538534%26n%3DFYsSNF1C2hVr2T00D%26sparams%3Dexpire%252Cei%252Cip%252Cid%252Citag%252Csource%252Crequiressl%252Cxpc%252Cpcm2%252Cgcr%252Cbui%252Cspc%252Cvprv%252Csvpuc%252Cmime%252Cns%252Crqh%252Cgir%252Cclen%252Cratebypass%252Cdur%252Clmt%26lsparams%3Dcps%252Cmet%252Cmh%252Cmm%252Cmn%252Cms%252Cmv%252Cmvi%252Cpl%252Crms%252Cinitcwndbps%26lsig%3DAPaTxxMwRAIgJ-OPAQigSHh1vdCaM2K3EsOl8aftncCc_T-Fge7MWJUCIEiWua9Hcs83Z75-dPD3ostZe4ydMJCf1pOBUqRMNRGN",
+        "qualityOrdinal": "QUALITY_ORDINAL_360P"
+      }
+    ],
+    "adaptiveFormats": [
+      {
+        "itag": 313,
+        "mimeType": "video/webm; codecs=\"vp9\"",
+        "bitrate": 17962573,
+        "width": 3840,
+        "height": 2160,
+        "initRange": {
+          "start": "0",
+          "end": "220"
+        },
+        "indexRange": {
+          "start": "221",
+          "end": "1089"
+        },
+        "lastModified": "1779558508672268",
+        "contentLength": "405640652",
+        "quality": "hd2160",
+        "fps": 24,
+        "qualityLabel": "2160p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 13514935,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_2160P"
+      },
+      {
+        "itag": 401,
+        "mimeType": "video/mp4; codecs=\"av01.0.12M.08\"",
+        "bitrate": 13351696,
+        "width": 3840,
+        "height": 2160,
+        "initRange": {
+          "start": "0",
+          "end": "700"
+        },
+        "indexRange": {
+          "start": "701",
+          "end": "1320"
+        },
+        "lastModified": "1779557913320623",
+        "contentLength": "233555892",
+        "quality": "hd2160",
+        "fps": 24,
+        "qualityLabel": "2160p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 7781500,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_2160P"
+      },
+      {
+        "itag": 271,
+        "mimeType": "video/webm; codecs=\"vp9\"",
+        "bitrate": 8983294,
+        "width": 2560,
+        "height": 1440,
+        "initRange": {
+          "start": "0",
+          "end": "219"
+        },
+        "indexRange": {
+          "start": "220",
+          "end": "1084"
+        },
+        "lastModified": "1779556887994313",
+        "contentLength": "164163856",
+        "quality": "hd1440",
+        "fps": 24,
+        "qualityLabel": "1440p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 5469530,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_1440P"
+      },
+      {
+        "itag": 400,
+        "mimeType": "video/mp4; codecs=\"av01.0.12M.08\"",
+        "bitrate": 6998681,
+        "width": 2560,
+        "height": 1440,
+        "initRange": {
+          "start": "0",
+          "end": "700"
+        },
+        "indexRange": {
+          "start": "701",
+          "end": "1320"
+        },
+        "lastModified": "1779555983470497",
+        "contentLength": "123773776",
+        "quality": "hd1440",
+        "fps": 24,
+        "qualityLabel": "1440p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 4123833,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_1440P"
+      },
+      {
+        "itag": 137,
+        "mimeType": "video/mp4; codecs=\"avc1.640028\"",
+        "bitrate": 4334687,
+        "width": 1920,
+        "height": 1080,
+        "initRange": {
+          "start": "0",
+          "end": "740"
+        },
+        "indexRange": {
+          "start": "741",
+          "end": "1360"
+        },
+        "lastModified": "1784708242840795",
+        "contentLength": "88858852",
+        "quality": "hd1080",
+        "fps": 24,
+        "qualityLabel": "1080p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 2960555,
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_1080P"
+      },
+      {
+        "itag": 248,
+        "mimeType": "video/webm; codecs=\"vp9\"",
+        "bitrate": 2294834,
+        "width": 1920,
+        "height": 1080,
+        "initRange": {
+          "start": "0",
+          "end": "219"
+        },
+        "indexRange": {
+          "start": "220",
+          "end": "1072"
+        },
+        "lastModified": "1779559349242734",
+        "contentLength": "43216404",
+        "quality": "hd1080",
+        "fps": 24,
+        "qualityLabel": "1080p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 1439862,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_1080P"
+      },
+      {
+        "itag": 399,
+        "mimeType": "video/mp4; codecs=\"av01.0.08M.08\"",
+        "bitrate": 2494377,
+        "width": 1920,
+        "height": 1080,
+        "initRange": {
+          "start": "0",
+          "end": "699"
+        },
+        "indexRange": {
+          "start": "700",
+          "end": "1319"
+        },
+        "lastModified": "1779558904943993",
+        "contentLength": "40106379",
+        "quality": "hd1080",
+        "fps": 24,
+        "qualityLabel": "1080p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 1336244,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_1080P"
+      },
+      {
+        "itag": 136,
+        "mimeType": "video/mp4; codecs=\"avc1.4D401F\"",
+        "bitrate": 1532039,
+        "width": 1280,
+        "height": 720,
+        "initRange": {
+          "start": "0",
+          "end": "738"
+        },
+        "indexRange": {
+          "start": "739",
+          "end": "1358"
+        },
+        "lastModified": "1784708464977320",
+        "contentLength": "31244232",
+        "quality": "hd720",
+        "fps": 24,
+        "qualityLabel": "720p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 1040979,
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_720P"
+      },
+      {
+        "itag": 247,
+        "mimeType": "video/webm; codecs=\"vp9\"",
+        "bitrate": 1320967,
+        "width": 1280,
+        "height": 720,
+        "initRange": {
+          "start": "0",
+          "end": "219"
+        },
+        "indexRange": {
+          "start": "220",
+          "end": "1057"
+        },
+        "lastModified": "1779557695603225",
+        "contentLength": "26009014",
+        "quality": "hd720",
+        "fps": 24,
+        "qualityLabel": "720p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 866555,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_720P"
+      },
+      {
+        "itag": 398,
+        "mimeType": "video/mp4; codecs=\"av01.0.05M.08\"",
+        "bitrate": 1232154,
+        "width": 1280,
+        "height": 720,
+        "initRange": {
+          "start": "0",
+          "end": "699"
+        },
+        "indexRange": {
+          "start": "700",
+          "end": "1319"
+        },
+        "lastModified": "1779556380241576",
+        "contentLength": "22930276",
+        "quality": "hd720",
+        "fps": 24,
+        "qualityLabel": "720p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 763979,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_720P"
+      },
+      {
+        "itag": 135,
+        "mimeType": "video/mp4; codecs=\"avc1.4D401E\"",
+        "bitrate": 1071094,
+        "width": 854,
+        "height": 480,
+        "initRange": {
+          "start": "0",
+          "end": "738"
+        },
+        "indexRange": {
+          "start": "739",
+          "end": "1358"
+        },
+        "lastModified": "1784708466671575",
+        "contentLength": "17949607",
+        "quality": "large",
+        "fps": 24,
+        "qualityLabel": "480p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 598036,
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_480P"
+      },
+      {
+        "itag": 244,
+        "mimeType": "video/webm; codecs=\"vp9\"",
+        "bitrate": 606160,
+        "width": 854,
+        "height": 480,
+        "initRange": {
+          "start": "0",
+          "end": "219"
+        },
+        "indexRange": {
+          "start": "220",
+          "end": "1043"
+        },
+        "lastModified": "1779557696096413",
+        "contentLength": "13595367",
+        "quality": "large",
+        "fps": 24,
+        "qualityLabel": "480p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 452963,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_480P"
+      },
+      {
+        "itag": 397,
+        "mimeType": "video/mp4; codecs=\"av01.0.04M.08\"",
+        "bitrate": 709445,
+        "width": 854,
+        "height": 480,
+        "initRange": {
+          "start": "0",
+          "end": "699"
+        },
+        "indexRange": {
+          "start": "700",
+          "end": "1319"
+        },
+        "lastModified": "1779557861198138",
+        "contentLength": "13196596",
+        "quality": "large",
+        "fps": 24,
+        "qualityLabel": "480p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 439677,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_480P"
+      },
+      {
+        "itag": 134,
+        "mimeType": "video/mp4; codecs=\"avc1.4D401E\"",
+        "bitrate": 632210,
+        "width": 640,
+        "height": 360,
+        "initRange": {
+          "start": "0",
+          "end": "738"
+        },
+        "indexRange": {
+          "start": "739",
+          "end": "1358"
+        },
+        "lastModified": "1784708471228398",
+        "contentLength": "10773035",
+        "quality": "medium",
+        "fps": 24,
+        "qualityLabel": "360p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 358930,
+        "highReplication": true,
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_360P"
+      },
+      {
+        "itag": 243,
+        "mimeType": "video/webm; codecs=\"vp9\"",
+        "bitrate": 332231,
+        "width": 640,
+        "height": 360,
+        "initRange": {
+          "start": "0",
+          "end": "219"
+        },
+        "indexRange": {
+          "start": "220",
+          "end": "1043"
+        },
+        "lastModified": "1779557697729302",
+        "contentLength": "8417969",
+        "quality": "medium",
+        "fps": 24,
+        "qualityLabel": "360p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 280465,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_360P"
+      },
+      {
+        "itag": 396,
+        "mimeType": "video/mp4; codecs=\"av01.0.01M.08\"",
+        "bitrate": 361555,
+        "width": 640,
+        "height": 360,
+        "initRange": {
+          "start": "0",
+          "end": "699"
+        },
+        "indexRange": {
+          "start": "700",
+          "end": "1319"
+        },
+        "lastModified": "1779556215675899",
+        "contentLength": "7592898",
+        "quality": "medium",
+        "fps": 24,
+        "qualityLabel": "360p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 252976,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_360P"
+      },
+      {
+        "itag": 133,
+        "mimeType": "video/mp4; codecs=\"avc1.4D4015\"",
+        "bitrate": 245267,
+        "width": 426,
+        "height": 240,
+        "initRange": {
+          "start": "0",
+          "end": "738"
+        },
+        "indexRange": {
+          "start": "739",
+          "end": "1358"
+        },
+        "lastModified": "1784708479031318",
+        "contentLength": "5346834",
+        "quality": "small",
+        "fps": 24,
+        "qualityLabel": "240p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 178143,
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_240P"
+      },
+      {
+        "itag": 242,
+        "mimeType": "video/webm; codecs=\"vp9\"",
+        "bitrate": 148720,
+        "width": 426,
+        "height": 240,
+        "initRange": {
+          "start": "0",
+          "end": "218"
+        },
+        "indexRange": {
+          "start": "219",
+          "end": "1041"
+        },
+        "lastModified": "1779557696877956",
+        "contentLength": "3668667",
+        "quality": "small",
+        "fps": 24,
+        "qualityLabel": "240p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 122230,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_240P"
+      },
+      {
+        "itag": 395,
+        "mimeType": "video/mp4; codecs=\"av01.0.00M.08\"",
+        "bitrate": 187378,
+        "width": 426,
+        "height": 240,
+        "initRange": {
+          "start": "0",
+          "end": "699"
+        },
+        "indexRange": {
+          "start": "700",
+          "end": "1319"
+        },
+        "lastModified": "1779555415437431",
+        "contentLength": "3853829",
+        "quality": "small",
+        "fps": 24,
+        "qualityLabel": "240p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 128399,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_240P"
+      },
+      {
+        "itag": 160,
+        "mimeType": "video/mp4; codecs=\"avc1.4D400C\"",
+        "bitrate": 110824,
+        "width": 256,
+        "height": 144,
+        "initRange": {
+          "start": "0",
+          "end": "737"
+        },
+        "indexRange": {
+          "start": "738",
+          "end": "1357"
+        },
+        "lastModified": "1784708478861582",
+        "contentLength": "2449945",
+        "quality": "tiny",
+        "fps": 24,
+        "qualityLabel": "144p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 81626,
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_144P"
+      },
+      {
+        "itag": 278,
+        "mimeType": "video/webm; codecs=\"vp9\"",
+        "bitrate": 80985,
+        "width": 256,
+        "height": 144,
+        "initRange": {
+          "start": "0",
+          "end": "217"
+        },
+        "indexRange": {
+          "start": "218",
+          "end": "1040"
+        },
+        "lastModified": "1779557692327444",
+        "contentLength": "1970285",
+        "quality": "tiny",
+        "fps": 24,
+        "qualityLabel": "144p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 65644,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_144P"
+      },
+      {
+        "itag": 394,
+        "mimeType": "video/mp4; codecs=\"av01.0.00M.08\"",
+        "bitrate": 93630,
+        "width": 256,
+        "height": 144,
+        "initRange": {
+          "start": "0",
+          "end": "699"
+        },
+        "indexRange": {
+          "start": "700",
+          "end": "1319"
+        },
+        "lastModified": "1779556393234802",
+        "contentLength": "1903751",
+        "quality": "tiny",
+        "fps": 24,
+        "qualityLabel": "144p",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 63428,
+        "colorInfo": {
+          "primaries": "COLOR_PRIMARIES_BT709",
+          "transferCharacteristics": "COLOR_TRANSFER_CHARACTERISTICS_BT709",
+          "matrixCoefficients": "COLOR_MATRIX_COEFFICIENTS_BT709"
+        },
+        "approxDurationMs": "240114",
+        "qualityOrdinal": "QUALITY_ORDINAL_144P"
+      },
+      {
+        "itag": 140,
+        "mimeType": "audio/mp4; codecs=\"mp4a.40.2\"",
+        "bitrate": 130951,
+        "initRange": {
+          "start": "0",
+          "end": "722"
+        },
+        "indexRange": {
+          "start": "723",
+          "end": "1054"
+        },
+        "lastModified": "1784706357321147",
+        "contentLength": "3887650",
+        "quality": "tiny",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 129500,
+        "highReplication": true,
+        "audioQuality": "AUDIO_QUALITY_MEDIUM",
+        "approxDurationMs": "240163",
+        "audioSampleRate": "44100",
+        "audioChannels": 2,
+        "loudnessDb": 0.4499998,
+        "trackAbsoluteLoudnessLkfs": -13.55,
+        "qualityOrdinal": "QUALITY_ORDINAL_UNKNOWN"
+      },
+      {
+        "itag": 249,
+        "mimeType": "audio/webm; codecs=\"opus\"",
+        "bitrate": 59846,
+        "initRange": {
+          "start": "0",
+          "end": "265"
+        },
+        "indexRange": {
+          "start": "266",
+          "end": "686"
+        },
+        "lastModified": "1779552494440293",
+        "contentLength": "1612833",
+        "quality": "tiny",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 53729,
+        "audioQuality": "AUDIO_QUALITY_LOW",
+        "approxDurationMs": "240141",
+        "audioSampleRate": "48000",
+        "audioChannels": 2,
+        "loudnessDb": 0.43999958,
+        "trackAbsoluteLoudnessLkfs": -13.56,
+        "qualityOrdinal": "QUALITY_ORDINAL_UNKNOWN"
+      },
+      {
+        "itag": 250,
+        "mimeType": "audio/webm; codecs=\"opus\"",
+        "bitrate": 77429,
+        "initRange": {
+          "start": "0",
+          "end": "265"
+        },
+        "indexRange": {
+          "start": "266",
+          "end": "687"
+        },
+        "lastModified": "1779552494443901",
+        "contentLength": "2118354",
+        "quality": "tiny",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 70570,
+        "audioQuality": "AUDIO_QUALITY_LOW",
+        "approxDurationMs": "240141",
+        "audioSampleRate": "48000",
+        "audioChannels": 2,
+        "loudnessDb": 0.43999958,
+        "trackAbsoluteLoudnessLkfs": -13.56,
+        "qualityOrdinal": "QUALITY_ORDINAL_UNKNOWN"
+      },
+      {
+        "itag": 251,
+        "mimeType": "audio/webm; codecs=\"opus\"",
+        "bitrate": 148321,
+        "initRange": {
+          "start": "0",
+          "end": "265"
+        },
+        "indexRange": {
+          "start": "266",
+          "end": "687"
+        },
+        "lastModified": "1779552494438755",
+        "contentLength": "4116723",
+        "quality": "tiny",
+        "projectionType": "RECTANGULAR",
+        "averageBitrate": 137143,
+        "audioQuality": "AUDIO_QUALITY_MEDIUM",
+        "approxDurationMs": "240141",
+        "audioSampleRate": "48000",
+        "audioChannels": 2,
+        "loudnessDb": 0.43999958,
+        "trackAbsoluteLoudnessLkfs": -13.56,
+        "qualityOrdinal": "QUALITY_ORDINAL_UNKNOWN"
+      }
+    ],
+    "serverAbrStreamingUrl": "https://rr2---sn-p5h-gc5e7.googlevideo.com/videoplayback?expire=1795975207&ei=xxMMa-DiLOeo8uMPrObu4Ao&ip=196.75.93.88&id=o-AAfjw3l_u44h5g3XgKQ4PceURNYia6MBF6D3elzE1ldC&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&cps=1458&met=1795953607%2C&mh=4I&mm=18%2C26&mn=sn-p5h-gc5e7%2Csn-apn7en7e&ms=aub%2Conr&mv=m&mvi=2&pl=21&rms=aub%2Caub&pcm2=no&gcr=ma&initcwndbps=1216375&spc=nfZ8ZmUvSY-rveIupmCEE59_PaRn1n7T_0vFMI3VMixEXMusfPNSxHe5&svpuc=1&ns=wNWw0nR3yEtXKmItvNEBTfoa&sabr=1&rqh=1&mt=1795952939&fvip=4&epbp=1&keepalive=yes&fexp=51565116%2C52340825&c=TVHTML5&n=eVAvpS7HhKoS2QiCm&sparams=expire%2Cei%2Cip%2Cid%2Csource%2Crequiressl%2Cxpc%2Cpcm2%2Cgcr%2Cspc%2Csvpuc%2Cns%2Csabr%2Crqh&sig=AE0s2JYwRQIgaA2-OSozvokpitZMGp23prDH3lUcCjJEvdRd1r81urwCIQDFF49IJLFNJed8ZAupCjQIMaO3eq2V5gOxl66r76Uovw%3D%3D&lsparams=cps%2Cmet%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRAIgJ-OPAQigSHh1vdCaM2K3EsOl8aftncCc_T-Fge7MWJUCIEiWua9Hcs83Z75-dPD3ostZe4ydMJCf1pOBUqRMNRGN"
+  },
+  "playbackTracking": {
+    "videostatsPlaybackUrl": {
+      "baseUrl": "https://s.youtube.com/api/stats/playback?cl=1027742681&docid=fcnDmrtj6Sk&ei=xxMMa-DiLOeo8uMPrObu4Ao&feature=g-topic-rec&fexp=&ns=yt&plid=AAZhaQjSr0WeGC5y&referrer=https%3A%2F%2Fwww.youtube.com%2Ftv%23%2F&autonav=1&autoplay=1&delay=10&el=leanback&len=241&of=zaj1xjPAue_4FEi2i5S3HQ&vm=CAMQARgBOjJBSHFpSlRJWnFXcjA2QnhNYVJndFB3UVlpZENJVWFNSXlOM0ZUaE5BQ3FZMjQ0a0ZZd2JcQUJjV25zVEtZUVgyUk1BWGVPbVlqcDdKSzNyeTJMa2QzSng3OVR6aUg1UU1qQjBCUGhSSEg0dVhfSHZWTHJqZ3hqV3lmYlp2SWtJS2paTGp0dGVDeHl2bXdITEi4AQE"
+    },
+    "videostatsDelayplayUrl": {
+      "baseUrl": "https://s.youtube.com/api/stats/delayplay?cl=1027742681&docid=fcnDmrtj6Sk&ei=xxMMa-DiLOeo8uMPrObu4Ao&feature=g-topic-rec&fexp=&ns=yt&plid=AAZhaQjSr0WeGC5y&referrer=https%3A%2F%2Fwww.youtube.com%2Ftv%23%2F&autonav=1&autoplay=1&delay=10&el=leanback&len=241&of=zaj1xjPAue_4FEi2i5S3HQ&vm=CAMQARgBOjJBSHFpSlRJWnFXcjA2QnhNYVJndFB3UVlpZENJVWFNSXlOM0ZUaE5BQ3FZMjQ0a0ZZd2JcQUJjV25zVEtZUVgyUk1BWGVPbVlqcDdKSzNyeTJMa2QzSng3OVR6aUg1UU1qQjBCUGhSSEg0dVhfSHZWTHJqZ3hqV3lmYlp2SWtJS2paTGp0dGVDeHl2bXdITEi4AQE",
+      "elapsedMediaTimeSeconds": 10
+    },
+    "videostatsWatchtimeUrl": {
+      "baseUrl": "https://s.youtube.com/api/stats/watchtime?cl=1027742681&docid=fcnDmrtj6Sk&ei=xxMMa-DiLOeo8uMPrObu4Ao&feature=g-topic-rec&fexp=&ns=yt&plid=AAZhaQjSr0WeGC5y&referrer=https%3A%2F%2Fwww.youtube.com%2Ftv%23%2F&autonav=1&autoplay=1&el=leanback&len=241&of=zaj1xjPAue_4FEi2i5S3HQ&vm=CAMQARgBOjJBSHFpSlRJWnFXcjA2QnhNYVJndFB3UVlpZENJVWFNSXlOM0ZUaE5BQ3FZMjQ0a0ZZd2JcQUJjV25zVEtZUVgyUk1BWGVPbVlqcDdKSzNyeTJMa2QzSng3OVR6aUg1UU1qQjBCUGhSSEg0dVhfSHZWTHJqZ3hqV3lmYlp2SWtJS2paTGp0dGVDeHl2bXdITEi4AQE"
+    },
+    "ptrackingUrl": {
+      "baseUrl": "https://www.youtube.com/ptracking?ei=xxMMa-DiLOeo8uMPrObu4Ao&oid=yZJtHRi2SvzOOKZfbA-GRA&plid=AAZhaQjSr0WeGC5y&pltype=content&ptchn=GnjeahCJW1AF34HBmQTJ-Q&ptk=youtube_single&video_id=fcnDmrtj6Sk"
+    },
+    "qoeUrl": {
+      "baseUrl": "https://s.youtube.com/api/stats/qoe?cl=1027742681&docid=fcnDmrtj6Sk&ei=xxMMa-DiLOeo8uMPrObu4Ao&el=leanback&event=streamingstats&feature=g-topic-rec&fexp=&ns=yt&plid=AAZhaQjSr0WeGC5y"
+    },
+    "atrUrl": {
+      "baseUrl": "https://s.youtube.com/api/stats/atr?c=TVHTML5&docid=fcnDmrtj6Sk&ei=xxMMa-DiLOeo8uMPrObu4Ao&feature=g-topic-rec&len=241&ns=yt&plid=AAZhaQjSr0WeGC5y&ver=2&vm=CAMQARgBOjJBSHFpSlRJWnFXcjA2QnhNYVJndFB3UVlpZENJVWFNSXlOM0ZUaE5BQ3FZMjQ0a0ZZd2JcQUJjV25zVEtZUVgyUk1BWGVPbVlqcDdKSzNyeTJMa2QzSng3OVR6aUg1UU1qQjBCUGhSSEg0dVhfSHZWTHJqZ3hqV3lmYlp2SWtJS2paTGp0dGVDeHl2bXdITEi4AQE",
+      "elapsedMediaTimeSeconds": 5
+    },
+    "videostatsScheduledFlushWalltimeSeconds": [
+      10,
+      20,
+      30
+    ],
+    "videostatsDefaultFlushIntervalSeconds": 40,
+    "youtubeRemarketingUrl": {
+      "baseUrl": "https://www.youtube.com/pagead/1p-user-list/962985656/?backend=innertube&cname=7&cver=7_20190924&data=backend%3Dinnertube%3Bcname%3D7%3Bcver%3D7_20190924%3Bm%3D1%3Bptype%3Df_view%3Btype%3Dview%3Butuid%3DGnjeahCJW1AF34HBmQTJ-Q%3Butvid%3DfcnDmrtj6Sk%3Bw%3D1&excl_rlsa=1&ptype=f_view&random=812776079&utuid=GnjeahCJW1AF34HBmQTJ-Q",
+      "elapsedMediaTimeSeconds": 0
+    },
+    "googleRemarketingUrl": {
+      "baseUrl": "https://www.youtube.com/pagead/1p-user-list/962985656/?backend=innertube&cname=7&cver=7_20190924&data=backend%3Dinnertube%3Bcname%3D7%3Bcver%3D7_20190924%3Bm%3D1%3Bptype%3Df_view%3Btype%3Dview%3Butuid%3DGnjeahCJW1AF34HBmQTJ-Q%3Butvid%3DfcnDmrtj6Sk%3Bw%3D1&excl_rlsa=1&is_vtc=0&ptype=f_view&random=726780697&utuid=GnjeahCJW1AF34HBmQTJ-Q",
+      "elapsedMediaTimeSeconds": 0
+    }
+  },
+  "videoDetails": {
+    "videoId": "fcnDmrtj6Sk",
+    "lengthSeconds": "240",
+    "channelId": "UCGnjeahCJW1AF34HBmQTJ-Q",
+    "isOwnerViewing": false,
+    "isCrawlable": true,
+    "thumbnail": {
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/fcnDmrtj6Sk/sddefault.jpg",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    "allowRatings": true,
+    "isPrivate": false,
+    "isUnpluggedCorpus": false,
+    "musicVideoType": "MUSIC_VIDEO_TYPE_OMV",
+    "isLiveContent": false,
+    "isTvfilmVideo": false
+  },
+  "playerConfig": {
+    "vssClientConfig": {
+      "vssUsePostRequest": true
+    },
+    "audioConfig": {
+      "loudnessDb": 0.4499998,
+      "perceptualLoudnessDb": -13.55,
+      "enablePerFormatLoudness": true,
+      "trackAbsoluteLoudnessLkfs": -13.55,
+      "loudnessTargetLkfs": -14,
+      "loudnessNormalizationConfig": {
+        "applyStatefulNormalization": false,
+        "preserveStatefulLoudnessTarget": true,
+        "maxStatefulTimeThresholdSec": 300,
+        "minimumLoudnessTargetLkfs": -31
+      }
+    },
+    "playerControlsConfig": {
+      "showCachedInTimebar": true
+    },
+    "daiConfig": {
+      "sendSsdaiMissingAdBreakReasons": true
+    },
+    "mediaCommonConfig": {
+      "dynamicReadaheadConfig": {
+        "maxReadAheadMediaTimeMs": 120000,
+        "minReadAheadMediaTimeMs": 15000,
+        "readAheadGrowthRateMs": 1000
+      },
+      "mediaUstreamerRequestConfig": {
+        "videoPlaybackUstreamerConfig": "CswICpQFCAAlAACAPy1SuF4_NQAAwD9yBAoAGACgAQGoAQC4AgHaAn4QsOoBGIDd2wEgoJwBKIgncIgngAH0A-ABA5gCDNACAugCBIADAogDiCeoAwrAAwHIAwGABAHQBAHYBAH4BAeABegHwAUByAUB4AXQD_gF0A-QBgHQBgHwBgGACAGICAGdCAAAgL-gCOgHwAjAhD3gCAHoCP___________wH6AlGoAdCGA4UCzcyMP40CAACAP8AC3wP9As3MzD2QAwGdAwrXIz3VBAAAIEK9BaNAH7vFBd9PLT-1Br03hjW9BjMzg0DIBwHlBwCACUTwBwGACAGoAwGwAwPQAwHYAwHKBBwKEwjAqQcQmHUY6AclAAAAACgAMAAQ4NQDGNAP0gQPCggIsAkQsAkgASCIJygB2gQNCgYI8C4Q8C4g8C4oAYAFAYgFAZgGAagGgIAC0gYUCOgHEGQaDQiIJxUAAAA_Hc3MTD_YBgG4BwGgCAHSCAYIARABGAGICQGpCQAAAAAAAPC_sQkAAAAAAADwv9AJAdoJJFIzZmFYT1hZY3Zqclo0SThRZDhHTkhYVFl5S0pIcEV5Ny8yOcgKAaALAbgLAeoLBIsGjAaADAGIDAGoDJAB6AwB4A0ByA8B0A8BmBAB0BAB6BABkBEBoBEBhRIXt9E5jRIK16M80BIB4BIB6BIBgBMBsBMB2BMA6BMB-BMBiBQAkRQAAAAAAADwv5kUAAAAAAAA8L-oFAHKFBF2MjAyNTA5MjJfMTIyNi4wMNgUiCfiFDAKABIsQ0FNU0d4VWV1TGJKREtvbXZmQVB1ZzhFbmd6UUJQTUV5UVdJQmhERkFRPT2BFQAAAAAAAPC_mBUBqBUBuBUByBUBiKehygsBMgwIuQIQjOqQhvzPlAMyDAiRAxCvuZ_q-c-UAzIMCI8CEMm_qoH2z5QDMgwIkAMQod-C0vLPlAMyDAiJARDbud6m7OWVAzIMCPgBEO6W-Zb_z5QDMgwIjwMQ-aqLw_3PlAMyDAiIARCoy9SQ7eWVAzIMCPcBEJmEt4L5z5QDMgwIjgMQqN2bj_TPlAMyDAiHARDX_7uR7eWVAzIMCPQBEJ2R1YL5z5QDMgwIjQMQupKy0fnPlAMyDAiGARDuj9KT7eWVAzIMCPMBEJbmuIP5z5QDMgwIjAMQ-7ffwPPPlAMyDAiFARCWsK6X7eWVAzIMCPIBEITrhIP5z5QDMgwIiwMQ9-CUw_DPlAMyDAigARCOgqSX7eWVAzIMCJYCEJSM74D5z5QDMgwIigMQ8uK0lfTPlAMyDAiMARC7u9Oj5eWVAzIMCPkBEOWeqdLlz5QDMgwI-gEQ_bqp0uXPlAMyDAj7ARDjkqnS5c-UAzoAUisaAmVuKAEyGFVDR25qZWFoQ0pXMUFGMzRIQm1RVEotUUAAWABgAHgAiAEBoAEBsAEFugEDBAUxwgEIAQIDBAUIKjCAAgASTAB7zaR0MEUCIQCT6glpLJDdMybIMg8wQ9vxPly74hjsnn9tkh5cNXPPsAIgGub8XtBsCWPBZwJUql4sJ-klj2LMVwTByhagZDfrvAcaAmVp"
+      },
+      "useServerDrivenAbr": true,
+      "serverPlaybackStartConfig": {
+        "enable": true,
+        "playbackStartPolicy": {
+          "startMinReadaheadPolicy": [
+            {
+              "minReadaheadMs": 1200
+            }
+          ]
+        }
+      },
+      "platypusUseEnvoyNetFetch": false,
+      "fixLivePlaybackModelDefaultPosition": false
+    },
+    "webPlayerConfig": {
+      "useCobaltTvosDash": true
+    }
+  },
+  "storyboards": {
+    "playerStoryboardSpecRenderer": {
+      "spec": "https://i.ytimg.com/sb/fcnDmrtj6Sk/storyboard3_L$L/$N.jpg?sqp=-oaymwGhAUg48quKqQOYAYgBAZUBAAAEQpgBMqABPKgBBLIBQBANDBAVHyYtDg4PEhcrLCkPDhAVHyoyKQ8RFBgmPTgtERQeKjFLRzYVHCkuOUdNPyUuNz1HUlFFM0BCQ0xERkO6AUARERUjRENDQxETFi9DQ0NDFRYpQ0NDQ0MjL0NDQ0NDQ0RDQ0NDQ0JCQ0NDQ0NCQkJDQ0NDQkJCQkNDQ0JCQkJCovOX_wMGCIKix9AG|48#27#100#10#10#0#default#rs$AOn4CLA-Zep2jdO_26ZHdY3N4K-Vav4iZA|80#45#122#10#10#2000#M$M#rs$AOn4CLDYEa-m9nkkIDjJmi7BP1znFxkZOA|160#90#122#5#5#2000#M$M#rs$AOn4CLCxBZZhAXfc2WQ-3V2W_JvKvjVDaA",
+      "recommendedLevel": 3,
+      "fineScrubbingRecommendedLevel": 2
+    }
+  },
+  "trackingParams": "CAAQu2kiEwig4snGkK2YAxVnlHwGHSyzG6zKAQQS_ETn",
+  "endscreen": {
+    "endscreenRenderer": {
+      "elements": [
+        {
+          "endscreenElementRenderer": {
+            "style": "CHANNEL",
+            "image": {
+              "thumbnails": [
+                {
+                  "url": "https://yt3.ggpht.com/FhrbXrCCkXlRFrTlJR6uZMzZO0PvnUoQdqK2b920BF6IjDsScsYwixMcLQHtwDy-CnWAWB0yiD4=s250-c-k-c0x00ffffff-no-rj",
+                  "width": 250,
+                  "height": 250
+                },
+                {
+                  "url": "https://yt3.ggpht.com/FhrbXrCCkXlRFrTlJR6uZMzZO0PvnUoQdqK2b920BF6IjDsScsYwixMcLQHtwDy-CnWAWB0yiD4=s400-c-k-c0x00ffffff-no-rj",
+                  "width": 400,
+                  "height": 400
+                }
+              ]
+            },
+            "icon": {
+              "thumbnails": [
+                {
+                  "url": "https://www.gstatic.com/youtube/img/annotations/youtube.png"
+                }
+              ]
+            },
+            "left": 0.022807017,
+            "width": 0.15438597,
+            "top": 0.51713395,
+            "aspectRatio": 1,
+            "startMs": "231000",
+            "endMs": "241000",
+            "title": {
+              "accessibility": {
+                "accessibilityData": {
+                  "label": "Chaîne shakiraVEVO"
+                }
+              },
+              "simpleText": "shakiraVEVO"
+            },
+            "metadata": {},
+            "callToAction": {
+              "simpleText": "CONSULTER LA CHAÎNE"
+            },
+            "dismiss": {
+              "simpleText": "ANNULER"
+            },
+            "endpoint": {
+              "clickTrackingParams": "CAQQ-N4BGAAiEwig4snGkK2YAxVnlHwGHSyzG6wyDGl2LWVuZHNjcmVlbkip0o_bq_Pw5H3KAQQS_ETn",
+              "browseEndpoint": {
+                "browseId": "UCGnjeahCJW1AF34HBmQTJ-Q"
+              }
+            },
+            "hovercardButton": {
+              "subscribeButtonRenderer": {
+                "buttonText": {
+                  "runs": [
+                    {
+                      "text": "S’ABONNER"
+                    }
+                  ]
+                },
+                "subscribed": false,
+                "enabled": true,
+                "type": "FREE",
+                "channelId": "UCGnjeahCJW1AF34HBmQTJ-Q",
+                "showPreferences": false,
+                "subscribedButtonText": {
+                  "runs": [
+                    {
+                      "text": "ABONNÉ"
+                    }
+                  ]
+                },
+                "unsubscribedButtonText": {
+                  "runs": [
+                    {
+                      "text": "S’ABONNER"
+                    }
+                  ]
+                },
+                "trackingParams": "CAUQmysiEwig4snGkK2YAxVnlHwGHSyzG6wyDGl2LWVuZHNjcmVlbg==",
+                "unsubscribeButtonText": {
+                  "runs": [
+                    {
+                      "text": "SE DÉSABONNER"
+                    }
+                  ]
+                },
+                "serviceEndpoints": [
+                  {
+                    "authDeterminedCommand": {
+                      "authenticatedCommand": {
+                        "clickTrackingParams": "CAUQmysiEwig4snGkK2YAxVnlHwGHSyzG6wyDGl2LWVuZHNjcmVlbsoBBBL8ROc=",
+                        "subscribeEndpoint": {
+                          "channelIds": [
+                            "UCGnjeahCJW1AF34HBmQTJ-Q"
+                          ],
+                          "params": "EgIIBBgAWAE%3D"
+                        }
+                      },
+                      "unauthenticatedCommand": {
+                        "clickTrackingParams": "CAUQmysiEwig4snGkK2YAxVnlHwGHSyzG6zKAQQS_ETn",
+                        "authRequiredCommand": {
+                          "identityActionContext": {
+                            "eventTrigger": "ACCOUNT_EVENT_TRIGGER_SUBSCRIBE",
+                            "nextEndpoint": {
+                              "clickTrackingParams": "CAUQmysiEwig4snGkK2YAxVnlHwGHSyzG6zKAQQS_ETn",
+                              "commandExecutorCommand": {
+                                "commands": [
+                                  {
+                                    "clickTrackingParams": "CAUQmysiEwig4snGkK2YAxVnlHwGHSyzG6zKAQQS_ETn",
+                                    "signalAction": {
+                                      "signal": "CLOSE_POPUP"
+                                    }
+                                  },
+                                  {
+                                    "clickTrackingParams": "CAUQmysiEwig4snGkK2YAxVnlHwGHSyzG6wyDGl2LWVuZHNjcmVlbsoBBBL8ROc=",
+                                    "subscribeEndpoint": {
+                                      "channelIds": [
+                                        "UCGnjeahCJW1AF34HBmQTJ-Q"
+                                      ],
+                                      "params": "EgIIBBgAWAE%3D"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "clickTrackingParams": "CAUQmysiEwig4snGkK2YAxVnlHwGHSyzG6wyDGl2LWVuZHNjcmVlbsoBBBL8ROc=",
+                    "unsubscribeEndpoint": {
+                      "channelIds": [
+                        "UCGnjeahCJW1AF34HBmQTJ-Q"
+                      ],
+                      "params": "CgIIBBgAMAE%3D"
+                    }
+                  }
+                ],
+                "subscribedEntityKey": "EhhVQ0duamVhaENKVzFBRjM0SEJtUVRKLVEgMygB"
+              }
+            },
+            "trackingParams": "CAQQ-N4BGAAiEwig4snGkK2YAxVnlHwGHSyzG6w=",
+            "isSubscribe": true,
+            "useClassicSubscribeButton": true,
+            "id": "771b3127-4c4c-44da-aa78-9a74378184fb"
+          }
+        },
+        {
+          "endscreenElementRenderer": {
+            "style": "PLAYLIST",
+            "image": {
+              "thumbnails": [
+                {
+                  "url": "https://i.ytimg.com/vi/g86MZuGJsDo/sddefault.jpg",
+                  "width": 640,
+                  "height": 480
+                }
+              ]
+            },
+            "playlistLength": {
+              "simpleText": "85 vidéos"
+            },
+            "left": 0.654386,
+            "width": 0.322807,
+            "top": 0.49299064,
+            "aspectRatio": 1.7777778,
+            "startMs": "231000",
+            "endMs": "241000",
+            "title": {
+              "accessibility": {
+                "accessibilityData": {
+                  "label": "85 vidéos, DSCVR Latin | Vevo Playlist"
+                }
+              },
+              "simpleText": "DSCVR Latin | Vevo Playlist"
+            },
+            "metadata": {
+              "simpleText": "de MariFroesVEVO"
+            },
+            "endpoint": {
+              "clickTrackingParams": "CAMQ894BGAEiEwig4snGkK2YAxVnlHwGHSyzG6wyDGl2LWVuZHNjcmVlbkip0o_bq_Pw5H2aAQMQu2nKAQQS_ETn",
+              "watchEndpoint": {
+                "videoId": "g86MZuGJsDo",
+                "playlistId": "PL9tY0BWXOZFtd5iXVx_m6tSyyJZskY3xf",
+                "loggingContext": {
+                  "vssLoggingContext": {
+                    "serializedContextData": "GiJQTDl0WTBCV1hPWkZ0ZDVpWFZ4X202dFN5eUpac2tZM3hm"
+                  }
+                },
+                "watchEndpointSupportedOnesieConfig": {
+                  "html5PlaybackOnesieConfig": {
+                    "commonConfig": {
+                      "url": "https://rr2---sn-p5h-gc5e7.googlevideo.com/initplayback?source=youtube&oeis=1&c=TVHTML5&oad=3200&ovd=3200&oaad=3200&oavd=3200&ocs=700&oewis=1&oputc=1&epbp=1&msp=1&odepv=1&id=83ce8c66e189b03a&ip=196.75.93.88&initcwndbps=1216375&mt=1795952939"
+                    }
+                  }
+                }
+              }
+            },
+            "trackingParams": "CAMQ894BGAEiEwig4snGkK2YAxVnlHwGHSyzG6w=",
+            "id": "dd713bfc-f78d-4601-a341-37475f2c5498"
+          }
+        },
+        {
+          "endscreenElementRenderer": {
+            "style": "PLAYLIST",
+            "image": {
+              "thumbnails": [
+                {
+                  "url": "https://i.ytimg.com/vi/HqhguN2tIks/sddefault.jpg",
+                  "width": 640,
+                  "height": 480
+                }
+              ]
+            },
+            "playlistLength": {
+              "simpleText": "52 vidéos"
+            },
+            "left": 0.654386,
+            "width": 0.322807,
+            "top": 0.13084112,
+            "aspectRatio": 1.7777778,
+            "startMs": "231000",
+            "endMs": "241000",
+            "title": {
+              "accessibility": {
+                "accessibilityData": {
+                  "label": "52 vidéos, Vevo DSCVR Artists to Watch 2027"
+                }
+              },
+              "simpleText": "Vevo DSCVR Artists to Watch 2027"
+            },
+            "metadata": {
+              "simpleText": "de F3miiVEVO"
+            },
+            "endpoint": {
+              "clickTrackingParams": "CAIQ894BGAIiEwig4snGkK2YAxVnlHwGHSyzG6wyDGl2LWVuZHNjcmVlbkip0o_bq_Pw5H2aAQMQu2nKAQQS_ETn",
+              "watchEndpoint": {
+                "videoId": "HqhguN2tIks",
+                "playlistId": "PLZu15p6ty_To",
+                "loggingContext": {
+                  "vssLoggingContext": {
+                    "serializedContextData": "Gg1QTFp1MTVwNnR5X1Rv"
+                  }
+                },
+                "watchEndpointSupportedOnesieConfig": {
+                  "html5PlaybackOnesieConfig": {
+                    "commonConfig": {
+                      "url": "https://rr1---sn-p5h-gc5ee.googlevideo.com/initplayback?source=youtube&oeis=1&c=TVHTML5&oad=3200&ovd=3200&oaad=3200&oavd=3200&ocs=700&oewis=1&oputc=1&epbp=1&msp=1&odepv=1&id=1ea860b8ddad224b&ip=196.75.93.88&initcwndbps=1216375&mt=1795952939"
+                    }
+                  }
+                }
+              }
+            },
+            "trackingParams": "CAIQ894BGAIiEwig4snGkK2YAxVnlHwGHSyzG6w=",
+            "id": "3a03613b-f3ec-449c-9207-46cf48823489"
+          }
+        }
+      ],
+      "startMs": "231000",
+      "trackingParams": "CAEQ794BIhMIoOLJxpCtmAMVZ5R8Bh0ssxus"
+    }
+  },
+  "adPlacements": [
+    {
+      "adPlacementRenderer": {
+        "config": {
+          "adPlacementConfig": {
+            "kind": "AD_PLACEMENT_KIND_END",
+            "adTimeOffset": {
+              "offsetStartMilliseconds": "-1",
+              "offsetEndMilliseconds": "-1"
+            },
+            "hideCueRangeMarker": false
+          }
+        },
+        "renderer": {
+          "adBreakServiceRenderer": {
+            "prefetchMilliseconds": "10000",
+            "getAdBreakUrl": "https://www.youtube.com/get_midroll_info?ei=xxMMa-DiLOeo8uMPrObu4Ao&m_pos=-1&token=AEYF3gP0kk4vitIAZW95C_Is_1EGH1hwx1QFjffiqHSHn884ske4kWRGWNsduTpR954VebrTZCATwwjmZXbsqvRkdMYN7k01e8rIYF4zWUPJ32xURl2Xm3Ts3rcMvVN7L6q9kodMw-9BK0acLVCRzIoktSi4i4N3F7eb4Yh2HumjGAxaJ_LusN_6rz3cYrq4j6UREEH77O61DldY9bPJDDY8X6Yz7zwT3JXsnfjFpgEQmqXatDF4zhdtiSsc7XaVLRIYB34EvBIlPhAAyNpH53I8QDunajWXcKuaYmrDiuhJDnVXe94wmgL9UibK7otFlIJWN-2BWX0jK3C6PqWbsE_tKRhy5ElmzuI4yrulMy6j9bJOgK-FeZDRCK-QcsmbTkTSLpv9WzIZBN-HYbcdbqT7XoHXZUUfcg&index=1&cpn=[CPN]&lact=[LACT]&vis=[VIS]&ad_block=[AD_BLOCK]&tsla=[TSLA]&bid=[BISCOTTI_ID]&dt=[DT]&flash=[FLASH]&frm=[FRM]&ca_type=[CA_TYPE]&u_tz=[U_TZ]&u_his=[U_HIS]&u_java=[U_JAVA]&u_h=[U_H]&u_w=[U_W]&u_ah=[U_AH]&u_aw=[U_AW]&u_cd=[U_CD]&u_nplug=[U_NPLUG]&u_nmime=[U_NMIME]&p_w=[P_W]&p_h=[P_H]&c=TVHTML5&cver=7.20261123.19.00&m_pos_ms=-1"
+          }
+        },
+        "adSlotLoggingData": {
+          "serializedSlotAdServingDataEntry": "ChMIrezKxpCtmAMVZy4GAB2QqiZnGh8Y____________AVgDYhBvM3hTRTNPaVdtdlc2aUxY"
+        }
+      }
+    },
+    {
+      "adPlacementRenderer": {
+        "config": {
+          "adPlacementConfig": {
+            "kind": "AD_PLACEMENT_KIND_PAUSE",
+            "pauseDurationMs": "3000",
+            "lactThresholdMs": "3000"
+          }
+        },
+        "renderer": {
+          "adBreakServiceRenderer": {
+            "getAdBreakUrl": "https://www.youtube.com/get_midroll_info?ei=xxMMa-DiLOeo8uMPrObu4Ao&m_pos=0&token=AEYF3gMu7Wge82Z13L5sEKpJy3tlVV2gNQhx-NlXIvJM1sqaz6Ps9ptil_-ICWRf2RmfsirGxdrao5x9cGOMLIIiQN6TA56mslGUFgE6jqvEQNCztULycevCRng7FZ1D5HlEl7pVY0eAiZsHVQzSaqpyvSh7O6h55JWmpDY80wbP-0eHVdrp7veENzUHvMlUwtiS-LizZStm6zePUdNm6hABx1_OIE8t7qftrJ1pn8PgxlRoM3d9KnOeflIPveaqbm53uLR7WnpO0IAj_6URHNLokv-MN0w7-QjyAgKoietFSlcDogEES4xjvX2cXXvZSrGnHbKJRymoag7RUdqE72P1Of8SqVYvdFJUbXQVY9OLIw91Xgg0JmZFVc5BpQwdC74Iurb2UXzuKhwhfwNHi6zfwvRm6vMp7g&index=0&cpn=[CPN]&lact=[LACT]&vis=[VIS]&ad_block=[AD_BLOCK]&tsla=[TSLA]&bid=[BISCOTTI_ID]&dt=[DT]&flash=[FLASH]&frm=[FRM]&ca_type=[CA_TYPE]&u_tz=[U_TZ]&u_his=[U_HIS]&u_java=[U_JAVA]&u_h=[U_H]&u_w=[U_W]&u_ah=[U_AH]&u_aw=[U_AW]&u_cd=[U_CD]&u_nplug=[U_NPLUG]&u_nmime=[U_NMIME]&p_w=[P_W]&p_h=[P_H]&c=UNKNOWN_INTERFACE&cver=&m_pos_ms=0"
+          }
+        }
+      }
+    }
+  ],
+  "adBreakHeartbeatParams": "Q0FBJTNE",
+  "frameworkUpdates": {
+    "entityBatchUpdate": {
+      "mutations": [
+        {
+          "entityKey": "EhhVQ0duamVhaENKVzFBRjM0SEJtUVRKLVEgMygB",
+          "type": "ENTITY_MUTATION_TYPE_REPLACE",
+          "payload": {
+            "subscriptionStateEntity": {
+              "key": "EhhVQ0duamVhaENKVzFBRjM0SEJtUVRKLVEgMygB",
+              "subscribed": false
+            }
+          }
+        }
+      ],
+      "timestamp": {
+        "seconds": "1795953607",
+        "nanos": 792969227
+      }
+    }
+  }
+}

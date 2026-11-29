@@ -1,0 +1,7 @@
+[19:24:38] === TV BACKUP phase=system only= ===
+[19:24:38] adb: D:\projects\tv-backup\..\tools\platform-tools\adb.exe
+[19:24:41] root: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0
+[19:24:49] BEGIN system  (2,000.0 MB)
+[19:24:49] RESUME system at 400.0 MB of 2,000.0 MB
+[19:26:49] PROGRESS system  30%  600.0/2,000.0 MB  1.80 MB/s  ETA 12:59  phase 17%
+[19:28:55] PROGRESS system  40%  800.0/2,000.0 MB  1.38 MB/s  ETA 14:29  phase 23%

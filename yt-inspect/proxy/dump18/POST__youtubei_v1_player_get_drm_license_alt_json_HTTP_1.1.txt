@@ -1,0 +1,79 @@
+REQUEST POST /youtubei/v1/player/get_drm_license?alt=json HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 7487
+content-type: application/json
+x-goog-visitor-id: CgtYV28yVVNLQUVoSSjDirDYBjIKCgJNQRIEGgAgSmKqAgqnAkN0b0JDQVVTakFFQkRCNlBEQ2dwX3ZFUnJvNVZ3c19ZVHY2VHRGQTRVemhMOWtEZGRwM3RKODZydnFiX3A5a3F2cHo0Skx5Yi1fRzFZdkNHeUlDQmt1UmhOQnU4Tkp1dUVNSUVzTnZtbzVIRlZqMzJSNS1vaVJMNXR0WWt0QkJINVV0Rk1SSjQ5ZzBsUGpsZEhwRlJCcVgxaHQ1eUtRNldqdm5VbDJEX2RRWk9SYVc5YmtQMDYyX054U0hDNjR4Q2xmejljQ2dGTWtVQkhGajFhbThTUl9qZUhPdlloOEFSWnJ6UUdkVUx5ZkxaSVUxRzA1emdOZ3F0NVR5MEFiNXdKX0tuOVc5WG1WaE8xbmJ6dWhJWVNUZnpwUHEtd19PLUpfMHg1d2s%3D
+x-youtube-client-name: 7
+x-youtube-client-version: 7.20261123.19.00
+x-youtube-page-cl: 1028594149
+x-youtube-page-label: youtube.kabuki.web_20261123_19_RC00
+x-youtube-utc-offset: 0
+x-youtube-ad-signals: dt=1795949893267&flash=0&frm&u_tz&u_his&u_h=1080&u_w=1920&u_ah=1080&u_aw=1920&u_cd=24&bc=24&bih=1080&biw=1920&brdim=%2C%2C0%2C0%2C1920%2C%2C1920%2C1080%2C1920%2C1080&vis=1&wgl&ca_type=image
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CKmx56Pa3petFhCY8Oj2ga2YAxiOour3ga2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09EPqJsNgGGLCDsNgG; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgSg%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795949892,"aA":1795949892,"It":0}; S=youtube_lounge_remote=SA6LvAE19rI4FTKa_P8BToqkckiwp4vuYWc9uULYjXE
+
+
+BODY
+{"context":{"client":{"hl":"fr","gl":"MA","remoteHost":"196.65.206.207","deviceMake":"huanglong","deviceModel":"SMART_TV","visitorData":"CgtYV28yVVNLQUVoSSjDirDYBjIKCgJNQRIEGgAgSmKqAgqnAkN0b0JDQVVTakFFQkRCNlBEQ2dwX3ZFUnJvNVZ3c19ZVHY2VHRGQTRVemhMOWtEZGRwM3RKODZydnFiX3A5a3F2cHo0Skx5Yi1fRzFZdkNHeUlDQmt1UmhOQnU4Tkp1dUVNSUVzTnZtbzVIRlZqMzJSNS1vaVJMNXR0WWt0QkJINVV0Rk1SSjQ5ZzBsUGpsZEhwRlJCcVgxaHQ1eUtRNldqdm5VbDJEX2RRWk9SYVc5YmtQMDYyX054U0hDNjR4Q2xmejljQ2dGTWtVQkhGajFhbThTUl9qZUhPdlloOEFSWnJ6UUdkVUx5ZkxaSVUxRzA1emdOZ3F0NVR5MEFiNXdKX0tuOVc5WG1WaE8xbmJ6dWhJWVNUZnpwUHEtd19PLUpfMHg1d2s%3D","userAgent":"Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340,gzip(gfe)","clientName":"TVHTML5","clientVersion":"7.20261123.19.00","osName":"Android","osVersion":"15","originalUrl":"https://www.youtube.com/tv","theme":"CLASSIC","screenPixelDensity":1,"platform":"TV","clientFormFactor":"UNKNOWN_FORM_FACTOR","webpSupport":false,"configInfo":{"appInstallData":"CMOKsNgGEOqM0xwQv_7SHBC7jLgiEOnW0xwQ8bLTHBCykdEcEPqU0xwqFENBTVNDUlVDM083LUh6WWRCdz09MAA%3D","hotHashData":"CMSKsNgGEhQxNjA0OTI3MDk3Nzg4NDQ1MjIwNxjEirDYBjoyQUhocUFpMmFyakZTZV9ieFQtQ3lfbGU3NTRPUmtHdVFnazNFRzlYVnlrcXZweEpMcGc%3D"},"screenDensityFloat":1,"tvAppInfo":{"appQuality":"TV_APP_QUALITY_FULL_ANIMATION","jsEngineString":"v8/8.8.278.17-jit","systemIntegrator":"hl20","releaseVehicle":"COBALT_RELEASE_VEHICLE_ANDROID_TV","androidOsExperience":"ANDROID_OS_EXPERIENCE_WATSON","androidBuildFingerprint":"MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys","cobaltAppVersion":"5.30.340","cobaltStarboardVersion":"16","androidPlayServicesVersion":"201817057","voiceCapability":{"hasSoftMicSupport":true,"hasHardMicSupport":true,"useHoldToTalkPrompt":false},"signedInAccountCount":0,"supportsNativeScrolling":false,"watchPageInfo":{"watchPageVersion":"WATCH_PAGE_VERSION_V2025","combineChannelSdEntrypoints":false,"enableDirectToChannelPage":true,"disableSpeedBumps":true,"enablePivotHeaderNavigationButtons":false},"livingRoomAppMode":"LIVING_ROOM_APP_MODE_UNSPECIFIED","livingRoomPoTokenId":"cZSkGnszXZI="},"browserName":"Cobalt","browserVersion":"25.lts.30.1034943-gold","platformDetail":"PLATFORM_DETAIL_ATV","chipset":"huanglong_0","firmwareVersion":"240905.015.A2","deviceExperimentId":"ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09EMOKsNgGGLCDsNgG","rolloutToken":"CKmx56Pa3petFhCY8Oj2ga2YAxiOour3ga2YAw%3D%3D","screenWidthPoints":1920,"screenHeightPoints":1080,"utcOffsetMinutes":0,"userInterfaceTheme":"USER_INTERFACE_THEME_DARK","applicationState":"ACTIVE","playerType":"UNIPLAYER","clientScreen":"WATCH"},"user":{"lockedSafetyMode":false},"request":{"useSsl":true,"internalExperimentFlags":[],"consistencyTokenJars":[]},"adSignalsInfo":{"params":[{"key":"dt","value":"1795949893267"},{"key":"flash","value":"0"},{"key":"frm","value":"0"},{"key":"u_tz","value":"0"},{"key":"u_his","value":"0"},{"key":"u_h","value":"1080"},{"key":"u_w","value":"1920"},{"key":"u_ah","value":"1080"},{"key":"u_aw","value":"1920"},{"key":"u_cd","value":"24"},{"key":"bc","value":"24"},{"key":"bih","value":"1080"},{"key":"biw","value":"1920"},{"key":"brdim","value":",,0,0,1920,,1920,1080,1920,1080"},{"key":"vis","value":"1"},{"key":"wgl","value":"false"},{"key":"ca_type","value":"image"}],"advertisingId":"2f30a1a8-2036-45a2-8635-b5513081ab28","advertisingIdSignalType":"DEVICE_ID_TYPE_CONNECTED_TV_IFA","limitAdTracking":false},"clientScreenNonce":"e_bIJx4R5BkrWL2Y","clickTracking":{"clickTrackingParams":"CAAQu2kiEwi02oDcgq2YAxXVJwYAHUAnJJLKAQQkdMHg"},"activePlayers":[{"playerContextParams":"Q0FFU0FnZ0I="}]},"drmSystem":"DRM_SYSTEM_WIDEVINE","videoId":"kJQP7kiw5Fk","cpn":"8524SDSKZl0KBc-X","sessionId":"fe3cf368fb5e81f0","licenseRequest":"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","drmParams":"ChA5MDk0MGZlZTQ4YjBlNDU5EAkqEFdWbm4zRDV0c1lJLUhqcm4wAUAC","drmVideoFeature":"DRM_VIDEO_FEATURE_SDR"}
+
+RESPONSE HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+vary: Referer
+content-encoding: gzip
+date: Sun, 29 Nov 2026 10:58:55 GMT
+server: scaffolding on HTTPServer2
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+{
+  "responseContext": {
+    "serviceTrackingParams": [
+      {
+        "service": "GFEEDBACK",
+        "params": [
+          {
+            "key": "logged_in",
+            "value": "0"
+          }
+        ]
+      }
+    ],
+    "responseId": "IhMIzZDd74KtmAMVNwVgAh2UtDlQ"
+  },
+  "status": "LICENSE_STATUS_OK",
+  "license": "CAISsgUKOAogNTA2NjMxOTUzNzdGODM3RTBCMDAwMDAwMDAwMDAwMDASEGZlM2NmMzY4ZmI1ZTgxZjAgASgAEhQIARAAGAAggJqeASiAxgowgJqeARqGAQoQOnATmF4lWpyv467eIvtibxIQ6ebFapbscqdobT44NtsTQRogcZHsKUDN2eXg1sIFifEJdmto1aKkdPHWLpT7Ocgz4IggAigCOgQIARADQjQKIBW62EPU0rS22WRCxnni8MfJXEMOycT1JlgC7N1QvPhzEhCnRdhc2r86SYdPnEMhd9lgGoYBChADZBYTMQNc5KeJ_tg3_-npEhAS7XlnqqW894NweUip7cawGiB3eeDve-4jdbqqIYEwPxKfPg1U-ZKmDva0YvlWC_mDMSACKAE6BAgBEANCNAogMA1-omsKoma2PzcfCL-_iplADhUI5yRoVi40ATcX3YMSEO6rNobFE8JL-CYmGo3CIX0ahgEKEBfpzqwF9F3vmpNOCnmWmZ8SEGz3ilm0VndOpj3PomrQfEoaIBVdgftOgmTqeRt-7Zdg_ldnefXcudA-EIur9wKUUp3DIAIoAjoECAEQA0I0CiC6JwmafCJQaCCLdDBuJe91E8-xpMN1QsZjFAgL1WoDehIQEEgoh3aCjcGquAiil1KJaxqGAQoQ7D9P4urZUOudELHGFGUrEBIQBUqXUbDIsNF6pjPNJFtD_hoglRFywbG45gVSckuQ-C72X9_p7UnPyg01xp9PqwLjeXwgAigCOgQIBBADQjQKICKGDKn7e8Db7wurSpjLUrS_Mtng_MZrjRB6jn4sXEhvEhCmN92czB0js4_dCyLq3rSaIO-KsNgGOAByNAj79KLYBhAAGAAgACoQFwW5F8wSBIaLBjM6L3cqjDIUbGljZW5zZS53aWRldmluZS5jb20aILfgr__W3rnzbDi1Myycwt0H4vDaQE5x7XxcYZMwpecTIoACrTeT6tuFP1enCzC7_duR3-1mobvqgAycOufNuSXDrk7Hzd-g2KpAGIeuEU2BXAYr8bmYPNQmqkx5FTifWctBPYfJGstREEsbi2tn8taypoUxDrCYJ9zUVgMeEP8hcHid2y64r29JTgH85bRwOpM7waRWjjOKODqNOuMvr3FRI6OT31Y_8iMi1tGB1TJVoC67xX2cw1BmXTqRKOaNbGXmApJyJbfZi4mUCX1ENTFMHssIboD8KOmmuD5V087VsGNsPdFlXjIsZaLxL9QIvywThaqZCnOOEdbluD2BRE3KVPYwUC3tx-4bRfK_Jov_hnlwE5-w3ccpZ4rVGIVCeWKfyzo0CjIxOS4xNS4wIEJ1aWx0IG9uIE5vdiAxNSAyMDI2IDE2OjUxOjAyICgxNzk0NzkwMjYyKUABSqgCAAAAAgAAASgAAwAQz1FcagAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAJ40AAAAAAAACowAAAAAAAAAAAAAAAAQAAABVAAAAEAAAAGcAAAAQAAAAeQAAABAAAADJAAAAEAAAAKcAAAAgAAAA3gAAABAAAADwAAAAEAAAAQIAAAAQAAABUgAAABAAAAEwAAAAIAAAAWcAAAAQAAABeQAAABAAAAGLAAAAEAAAAdsAAAAQAAABuQAAACAAAAHwAAAAEAAAAgIAAAAQAAACFAAAABAAAAJkAAAAEAAAAkIAAAAg6xKlRDG0WabWykJcJnt5hJZvRjxzoeuunZscIdBX17RYAA==",
+  "authorizedFormats": [
+    {
+      "trackType": "DRM_TRACK_TYPE_SD",
+      "keyId": "OnATmF4lWpyv467eIvtibw=="
+    },
+    {
+      "trackType": "DRM_TRACK_TYPE_AUDIO",
+      "keyId": "A2QWEzEDXOSnif7YN__p6Q=="
+    },
+    {
+      "trackType": "DRM_TRACK_TYPE_HD",
+      "keyId": "F-nOrAX0Xe-ak04KeZaZnw=="
+    },
+    {
+      "trackType": "DRM_TRACK_TYPE_UHD1",
+      "keyId": "7D9P4urZUOudELHGFGUrEA=="
+    }
+  ],
+  "canRenew": false,
+  "sabrLicenseConstraint": ""
+}

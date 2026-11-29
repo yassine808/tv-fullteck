@@ -1,0 +1,25 @@
+REQUEST GET /generate_204?N-KnJg HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxiYsYSMha2YAw%3D%3D; yt-dev.storage-integrity=true; DEVICE_INFO=ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09EI+QsNgGGI+QsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950610,"aA":1795950610,"It":0}
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 204 No Content
+content-length: 0
+cross-origin-resource-policy: cross-origin
+date: Sun, 29 Nov 2026 11:10:19 GMT
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

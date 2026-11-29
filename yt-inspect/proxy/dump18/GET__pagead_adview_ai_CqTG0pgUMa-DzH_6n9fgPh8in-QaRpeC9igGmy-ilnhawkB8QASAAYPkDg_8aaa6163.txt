@@ -1,0 +1,41 @@
+REQUEST GET /pagead/adview?ai=CqTG0pgUMa-DzH_6n9fgPh8in-QaRpeC9igGmy-ilnhawkB8QASAAYPkDggEXY2EtcHViLTYyMTk4MTE3NDcwNDkzNzGgAejs2vwoqAMEqgT6A0_QKeB8JElsUsdxQMoUaGZpjhW0YYL1F6Bpy2_kHt1RGk_G9nG7wTGfLaqcXfky9rW82U_TEd51xgCBSd4EVjDJCfMVmrV8lhYyLF-snEoPg9hHNC9eNOAIsIVaczPPeA-YeFYNvGQ3H5ujaQDiA7R6f-aaGzsPaooz3Yzdt7mG7BtK9ZPcM5gbfwjsV5KAtipSRHTTzs2ueBmcl4xYd58ZaIvOLnstsfHbwwzMDb5O8vnOhtyqGpkyUMO8j3d4PNvZrOzHIij9PdP1nBA_4SHL_hI4jtYmUtCAO12fYVhOrCaLh3Vcej_reWVIkZDQvDzK0MHFZG0jBxQGuaujUcZzXIJJqh421hGCUvcLH2jd1B5YBQ-hfrMnm6mP1ii3FOihQHeLVuJ425H2XQX0CEZpMN46TocaxX7WMaQwR7owru2CyB3sXjaieggLusXSeeLL3fPk3YqdPNzh5fb8Gi5HEi2mYV-O99qc7611p295h1wBsWxzOsOaVoujrJcbQ-jxEJG9IQJJa4er_70iUQa2rr8pevLB8lfFkx3EqztPPu3U3zkR3MjFQa5ikON0CGm-L853dMrydHH_TmRqywj-FXQyFuGKLUzD5pG21E-0HhLKanKWB3vh25adSIQkF7eJxcr8cU1IZ_PXdhoQe0QBMfRZH_5ghcRNwAS0rcWsjgaIBeyykfdakgUECAMQA6AGVNgGBYAH6KSr3AOQBwSoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH_K-xAqgHk-GxAqgHt6mxAqgHl7qxAqgH6auxApIIC0duT1R2UkM2X1dNqAgB0gguCIBBEAEYXjICggI6D4BCgMCAgICAgIACqoCAGEjZoNI1UBRY2MHgiYOtmANgAfIIH2NhLXl0LWhvc3QtcHViLTYyNTAxNjk4MTE2ODc1OTTICRjICY8ByAnCAaELaTlzTYV24WW6C2gIARABGAYgASgBMBBAB0gBYABoAHABiAEAmAEBogESCgAYACAAWAFgAHABqAIE2AIC2AEBgAIBiAIHqAIAtQK3mP8_3QIohzs6oAMAugMFdmlicnXFAylcjz_QAwHoA8vI_cPEru7wJKIMEyoOCgyV4rECjt-xAvDfsQKQAQHSDAIQAbgT____________AbAUAcAViYCAQJAWAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBCgAMADSFxAKBMGj3QESAsZRGIIBIgEA&sigh=pXSDwwu8olg&cid=CAASqgHkaM4S39A5K8CvAR4NITI4SfewzmaX5JhXMRb7GpiyfB0Qc7A_jUnP0WmoTkXSwfnwjOmFroHSeu8ILYILq0YfUv_FnGurWKK_UItEPxkDk45XckpIDtT0uxa-oeaFroJ820AFOOYmy0B60Ot9vmH2GhCrpAJHq5tv7jte4KBcmMAIiqux-uUgTZfheXYCTR2Uq-lkNDxLCKPek-R0C9wYn48kUrdfR_BkUw&ad_cpn=XJJQZxMotUsS-idK&lact=6770 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+x-goog-visitor-id: CgttQ00xNWNYME8wQSiei7DYBjIKCgJNQRIEGgAgT0gBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UERGSHdVTGRhdzRaMFBSVWZpSnBiMkFGQ1MzcElEcWJXcXNNSDFGc2NJYzI1NTZUNWZqTDNrby1FNFVOSXV2Y1lXY1FyVVZHdUlvNmhEQXpidkpTR1U0SnBfeDJGY24tNkxGaVFyX29XUHJlVC15ZnBlLVlYYS1tVWFiMHJLYmZxODR1cmRUSDgwRDJSQnFYLWRLaUFodFBVYVRiemg2UjBUYnFzREt5RXd2LU52Vnc3SW9kTzlpZ0ZNa1VCSEZqMWFpSzRuNjZLVHNNSkNtS3NWMTd5TGVFTTRkVDlvSU5EYzljVjVGSng0aXg2TGc5dFNDMUJXcHNfUkJNWFczVWNyNzVjWmthb0JyUGFERloyelhCSFF3VQ%3D%3D
+x-youtube-client-name: 7
+x-youtube-client-version: 7.20261123.19.00
+x-youtube-page-cl: 1028594149
+x-youtube-page-label: youtube.kabuki.web_20261123_19_RC00
+x-youtube-utc-offset: 0
+x-youtube-ad-signals: dt=1795949989285&flash=0&frm&u_tz&u_his&u_h=1080&u_w=1920&u_ah=1080&u_aw=1920&u_cd=24&bc=24&bih=1080&biw=1920&brdim=%2C%2C0%2C0%2C1920%2C%2C1920%2C1080%2C1920%2C1080&vis=1&wgl&ca_type=image
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgTw%3D%3D; __Secure-ROLLOUT_TOKEN=CPj654Cf4NTWXhCByJCHg62YAxiByJCHg62YAw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795949985,"aA":1795949985,"It":0}
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+p3p: policyref="https://www.googleadservices.com/pagead/p3p.xml", CP="NOI DEV PSA PSD IVA IVD OTP OUR OTR IND OTC"
+timing-allow-origin: *
+cross-origin-resource-policy: cross-origin
+content-security-policy: script-src 'none'; object-src 'none'
+access-control-allow-origin: *
+access-control-allow-credentials: true
+content-type: text/html; charset=UTF-8
+x-content-type-options: nosniff
+date: Sun, 29 Nov 2026 10:59:52 GMT
+server: cafe
+content-length: 0
+x-xss-protection: 0
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

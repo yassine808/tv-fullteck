@@ -1,0 +1,53 @@
+REQUEST GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAUAZgBCoKGAg/d=1/exm=DYEaYc,ExM27,H4yxTb,HZgGtc,HpJhd,JFqBjd,MBIy0b,NcwsS,SXZxU,TCNhee,VPMWWc,YIRiad,aqohWb,base,dWGIDd,dxoPbf,fBP14d,g3Teq,hfnUMe,iGSLje,ld1uBb,mTWISc,main,pdwyz,s8cxdd,sLflkd,tPoMT,ueuEUd,yErUp,z1bKr/excm=main/ed=1/rs=ANjRhVnVMB0WVAte9kMF11G5WMtowNBHTg/m=GJjy7d HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: DEVICE_INFO=ChxOemN4TXpVME56QXhPVE13TURNME5qazNNdz09EKWMsNgGGKWMsNgG; __Secure-ROLLOUT_TOKEN=COfTu7_S376AGhD9vsDHg62YAxj9vsDHg62YAw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950121,"aA":1795950121,"It":0}; yt-dev.storage-integrity=true
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+accept-ranges: bytes
+vary: Accept-Encoding, Origin
+content-encoding: gzip
+content-type: text/javascript; charset=UTF-8
+access-control-allow-credentials: true
+content-security-policy-report-only: require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/youtube-tv-h5-scs-key
+cross-origin-resource-policy: cross-origin
+cross-origin-opener-policy: same-origin; report-to="youtube-tv-h5-scs-key"
+report-to: {"group":"youtube-tv-h5-scs-key","max_age":2592000,"endpoints":[{"url":"https://csp.withgoogle.com/csp/report-to/youtube-tv-h5-scs-key"}]}
+content-length: 1113
+date: Sun, 29 Nov 2026 11:02:10 GMT
+expires: Mon, 29 Nov 2027 11:02:10 GMT
+cache-control: public, max-age=31536000
+last-modified: Tue, 24 Nov 2026 03:24:53 GMT
+x-content-type-options: nosniff
+server: sffe
+x-xss-protection: 0
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY
+this._yttv=this._yttv||{};(function(_){var window=this;
+try{
+var v4c=function(a=_.E.get(_.QU)){var b;if(b=_.E.get(_.bE).zd===null)b=_.PU(a).has("PAyouchat");return b},w4c=function(a){_.Lbc(a,{panelIdentifier:"PAyouchat"})},k5=new Set([12288,191]),x4c=function(a,b){b.surface==="hold"&&(a.G=_.Iab(k5),_.aG.next(!0));a:switch(b.keyCode){case 12288:a="TV_VOICE_OVERLAY_TRIGGER_YT_BUTTON";break a;default:a="TV_VOICE_OVERLAY_TRIGGER_UNKNOWN"}_.$F({trigger:a})},y4c=function(a,b,c){var d;if(!(d=b==="none")){var e;d=((e=_.E.get(_.NC).voiceFeatures)==null?void 0:e.hasSoftMicSupport)===
+!0}b=d?b:v4c()?"openAskFeature":"none";if(b!=="none"){if(e=_.Ws(_.Su(),{veType:345410}))(d=_.Nj())&&_.pl(d,e),_.BD(e);a.J[b](c)}},z4c=class{constructor(){this.P=this.ke=!1;this.H=this.X="none";this.j=null;this.A=!1;this.J={none:()=>{},openAskFeature:a=>{var b=_.E.get(_.QU);v4c(b)?w4c(b):x4c(this,a)},openAskFeatureWithVoice:a=>{var b=_.E.get(_.QU);v4c(b)?(w4c(b),a.surface==="hold"&&(this.G=_.Iab(k5)),_.Hi.tc(()=>{_.Zr.getInstance().Aa(new _.N("activateInlineVoiceEntry"))},4,0)):x4c(this,a)}}}initialize(){var a=
+this;return _.v(function*(){if(!a.ke){a.ke=!0;var [b,c]=yield Promise.all([_.WF("ytButtonTapAction",""),_.WF("ytButtonHoldAction","")]);a.X=Object.prototype.hasOwnProperty.call(a.J,b)?b:"none";a.H=Object.prototype.hasOwnProperty.call(a.J,c)?c:"none";if(a.X!=="none"||a.H!=="none")a.P=!0,a.B=d=>{var e=d.keyCode;k5.has(e)&&a.j===null&&!a.A&&(a.j=_.Hi.tc(()=>{a.j=null;a.A=!0;y4c(a,a.H,{keyCode:e,surface:"hold"})},4,500))},a.F=d=>{d=d.keyCode;k5.has(d)&&(a.j!==null?(_.Hi.Lb(a.j),a.j=null,y4c(a,a.X,{keyCode:d,
+surface:"tap"})):a.A&&(a.A=!1,a.G&&(d=a.G,a.G=void 0,_.Hi.tc(d,4,0))))},window.addEventListener("keydown",a.B,!0),window.addEventListener("keyup",a.F,!0)}})}CY(a){return this.P&&k5.has(a)}dispose(){this.j!==null&&(_.Hi.Lb(this.j),this.j=null);this.B&&(window.removeEventListener("keydown",this.B,!0),this.B=void 0);this.F&&(window.removeEventListener("keyup",this.F,!0),this.F=void 0)}};_.T(_.$Ib,()=>new z4c);
+}catch(e){_._DumpException(e)}
+try{
+_.q("GJjy7d");
+
+_.r();
+}catch(e){_._DumpException(e)}
+})(this._yttv);
+// Google Inc.

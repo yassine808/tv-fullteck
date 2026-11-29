@@ -1,0 +1,50 @@
+REQUEST GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAZgBCoKGAg/d=1/exm=DYEaYc,ExM27,H4yxTb,HZgGtc,HpJhd,ISXryd,JFqBjd,LIz9J,MBIy0b,NcwsS,QihACe,SXZxU,TCNhee,VPMWWc,YIRiad,aqohWb,base,dWGIDd,dxoPbf,fBP14d,g3Teq,hfnUMe,iGSLje,ld1uBb,mTWISc,main,sLflkd,tPoMT,ueuEUd,yErUp,z1bKr/excm=main/ed=1/rs=ANjRhVk_x7NNVq5sHAvi3vIPMj2hC29Jmw/m=pdwyz HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxic1MX9ha2YAw%3D%3D; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgag%3D%3D; DEVICE_INFO=ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09ENKcsNgGGI+QsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795952212,"aA":1795952212,"It":0}
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+accept-ranges: bytes
+vary: Accept-Encoding, Origin
+content-encoding: gzip
+content-type: text/javascript; charset=UTF-8
+access-control-allow-credentials: true
+content-security-policy-report-only: require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/youtube-tv-h5-scs-key
+cross-origin-resource-policy: cross-origin
+cross-origin-opener-policy: same-origin; report-to="youtube-tv-h5-scs-key"
+report-to: {"group":"youtube-tv-h5-scs-key","max_age":2592000,"endpoints":[{"url":"https://csp.withgoogle.com/csp/report-to/youtube-tv-h5-scs-key"}]}
+content-length: 379
+date: Sun, 29 Nov 2026 11:37:01 GMT
+expires: Mon, 29 Nov 2027 11:37:01 GMT
+cache-control: public, max-age=31536000
+last-modified: Tue, 24 Nov 2026 03:24:53 GMT
+x-content-type-options: nosniff
+server: sffe
+x-xss-protection: 0
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY
+this._yttv=this._yttv||{};(function(_){var window=this;
+try{
+var yHc=new _.R("loadMarkersCommand");var zHc=new _.R("updateMarkersCommand");var AHc=class extends _.iE{resolveCommand(a){return _.v(function*(){var b,c=(b=_.y(a,yHc))==null?void 0:b.entityKeys;c&&_.Wq().dispatch(_.Mk({type:"ytlr/watchState/SET_MARKER_ENTITY_KEYS",payload:{jk:c}}));var d;(b=(d=_.y(a,zHc))==null?void 0:d.entityKeys)&&_.Wq().dispatch(_.Mk({type:"ytlr/watchState/UPDATE_MARKER_ENTITY_KEYS",payload:{jk:b}}))})}};_.T(_.QKb,()=>new AHc);
+}catch(e){_._DumpException(e)}
+try{
+_.q("pdwyz");
+
+_.r();
+}catch(e){_._DumpException(e)}
+})(this._yttv);
+// Google Inc.

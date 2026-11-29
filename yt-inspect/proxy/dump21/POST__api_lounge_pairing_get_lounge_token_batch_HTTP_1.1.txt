@@ -1,0 +1,44 @@
+REQUEST POST /api/lounge/pairing/get_lounge_token_batch HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 75
+x-goog-visitor-id: CgsxN1BYbzRFUVlpYyirj7DYBjIKCgJNQRIEGgAgbkgBYqsCCqgCQ3RzQkNBVVNqUUVCREI2UERFWFhrZUdlamJUbmVWemEzdUF0TGRXazViSGtZSzB5TkR6U0xXSlRva0pCazFuQjQ4YmFzUV9fVEVBWW5kRy1UYWRzU1VRSzB2NVUycElRcmZMQmY3WXJDdjVHMGY1OTF6aFpfVzJDeGlaOGU4V1pkTUNvTlRkaVFjTHFESUE5VzFXcDFXbUpMZHRrQ1MxRGFHSVZYNUdLbTlFUkc0MjlDTWdMc3VtQ2FmcWZvVERNd1FUOXJEd29CVEpGQVJ4WTlXcG5OU1BXTnJsVExYend6Nl9vUXBaMHB2UVg2ckpRT2dFUGs2c21wOC03TjBybkF3TWJXMjRjaHBreVYyRTJ3QVN3VFM2TEJmT1V2R1J6OWwwdUJXc0E%3D
+x-youtube-client-name: 7
+x-youtube-client-version: 7.20261123.19.00
+x-youtube-page-cl: 1028594149
+x-youtube-page-label: youtube.kabuki.web_20261123_19_RC00
+x-youtube-utc-offset: 0
+x-youtube-ad-signals: dt=1795950507637&flash=0&frm&u_tz&u_his&u_h=1080&u_w=1920&u_ah=1080&u_aw=1920&u_cd=24&bc=24&bih=1080&biw=1920&brdim=%2C%2C0%2C0%2C1920%2C%2C1920%2C1080%2C1920%2C1080&vis=1&wgl&ca_type=image
+content-type: application/x-www-form-urlencoded
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=COfTu7_S376AGhD9vsDHg62YAxilz_yThK2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME56QXhPVE13TURNME5qazNNdz09EKuPsNgGGKWMsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950508,"aA":1795950508,"It":0}
+
+
+BODY
+screen_ids=462c32a25c865024c4f2dab5f10f5b18a389d8f63a70195462d1a639d5e6f4c5
+
+RESPONSE HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+content-encoding: gzip
+date: Sun, 29 Nov 2026 11:08:36 GMT
+expires: Sun, 29 Nov 2026 11:08:36 GMT
+cache-control: private, max-age=0
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+content-security-policy: frame-ancestors 'self'
+x-xss-protection: 1; mode=block
+server: GSE
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+{"screens":[{"screenId":"462c32a25c865024c4f2dab5f10f5b18a389d8f63a70195462d1a639d5e6f4c5","refreshIntervalInMillis":1123200000,"remoteRefreshIntervalMs":79200000,"refreshIntervalMs":1123200000,"loungeTokenLifespanMs":1209600000,"loungeToken":"AELpD4sg1YaJnIeg4wt_xrBmFF6lenheoXNQ4tmFvff2-_pgb_MZW8_mhOs76E3-RxVAE_iyflzy4beXYozVarOx7l4D-hqVQgIk242EngVR-bRHcHBG7byVfMh1e12lbYS2x_XlguXlbnQKI2PZLciXHrnIin7zhTi72SnR94GoTDPfZypxQRY","remoteRefreshIntervalInMillis":79200000,"expiration":1797073716740}]}

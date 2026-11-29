@@ -1,0 +1,51 @@
+REQUEST GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAagBCoKGAg/d=1/exm=DYEaYc,ExM27,GJjy7d,H4yxTb,HZgGtc,HpJhd,JFqBjd,Khs5Tb,LIz9J,MBIy0b,NcwsS,O1dTS,OoTvYc,QihACe,SXZxU,TCNhee,VPMWWc,YIRiad,ZgFIpc,aqohWb,base,dWGIDd,dxoPbf,fBP14d,g3Teq,hfnUMe,iGSLje,jjTYge,ld1uBb,mTWISc,main,s8cxdd,sLflkd,tPoMT,ueuEUd,x7x0Ac,yErUp,z1bKr/excm=main/ed=1/rs=ANjRhVnQ5DaViE6F114uxXqtUYIEm15AVQ/m=IbZ89 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxiYsYSMha2YAw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950535,"aA":1795950535,"It":0}; yt-dev.storage-integrity=true
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+accept-ranges: bytes
+vary: Accept-Encoding, Origin
+content-encoding: gzip
+content-type: text/javascript; charset=UTF-8
+access-control-allow-credentials: true
+content-security-policy-report-only: require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/youtube-tv-h5-scs-key
+cross-origin-resource-policy: cross-origin
+cross-origin-opener-policy: same-origin; report-to="youtube-tv-h5-scs-key"
+report-to: {"group":"youtube-tv-h5-scs-key","max_age":2592000,"endpoints":[{"url":"https://csp.withgoogle.com/csp/report-to/youtube-tv-h5-scs-key"}]}
+content-length: 878
+date: Sun, 29 Nov 2026 11:09:05 GMT
+expires: Mon, 29 Nov 2027 11:09:05 GMT
+cache-control: public, max-age=31536000
+last-modified: Tue, 24 Nov 2026 03:24:53 GMT
+x-content-type-options: nosniff
+server: sffe
+x-xss-protection: 0
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY
+this._yttv=this._yttv||{};(function(_){var window=this;
+try{
+var dSc=function(){return cSc.map(a=>{var b=a,c,d;if(c=(d=_.wl().model)==null?void 0:d.toLowerCase().includes("appletv"))c=_.wl().browser_version.split("."),c.length===0?c=!1:(c=Number(c[0]),c=isNaN(c)?!1:c>=21);c&&a.includes("vp09")&&(b+="; experimental=allowed");return{initDataTypes:["cenc","webm"],audioCapabilities:[{contentType:'audio/mp4; codecs="mp4a.40.2"',robustness:"SW_SECURE_CRYPTO"}],videoCapabilities:[{contentType:a,robustness:"HW_SECURE_ALL"},{contentType:b,robustness:"SW_SECURE_DECODE"}]}})},
+eSc=function(a){return _.v(function*(){if(!navigator.requestMediaKeySystemAccess)return null;var b=dSc(),c=null;try{c=yield navigator.requestMediaKeySystemAccess(a,b)}catch(d){}return c})},gSc=function(){return _.v(function*(){if(fSc)return fSc;var a=yield Promise.all(["com.youtube.widevine.l3","com.widevine.alpha"].map(b=>eSc(b)));for(let b of a)if(b)return fSc=b;return null})},cSc=['video/webm; codecs="vp9"','video/webm; codecs="vp09.00.21.08"'],fSc=null;var jSc=function(a,{shouldRetry:b=!1}={}){return _.v(function*(){return hSc(()=>gSc(),c=>{var d;_.E.get(_.Mm).set(_.kpa,(d=c==null?void 0:c.getConfiguration())!=null?d:{});_.ipa=_.jpa=null},()=>iSc(a),b)})},hSc=function(a,b,c,d){return _.v(function*(){try{let e=yield a();e===null&&d?yield c():b(e)}catch(e){d?yield c():b(null)}})},iSc=function(a){return _.xl(5E3).then(()=>jSc(a))},kSc=class{initialize(){var a=this;return _.v(function*(){yield jSc(a,{shouldRetry:!0})})}};_.T(_.$zc,()=>new kSc);
+}catch(e){_._DumpException(e)}
+try{
+_.q("IbZ89");
+
+_.r();
+}catch(e){_._DumpException(e)}
+})(this._yttv);
+// Google Inc.

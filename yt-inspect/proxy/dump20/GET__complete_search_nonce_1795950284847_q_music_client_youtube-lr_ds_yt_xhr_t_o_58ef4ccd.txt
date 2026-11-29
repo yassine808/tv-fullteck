@@ -1,0 +1,37 @@
+REQUEST GET /complete/search?nonce=1795950284847&q=music&client=youtube-lr&ds=yt&xhr=t&oe=utf-8&hl=fr&gl=ma&w=320&h=180&ytvs=1&xssi=t HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+x-goog-visitor-id: Cgs3QXlmTE9HMWY1MCjIjbDYBjIKCgJNQRIEGgAgIEgBYqsCCqgCQ3RzQkNBVVNqUUVCREI2UERISW5mbGVxRFBOeGhhVFF4YjVCZ25RMWhsaVMxRGN0UmdSX1dVdWdYZlhXdEF0SjJEU0h5OURuQVhhOVM4R2RmQ3JEN1F4VlY5TXFpTmdVWGxqc1RyNFR2eUFVYmNrRG9keXc5UFVHRFpxanlXalRVSlJmS1dyZVphWkl0ZGdrN2Q3MkJvMlQ1V0w0QVZidXJQdUJZTkI0LUhHTDhwY3lyZmtfTmFtU3g0YTc2c2w2cGpsbGw2UW9CVEpGQVJ4WTlXb29QQ055c2FabGg0dUdXRTFkY0xhRE5WMy1icjZleTgxZDFDLXRxRXZ6d0xSYlhfVUVEbUNycTdIWDUtSjRLd2lpOG4wZWFLV0xfalFxa0UwckM1UUo%3D
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: DEVICE_INFO=ChxOemN4TXpVME56QXhPVE13TURNME5qazNNdz09EKWMsNgGGKWMsNgG; yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=COfTu7_S376AGhD9vsDHg62YAxilz_yThK2YAw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950283,"aA":1795950283,"It":0}
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+x-content-type-options: nosniff
+date: Sun, 29 Nov 2026 11:04:45 GMT
+expires: Sun, 29 Nov 2026 11:04:45 GMT
+cache-control: private, max-age=3600
+content-type: application/json; charset=UTF-8
+content-security-policy: object-src 'none';base-uri 'self';script-src 'nonce-eA1LU_ohuXVIYD1TxDG4qQ' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other
+content-disposition: attachment; filename="f.txt"
+content-encoding: gzip
+server: gws
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+)]}'
+["music",[["music",0,[512,433]],["music calme",0,[512,433,131]],["music maroc 2026",0,[512,433,131]],["music maroc",0,[512,433,131]],["music english",0,[512,433,131]],["music 2026",0,[512,433]],["music maroc 2025",0,[512,433]],["music sport motivation",0,[512,433]],["music raja",0,[512,433,131]],["music turkish",0,[512,433,131]],["music francais",0,[512,433,131]],["music brazil",0,[512,433]],["music rif",0,[512,433]],["music romantique",0,[512,433,131]],["music sport",0,[512,433,131]],["music espagnol",0,[512,433]]],{"k":1,"t":{"bpc":false,"phi":0,"tlw":false}}]

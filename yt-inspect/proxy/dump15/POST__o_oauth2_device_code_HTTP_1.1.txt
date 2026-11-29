@@ -1,0 +1,44 @@
+REQUEST POST /o/oauth2/device/code HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 235
+content-type: application/json
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgGw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09ELCDsNgGGLCDsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795948976,"aA":1795948976,"It":0}; yt-dev.storage-integrity=true
+
+
+BODY
+{"client_id":"861556708454-d6dlm3lh05idd8npek18k6be8ba3oc68.apps.googleusercontent.com","scope":"https://www.googleapis.com/auth/flexible-api","device_id":"8764bc77-10ac-41d3-94a3-17d9e1f3bf38","device_model":"ytlr:huanglong:smart_tv"}
+
+RESPONSE HTTP/1.1 200 OK
+pragma: no-cache
+date: Sun, 29 Nov 2026 10:44:19 GMT
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+content-type: application/json; charset=utf-8
+vary: Referer
+content-encoding: gzip
+server: ESF
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+{
+  "device_code": "AF7uZ7Ble26u1oNuoduJDz1VIIi_bJgX1nBqN2nDy7rh5ufVePOq4oa1746kR055ldxxUMV6DsJikAJ7ZamUCuw",
+  "user_code": "HYD-ZXP-BDTR",
+  "expires_in": 1800,
+  "interval": 5,
+  "verification_url": "https://www.google.com/device"
+}

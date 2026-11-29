@@ -1,0 +1,37 @@
+REQUEST GET /complete/search?nonce=1795949901660&q&client=youtube-lr&ds=yt&xhr=t&oe=utf-8&hl=fr&gl=ma&w=320&h=180&ytvs=1&xssi=t&video_id=kJQP7kiw5Fk&sugexp=longprefix_h%2Cytpo.bo.ei%3D45370954%2Cytposo.bo.ei%3D45370954 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+x-goog-visitor-id: CgtYV28yVVNLQUVoSSjDirDYBjIKCgJNQRIEGgAgSmKqAgqnAkN0b0JDQVVTakFFQkRCNlBEQ2dwX3ZFUnJvNVZ3c19ZVHY2VHRGQTRVemhMOWtEZGRwM3RKODZydnFiX3A5a3F2cHo0Skx5Yi1fRzFZdkNHeUlDQmt1UmhOQnU4Tkp1dUVNSUVzTnZtbzVIRlZqMzJSNS1vaVJMNXR0WWt0QkJINVV0Rk1SSjQ5ZzBsUGpsZEhwRlJCcVgxaHQ1eUtRNldqdm5VbDJEX2RRWk9SYVc5YmtQMDYyX054U0hDNjR4Q2xmejljQ2dGTWtVQkhGajFhbThTUl9qZUhPdlloOEFSWnJ6UUdkVUx5ZkxaSVUxRzA1emdOZ3F0NVR5MEFiNXdKX0tuOVc5WG1WaE8xbmJ6dWhJWVNUZnpwUHEtd19PLUpfMHg1d2s%3D
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CKmx56Pa3petFhCY8Oj2ga2YAxiOour3ga2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09EPqJsNgGGLCDsNgG; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgSg%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795949892,"aA":1795949892,"It":0}
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+x-content-type-options: nosniff
+date: Sun, 29 Nov 2026 10:58:21 GMT
+expires: Sun, 29 Nov 2026 10:58:21 GMT
+cache-control: private, max-age=3600
+content-type: application/json; charset=UTF-8
+content-security-policy: object-src 'none';base-uri 'self';script-src 'nonce-1LVlAVozaawbKIfVkkgH7w' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other
+content-disposition: attachment; filename="f.txt"
+content-encoding: gzip
+server: gws
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+)]}'
+["",[],{"k":1,"t":{"bpc":false,"tlw":false}}]

@@ -1,0 +1,41 @@
+REQUEST POST /o/oauth2/token HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 281
+content-type: application/json
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxiYsYSMha2YAw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950535,"aA":1795950535,"It":0}; yt-dev.storage-integrity=true; S=youtube_lounge_remote=SRLxi1PFtHnu8LXXCEFvwCsdxV37Kgx6ybnClsQBlTg
+
+
+BODY
+{"client_id":"861556708454-d6dlm3lh05idd8npek18k6be8ba3oc68.apps.googleusercontent.com","client_secret":"SboVhoG9s0rNafixCSGGKXAT","code":"AF7uZ7BoxAAZ6K9Razj67kLjeUFUnbmTkJAwU0o1FA3iwioVmORYQbfX_yJOUFDZKkjSSkxMl1UBAyfPo3jmUQ","grant_type":"http://oauth.net/grant_type/device/1.0"}
+
+RESPONSE HTTP/1.1 200 OK
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+date: Sun, 29 Nov 2026 11:09:59 GMT
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+content-type: application/json; charset=utf-8
+vary: Referer
+content-encoding: gzip
+server: scaffolding on HTTPServer2
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+{
+  "error": "authorization_pending",
+  "error_description": "Precondition Required"
+}

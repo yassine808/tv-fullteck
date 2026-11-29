@@ -1,0 +1,39 @@
+REQUEST POST /api/stats/qoe?fmt=275&afmt=149&cpn=CAnRPYsvunw-PPwG&el=leanback&ns=yt&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76670629%2C27058999%2C34656%2C47715%2C76959%2C126941%2C16509%2C23206%2C69796%2C30906%2C15105%2C25059%2C4174%2C30446%2C18706%2C26008%2C19841%2C8601%2C661%2C30665%2C2565%2C9500%2C117266%2C43494%2C57043%2C1972%2C1168%2C8130%2C1539%2C32782%2C23753%2C33997%2C10303%2C3027%2C26539%2C3844%2C18499%2C6470%2C22506%2C2512%2C37707%2C14899%2C3%2C14787%2C294%2C32038%2C3253%2C760%2C968%2C1422%2C5814%2C2266%2C4783%2C21472%2C2040%2C4811%2C4975%2C2264%2C389%2C3656%2C5376%2C634%2C1814%2C3498%2C772%2C4261%2C752%2C1626%2C441%2C5796%2C1312%2C4340%2C12321%2C149%2C1900%2C27%2C3131%2C1481%2C444%2C423%2C3664%2C901%2C11309%2C1644%2C4470%2C11629%2C1292%2C312%2C5%2C1261%2C5792%2C1880%2C219%2C12%2C43%2C23%2C2%2C3753%2C9035%2C411%2C3950%2C3095%2C9162%2C1571%2C1221%2C3638%2C4597%2C110%2C4516%2C347%2C7540%2C5590%2C1241%2C2718%2C18&cl=1027832176&drm=1&drm_system=1&drm_product=1&dai=unspecified&seq=2&docid=9bZkp7q19f0&ei=rgcMa8ytIPzQp-oP9uvsoQg&event=streamingstats&plid=AAZhaFA3A8jIAe1T&caoe=2&capsv=214857033&cbrand=huanglong&cbr=Cobalt&cbrver=25.lts.30.1034943-gold&ccrv=13&c=TVHTML5&cver=7.20261123.19.00&ctheme=CLASSIC&cplayer=UNIPLAYER&cmodel=SMART_TV&cos=Android&cosver=15&cplatform=TV&afs=3.638:149::i:fl.-7.31;tl.-14;vg.-6.69;nm.1;sms.0&bwm=9.495:1585:6.294,10.016:3033:0.305&bwe=9.495:784501,9.543:784501,10.016:784501&cmt=9.495:0.000,9.543:0.000,10.016:0.000&bh=9.495:0.000,9.543:0.000,10.016:0.000&qclc=ChBDQW5SUFlzdnVudy1QUHdHEAI HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 588
+content-type: text/plain;charset=UTF-8
+x-goog-visitor-id: CgsxN1BYbzRFUVlpYyirj7DYBjIKCgJNQRIEGgAgbkgBYqsCCqgCQ3RzQkNBVVNqUUVCREI2UERFWFhrZUdlamJUbmVWemEzdUF0TGRXazViSGtZSzB5TkR6U0xXSlRva0pCazFuQjQ4YmFzUV9fVEVBWW5kRy1UYWRzU1VRSzB2NVUycElRcmZMQmY3WXJDdjVHMGY1OTF6aFpfVzJDeGlaOGU4V1pkTUNvTlRkaVFjTHFESUE5VzFXcDFXbUpMZHRrQ1MxRGFHSVZYNUdLbTlFUkc0MjlDTWdMc3VtQ2FmcWZvVERNd1FUOXJEd29CVEpGQVJ4WTlXcG5OU1BXTnJsVExYend6Nl9vUXBaMHB2UVg2ckpRT2dFUGs2c21wOC03TjBybkF3TWJXMjRjaHBreVYyRTJ3QVN3VFM2TEJmT1V2R1J6OWwwdUJXc0E%3D
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=COfTu7_S376AGhD9vsDHg62YAxilz_yThK2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME56QXhPVE13TURNME5qazNNdz09EKuPsNgGGKWMsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950508,"aA":1795950508,"It":0}; S=youtube_lounge_remote=9VgHtsuRHBJFFBW79hgckvuM_3pipcjoEz9I_pdtu5Y
+
+
+BODY
+ctmp=agc%3At.3638%3Bstnorm.0%3Benv.Infinity%3Bfml.-7.31%3Btmin.-31%3Btmax.-14%3Bng.-6.69%2Combfmt%3At.3639%3B%2Combfmt%3At.3639%3B&error=9.495%3Anet.timeout%3A%3A0.000%3Arn.4%3Brt.5825%3Blb.6%3Bstall.0%3Bht.299%3Belt.NaN%3Belb.0%3Bulb.0%3Bult.0%3Bpb.1%3Bpt.233%3Bse.0%3Bshost.rr6---sn-p5h-gc5y.googlevideo.com%3Bulen.0%3Brc.200%3Bitag.275%3Bml.0%3Bsq.-1%3Bifi.1%2C9.543%3Anet.timeout%3A%3A0.000%3Arn.5%3Brt.5869%3Blb.6%3Bstall.0%3Bht.294%3Belt.NaN%3Belb.0%3Bulb.0%3Bult.0%3Bpb.1%3Bpt.233%3Bse.0%3Bshost.rr6---sn-p5h-gc5y.googlevideo.com%3Bulen.0%3Brc.200%3Bitag.149%3Bml.0%3Bsq.-1%3Bifi.1
+
+RESPONSE HTTP/1.1 204 No Content
+content-type: text/html; charset=UTF-8
+date: Sun, 29 Nov 2026 11:08:40 GMT
+pragma: no-cache
+expires: Fri, 01 Jan 1990 00:00:00 GMT
+cache-control: no-cache, must-revalidate
+cross-origin-resource-policy: cross-origin
+access-control-allow-origin: https://www.youtube.com
+access-control-allow-credentials: true
+x-content-type-options: nosniff
+server: Video Stats Server
+content-length: 0
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

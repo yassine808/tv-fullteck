@@ -1,0 +1,37 @@
+REQUEST GET /complete/search?nonce=1795951413800&q&client=youtube-lr&ds=yt&xhr=t&oe=utf-8&hl=fr&gl=ma&w=320&h=180&ytvs=1&xssi=t&video_id=kJQP7kiw5Fk HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+x-goog-visitor-id: CgtDQUhDTVh4V0pHRSinlrDYBjIKCgJNQRIEGgAgPkgBYqsCCqgCQ3RzQkNBVVNqUUVCREI2UERJa3hlY1lac0F6MzFwcVpkWThxTnlqWGhEMXJiV2h5YU1PbE1xblJHekZzN2IxNXdrZF9LZUtQTmV1SUM0M3lpQVRfWVl1bVVUc1Zqd0hIY195YkJVTXNFVm1QVkQtQkFVRGpJZ2JILWpMRUVIMXZhcGxwSTZPZTE3eW92RVltbUVJdWZjRURvRjZtVWhXMEhaMVdiTTNFaUF0VnA4MlVDSVdwQVhsczBIdWhIWWJGSXFfb29tRW9CVEpGQVJ4WTlXcDNPdEh1eG1udTFpcmJnbV9uY29mdTBKemV1WG9kQjB5YUFCS1FuQmhYdEhOdTJHaFlnQWszUXJsMVJ4aWM3VGhlU0syN0tmbHFSRW90TngxRkpWZ04%3D
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxic1MX9ha2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09ELOSsNgGGI+QsNgG; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgPg%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795951400,"aA":1795951400,"It":0}
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+x-content-type-options: nosniff
+date: Sun, 29 Nov 2026 11:23:34 GMT
+expires: Sun, 29 Nov 2026 11:23:34 GMT
+cache-control: private, max-age=3600
+content-type: application/json; charset=UTF-8
+content-security-policy: object-src 'none';base-uri 'self';script-src 'nonce-K68o-crbExvU9Y38wJEpcw' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other
+content-disposition: attachment; filename="f.txt"
+content-encoding: gzip
+server: gws
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+)]}'
+["",[],{"k":1,"t":{"bpc":false,"tlw":false}}]

@@ -1,0 +1,44 @@
+REQUEST POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=C3NsduEsMbFX HTTP/1.1
+
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 7.1.2; Fire OS 6.0) Cobalt/22.lts.3.306369-gold (unlike Gecko) v8/8.8.278.8-jit gles Starboard/13, Amazon_ATV_mediatek8695_2019/NS6294 (Amazon, AFTMM, Wireless) com.amazon.firetv.youtube/22.3.r2.v66.0
+referer: https://www.youtube.com/tv
+accept-encoding: gzip, deflate
+x-goog-visitor-id: CgtRajhKa3FHV29FZyj9-K3YBjIKCgJNQRIEGgAgHEgBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UERCU05KQ1o5UHhZYnB6UjFXVURTazRUTlMwYWtFLVZVb0JaMXpwaWxBUWtGSlhVa0htSk1aZnpRTEUtTnJZN29zb3ctMEcyeGtXSnhoR1ZlZmhGU3d5cktxdUxhTkdOZHZUUVNva1JGX2JPNzR5YkdWTWI1a0pJS0diY0czclRBQjYwX2tsTXcxS3lvOS14eEQ3aHVkWkZ0SlNpbHd0aXBiRmlSRHpoRWxPTnZBaWxrN0ZVODdTZ0ZNa1VCSEZqMWFoTDF1UFdGWmJnVkFmbUxTUWt6TU8yY3dfdEs5MGJxanBzZUFiY0RRWHNJYjdKMmcyeWtXRVBfb1lERmJJYW8xZ2tvTmh5aVlYbmdHN0dzNDBBd0dBOA%3D%3D
+content-type: application/json
+content-length: 1209
+host: www.youtube.com
+connection: Keep-Alive
+
+
+BODY
+{"context":{"client":{"clientName":"TVHTML5","clientVersion":"7.20260901.15.00","clientScreen":"WATCH","userAgent":"Mozilla/5.0 (Linux armeabi-v7a; Android 7.1.2; Fire OS 6.0) Cobalt/22.lts.3.306369-gold (unlike Gecko) v8/8.8.278.8-jit gles Starboard/13, Amazon_ATV_mediatek8695_2019/NS6294 (Amazon, AFTMM, Wireless) com.amazon.firetv.youtube/22.3.r2.v66.0","browserName":"Cobalt","browserVersion":"22.lts.3.306369-gold","tvAppInfo":{"appQuality":"TV_APP_QUALITY_FULL_ANIMATION","zylonLeftNav":true},"webpSupport":false,"animatedWebpSupport":true,"acceptLanguage":"fr-FR","acceptRegion":"FR","utcOffsetMinutes":"0","visitorData":"CgtRajhKa3FHV29FZyj9-K3YBjIKCgJNQRIEGgAgHEgBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UERCU05KQ1o5UHhZYnB6UjFXVURTazRUTlMwYWtFLVZVb0JaMXpwaWxBUWtGSlhVa0htSk1aZnpRTEUtTnJZN29zb3ctMEcyeGtXSnhoR1ZlZmhGU3d5cktxdUxhTkdOZHZUUVNva1JGX2JPNzR5YkdWTWI1a0pJS0diY0czclRBQjYwX2tsTXcxS3lvOS14eEQ3aHVkWkZ0SlNpbHd0aXBiRmlSRHpoRWxPTnZBaWxrN0ZVODdTZ0ZNa1VCSEZqMWFoTDF1UFdGWmJnVkFmbUxTUWt6TU8yY3dfdEs5MGJxanBzZUFiY0RRWHNJYjdKMmcyeWtXRVBfb1lERmJJYW8xZ2tvTmh5aVlYbmdHN0dzNDBBd0dBOA%3D%3D"},"user":{"enableSafetyMode":false,"lockedSafetyMode":false}},"racyCheckOk":true,"contentCheckOk":true,"browseId":"FEhistory"}
+
+RESPONSE HTTP/1.1 401 Unauthorized
+vary: Referer
+content-type: application/json; charset=UTF-8
+content-encoding: gzip
+date: Sun, 29 Nov 2026 01:14:59 GMT
+server: scaffolding on HTTPServer2
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+{
+  "error": {
+    "code": 401,
+    "message": "Request is missing required authentication credential. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+    "errors": [
+      {
+        "message": "Request is missing required authentication credential. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.",
+        "domain": "global",
+        "reason": "unauthorized"
+      }
+    ],
+    "status": "UNAUTHENTICATED"
+  }
+}

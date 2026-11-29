@@ -1,0 +1,40 @@
+REQUEST GET /api/stats/ads?ver=2&ns=1&event=2&device=7&content_v=9bZkp7q19f0&el=leanback&ei=rgcMa8ytIPzQp-oP9uvsoQg&devicever=7.20261123.19.00&cplayer=2&format=15_2_1&break_type=1&conn=0&cpn=CAnRPYsvunw-PPwG&lact=5899&m_pos=0&mt=0&p_h=1080&p_w=1920&rwt=[RWT]&sdkv=h.3.0.0&slot_pos=0&vis=0&vol=100&wt=1795950514363&ad_cpn=1UFAbU5sQ4O5Y8We&ad_id=%2C769566772015&ad_len=30000&ad_mt=39&ad_sys=YT%3AAdSense-Viral%2CAdSense-Viral&ad_v=65R8kHE9mgA&aqi=rgcMa7WNIcbuhcIPoP-UyAU&ad_rmp=1&sli=1&slfs=1&loginael=1 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+x-goog-visitor-id: CgsxN1BYbzRFUVlpYyirj7DYBjIKCgJNQRIEGgAgbkgBYqsCCqgCQ3RzQkNBVVNqUUVCREI2UERFWFhrZUdlamJUbmVWemEzdUF0TGRXazViSGtZSzB5TkR6U0xXSlRva0pCazFuQjQ4YmFzUV9fVEVBWW5kRy1UYWRzU1VRSzB2NVUycElRcmZMQmY3WXJDdjVHMGY1OTF6aFpfVzJDeGlaOGU4V1pkTUNvTlRkaVFjTHFESUE5VzFXcDFXbUpMZHRrQ1MxRGFHSVZYNUdLbTlFUkc0MjlDTWdMc3VtQ2FmcWZvVERNd1FUOXJEd29CVEpGQVJ4WTlXcG5OU1BXTnJsVExYend6Nl9vUXBaMHB2UVg2ckpRT2dFUGs2c21wOC03TjBybkF3TWJXMjRjaHBreVYyRTJ3QVN3VFM2TEJmT1V2R1J6OWwwdUJXc0E%3D
+x-youtube-client-name: 7
+x-youtube-client-version: 7.20261123.19.00
+x-youtube-page-cl: 1028594149
+x-youtube-page-label: youtube.kabuki.web_20261123_19_RC00
+x-youtube-utc-offset: 0
+x-youtube-ad-signals: dt=1795950509026&flash=0&frm&u_tz&u_his&u_h=1080&u_w=1920&u_ah=1080&u_aw=1920&u_cd=24&bc=24&bih=1080&biw=1920&brdim=%2C%2C0%2C0%2C1920%2C%2C1920%2C1080%2C1920%2C1080&vis=1&wgl&ca_type=image
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=COfTu7_S376AGhD9vsDHg62YAxilz_yThK2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME56QXhPVE13TURNME5qazNNdz09EKuPsNgGGKWMsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950508,"aA":1795950508,"It":0}
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 204 No Content
+content-type: text/html; charset=UTF-8
+date: Sun, 29 Nov 2026 11:08:34 GMT
+pragma: no-cache
+expires: Fri, 01 Jan 1990 00:00:00 GMT
+cache-control: no-cache, must-revalidate
+cross-origin-resource-policy: cross-origin
+x-content-type-options: nosniff
+server: Video Stats Server
+content-length: 0
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

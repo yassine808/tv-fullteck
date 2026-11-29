@@ -1,0 +1,37 @@
+REQUEST GET /complete/search?nonce=1795950130450&q&client=youtube-lr&ds=yt&xhr=t&oe=utf-8&hl=fr&gl=ma&w=320&h=180&ytvs=1&xssi=t&video_id=9bZkp7q19f0 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+x-goog-visitor-id: CgtTUGk4NlE3eXV6QSiljLDYBjIKCgJNQRIEGgAgNEgBYqsCCqgCQ3RzQkNBVVNqUUVCREI2UERGOUQ5VzF2SVRfRGxhQUdzUlQxTDZtb2Q0WHV0VlJLZ1pJSXNUZVZHNmUwbmVBQ0FRVmVyZHFiMXlaVk5YMnBQTHpBalB5cE91aFRHR184cDBrWGhndjBJRmwtNlEtQnRka2RCTk9IbWNhcGtFQ0J6WVBpWk52ZXE1ejZMUEVhMHk2SG5EOTVUZjVVcjNUWlFjT2ZXanF1VnFPdUQ2ckYzY3Q3cTREZy1qbW53ZFZvS3dTbE51TW9CVEpGQVJ4WTlXcEJTQmlTaWUtUWFNYkpMMFFTaHlSMUdLLVgwZ3JMUDZaeS1yS2UyQ0J0TDRfS1BSTUcxMy1JY1oxNWZBUjlsdTlkcWhhSml2RmMwQWZxWFNaWjlfSUY%3D
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: DEVICE_INFO=ChxOemN4TXpVME56QXhPVE13TURNME5qazNNdz09EKWMsNgGGKWMsNgG; __Secure-ROLLOUT_TOKEN=COfTu7_S376AGhD9vsDHg62YAxj9vsDHg62YAw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950121,"aA":1795950121,"It":0}; yt-dev.storage-integrity=true
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+x-content-type-options: nosniff
+date: Sun, 29 Nov 2026 11:02:10 GMT
+expires: Sun, 29 Nov 2026 11:02:10 GMT
+cache-control: private, max-age=3600
+content-type: application/json; charset=UTF-8
+content-security-policy: object-src 'none';base-uri 'self';script-src 'nonce-Eg3SWrmHmF86Y_BZ9ZH9VQ' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other
+content-disposition: attachment; filename="f.txt"
+content-encoding: gzip
+server: gws
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+)]}'
+["",[],{"k":1,"t":{"bpc":false,"tlw":false}}]

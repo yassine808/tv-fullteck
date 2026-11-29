@@ -1,0 +1,41 @@
+REQUEST GET /pagead/adview?ai=CcSc-9QYMa86vM_SsmLAPyJXV6AiRpeC9igGGyuilnhawkB8QASAAYPmL8ASCARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaAB6Oza_CioAwSqBOIDT9DfE0-5YkiZlXmP9KT8v1eKGE-vqnMzw13XKpaQuK6IOAAMPw7eS9AC_TOYnwfVbkwHUl67saaxbkL8mzq7r5tEqYw490cetrhAZOnZdFPmwg5zaS6pckRhvihzh-_2QXeJoR2u9LQX_XavOCnV6gh1RKbtexgYMYyRyLn8dLORTcJYpFHiqgwnYuaKJZeX6-SDw1pHhxbwfAVCWLo0KfUr3uRFIyMaY9E-dOqsnubi-h0p9yrZTiVfqeVFKDPXz-rKO6Q_hKKeMCa6XUqiYNTr-kUexTGZSddKhFVmHEGwNW1k_h-NGIs1CBkJjSk5CXiTrxlpOhRP739pDdQ20WnnWfAOLTog85nrORk6HFwV10lY0fw_uyJ1danxpmeZ8kGi3tAbcLLB872BZt9fIOVSl8C99VgEI7EkaDJVipMMf2bFwXkGUYhq7rCwb9CHHCJww2D2umlx0UnYQ23UbskeHu29KTlosUQCFq4ghOQIFFi2u2ab4pu1fsc1WDyIP1hbXz4oiXXu9Qj9SoibFuy8R-2TZvzJx9E8SdQzHw5WVToV8aA5kqmk8iY88sxFRiOzNJ-NGth_jrXXuY2kZgmqJyuqcrALqa5mkF75NkMfn_Qvwetm-hX95yJCyFqimhTABLStxayOBogF7LKR91qSBQQIAxADoAZT2AYFgAfopKvcA5AHBKgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAewm7ECqAf9srECqAfIz7ECqAfJz7ECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAee6rECqAef6rECqAf467ECqAe86rECqAfv8bECqAf8r7ECqAeT4bECqAe3qbECqAeXurECqAfpq7ECkggLRTNyN1I2R1Vta2_SCC4IgEEQARheMgKCAjoPgEKAwICAgICAgAKqgIAYSNmg0jVQFFiY6dKphK2YA2AB8ggfY2EteXQtaG9zdC1wdWItMTAyMDUwNDM1MzQ0NTY2NsgJcsgJsQHICcIBoQuTbUJDhjT2RboLcggBEAEYBiADKAEwEEAHSAFgAGgAcAKIAQCYAQGiARIKABgAIABYAWAAcAGoAgTYAgLYAQGAAgGIAgeoAgC1AnIyAUDdAvBuMTqgAwC6Awl2aWJydXphYmHFA2Zmhj_QAwHoA8PB_cvErObyVIgEwaPdAaIMDyoKCgiO37ECleKxApABAdIMAhABuBP___________8BsBQBwBWJgIBAkBYBihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBuhcEKAAwANIXEAoEwaPdARICxlEYggEiAQA&sigh=n69zTJpRAJE&cid=CAASqgHkaPd1LSqOpf2bc8-H0yb3WsUaCB_lk9G4r56SnQ4Vg4Mt1hFYMA2QisSdyHLG6Om_I1aTcWUkrcf9FLPMQ3r3Bq7LJ8WJLUJmvLTo2np-cFHM7gE-wVQ_7qWXtFvsJ8c6rLKNIquDquYmf6sbuiG25HnLkHLjpI3nO6Z-YR1HuvHPZf9-CHS7BrHaaUvNffNSO70Kl0hlXDR98dV6xJNoGur15pKChp0Faw&ad_cpn=ugqpnQswYImeQKdk&lact=672 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+x-goog-visitor-id: Cgs3QXlmTE9HMWY1MCjIjbDYBjIKCgJNQRIEGgAgIEgBYqsCCqgCQ3RzQkNBVVNqUUVCREI2UERISW5mbGVxRFBOeGhhVFF4YjVCZ25RMWhsaVMxRGN0UmdSX1dVdWdYZlhXdEF0SjJEU0h5OURuQVhhOVM4R2RmQ3JEN1F4VlY5TXFpTmdVWGxqc1RyNFR2eUFVYmNrRG9keXc5UFVHRFpxanlXalRVSlJmS1dyZVphWkl0ZGdrN2Q3MkJvMlQ1V0w0QVZidXJQdUJZTkI0LUhHTDhwY3lyZmtfTmFtU3g0YTc2c2w2cGpsbGw2UW9CVEpGQVJ4WTlXb29QQ055c2FabGg0dUdXRTFkY0xhRE5WMy1icjZleTgxZDFDLXRxRXZ6d0xSYlhfVUVEbUNycTdIWDUtSjRLd2lpOG4wZWFLV0xfalFxa0UwckM1UUo%3D
+x-youtube-client-name: 7
+x-youtube-client-version: 7.20261123.19.00
+x-youtube-page-cl: 1028594149
+x-youtube-page-label: youtube.kabuki.web_20261123_19_RC00
+x-youtube-utc-offset: 0
+x-youtube-ad-signals: dt=1795950288725&flash=0&frm&u_tz&u_his&u_h=1080&u_w=1920&u_ah=1080&u_aw=1920&u_cd=24&bc=24&bih=1080&biw=1920&brdim=%2C%2C0%2C0%2C1920%2C%2C1920%2C1080%2C1920%2C1080&vis=1&wgl&ca_type=image
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: DEVICE_INFO=ChxOemN4TXpVME56QXhPVE13TURNME5qazNNdz09EKWMsNgGGKWMsNgG; yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=COfTu7_S376AGhD9vsDHg62YAxilz_yThK2YAw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950283,"aA":1795950283,"It":0}; S=youtube_lounge_remote=3hO4pcAQ6vNTUO6E_RUEI8dwAJ_PKbCOIdlbpr6lTM4
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+p3p: policyref="https://www.googleadservices.com/pagead/p3p.xml", CP="NOI DEV PSA PSD IVA IVD OTP OUR OTR IND OTC"
+timing-allow-origin: *
+cross-origin-resource-policy: cross-origin
+content-security-policy: script-src 'none'; object-src 'none'
+access-control-allow-origin: *
+access-control-allow-credentials: true
+content-type: text/html; charset=UTF-8
+x-content-type-options: nosniff
+date: Sun, 29 Nov 2026 11:05:28 GMT
+server: cafe
+content-length: 0
+x-xss-protection: 0
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

@@ -1,0 +1,45 @@
+REQUEST POST /api/stats/atr?ns=yt&el=leanback&cpn=6YsH4ViCUuA0aI6n&ver=2&cmt=3.079&fmt=271&fs=0&rt=27.249&euri=https%3A%2F%2Fwww.youtube.com%2Ftv%23%2Fwatch%3Fv%3DdQw4w9WgXcQ&lact=30419&cl=1027832176&mos=0&volume=100&caoe=2&capsv=214857033&cbrand=huanglong&cbr=Cobalt&cbrver=25.lts.30.1034943-gold&ccrv=13&c=TVHTML5&cver=7.20261123.19.00&ctheme=CLASSIC&cplayer=UNIPLAYER&cmodel=SMART_TV&cos=Android&cosver=15&cplatform=TV&hl=fr_FR&cr=MA&len=213.061&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76722407%2C51778%2C130421%2C26928578%2C34656%2C124674%2C126941%2C16509%2C6257%2C16949%2C35402%2C65300%2C15105%2C25059%2C4174%2C30447%2C18705%2C26008%2C19841%2C8601%2C661%2C30665%2C2565%2C9500%2C117266%2C43494%2C18968%2C38075%2C1972%2C1168%2C8130%2C1539%2C32782%2C23741%2C34009%2C10304%2C3026%2C26539%2C3844%2C18498%2C6470%2C22507%2C2512%2C52607%2C3%2C14786%2C294%2C17563%2C14475%2C314%2C2939%2C760%2C2390%2C5814%2C2266%2C4783%2C14413%2C1290%2C7809%2C4811%2C4975%2C2264%2C389%2C9666%2C1814%2C3498%2C772%2C4262%2C751%2C1626%2C441%2C5795%2C1312%2C4341%2C7248%2C5073%2C149%2C1900%2C28%2C3130%2C1481%2C444%2C329%2C94%2C4565%2C11308%2C1644%2C4470%2C11630%2C1291%2C110%2C169%2C33%2C3%2C1264%2C5792%2C2098%2C13%2C43%2C23%2C3%2C203%2C3023%2C9972%2C3950%2C602%2C2493%2C4835%2C4327%2C1571%2C1221%2C3638%2C4598%2C4625%2C346%2C3004%2C4537%2C4974%2C616%2C6675%2C1484%2C8324%2C6967&afmt=251&muted=0&docid=dQw4w9WgXcQ&ei=mA8Ma87JEemJvdIP2bv5wAE&plid=AAZhaMj1op16sORr&vm=CAMQARgBOjJBSHFpSlRJb3RlZ0VsbllhVDFWcWZmb0UydlJ6UWFsNUhOeUV1emtXT0FaYkFGc3JTd2JcQUJjV25zUWlVTzJoNmdxRXMxeklpTGpnaGtLUF8wVERfcTZyM2dsb2NvRTdIY0laenVrb0RrdzB3YVFGd3ZYRUxFYjh1SF9GemNTY2Vaa2s0eld2MGN6Q2Q4Nk64AQE HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 182
+x-goog-visitor-id: Cgs1TldPSXRvSHIySSiTn7DYBjIKCgJNQRIEGgAgbEgBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UERQMTRTM3dOTUZNRVpfd3dsMFlneTc5ZnhJaWIyU2pBT3pMWXViQ18yVDI5MWhOLVg5WlhHNW1wQk5ydS1UODVHbWl2ZnFWRVRqdWVDck5SMHRiZVBnTm1WVWtydHZUUERELTNGemxrM2pJaHpqdU51dk1XblJIb0RReFEzMG1VWjl5WlhOMEJUQWwxMEdEaWJRcWMyVTVDVUVnbzNZS2pYVmRBZ3NVTE8xSXRaT0lJblViaEF5Z0ZNa1VCSEZqMWFxajV2dWpTeHJtNkZLQ0hEdFVNX1dvVTY3dDJ4RTR5VVE0cGpPeVMyQWdEdGhEZVBJZ0pUTVM1U3VwS0lTMzI0bWJROWU2eE92bjhBa0xaVEdOU2FBVQ%3D%3D
+x-youtube-client-name: 7
+x-youtube-client-version: 7.20261123.19.00
+x-youtube-page-cl: 1028594149
+x-youtube-page-label: youtube.kabuki.web_20261123_19_RC00
+x-youtube-utc-offset: 0
+x-youtube-ad-signals: dt=1795952535238&flash=0&frm&u_tz&u_his&u_h=1080&u_w=1920&u_ah=1080&u_aw=1920&u_cd=24&bc=24&bih=1080&biw=1920&brdim=%2C%2C0%2C0%2C1920%2C%2C1920%2C1080%2C1920%2C1080&vis=1&wgl&ca_type=image
+content-type: application/x-www-form-urlencoded
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxic1MX9ha2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09ELGesNgGGI+QsNgG; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgbA%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795952532,"aA":1795952532,"It":0}; S=youtube_lounge_remote=6ryDEm4L-8_fvWQTpNYqr0W2Qbcjo9LTpICDzSEpJu8
+
+
+BODY
+atr=a%3D6%26a2%3D10%26b%3D_naTwtCZ3deO9SPLAm0ywIz7pbI%26c%3D1795952532%26d%3D7%26t%3D21600%26c1a%3D1%26mv%3D8%26mt%3D0.11%26hh%3D8AzOhMPAwqJr3OAcM9zJtpXsne5ypckVVwYl4eP5lhI%26r1c%3D4
+
+RESPONSE HTTP/1.1 204 No Content
+content-type: text/html; charset=UTF-8
+date: Sun, 29 Nov 2026 11:42:43 GMT
+pragma: no-cache
+expires: Fri, 01 Jan 1990 00:00:00 GMT
+cache-control: no-cache, must-revalidate
+cross-origin-resource-policy: cross-origin
+access-control-allow-origin: https://www.youtube.com
+access-control-allow-credentials: true
+x-content-type-options: nosniff
+server: Video Stats Server
+content-length: 0
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

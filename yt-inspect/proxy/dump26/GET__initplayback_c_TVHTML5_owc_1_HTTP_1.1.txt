@@ -1,0 +1,31 @@
+REQUEST GET /initplayback?c=TVHTML5&owc=1 HTTP/1.1
+
+host: rr2---sn-p5h-gc5ee.googlevideo.com
+connection: keep-alive
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 204 No Content
+content-type: multipart/byteranges; boundary=GoogMRZ6F3DEQ1N4
+access-control-allow-origin: https://www.youtube.com
+access-control-allow-credentials: true
+timing-allow-origin: https://www.youtube.com
+access-control-expose-headers: Client-Protocol, Content-Length, Content-Type, X-Bandwidth-Est, X-Bandwidth-Est2, X-Bandwidth-Est3, X-Bandwidth-App-Limited, X-Bandwidth-Est-App-Limited, X-Bandwidth-Est-Comp, X-Bandwidth-Avg, X-Head-Time-Millis, X-Head-Time-Sec, X-Head-Seqnum, X-Response-Itag, X-Restrict-Formats-Hint, X-Sequence-Num, X-Segment-Lmt, X-Walltime-Ms
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000,h3-Q046=":443"; ma=2592000,quic=":443"; ma=2592000; v="46"
+server: gvs 1.0
+date: Sun, 29 Nov 2026 11:19:23 GMT
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+content-length: 0
+
+
+BODY

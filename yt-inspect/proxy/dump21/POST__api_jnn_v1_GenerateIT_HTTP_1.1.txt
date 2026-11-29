@@ -1,0 +1,36 @@
+REQUEST POST /api/jnn/v1/GenerateIT HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 1406
+x-goog-api-key: AIzaSyDyT5W0Jh49F30Pqqtyfdf7pDLFKLJoAnw
+content-type: application/json+protobuf
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=COfTu7_S376AGhD9vsDHg62YAxilz_yThK2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME56QXhPVE13TURNME5qazNNdz09EKuPsNgGGKWMsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950508,"aA":1795950508,"It":0}
+
+
+BODY
+["Z1elNkAKLpSR3oPOUMSN","$xFs5Wz9RAAaHOzD5pzveZOL0Xt04YMynAEABjq4o31ZbX2z3PYZMqTXEm69sFgZoZq4Pfjk1O1kP5wtn2I-HO44poVl5nG4mgXPUB4b97918o7tKIItcjcUBngAAAwfOAAAAw_QBB-IASs6vxcw5vqZ2RuF4cYXMCalUeFzCc5PZL6yOQdQ2TKiAabq-jSFxwmu0nu6qVptcmJ3WTwGxqBvG8aksJcMH8kmI3O7RtDk7bIqfBQNSwF4EK6ChjD-3jxGD3QeFbFXy-OVO712FidZ1v8VcE5SIcdSa52gU5t45r1CjWmsPOL8RUc8VsBMI-XkVFs6sHRwG54e74_-xlo9zpcJ6DF_pxDq3zp_slJGN8axvbVNU9NXGK013XVFg0V6CH-qfXm1STXgccc_98OJB5KYVHALoi28r29XMbSOEY2ZLh8sNVMtXo40zbmIJ6XyO7nIE46G2j84uTniSgjtq4QN2VURMaWKWLlh69tZaO_EVwUfrHVPX3Nk_R9gE9Hk8jTpPfBpdg1rnH67V-tje6ffSO9jfDYuWieWoYa1PCn_5KEQwxGZceHXpBOpeOQ7uu4Z31oS_teMpcPVaiKbCJdL83bDvp3vELsNUX_I-4N7NJRhLZRd14Px1jlVrtkDmnXQzQ_o0c8duwyLosHmdiRJ2seNrmU__xNo1_1DTZohke9Xy5scEcXzwsL85CcrIcgcHzb8MYHF8m3JBO_DRobqdpL3cCRM_PFe-Y_ftDuLSP6DxA4O0LwacYbTEooBnki2GGZVbYMUDGO4HBuqnvhmOc5t0UUu1lFt1UmipESMM9BpNeFx2rscuigbMfacxvXZiAAQcgW6MvYiQmpNTCt5aePFpIfc5eWWWWhtFcuGrpGDqvxTPzvGNT-vD5WPmcmYWXlNMn2r05WhQgK6pUDe4cP3UX0fuqJKOTVsyd3V-VeWfajg8d-lhYTDnmPCEDL7EhxP9bK39BOAWQnoGM-YDIfJ7FBWBouztselYWvLqq-xPA0Aw2xnGti6T4PPUmcMfdxVbeyzHBJQ--zo_LYnl1U11t2ST8rtBuYYSvEESypIyL2F-eOzRxa4vApBes71N6Q9c_jShLCFkowClSlLx-9pRZrcgGMgJMnjGvw7PdBywDZCFrcXqu094EAshHbeTREvWg6ylplqsss3_7z-A6iuUyZdRY73vGNBN9iOUc56hj5K6OOEpVe0rmliIU8-VSNFVyI-XDzcU6AbJ0qtcSxEen0Nvv4UhTPQd6G2u3rKGC-vQemK_jBoREvmFrrH8nVbwECAHBegHfnjo5IaEHWXp9WKIwFAQ55jLeLOKCqj9jhO2TwVda45caYp83M2bFTRUcSAKk8acIPHj835Ig8cc7Q"]
+
+RESPONSE HTTP/1.1 200 OK
+content-type: application/json+protobuf; charset=UTF-8
+vary: Referer
+content-encoding: gzip
+date: Sun, 29 Nov 2026 11:08:34 GMT
+server: ESF
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+["z971mEEthwW+0gWgYxTavp/G/0RpqGGota6msVpx/oWKym/3h5ijRkBEdGVBb5YzdwXM/pAYAlCheGg=",43200,100]

@@ -1,0 +1,37 @@
+REQUEST POST /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=24d78507-f991-469b-8226-cc3eca301599&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csvq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4sVu-Gq07h0UY6moXEJetGCO4xqSBp8H3gj0o4LxQZVngni47yvTGVx0WFS0JPXgEyy5bSPrOCcUVdoncYSgY9F-2c_V1ixt49sOUT5SxeQlZ5j4Al8rZDuAk_CAXLG2HjhLk8xbMcaZTnPLYjrxPg6lH4b2kpkBalVNpvorIMbiF6cuxQ&VER=8&v=2&SID=6D01A4B2BE30FB07&RID=54774&AID=6&gsessionid=m3dvjHWnXa-6daiJxBGGQeN82sltEdWURMEOQRh582Q&zx=g0p4ml1pfmfc&t=1 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 923
+content-type: application/x-www-form-urlencoded
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgGw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09ELCDsNgGGLCDsNgG; yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CKmx56Pa3petFhCY8Oj2ga2YAxiOour3ga2YAw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795949685,"aA":1795949685,"It":0}; S=youtube_lounge_remote=m3dvjHWnXa-6daiJxBGGQeN82sltEdWURMEOQRh582Q
+
+
+BODY
+count=3&ofs=16&req0__sc=onHasPreviousNextChanged&req0_hasPrevious=false&req0_hasNext=false&req1__sc=autoplayUpNext&req2__sc=nowPlaying&req2_videoId=VlUcWj37578&req2_state=1081&req2_currentTime=1.729&req2_duration=6.041&req2_loadedTime=6&req2_seekableStartTime=0&req2_seekableEndTime=6&req2_cpn=Nd-navRI0K-RDipL&req2_playabilityStatus=OK&req2_listId=RDVlUcWj37578&req2_currentIndex=0&req2_mdxExpandedReceiverVideoIdList=VlUcWj37578%2CZ_zeD8uuMw0%2C7qKuJwDlhMM%2CVhyvGwxcfTc%2CN4REdkUj8Ag%2CgXAnRuVlAvk%2CWuI2rfv6_aA%2CeM4JPos76SQ%2CamL04dtXFzw%2CSi9kWKnJKxE%2CSBS8MDtswMI%2C9QBwrzff06g%2CAyGGGN2VFWk%2Cc7svR0eCqC8%2CoC2ry9vPsB0%2CTDMFTZXn8bc%2Cm0_SMiOecko%2CPlo7ApbcncE%2C07gpeX2-pIE%2CZkq5eBi5Slc%2CeQHZh6Lq2cw%2CpcKK10ikF2c%2CRNRkJ0DksjU%2Cn4qu_-sN1oI%2CaY-qcw-fKZ0&req2_adVideoId=e2uR17ZDAxA&req2_adState=1&req2_allowLike=true&req2_allowDislike=true&req2_allowComment=true&req2_allowSubscribe=true&req2_allowYouChat=false
+
+RESPONSE HTTP/1.1 200 OK
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Sun, 29 Nov 2026 10:55:43 GMT
+content-type: text/plain; charset=utf-8
+content-encoding: gzip
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+server: GSE
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+8
+[1,9,48]

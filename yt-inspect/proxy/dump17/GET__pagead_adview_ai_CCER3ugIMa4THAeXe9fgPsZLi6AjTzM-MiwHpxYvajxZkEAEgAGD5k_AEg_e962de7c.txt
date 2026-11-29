@@ -1,0 +1,34 @@
+REQUEST GET /pagead/adview?ai=CCER3ugIMa4THAeXe9fgPsZLi6AjTzM-MiwHpxYvajxZkEAEgAGD5k_AEggEXY2EtcHViLTYyMTk4MTE3NDcwNDkzNzGgAfD38PsCqQKQLG10epZTPqgDBKoEmwJP0KBdUJ9X2nRowtLcoFBhRmUvHHt4FyVP33n8Ov3WPB6-mFGq_pDRlYPrp95RlDb7MOrGk7bKi34dvnERcsRvgKMMPgDvuc977QkVBbb0Rej87OJp6JIws0X6rMEKhVMCIboxCvK1U-XDefgzPNpNtuRAlzKo5OApWM0aZftlsgixR4Bd_yjPcIiquXWFeSGBBz8QImlWySazbr2rsKBSlqOiJlcwuwS_3njdKxcHBflzauSmFDVsVGtD4WW7mxa2LE_e3uOFrbycSGzWJhs64m7iFGUh32Vl37Z9spZv7vdT-DVKeJqpCexlvQIjVzik0BE8G8grYqpWpFmeX2eFw11YrA_1JZ0gErLOtwWT-Hi9LlnVsY9lVeaDwASf0tKe7AWIBfbO7ZRbkgUNCBIw44mvtsqZ77K-AZIFCAgTeIvArYQBoAZV2AYFgAf4h4-EAZAHBKgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAex3BuoB7CbsQKoB_2ysQKoB8jPsQKoB8nPsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB57qsQKoB5_qsQKoB_jrsQKoB7zqsQKoB-_xsQKoB_yvsQKoB5PhsQKoB7epsQKoB5e6sQKoB-mrsQKSCAt2bVc4ektiTHhPTagIAdIILgiAQRABGF4yAoICOg-AQoDAgICAgICAAqqAgBhI2aDSNVAUWPDw66SArZgDYAHICRfICY8BugtPCAMQBRgGIAcoATAcQAdIAFgIYABoAHABiAEAmAEBogEICgCoAgTYAgLYAQGAAgGIAhSoAgC1AsKQlD2gAwC6AwV2aWJydcUDhevRP9ADAKIMA5ABAdIMAhABuBP___________8BsBQDwBWBgIBAihcYCAMYASABKAEwATgBQAFIAVABWAFgAmgBoBcBuhcEKAAwANIXEAoE8u2uBRIC_U4YggEiAQA&sigh=r8PPOT8lRZM&cid=CAASqgHkaJU2-p66xiS8N16EQr1hvCwEzfBM1djvtE4lXPILjSxfoaQFwZjVmPE5PVpYjRn7Ds5-q5NST-59CsTfDoAKD4gkzeiH_VQ9ppfdnoJ-sugH16F8N1uW1D80EawUqvA4NlPxSGXMLThecDHxnePbdC2RDcqaoTaDFYf9l2tDoytAZOblE2CEyNfVbGp_ZgZUR9OCXrtZ_pTzeYRaDLQ9ZbSbPMB3fICaMw HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgGw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09ELCDsNgGGLCDsNgG; yt-dev.storage-integrity=true; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795948976,"aA":1795949343,"It":0}
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+p3p: policyref="https://www.googleadservices.com/pagead/p3p.xml", CP="NOI DEV PSA PSD IVA IVD OTP OUR OTR IND OTC"
+timing-allow-origin: *
+cross-origin-resource-policy: cross-origin
+content-security-policy: script-src 'none'; object-src 'none'
+access-control-allow-origin: *
+access-control-allow-credentials: true
+content-type: text/html; charset=UTF-8
+x-content-type-options: nosniff
+date: Sun, 29 Nov 2026 10:49:04 GMT
+server: cafe
+content-length: 0
+x-xss-protection: 0
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

@@ -1,0 +1,39 @@
+REQUEST GET /initplayback?source=youtube&oeis=1&ip=196.75.76.15&c=TVHTML5&oad=3200&ovd=3200&oaad=3200&oavd=3200&ocs=700&oewis=1&oputc=1&msp=1&odepv=1&epbp=1&alr=yes&id=66797 HTTP/1.1
+
+host: redirector.googlevideo.com
+connection: keep-alive
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+date: Sun, 29 Nov 2026 11:09:01 GMT
+pragma: no-cache
+expires: Fri, 01 Jan 1990 00:00:00 GMT
+cache-control: no-cache, must-revalidate
+x-content-type-options: nosniff
+access-control-allow-origin: https://www.youtube.com
+access-control-allow-credentials: true
+timing-allow-origin: https://www.youtube.com
+access-control-expose-headers: Client-Protocol, Content-Length, Content-Type, X-Bandwidth-Est, X-Bandwidth-Est2, X-Bandwidth-Est3, X-Bandwidth-App-Limited, X-Bandwidth-Est-App-Limited, X-Bandwidth-Est-Comp, X-Bandwidth-Avg, X-Head-Time-Millis, X-Head-Time-Sec, X-Head-Seqnum, X-Response-Itag, X-Restrict-Formats-Hint, X-Sequence-Num, X-Segment-Lmt, X-Walltime-Ms
+cross-origin-resource-policy: cross-origin
+content-type: text/plain; charset=UTF-8
+content-encoding: gzip
+server: ClientMapServer
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+https://rr5---sn-h5qzen7d.googlevideo.com/initplayback?source=youtube&oeis=1&ip=196.75.76.15&c=TVHTML5&oad=3200&ovd=3200&oaad=3200&oavd=3200&ocs=700&oewis=1&oputc=1&msp=1&odepv=1&epbp=1&alr=yes&id=66797&cms_redirect=yes&cps=209&met=1795950541,&mh=5X&mm=31&mn=sn-h5qzen7d&ms=au&mt=1795950097&mv=m&mvi=5&pl=21&rms=au,au

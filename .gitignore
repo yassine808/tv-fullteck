@@ -1,28 +1,18 @@
-﻿# Raw partition images (~8 GB; exceed GitHub's 100 MB/file limit). Back up offline, not on GitHub.
-images/
-*.img
-
-# Single oversized APK (>100 MB)
+﻿# === Files GitHub HARD-REJECTS (>100 MB). Back these up offline. ===
+images/userdata.img
+images/system.img
+images/vendor.img
+images/product.img
+images/cdata.img
 apks-original/com.flare.hubtv.apk
 
-# Regenerated decompiler output and captured traffic dumps (one filename also breaks Windows git)
-yt-inspect/jadx/
-yt-inspect/proxy/dump*/
-**/dump/
-**/dump*/
-
-# Build outputs
-**/build/
-
-# SECRETS - private keys (MITM CA/leaf are regenerable; never publish keys)
+# === SECRETS held back (private keys + device credentials). Not published. ===
 *.key
 *.srl
-
-# SECRETS - device-pulled credentials / personal data
 meta/*WifiConfigStore*
 meta/*bt_config*
 meta/*accounts*
 meta/*.db
 
-# Logs
-logs/*.log
+# Regenerable decompiled output; contains Windows-reserved filenames (aux.java) git cannot open
+yt-inspect/jadx/

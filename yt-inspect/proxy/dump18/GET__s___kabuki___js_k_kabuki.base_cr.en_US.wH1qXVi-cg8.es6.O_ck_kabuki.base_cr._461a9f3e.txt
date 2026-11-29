@@ -1,0 +1,62 @@
+REQUEST GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAZhBCpKGAg/d=1/exm=ISXryd,base,iGSLje,main/excm=main/ed=1/rs=ANjRhVm8mCEtA4JVfUw8OSfvFa2PC68MuA/m=DYEaYc HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgGw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09ELCDsNgGGLCDsNgG; yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CKmx56Pa3petFhCY8Oj2ga2YAxiOour3ga2YAw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795949685,"aA":1795949685,"It":0}
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+accept-ranges: bytes
+vary: Accept-Encoding, Origin
+content-encoding: gzip
+content-type: text/javascript; charset=UTF-8
+access-control-allow-credentials: true
+content-security-policy-report-only: require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/youtube-tv-h5-scs-key
+cross-origin-resource-policy: cross-origin
+cross-origin-opener-policy: same-origin; report-to="youtube-tv-h5-scs-key"
+report-to: {"group":"youtube-tv-h5-scs-key","max_age":2592000,"endpoints":[{"url":"https://csp.withgoogle.com/csp/report-to/youtube-tv-h5-scs-key"}]}
+content-length: 2099
+date: Sun, 29 Nov 2026 10:54:46 GMT
+expires: Mon, 29 Nov 2027 10:54:46 GMT
+cache-control: public, max-age=31536000
+last-modified: Tue, 24 Nov 2026 03:24:53 GMT
+x-content-type-options: nosniff
+server: sffe
+x-xss-protection: 0
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY
+this._yttv=this._yttv||{};(function(_){var window=this;
+try{
+var Q2c=function(a){return P4[a]},P4={A11Y_CHANGE_LANGUAGE_BUTTON:"Changer de langue",A11Y_KEYBOARD:"Clavier",A11Y_NUMBERS_AND_SYMBOLS_BUTTON:"Chiffres et symboles",A11Y_REGULAR_KEYBOARD_BUTTON:"Lettres",ABOUT_SEARCH_RESULTS_SIDEPANEL_HEADER:"\u00c0 propos de la recherche YouTube",ABOUT_SEARCH_RESULTS_TITLE:"\u00c0 propos de ces r\u00e9sultats",AMPERSAND:"Esperluette",AT:"Arobase",CLEAR:"Effacer",CLOSE_BRACKET:"Crochet fermant",CLOSE_PARENTHESIS:"Parenth\u00e8se fermante",COLON:"Deux-points",COMMA:"Virgule",
+DASH:"Tiret",DOLLAR_SIGN:"Signe dollar",DOUBLE_QUOTE:"Guillemet",EMPTY_SEARCH_RESULTS:"Aucune vid\u00e9o disponible",EXCLAMATION_MARK:"Point d'exclamation",FORWARD_SLASH:"Barre oblique",KEYBOARD_DELETE:"Retour arri\u00e8re",MICROPHONE_PRIVACY_POLICY:"Votre commande vocale est envoy\u00e9e \u00e0 YouTube conform\u00e9ment \u00e0 ses r\u00e8gles de confidentialit\u00e9. Vous pouvez modifier vos pr\u00e9f\u00e9rences d'acc\u00e8s au microphone dans les param\u00e8tres.",MICROPHONE_PRIVACY_POLICY_PART_1:"Votre commande vocale est envoy\u00e9e \u00e0 YouTube conform\u00e9ment aux r\u00e8gles de confidentialit\u00e9.",
+MICROPHONE_PRIVACY_POLICY_PART_2:"Vous pouvez modifier vos pr\u00e9f\u00e9rences d'acc\u00e8s au microphone dans les param\u00e8tres.",OPEN_BRACKET:"Crochet ouvrant",OPEN_PARENTHESIS:"Parenth\u00e8se ouvrante",PERCENT:"Pourcentage",PERIOD:"Point",PLUS:"Plus",POUND:"Livre",QUESTION_MARK:"Point d'interrogation",QUOTED_TEXT:'"${text}"',SEARCH:"Rechercher",SEARCH_MOBILE_HANDOFF_PROMPT:"Recherchez sur mobile",SEARCH_PAGE_SHOW_KEYBOARD_BUTTON:"Rechercher avec le clavier",SEARCH_PLACEHOLDER:"Rechercher",
+SEARCH_PLACEHOLDER_KIDS:"Rechercher sur YouTube\u00a0Kids",SEARCH_PLACEHOLDER_TVFILM:'Rechercher dans "Films et \u00e9missions TV"',SEARCH_PLACEHOLDER_YOUTUBE:"Rechercher sur YouTube",SEARCH_SUGGESTIONS_HEADER:"Recherches recommand\u00e9es",SEARCH_SUGGESTIONS_NEW_VIDEO:"Nouvelle vid\u00e9o",SINGLE_QUOTE:"Apostrophe",SPACE:"Espace",TILDE:"Tilde",UNDERSCORE:"Trait de soulignement",VAA_CONSENT_FLOW_CONFIRMATION_TEXT:"L'enregistrement de l'activit\u00e9 vocale et audio est activ\u00e9",VOICE_OVERLAY_HOLD_PROMPT:"Nous n'avons pas compris, appuyez de mani\u00e8re prolong\u00e9e pour r\u00e9essayer",
+VOICE_OVERLAY_LISTENING_PROMPT:"\u00c9coute\u2026",VOICE_OVERLAY_LISTENING_TRY_SAYING_EXAMPLE:"\u00c9coute\u2026 Dites par exemple ${example}",VOICE_OVERLAY_PROMPT:"Parlez maintenant",VOICE_OVERLAY_PROMPT_ELLIPSIS:"Parlez maintenant",VOICE_OVERLAY_SEARCHING_MESSAGE:"Je recherche ${query}",VOICE_OVERLAY_TAP_PROMPT:"Nous n'avons pas compris, appuyez pour r\u00e9essayer",VOICE_SEARCH_HOLD:"Maintenir pour effectuer une recherche vocale",VOICE_SEARCH_HOLD_TRY_SAYING_EXAMPLE:"Appuyez de mani\u00e8re prolong\u00e9e et dites par exemple ${example}",
+VOICE_SEARCH_PLACEHOLDER:"Recherche vocale",VOICE_SEARCH_PRESS_HOLD:"Appuyez de mani\u00e8re prolong\u00e9e pour effectuer une recherche vocale",VOICE_SEARCH_TAP:"Appuyer pour effectuer une recherche vocale",VOICE_SEARCH_TAP_HOLD:"Appuyez une fois ou de mani\u00e8re prolong\u00e9e pour effectuer une recherche vocale",VOICE_SEARCH_TAP_PLACEHOLDER:"Appuyez pour parler",VOICE_SEARCH_TAP_TRY_SAYING_EXAMPLE:"Appuyez et dites par exemple ${example}"};var R2c={keys:[[{label:"A",action:"TEXT",ariaLabel:"a",aa:[[{label:"\u00c0",action:"TEXT",ariaLabel:"\u00e0"},{label:"\u00c1",action:"TEXT",ariaLabel:"\u00e1"},{label:"\u00aa",action:"TEXT"},{label:"\u00c2",action:"TEXT",ariaLabel:"\u00e2"},{label:"\u00c4",action:"TEXT",ariaLabel:"\u00e4"},{label:"\u00c6",action:"TEXT",ariaLabel:"\u00e6"},{label:"\u00c3",action:"TEXT",ariaLabel:"\u00e3"},{label:"\u00c5",action:"TEXT",ariaLabel:"\u00e5"},{label:"\u0100",action:"TEXT",ariaLabel:"\u0101"}]]},{label:"B",
+action:"TEXT",ariaLabel:"b"},{label:"C",action:"TEXT",ariaLabel:"c",aa:[[{label:"\u00c7",action:"TEXT",ariaLabel:"\u00e7"},{label:"\u0106",action:"TEXT",ariaLabel:"\u0107"},{label:"\u010c",action:"TEXT",ariaLabel:"\u010d"}]]},{label:"D",action:"TEXT",ariaLabel:"d"},{label:"E",action:"TEXT",ariaLabel:"e",aa:[[{label:"\u00c9",action:"TEXT",ariaLabel:"\u00e9"},{label:"\u00c8",action:"TEXT",ariaLabel:"\u00e8"},{label:"\u00ca",action:"TEXT",ariaLabel:"\u00ea"},{label:"\u00cb",action:"TEXT",ariaLabel:"\u00eb"},
+{label:"\u0118",action:"TEXT",ariaLabel:"\u0119"},{label:"\u0116",action:"TEXT",ariaLabel:"\u0117"},{label:"\u0112",action:"TEXT",ariaLabel:"\u0113"}]]},{label:"F",action:"TEXT",ariaLabel:"f"},{label:"G",action:"TEXT",ariaLabel:"g"},{label:"",action:"BACKSPACE",ariaLabel:P4.KEYBOARD_DELETE}],[{label:"H",action:"TEXT",ariaLabel:"h"},{label:"I",action:"TEXT",ariaLabel:"i",aa:[[{label:"\u00cc",action:"TEXT",ariaLabel:"\u00ec"},{label:"\u00cd",action:"TEXT",ariaLabel:"\u00ed"},{label:"\u00ce",action:"TEXT",
+ariaLabel:"\u00ee"},{label:"\u00cf",action:"TEXT",ariaLabel:"\u00ef"},{label:"\u012e",action:"TEXT",ariaLabel:"\u012f"},{label:"\u012a",action:"TEXT",ariaLabel:"\u012b"}]]},{label:"J",action:"TEXT",ariaLabel:"j"},{label:"K",action:"TEXT",ariaLabel:"k"},{label:"L",action:"TEXT",ariaLabel:"l"},{label:"M",action:"TEXT",ariaLabel:"m"},{label:"N",action:"TEXT",ariaLabel:"n",aa:[[{label:"\u00d1",action:"TEXT",ariaLabel:"\u00f1"},{label:"\u0143",action:"TEXT",ariaLabel:"\u0144"}]]},{label:"&123",action:"NUMBER_LAYOUT",
+ariaLabel:P4.A11Y_NUMBERS_AND_SYMBOLS_BUTTON}],[{label:"O",action:"TEXT",ariaLabel:"o",aa:[[{label:"\u00d2",action:"TEXT",ariaLabel:"\u00f2"},{label:"\u00d3",action:"TEXT",ariaLabel:"\u00f3"},{label:"\u00ba",action:"TEXT"},{label:"\u00d4",action:"TEXT",ariaLabel:"\u00f4"},{label:"\u00d6",action:"TEXT",ariaLabel:"\u00f6"},{label:"\u00d5",action:"TEXT",ariaLabel:"\u00f5"},{label:"\u0152",action:"TEXT",ariaLabel:"\u0153"},{label:"\u00d8",action:"TEXT",ariaLabel:"\u00f8"},{label:"\u014c",action:"TEXT",
+ariaLabel:"\u014d"}]]},{label:"P",action:"TEXT",ariaLabel:"p"},{label:"Q",action:"TEXT",ariaLabel:"q"},{label:"R",action:"TEXT",ariaLabel:"r"},{label:"S",action:"TEXT",ariaLabel:"s"},{label:"T",action:"TEXT",ariaLabel:"t"},{label:"U",action:"TEXT",ariaLabel:"u",aa:[[{label:"\u00d9",action:"TEXT",ariaLabel:"\u00f9"},{label:"\u00da",action:"TEXT",ariaLabel:"\u00fa"},{label:"\u00db",action:"TEXT",ariaLabel:"\u00fb"},{label:"\u00dc",action:"TEXT",ariaLabel:"\u00fc"},{label:"\u016a",action:"TEXT",ariaLabel:"\u016b"}]]},
+{label:"",action:"SWITCH_LANGUAGE",ariaLabel:P4.A11Y_CHANGE_LANGUAGE_BUTTON}],[{label:"V",action:"TEXT",ariaLabel:"v"},{label:"W",action:"TEXT",ariaLabel:"w"},{label:"X",action:"TEXT",ariaLabel:"x"},{label:"Y",action:"TEXT",ariaLabel:"y",aa:[[{label:"\u0178",action:"TEXT",ariaLabel:"\u00ff"}]]},{label:"Z",action:"TEXT",ariaLabel:"z"},{label:"-",action:"TEXT",ariaLabel:P4.DASH},{label:"'",action:"TEXT",ariaLabel:P4.SINGLE_QUOTE}]],gb:(0,_.SF)(Q2c,"fr")},S2c=_.TF({getMessage:Q2c,language:"fr"}),T2c=
+{frames:new Map([["LETTER_LAYOUT",R2c],["NUMBER_LAYOUT",S2c]]),getMessage:Q2c};_.T(_.W$a,()=>{_.QF(_.E.get(_.UF),"fr",T2c);return T2c});
+}catch(e){_._DumpException(e)}
+try{
+_.q("DYEaYc");
+
+_.r();
+}catch(e){_._DumpException(e)}
+})(this._yttv);
+// Google Inc.

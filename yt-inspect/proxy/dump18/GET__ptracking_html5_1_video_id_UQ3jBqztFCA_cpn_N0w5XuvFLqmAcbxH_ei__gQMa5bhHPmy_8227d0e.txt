@@ -1,0 +1,34 @@
+REQUEST GET /ptracking?html5=1&video_id=UQ3jBqztFCA&cpn=N0w5XuvFLqmAcbxH&ei=_gQMa5bhHPmy8uMP0prnuQI&ptk=youtube_host&ptchn=youtube_host&pltype=adhost&content_v=VlUcWj37578 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+x-goog-visitor-id: Cgtsam5PaTM2LU5vcyj6ibDYBjIKCgJNQRIEGgAgWWKqAgqnAkN0b0JDQVVTakFFQkRCNlBER3FhUVUwdFQ1UUQxOGZ5X05XeEFSeE1ublpWVS1NUjAxNGs3UUkxekpOQTI1MFRuY1ZMUXVXdk1fOEdkYUZ0eUxOenFoTk5lV25iYnJkRHhhN2lua2VhX21vRE1vbS1Yd29LV0ljOFVGdl96ZEEtMVA1YUdDVmNibXZHUG9VYk45RmpFZnRxbU85QkZUQnVhNk5YUkpxbTVXdm1pQVphbXF4Z2o2V3UtQThSQjg4VzNkcTNoU2dGTWtVQkhGajFhc2JwNXlVamhFT0tjNXd1dXhfUHhhMDY2X1BvWlNtMjFfUzV0RWxqTWpoa1RFdDhocm1BRmR5Y2U2SmFQQ3ZsakNkcjFNajlESXY2RFVyczVPY2tzZ1k%3D
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgGw%3D%3D; yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CKmx56Pa3petFhCY8Oj2ga2YAxiOour3ga2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09EPqJsNgGGLCDsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795949819,"aA":1795949819,"It":0}; S=youtube_lounge_remote=AUd-sU3dOSD1_eoLOQqCXJ1n7qkTm_7PX-VzJU4oOAw
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 204 No Content
+content-type: text/html; charset=UTF-8
+date: Sun, 29 Nov 2026 10:57:14 GMT
+pragma: no-cache
+expires: Fri, 01 Jan 1990 00:00:00 GMT
+cache-control: no-cache, must-revalidate
+cross-origin-resource-policy: cross-origin
+x-content-type-options: nosniff
+server: Video Stats Server
+content-length: 0
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

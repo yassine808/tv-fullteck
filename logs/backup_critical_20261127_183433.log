@@ -1,0 +1,106 @@
+[18:34:33] === TV BACKUP phase=critical only= ===
+[18:34:33] adb: D:\projects\tv-backup\..\tools\platform-tools\adb.exe
+[18:34:36] root: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0
+[18:34:36] dumping GPT (primary + backup) and eMMC boot areas
+[18:34:36] BEGIN gpt_primary (34 sectors)
+[18:34:36] OK    gpt_primary  17408 bytes
+[18:34:36] BEGIN gpt_backup (33 sectors)
+[18:34:37] OK    gpt_backup  16896 bytes
+[18:34:37] BEGIN mmcblk0boot0 (8192 sectors)
+[18:34:39] OK    mmcblk0boot0  4194304 bytes
+[18:34:39] BEGIN mmcblk0boot1 (8192 sectors)
+[18:34:42] OK    mmcblk0boot1  4194304 bytes
+[18:34:53] BEGIN fastboot  (1.0 MB)
+[18:34:54] OK    fastboot  1 MB  0.6s  1.73 MB/s  sha256 verified
+[18:34:54] BEGIN bootargs  (1.0 MB)
+[18:34:55] OK    bootargs  1 MB  0.6s  1.73 MB/s  sha256 verified
+[18:34:55] BEGIN bootargsbak  (1.0 MB)
+[18:34:56] OK    bootargsbak  1 MB  0.9s  1.11 MB/s  sha256 verified
+[18:34:56] BEGIN sbl  (4.0 MB)
+[18:34:58] OK    sbl  4 MB  2.7s  1.49 MB/s  sha256 verified
+[18:34:58] BEGIN sblbak  (4.0 MB)
+[18:35:01] OK    sblbak  4 MB  2.5s  1.61 MB/s  sha256 verified
+[18:35:01] BEGIN batt_nv  (1.0 MB)
+[18:35:02] OK    batt_nv  1 MB  0.9s  1.13 MB/s  sha256 verified
+[18:35:02] BEGIN ddrparam  (1.0 MB)
+[18:35:03] OK    ddrparam  1 MB  0.7s  1.51 MB/s  sha256 verified
+[18:35:03] BEGIN dtbo  (10.0 MB)
+[18:35:09] OK    dtbo  10 MB  5.5s  1.81 MB/s  sha256 verified
+[18:35:09] BEGIN dtbobak  (10.0 MB)
+[18:35:15] OK    dtbobak  10 MB  6.2s  1.6 MB/s  sha256 verified
+[18:35:15] BEGIN hrf  (1.0 MB)
+[18:35:16] OK    hrf  1 MB  0.9s  1.17 MB/s  sha256 verified
+[18:35:16] BEGIN sensorhub  (1.0 MB)
+[18:35:17] OK    sensorhub  1 MB  0.5s  1.96 MB/s  sha256 verified
+[18:35:17] BEGIN dmcu  (4.0 MB)
+[18:35:19] OK    dmcu  4 MB  2.2s  1.82 MB/s  sha256 verified
+[18:35:19] BEGIN slaveboot  (4.0 MB)
+[18:35:22] OK    slaveboot  4 MB  2.8s  1.44 MB/s  sha256 verified
+[18:35:22] BEGIN slavebootbak  (4.0 MB)
+[18:35:25] OK    slavebootbak  4 MB  2.8s  1.42 MB/s  sha256 verified
+[18:35:25] BEGIN reserved1  (3.0 MB)
+[18:35:28] OK    reserved1  3 MB  2.7s  1.11 MB/s  sha256 verified
+[18:35:28] BEGIN atf  (2.0 MB)
+[18:35:31] OK    atf  2 MB  2.8s  0.72 MB/s  sha256 verified
+[18:35:31] BEGIN atfbak  (2.0 MB)
+[18:35:33] OK    atfbak  2 MB  1.2s  1.65 MB/s  sha256 verified
+[18:35:33] BEGIN hhee  (3.0 MB)
+[18:35:35] OK    hhee  3 MB  1.8s  1.63 MB/s  sha256 verified
+[18:35:35] BEGIN hheebak  (3.0 MB)
+[18:35:37] OK    hheebak  3 MB  1.8s  1.66 MB/s  sha256 verified
+[18:35:37] BEGIN trustedcore  (10.0 MB)
+[18:35:43] OK    trustedcore  10 MB  6.3s  1.6 MB/s  sha256 verified
+[18:35:43] BEGIN trustedcorebak  (10.0 MB)
+[18:35:50] OK    trustedcorebak  10 MB  6.4s  1.57 MB/s  sha256 verified
+[18:35:50] BEGIN boot  (60.0 MB)
+[18:36:25] OK    boot  60 MB  34.7s  1.73 MB/s  sha256 verified
+[18:36:26] BEGIN ramdisk  (3.0 MB)
+[18:36:27] OK    ramdisk  3 MB  1.6s  1.89 MB/s  sha256 verified
+[18:36:27] BEGIN recovery  (60.0 MB)
+[18:37:06] OK    recovery  60 MB  38s  1.58 MB/s  sha256 verified
+[18:37:06] BEGIN recoverybak  (60.0 MB)
+[18:37:43] OK    recoverybak  60 MB  35.7s  1.68 MB/s  sha256 verified
+[18:37:43] BEGIN reserved2  (49.0 MB)
+[18:38:12] OK    reserved2  49 MB  28.2s  1.73 MB/s  sha256 verified
+[18:38:12] BEGIN deviceinfo  (2.0 MB)
+[18:38:13] OK    deviceinfo  2 MB  1.1s  1.89 MB/s  sha256 verified
+[18:38:13] BEGIN misc  (1.0 MB)
+[18:38:14] OK    misc  1 MB  0.7s  1.53 MB/s  sha256 verified
+[18:38:14] BEGIN versioninfo  (1.0 MB)
+[18:38:15] OK    versioninfo  1 MB  0.5s  2.03 MB/s  sha256 verified
+[18:38:15] BEGIN logo  (40.0 MB)
+[18:38:38] OK    logo  40 MB  22.8s  1.76 MB/s  sha256 verified
+[18:38:38] BEGIN bootmusic  (10.0 MB)
+[18:38:44] OK    bootmusic  10 MB  5.9s  1.7 MB/s  sha256 verified
+[18:38:44] BEGIN bootmusicsec  (10.0 MB)
+[18:38:51] OK    bootmusicsec  10 MB  5.9s  1.7 MB/s  sha256 verified
+[18:38:51] BEGIN panel  (48.0 MB)
+[18:39:19] OK    panel  48 MB  28s  1.72 MB/s  sha256 verified
+[18:39:19] BEGIN panelbak  (48.0 MB)
+[18:39:48] OK    panelbak  48 MB  27.9s  1.72 MB/s  sha256 verified
+[18:39:48] BEGIN demura  (4.0 MB)
+[18:39:51] OK    demura  4 MB  2.5s  1.58 MB/s  sha256 verified
+[18:39:51] BEGIN baseparam  (8.0 MB)
+[18:39:55] OK    baseparam  8 MB  4.3s  1.84 MB/s  sha256 verified
+[18:39:55] BEGIN factorydata  (10.0 MB)
+[18:40:01] OK    factorydata  10 MB  5.7s  1.76 MB/s  sha256 verified
+[18:40:01] BEGIN reserved3  (30.0 MB)
+[18:40:19] OK    reserved3  30 MB  17.5s  1.72 MB/s  sha256 verified
+[18:40:19] BEGIN vbmeta_system  (1.0 MB)
+[18:40:20] OK    vbmeta_system  1 MB  0.6s  1.82 MB/s  sha256 verified
+[18:40:20] BEGIN vbmeta_vendor  (1.0 MB)
+[18:40:21] OK    vbmeta_vendor  1 MB  0.8s  1.25 MB/s  sha256 verified
+[18:40:21] BEGIN cache  (10.0 MB)
+[18:40:29] OK    cache  10 MB  7.6s  1.32 MB/s  sha256 verified
+[18:40:29] BEGIN securestore  (8.0 MB)
+[18:40:34] OK    securestore  8 MB  4.9s  1.62 MB/s  sha256 verified
+[18:40:34] BEGIN dfx  (16.0 MB)
+[18:40:44] OK    dfx  16 MB  10.1s  1.59 MB/s  sha256 verified
+[18:40:44] BEGIN eng  (50.0 MB)
+[18:41:14] OK    eng  50 MB  29.6s  1.69 MB/s  sha256 verified
+[18:41:15] BEGIN reserved4  (53.0 MB)
+[18:41:46] OK    reserved4  53 MB  31.2s  1.7 MB/s  sha256 verified
+[18:41:46] BEGIN metadata  (16.0 MB)
+[18:41:56] OK    metadata  16 MB  9.4s  1.71 MB/s  sha256 verified
+[18:41:56] manifest written: D:\projects\tv-backup\meta\manifest_critical.csv
+[18:41:56] === DONE ===

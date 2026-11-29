@@ -1,0 +1,57 @@
+[19:31:01] === TV BACKUP phase=system only= ===
+[19:31:01] adb: D:\projects\tv-backup\..\tools\platform-tools\adb.exe
+[19:31:04] root: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0
+[19:31:11] BEGIN system  (2,000.0 MB)
+[19:31:11] RESUME system at 991.0 MB of 2,000.0 MB
+[19:31:12] PROGRESS system  50%  1,000.4/2,000.0 MB  6.43 MB/s  ETA 02:35  phase 29%
+[19:31:42] PROGRESS system  60%  1,200.5/2,000.0 MB  6.61 MB/s  ETA 02:01  phase 34%
+[19:32:12] PROGRESS system  70%  1,402.2/2,000.0 MB  6.69 MB/s  ETA 01:29  phase 40%
+[19:32:42] PROGRESS system  80%  1,600.3/2,000.0 MB  6.83 MB/s  ETA 00:59  phase 46%
+[19:33:13] PROGRESS system  90%  1,801.9/2,000.0 MB  6.69 MB/s  ETA 00:30  phase 52%
+[19:33:57] OK    system  2000 MB  159s  12.58 MB/s  sha256 84636d2b2759 (local; size exact)
+[19:33:57] BEGIN vendor  (740.0 MB)
+[19:34:08] PROGRESS vendor  10%  74.1/740.0 MB  6.53 MB/s  ETA 01:42  phase 59%
+[19:34:20] PROGRESS vendor  20%  148.7/740.0 MB  6.03 MB/s  ETA 01:38  phase 61%
+[19:34:32] PROGRESS vendor  30%  223.8/740.0 MB  6.68 MB/s  ETA 01:17  phase 64%
+[19:34:43] PROGRESS vendor  40%  297.7/740.0 MB  6.69 MB/s  ETA 01:06  phase 66%
+[19:34:54] PROGRESS vendor  50%  371.0/740.0 MB  6.79 MB/s  ETA 00:54  phase 68%
+[19:35:05] PROGRESS vendor  60%  445.5/740.0 MB  5.83 MB/s  ETA 00:51  phase 70%
+[19:35:17] PROGRESS vendor  70%  519.7/740.0 MB  6.77 MB/s  ETA 00:33  phase 72%
+[19:35:29] PROGRESS vendor  80%  594.2/740.0 MB  6.44 MB/s  ETA 00:23  phase 74%
+[19:35:40] PROGRESS vendor  90%  668.1/740.0 MB  6.79 MB/s  ETA 00:11  phase 76%
+[19:35:55] OK    vendor  740 MB  115.3s  6.42 MB/s  sha256 383068633b4a (local; size exact)
+[19:35:55] BEGIN product  (400.0 MB)
+[19:36:01] PROGRESS product  10%  41.3/400.0 MB  6.89 MB/s  ETA 00:52  phase 80%
+[19:36:07] PROGRESS product  21%  82.1/400.0 MB  6.75 MB/s  ETA 00:47  phase 81%
+[19:36:13] PROGRESS product  30%  120.9/400.0 MB  6.90 MB/s  ETA 00:40  phase 82%
+[19:36:19] PROGRESS product  40%  161.8/400.0 MB  6.91 MB/s  ETA 00:34  phase 83%
+[19:36:25] PROGRESS product  50%  200.6/400.0 MB  5.83 MB/s  ETA 00:34  phase 84%
+[19:36:32] PROGRESS product  60%  240.8/400.0 MB  6.74 MB/s  ETA 00:24  phase 85%
+[19:36:38] PROGRESS product  70%  281.4/400.0 MB  6.73 MB/s  ETA 00:18  phase 86%
+[19:36:44] PROGRESS product  81%  322.4/400.0 MB  6.86 MB/s  ETA 00:11  phase 88%
+[19:36:49] PROGRESS product  90%  360.5/400.0 MB  6.75 MB/s  ETA 00:06  phase 89%
+[19:36:57] OK    product  400 MB  60.9s  6.57 MB/s  sha256 a1e4d98da4b9 (local; size exact)
+[19:36:57] BEGIN odm  (54.0 MB)
+[19:36:58] PROGRESS odm  12%  6.6/54.0 MB  5.81 MB/s  ETA 00:08  phase 90%
+[19:36:59] PROGRESS odm  21%  11.6/54.0 MB  6.45 MB/s  ETA 00:07  phase 90%
+[19:37:00] PROGRESS odm  30%  16.3/54.0 MB  6.56 MB/s  ETA 00:06  phase 90%
+[19:37:01] PROGRESS odm  43%  23.5/54.0 MB  6.69 MB/s  ETA 00:05  phase 91%
+[19:37:02] PROGRESS odm  52%  28.2/54.0 MB  6.67 MB/s  ETA 00:04  phase 91%
+[19:37:02] PROGRESS odm  61%  32.7/54.0 MB  6.55 MB/s  ETA 00:03  phase 91%
+[19:37:03] PROGRESS odm  74%  40.1/54.0 MB  6.77 MB/s  ETA 00:02  phase 91%
+[19:37:04] PROGRESS odm  83%  45.0/54.0 MB  6.86 MB/s  ETA 00:01  phase 91%
+[19:37:05] PROGRESS odm  92%  49.8/54.0 MB  6.86 MB/s  ETA 00:01  phase 91%
+[19:37:06] OK    odm  54 MB  8.2s  6.57 MB/s  sha256 376ed5793701 verified vs device
+[19:37:06] BEGIN cdata  (300.0 MB)
+[19:37:11] PROGRESS cdata  10%  31.3/300.0 MB  7.01 MB/s  ETA 00:38  phase 92%
+[19:37:15] PROGRESS cdata  21%  62.1/300.0 MB  6.74 MB/s  ETA 00:35  phase 93%
+[19:37:20] PROGRESS cdata  31%  91.7/300.0 MB  6.99 MB/s  ETA 00:30  phase 94%
+[19:37:24] PROGRESS cdata  40%  120.2/300.0 MB  6.74 MB/s  ETA 00:27  phase 95%
+[19:37:29] PROGRESS cdata  50%  150.8/300.0 MB  6.40 MB/s  ETA 00:23  phase 96%
+[19:37:33] PROGRESS cdata  60%  180.0/300.0 MB  6.93 MB/s  ETA 00:17  phase 97%
+[19:37:38] PROGRESS cdata  70%  211.5/300.0 MB  6.89 MB/s  ETA 00:13  phase 97%
+[19:37:42] PROGRESS cdata  80%  241.3/300.0 MB  6.84 MB/s  ETA 00:09  phase 98%
+[19:37:47] PROGRESS cdata  90%  270.2/300.0 MB  6.83 MB/s  ETA 00:04  phase 99%
+[19:37:54] OK    cdata  300 MB  46.2s  6.49 MB/s  sha256 ec2ae5085abb (local; size exact)
+[19:37:54] manifest written: D:\projects\tv-backup\meta\manifest_system.csv
+[19:37:54] === DONE ===

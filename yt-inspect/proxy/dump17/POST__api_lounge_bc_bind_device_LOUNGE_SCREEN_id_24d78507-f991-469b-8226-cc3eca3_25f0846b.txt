@@ -1,0 +1,43 @@
+REQUEST POST /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=24d78507-f991-469b-8226-cc3eca301599&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU&VER=8&v=2&RID=99416&CVER=1&deviceInfo=%7B%22brand%22%3A%22huanglong%22%2C%22model%22%3A%22SMART_TV%22%2C%22year%22%3A0%2C%22os%22%3A%22Android%22%2C%22osVersion%22%3A%2215%22%2C%22chipset%22%3A%22huanglong_0%22%2C%22clientName%22%3A%22TVHTML5%22%2C%22clientVersion%22%3A%227.20261123.19.00%22%2C%22dialAdditionalDataSupportLevel%22%3A%22unsupported%22%2C%22mdxDialServerType%22%3A%22MDX_DIAL_SERVER_TYPE_UNKNOWN%22%7D&zx=dl018yv11sei&t=1 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 7
+content-type: application/x-www-form-urlencoded
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgGw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09ELCDsNgGGLCDsNgG; yt-dev.storage-integrity=true; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795948976,"aA":1795949343,"It":0}
+
+
+BODY
+count=0
+
+RESPONSE HTTP/1.1 200 OK
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Sun, 29 Nov 2026 10:49:04 GMT
+content-type: text/plain; charset=utf-8
+content-encoding: gzip
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+server: GSE
+set-cookie: S=youtube_lounge_remote=CFpDTHr8Q5gJCfylkIOEp07gCnKV1OVRi4Fj8OnXSY0; Domain=.youtube.com; Path=/; Secure; HttpOnly; Priority=LOW
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+995
+[[0,["c","CB11F0780686B404","",8]]
+,[1,["S","CFpDTHr8Q5gJCfylkIOEp07gCnKV1OVRi4Fj8OnXSY0"]]
+,[2,["loungeStatus",{"devices":"[{\"app\":\"lb-v4\",\"capabilities\":\"dsp,dpa,mic,ntb,ads,asw,apw,pas,dcn,dcp,drq,sads,que,mus\",\"clientName\":\"tvhtml5\",\"experiments\":\"\",\"name\":\"YouTube on TV\",\"theme\":\"cl\",\"id\":\"24d78507-f991-469b-8226-cc3eca301599\",\"type\":\"LOUNGE_SCREEN\",\"hasCc\":\"true\",\"deviceInfo\":\"{\\\"brand\\\":\\\"huanglong\\\",\\\"model\\\":\\\"SMART_TV\\\",\\\"year\\\":0,\\\"os\\\":\\\"Android\\\",\\\"osVersion\\\":\\\"15\\\",\\\"chipset\\\":\\\"huanglong_0\\\",\\\"clientName\\\":\\\"TVHTML5\\\",\\\"clientVersion\\\":\\\"7.20261123.19.00\\\",\\\"dialAdditionalDataSupportLevel\\\":\\\"unsupported\\\",\\\"mdxDialServerType\\\":\\\"MDX_DIAL_SERVER_TYPE_UNKNOWN\\\"}\",\"receiverIdentityMatchStatus\":\"IS_RECEIVER\"}]","connectionEventDetails":"{\"deviceId\":\"24d78507-f991-469b-8226-cc3eca301599\"}"}]]
+,[3,["getNowPlaying"]]
+,[4,["getDiscoveryDeviceId"]]
+]

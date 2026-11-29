@@ -1,0 +1,37 @@
+REQUEST POST /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=24d78507-f991-469b-8226-cc3eca301599&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csvq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4svn09zO-cNoNTuAKXuB196yi5S0E6SvDpO7tV3ka18fPp1PZQQfRwtcfRSjy0GYNxAyJwgiKhRF-p7AUv65DUDnqDc6dqHfMRfwkeAQ2aM4RHFsTKavxRA-kQqG7kX_D5JI-wNw7Hb7IAz0N1UdCUgPsbqwJKNWU6NE9fPwv63F5NiGgE&VER=8&v=2&SID=2E1E7F9C63BDB329&RID=64374&AID=6&gsessionid=SA6LvAE19rI4FTKa_P8BToqkckiwp4vuYWc9uULYjXE&zx=1i9dd4llv5xx&t=1 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 160
+content-type: application/x-www-form-urlencoded
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CKmx56Pa3petFhCY8Oj2ga2YAxiOour3ga2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09EPqJsNgGGLCDsNgG; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgSg%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795949892,"aA":1795949892,"It":0}; S=youtube_lounge_remote=SA6LvAE19rI4FTKa_P8BToqkckiwp4vuYWc9uULYjXE
+
+
+BODY
+count=1&ofs=25&req0__sc=onVideoQualityChanged&req0_videoId=kJQP7kiw5Fk&req0_qualityLevel=1080&req0_availableQualityLevels=%5B0%2C1080%2C720%2C480%2C360%2C240%5D
+
+RESPONSE HTTP/1.1 200 OK
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Sun, 29 Nov 2026 10:59:02 GMT
+content-type: text/plain; charset=utf-8
+content-encoding: gzip
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+server: GSE
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+8
+[1,7,16]

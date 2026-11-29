@@ -1,0 +1,37 @@
+REQUEST GET /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=29f7e8d3-7fee-42b8-ba12-96f1676123c4&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixjSmItR3BuQ3NISnFoMEZ4bFBrZEZmc1hPa0dMMFMwSmJVclhDTEg2R1BBPRILCLKMsNgGEMCdpEs%3D&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4vuMF1gblz-Os_5ytEkEB13RDoHeyauXv112UJE4U9XrLwBQc0VMOFoxcltmLdobfTLn0kzgKcYNuyJz4J4Woql561qAJRRvhRmIA9S1Y82tFyS6jYhAPf1L17yBNlD1brSZSJ9OjM5fGPY3_eDuZXJ4a52hQWWbvPOyx6s07SEXMv6RqM&VER=8&v=2&RID=rpc&SID=CBCF8A85134594E4&CI=1&AID=8&gsessionid=9Cgi9e_FLEMg3H3GM3dWJqVUxtcXaUqf8RVWmf6Jgt0&TYPE=xmlhttp&zx=xjgs6qqe0hki&t=1 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=COfTu7_S376AGhD9vsDHg62YAxilz_yThK2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME56QXhPVE13TURNME5qazNNdz09ELiOsNgGGKWMsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950393,"aA":1795950393,"It":0}; S=youtube_lounge_remote=9Cgi9e_FLEMg3H3GM3dWJqVUxtcXaUqf8RVWmf6Jgt0
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Sun, 29 Nov 2026 11:07:30 GMT
+content-type: text/plain; charset=utf-8
+transfer-encoding: chunked
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+server: GSE
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY
+16
+[[9,["noop"]]
+]
+17
+[[10,["noop"]]
+]

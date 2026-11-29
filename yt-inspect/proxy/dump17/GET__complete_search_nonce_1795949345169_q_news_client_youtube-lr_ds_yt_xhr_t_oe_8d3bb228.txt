@@ -1,0 +1,37 @@
+REQUEST GET /complete/search?nonce=1795949345169&q=news&client=youtube-lr&ds=yt&xhr=t&oe=utf-8&hl=fr&gl=ma&w=320&h=180&ytvs=1&xssi=t HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+x-goog-visitor-id: CgtQTElIQTl6ZzZzVSitg7DYBjIKCgJNQRIEGgAgG2KrAgqoAkN0c0JDQVVTalFFQkRCNlBETXdMRHRLbUxtSnYyYkozNTJ1Z21BcUw3RUsyRklYRXpPUWRWN1ZTdmgzRk95cDc2aHBITDFUODVONzg4TXNLdGdpX2pYa2pzcFlacDJwMzRCUmEzaDVYTlBJVU55RTdpVXFudEJ1Ujd4ZmhqdzB4Q1pyM3FCTF9hMEo2TkRtS2NOYk1NRWZxN1FnR2ZCWFNtRFAyMzUxSWlTamdTa0c4SDh6dExJaVhKazhIZzZMbEJjaHlvTjBvQlRKRkFSeFk5V281ZXBvUmpaajZuMzJsNzZBR3pRN0ZOWjBqZy11RGQzY3puY1dKWjRuRDJKVWU3cmxIVDJqVm5vS1MxM01lcjk5c2l3YUpsNFlsYkxRTWl2RmZCUFlL
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgGw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09ELCDsNgGGLCDsNgG; yt-dev.storage-integrity=true; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795948976,"aA":1795949343,"It":0}; S=youtube_lounge_remote=CFpDTHr8Q5gJCfylkIOEp07gCnKV1OVRi4Fj8OnXSY0
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+x-content-type-options: nosniff
+date: Sun, 29 Nov 2026 10:49:05 GMT
+expires: Sun, 29 Nov 2026 10:49:05 GMT
+cache-control: private, max-age=3600
+content-type: application/json; charset=UTF-8
+content-security-policy: object-src 'none';base-uri 'self';script-src 'nonce-f83BV4vOw30z84FazmIMQw' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other
+content-disposition: attachment; filename="f.txt"
+content-encoding: gzip
+server: gws
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+)]}'
+["news",[["news live",0,[512,433,131]],["news",0,[512,433]],["news live arabic",0,[512,433,131]],["news today",0,[512,433,131]],["news pakistan today",0,[3]],["news afghanistan",0,[3]],["news english",0,[512,433]],["news lbassel",0,[512]],["news france",0,[512,433]],["news maroc",0,[512]],["news music",0,[512,433,131]],["news canada",0,[512,433,131,650]],["news intro music",0,[512,433,131,650]],["news maghariba italia",0,[512]],["news 24",0,[512,433,131,650]],["news background music",0,[512,433,131]]],{"k":1,"t":{"bpc":false,"tlw":false}}]

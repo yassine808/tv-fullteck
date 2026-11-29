@@ -1,0 +1,39 @@
+REQUEST POST /api/stats/qoe?fmt=275&cpn=CAnRPYsvunw-PPwG&el=leanback&ns=yt&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76670629%2C27058999%2C34656%2C47715%2C76959%2C126941%2C16509%2C23206%2C69796%2C30906%2C15105%2C25059%2C4174%2C30446%2C18706%2C26008%2C19841%2C8601%2C661%2C30665%2C2565%2C9500%2C117266%2C43494%2C57043%2C1972%2C1168%2C8130%2C1539%2C32782%2C23753%2C33997%2C10303%2C3027%2C26539%2C3844%2C18499%2C6470%2C22506%2C2512%2C37707%2C14899%2C3%2C14787%2C294%2C32038%2C3253%2C760%2C968%2C1422%2C5814%2C2266%2C4783%2C21472%2C2040%2C4811%2C4975%2C2264%2C389%2C3656%2C5376%2C634%2C1814%2C3498%2C772%2C4261%2C752%2C1626%2C441%2C5796%2C1312%2C4340%2C12321%2C149%2C1900%2C27%2C3131%2C1481%2C444%2C423%2C3664%2C901%2C11309%2C1644%2C4470%2C11629%2C1292%2C312%2C5%2C1261%2C5792%2C1880%2C219%2C12%2C43%2C23%2C2%2C3753%2C9035%2C411%2C3950%2C3095%2C9162%2C1571%2C1221%2C3638%2C4597%2C110%2C4516%2C347%2C7540%2C5590%2C1241%2C2718%2C18&cl=1027832176&drm=1&drm_system=1&drm_product=1&dai=unspecified&seq=1&docid=9bZkp7q19f0&ei=rgcMa8ytIPzQp-oP9uvsoQg&event=streamingstats&plid=AAZhaFA3A8jIAe1T&caoe=2&capsv=214857033&cbrand=huanglong&cbr=Cobalt&cbrver=25.lts.30.1034943-gold&ccrv=13&c=TVHTML5&cver=7.20261123.19.00&ctheme=CLASSIC&cplayer=UNIPLAYER&cmodel=SMART_TV&cos=Android&cosver=15&cplatform=TV&vps=0.000:N,0.133:B,1.282:SU,3.622:SU&cat=streaming,protected,eme-final&cmt=0.133:0.000,1.282:0.000,3.622:0.000&ad_playback=1.301:fjA1r3_xfkCjRpXY::0,1.579:1UFAbU5sQ4O5Y8We:15_2_1:1&vfs=3.622:275:360::r:sms.0&view=3.622:1920:1080&bwm=3.622:875908:1.741&bwe=3.622:954522&vis=3.622:0&bh=3.622:0.000&qclc=ChBDQW5SUFlzdnVudy1QUHdHEAE HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 1336
+content-type: text/plain;charset=UTF-8
+x-goog-visitor-id: CgsxN1BYbzRFUVlpYyirj7DYBjIKCgJNQRIEGgAgbkgBYqsCCqgCQ3RzQkNBVVNqUUVCREI2UERFWFhrZUdlamJUbmVWemEzdUF0TGRXazViSGtZSzB5TkR6U0xXSlRva0pCazFuQjQ4YmFzUV9fVEVBWW5kRy1UYWRzU1VRSzB2NVUycElRcmZMQmY3WXJDdjVHMGY1OTF6aFpfVzJDeGlaOGU4V1pkTUNvTlRkaVFjTHFESUE5VzFXcDFXbUpMZHRrQ1MxRGFHSVZYNUdLbTlFUkc0MjlDTWdMc3VtQ2FmcWZvVERNd1FUOXJEd29CVEpGQVJ4WTlXcG5OU1BXTnJsVExYend6Nl9vUXBaMHB2UVg2ckpRT2dFUGs2c21wOC03TjBybkF3TWJXMjRjaHBreVYyRTJ3QVN3VFM2TEJmT1V2R1J6OWwwdUJXc0E%3D
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=COfTu7_S376AGhD9vsDHg62YAxilz_yThK2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME56QXhPVE13TURNME5qazNNdz09EKuPsNgGGKWMsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950508,"aA":1795950508,"It":0}
+
+
+BODY
+ctmp=dttg%3At.2%3Bdtt.1%3Bgl.1%3Btm.0%3Bmtm.1%3Bdtta.1%2Cuser_intent_bh%3At.8%3Bbh.0.000%3Bth.0.000%2Corpqenc%3At.175%3Bi.a%2Cpathprobe%3At.521%3Brc.200%3Blb.117781%3Brt.300%3Bshost.rr2---sn-p5h-gc5e7.googlevideo.com%3Btrigger.o1%2Compp%3At.564%3Bvid.65R8kHE9mgA%2Cfmtflt%3At.1026%3Baftsrt.H.146.145.144.143.142.161..148.A.149.v9e.360.275.274.317.280.279%2Cfmtflt%3At.1032%3Bbfflt.H.146.145.144.143.142.161.A.149.v9e.360.275.274.317.280.279%2Cfmtflt%3At.1034%3Brjr.148.unkn%2Cfmtflt%3At.1035%3Baftflt.H.146.145.144.143.142.161.A.149.v9e.360.275.274.317.280.279%2Cremksa%3At.1042%3Bre.0%3Bok.%2Cfmtflt%3At.1064%3Benflt.H.146.145.144.143.142.161.A.149.v9e.360.275.274.317.280.279%2Cfmtflt%3At.1066%3BaudioPrefOrder.i_meac3_MEAC3_mac3_MAC3_o_a_A%2Cfmtflt%3At.1066%3BpreferHighQualityAudio.0%2Cfmtflt%3At.1066%3BforcedAacForHqa.0%2Cfmtflt%3At.1067%3Bvfmly.v9e%2Cagc%3At.1595%3Bstnorm.0%3Benv.Infinity%3Bfml.-7.31%3Btmin.-31%3Btmax.-14%3Bng.-6.69%2Cagc%3At.1619%3Bstnorm.0%3Benv.Infinity%3Bfml.-7.31%3Btmin.-31%3Btmax.-14%3Bng.-6.69%2Cagc%3At.1656%3Bstnorm.0%3Benv.Infinity%3Bfml.-7.31%3Btmin.-31%3Btmax.-14%3Bng.-6.69%2Combifa%3At.3612%3Bmismatch.unselectable%3Bfmts.251%3B1714522723667243%3B.137%3B1712655909087044%3B%2Combifa%3At.3613%3Bmismatch.unselectable%3Bfmts.251%3B1714522723667243%3B.137%3B1712655909087044%3B%2Cwasmsw%3At.3629%3B
+
+RESPONSE HTTP/1.1 204 No Content
+content-type: text/html; charset=UTF-8
+date: Sun, 29 Nov 2026 11:08:34 GMT
+pragma: no-cache
+expires: Fri, 01 Jan 1990 00:00:00 GMT
+cache-control: no-cache, must-revalidate
+cross-origin-resource-policy: cross-origin
+access-control-allow-origin: https://www.youtube.com
+access-control-allow-credentials: true
+x-content-type-options: nosniff
+server: Video Stats Server
+content-length: 0
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

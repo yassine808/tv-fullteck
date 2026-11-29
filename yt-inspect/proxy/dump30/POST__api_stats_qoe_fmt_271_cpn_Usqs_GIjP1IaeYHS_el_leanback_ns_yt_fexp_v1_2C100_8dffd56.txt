@@ -1,0 +1,39 @@
+REQUEST POST /api/stats/qoe?fmt=271&cpn=Usqs_GIjP1IaeYHS&el=leanback&ns=yt&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76670629%2C27058999%2C34656%2C77664%2C47010%2C126941%2C16509%2C6257%2C16949%2C100702%2C15105%2C25059%2C4174%2C30446%2C18706%2C26008%2C9670%2C10171%2C8601%2C661%2C30665%2C2565%2C9500%2C19954%2C11559%2C85753%2C43494%2C57043%2C1972%2C1168%2C8131%2C1538%2C15880%2C16902%2C57750%2C3918%2C6385%2C3027%2C26539%2C53831%2C52606%2C3%2C14787%2C294%2C32038%2C3253%2C760%2C2390%2C5814%2C2266%2C4783%2C14414%2C1289%2C7809%2C4811%2C4975%2C2264%2C389%2C4674%2C4992%2C1814%2C3498%2C772%2C6639%2C441%2C5796%2C1311%2C16662%2C2048%2C29%2C3130%2C1481%2C444%2C423%2C4565%2C11309%2C6114%2C379%2C11250%2C581%2C710%2C312%2C3%2C1264%2C5792%2C2099%2C55%2C23%2C2%2C3227%2C9972%2C3950%2C3095%2C9162%2C1571%2C1222%2C3637%2C1916%2C2682%2C4185%2C440%2C7887%2C5588%2C1242%2C2681%2C12562&cl=1027832176&dai=unspecified&seq=1&docid=dQw4w9WgXcQ&ei=CQ4Ma6qQNaW5mLAPy5yB4AM&event=streamingstats&plid=AAZhaLE2Qrz4BToC&caoe=2&capsv=214857033&cbrand=huanglong&cbr=Cobalt&cbrver=25.lts.30.1034943-gold&ccrv=13&c=TVHTML5&cver=7.20261123.19.00&ctheme=CLASSIC&cplayer=UNIPLAYER&cmodel=SMART_TV&cos=Android&cosver=15&cplatform=TV&vps=0.000:N,0.115:B,1.995:SU,2.390:SU&cat=streaming&cmt=0.115:0.000,1.995:0.000,2.390:0.000&ad_playback=2.015:EA5f8oL5kVZudIT6::0,2.281:pJprKlQah_Or8Ec4:15_2_1:1&vfs=2.390:271:313::a:sms.1&view=2.390:1920:1080&bwm=2.390:577314:2.185&bwe=2.390:1573830&vis=2.390:0&bh=2.390:0.000&qclc=ChBVc3FzX0dJalAxSWFlWUhTEAE HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 535
+content-type: text/plain;charset=UTF-8
+x-goog-visitor-id: CgtxSGxjMlZJS1FOayiEnLDYBjIKCgJNQRIEGgAgakgBYqsCCqgCQ3RzQkNBVVNqUUVCREI2UERPR1dMbVFubEFPZFZnUmhIa0V0d1FnZTFtbUxmdkhRQXRjV1RWbkUtLTJURjNkZGRNSGlEODR0ZVJNakhHZENXWnB6NFhQTUdVMTZKMGE0dWcwRFA3dnEyUHNMMmV3UGZleVJHNzNfeUVVRUx2MF9zV1VFQUR6T0FXcnFrNGliWk56MWJLal9RMjBHTmFkbGlxaWcyeV95MXQ0ZEkyQ200cHFiV0hBbUNLbWI2dEpxLVVxLUNGa29CVEpGQVJ4WTlXbzVjMHRqd21tdmhxN0p5V3dKWFdlLTlQa1NDbEx2LTZLdVBmX0NTd1BfbzY3LUdUT3BveTdNME9vMm9CM0hfY2hJbWZWdS1WVmFPZ3VIRGtoMGhfc0M%3D
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxic1MX9ha2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09EOGZsNgGGI+QsNgG; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgag%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795952134,"aA":1795952134,"It":0}
+
+
+BODY
+ctmp=dttg%3At.2%3Bdtt.1%3Bgl.1%3Btm.0%3Bmtm.1%3Bdtta.1%2Cuser_intent_bh%3At.6%3Bbh.0.000%3Bth.0.000%2Corpqenc%3At.152%3Bi.a%2Cpathprobe%3At.1203%3Brc.200%3Blb.180037%3Brt.1003%3Bshost.rr5---sn-p5h-gc5y.googlevideo.com%3Btrigger.o1%2Coprsgz%3At.1419%3Bi.w%2Cesfw%3Ausbc.1%3Bhsu.1%2Combifa%3At.1694%3Bf.248%3Bt.271%2Cagc%3At.2299%3Bstnorm.0%3Benv.Infinity%3Bfml.-13.01%3Btmin.-31%3Btmax.-14%3Bng.-0.9900000000000002%2Cagc%3At.2326%3Bstnorm.0%3Benv.Infinity%3Bfml.-13.01%3Btmin.-31%3Btmax.-14%3Bng.-0.9900000000000002%2Cwasmsw%3At.2401%3B
+
+RESPONSE HTTP/1.1 204 No Content
+content-type: text/html; charset=UTF-8
+date: Sun, 29 Nov 2026 11:35:40 GMT
+pragma: no-cache
+expires: Fri, 01 Jan 1990 00:00:00 GMT
+cache-control: no-cache, must-revalidate
+cross-origin-resource-policy: cross-origin
+access-control-allow-origin: https://www.youtube.com
+access-control-allow-credentials: true
+x-content-type-options: nosniff
+server: Video Stats Server
+content-length: 0
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

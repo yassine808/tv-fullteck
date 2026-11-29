@@ -1,0 +1,37 @@
+REQUEST POST /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=53a827d0-faae-4b8f-9aaf-5e8018d7308e&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixpR1ZZWUJWLVBUZTVvOS1MbXhSQTJoYlhGXzJSQ0ljMnpjQzJRT0M3MzFNPRILCNCPsNgGEOjHiWU%3D&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4sbXTDKwi3pilGlltNIK0vKFitM2zzj74tROp5gqt3LNIhaIbJDYZLZoCEnNNToIZRhAQfIR0uuM18LbnKgNZIywy8nXbi7i_RDaMWu7gQcu-gC_G-vra-_X2R2SubEH3y9Fr9wQ7QQfLZs3a4le6BEuLsoyBGq8LEbE2KZwo7EizS6tEE&VER=8&v=2&SID=44CB9B3E2883E9D0&RID=14024&AID=4&gsessionid=nnZ24ILJ4LB8tSuUD-EIfYYxZjOUqxgx3Q2oFQ_rg7E&zx=aep0pmloegmc&t=1 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 700
+content-type: application/x-www-form-urlencoded
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxic1MX9ha2YAw%3D%3D; __Secure-YT_TVFAS=t=498875&s=3; VISITOR_INFO1_LIVE=6UWDTg3wiD4; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgPQ%3D%3D; __Secure-YNID=CtsBCAUSjQEBDB6PDPohlw3Vzb83CzDTgSVzA2ZF0TlkA62gcE5oM06hndFIOs0FZVdFYHUu0TuzApDE1BpkBwIDLn6XBxYjncPpXn365zGC9UTEhvlzOdOYwX6le5RPZ7nMLhDzndUArpKiXbrWoLy7f2uo2e8Bym41CBUeNsCgbr9dP6zKXjhHOEnrJ9iEFxT0HBYoBTJFARxY9WpfWzc7W8wkMQv7Gz99po5M_x9QOybKQHyf2GduKcM_dYqDyIIVfqFuruJZnnkp2xUIO-LztNGgLXFq6-MZtxoO; DEVICE_INFO=ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09EMmisNgGGI+QsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795953550,"aA":1795953550,"It":0}; S=youtube_lounge_remote=nnZ24ILJ4LB8tSuUD-EIfYYxZjOUqxgx3Q2oFQ_rg7E
+
+
+BODY
+count=3&ofs=0&req0__sc=nowPlaying&req0_videoId=OPf0YbXqDm0&req0_state=1081&req0_currentTime=6.528&req0_duration=15.021&req0_loadedTime=15&req0_seekableStartTime=0&req0_seekableEndTime=15&req0_cpn=vqlZhot_dTpIe8JX&req0_playabilityStatus=OK&req0_adVideoId=nDrX0qaecMs&req0_adState=1&req0_allowLike=true&req0_allowDislike=true&req0_allowComment=true&req0_allowSubscribe=true&req0_allowYouChat=false&req1__sc=nowPlayingShorts&req2__sc=adPlaying&req2_adTitle=&req2_isBumper=false&req2_isSkippable=false&req2_isSkipEnabled=false&req2_clickThroughUrl=&req2_adSystem=0&req2_adNextParams=&req2_adVideoId=nDrX0qaecMs&req2_adState=1&req2_contentVideoId=OPf0YbXqDm0&req2_duration=15.021&req2_currentTime=6.353941
+
+RESPONSE HTTP/1.1 200 OK
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Sun, 29 Nov 2026 11:59:23 GMT
+content-type: text/plain; charset=utf-8
+content-encoding: gzip
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+server: GSE
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+8
+[1,5,16]

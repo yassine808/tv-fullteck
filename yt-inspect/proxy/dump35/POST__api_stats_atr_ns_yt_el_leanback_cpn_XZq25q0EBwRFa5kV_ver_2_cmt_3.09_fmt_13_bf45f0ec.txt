@@ -1,0 +1,45 @@
+REQUEST POST /api/stats/atr?ns=yt&el=leanback&cpn=XZq25q0EBwRFa5kV&ver=2&cmt=3.09&fmt=137&fs=0&rt=53.6&euri=https%3A%2F%2Fwww.youtube.com%2Ftv%23%2Fwatch%3Fv%3DkJQP7kiw5Fk&lact=55446&cl=1027832176&mos=0&volume=100&caoe=2&capsv=214857033&cbrand=huanglong&cbr=Cobalt&cbrver=25.lts.30.1034943-gold&ccrv=13&c=TVHTML5&cver=7.20261123.19.00&ctheme=CLASSIC&cplayer=UNIPLAYER&cmodel=SMART_TV&cos=Android&cosver=15&cplatform=TV&hl=fr_FR&cr=MA&len=281.521&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76670629%2C27058999%2C34656%2C77667%2C47007%2C126941%2C16509%2C6257%2C16949%2C100702%2C15105%2C25059%2C4174%2C30447%2C18705%2C26008%2C19841%2C8601%2C661%2C30665%2C2565%2C9500%2C19954%2C97312%2C43494%2C57043%2C1972%2C1168%2C8130%2C1539%2C32782%2C57750%2C10303%2C3027%2C26539%2C3843%2C18500%2C28975%2C2513%2C12385%2C40222%2C3%2C14786%2C294%2C32038%2C3253%2C760%2C2390%2C5814%2C2266%2C4783%2C14413%2C1290%2C7809%2C4811%2C4975%2C2264%2C389%2C9031%2C635%2C1814%2C3498%2C772%2C4262%2C751%2C1626%2C441%2C5795%2C1312%2C4341%2C12321%2C2048%2C28%2C3131%2C1481%2C444%2C423%2C4565%2C3901%2C7407%2C1644%2C2515%2C1956%2C3038%2C4391%2C4200%2C1292%2C311%2C3%2C1264%2C5792%2C2098%2C12%2C43%2C25%2C1%2C3227%2C3481%2C6079%2C412%2C3950%2C3095%2C194%2C8968%2C1572%2C1220%2C3638%2C1055%2C4066%2C3663%2C438%2C7888%2C5588%2C2144%2C1836%2C12505%2C6967&afmt=251&muted=0&docid=kJQP7kiw5Fk&ei=mxIMa4WLHdDJp-oP8MLgwQc&plid=AAZhaPbtEQ_wGcv3&vm=CAMQARgBOjJBSHFpSlRJRTUtczVXemtaV2dDTWpCejV3RlFRVVlRZ1dRWTQ3dkFvVDI2V2N1NHVsQWJcQUJjV25zUmFfWTAwVUJ5enRHclQwUDg1RzBid0NjYU1CWVRtcVVVUHByWVZMZDFwdW5yUmJMbDNzcGpzRWVZRjIya2MzMUpmdmJPaElCemMxOS05QzktemFtN1m4AQE HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 1690
+x-goog-visitor-id: Cgs2VVdEVGczd2lENCiXpbDYBjIKCgJNQRIEGgAgPUgBYqsCCqgCQ3RzQkNBVVNqUUVCREI2UERQb2hsdzNWemI4M0N6RFRnU1Z6QTJaRjBUbGtBNjJnY0U1b00wNmhuZEZJT3MwRlpWZEZZSFV1MFR1ekFwREUxQnBrQndJRExuNlhCeFlqbmNQcFhuMzY1ekdDOVVURWh2bHpPZE9Zd1g2bGU1UlBaN25NTGhEem5kVUFycEtpWGJyV29MeTdmMnVvMmU4QnltNDFDQlVlTnNDZ2JyOWRQNnpLWGpoSE9FbnJKOWlFRnhUMEhCWW9CVEpGQVJ4WTlXcGZXemM3Vzh3a01RdjdHejk5cG81TV94OVFPeWJLUUh5ZjJHZHVLY01fZFlxRHlJSVZmcUZ1cnVKWm5ua3AyeFVJTy1MenROR2dMWEZxNi1NWnR4b08%3D
+x-youtube-client-name: 7
+x-youtube-client-version: 7.20261123.19.00
+x-youtube-page-cl: 1028594149
+x-youtube-page-label: youtube.kabuki.web_20261123_19_RC00
+x-youtube-utc-offset: 0
+x-youtube-ad-signals: dt=1795953305849&flash=0&frm&u_tz&u_his&u_h=1080&u_w=1920&u_ah=1080&u_aw=1920&u_cd=24&bc=24&bih=1080&biw=1920&brdim=%2C%2C0%2C0%2C1920%2C%2C1920%2C1080%2C1920%2C1080&vis=1&wgl&ca_type=image
+content-type: application/x-www-form-urlencoded
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxic1MX9ha2YAw%3D%3D; __Secure-YT_TVFAS=t=498875&s=3; VISITOR_INFO1_LIVE=6UWDTg3wiD4; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgPQ%3D%3D; __Secure-YNID=CtsBCAUSjQEBDB6PDPohlw3Vzb83CzDTgSVzA2ZF0TlkA62gcE5oM06hndFIOs0FZVdFYHUu0TuzApDE1BpkBwIDLn6XBxYjncPpXn365zGC9UTEhvlzOdOYwX6le5RPZ7nMLhDzndUArpKiXbrWoLy7f2uo2e8Bym41CBUeNsCgbr9dP6zKXjhHOEnrJ9iEFxT0HBYoBTJFARxY9WpfWzc7W8wkMQv7Gz99po5M_x9QOybKQHyf2GduKcM_dYqDyIIVfqFuruJZnnkp2xUIO-LztNGgLXFq6-MZtxoO; DEVICE_INFO=ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09EMmisNgGGI+QsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795953305,"aA":1795953305,"It":0}; S=youtube_lounge_remote=SPNjpmrvmbJcDvNmO-_xQJA5nkHGFCkWFr-jSC5uLWI
+
+
+BODY
+atr=a%3D6%26a2%3D10%26b%3DIZyRgDzrlyf0mwMzuKlVF4SVMAw%26c%3D1795953312%26d%3D7%26t%3D21600%26c1a%3D1%26mv%3D8%26mt%3D0.11%26hh%3D8SDf-terYmMMZ-Wxq7fWJjACLeylqCNm2_pW1vDRCMs%26r1a%3D%24Ir05vdlRAAaHOzD5pzveZeSVvaT50S-nAEABjq4o3_6mniZBbXE37cruYPGOHx2ICx9ALXJp21sHLQ4vCXmjIqBdpVPypM6mCOU8gtKPLEVyPCYXB4AmrQxcngAAA3HOAAAAhvQBB-IATCAg6GPymtl849rC9zIO259ZVY5D6DIHPDYZ4sRApkY_oSjNTd2phOL4BGgzIG8Z59uX3LUoZZQMY9RUqtM_VC7J0BH53b7KvCEvVhMFA7C43l6e5LK4ApLBlfTzl1mr9r97Sce8dpmWQsxM76I25oPkNXeDjnmsEJGjH3mTewfOpONVHYkpAjm6z1kqJhIu3c0_Zw9csEnWOSEeNUvRWp5b8WqhE7R1opmehyKbTMYJLAJP7N0DkTHH7_D1Rz4S_An1_jH1sgxXgySlHvg-BLvyT70Vrxo4Ez5vAHSHMNl6cstFsANr7K82E7hz4vfZIGjlr1pfaqgbiSgpwuYoujJ8wr48WGxS8fe5JTY8Ks8fobAbYL5Lb794iHU4MXAnVCh943-N6T6_g3l5u28u-t8YbRRR-iDiYJHJqhetLNuEuGLrJSzEUKbeQXthOmgJiMNg4kL_3mfwwz4TWsLrMfqHRE0dUqrIMUFvqy406Crvw6f2H07Cmu36aq55hjOmJeiMqaPzfgDIwGPO7LKfDbXpEdPqC--cOxvLgrvitTWZH6fEmA6LivLBoALO_jdrWE7623x16SplynFzv7bQdoxqrNUoVZXB0eosAbjIMhC-4d9D-J6Kwkhd3QfsUgMiluKxHFRLUtlOvmBaaBmuW5LwsZAgrhT908XRXB0zwKJXZFWVdu-RyUjzd9pImU-2717m3raqNHJL4JJGrZapr9MYOo9_L3sFNUfMEhL4edDouCMoWj4rRhcQ8YbnUaxEEqz-5447p6WgUMAOHDnuNjFIiRqYN4LZDdPDcF2iTdR58EEoOGCbIGIMVNVbJ9K35QKhjBfUM8HkIywwJs4M1x4nCXhItAMgeYLqISrxU3x0S8SzRcOGStORL-m6864ovSoYyTmY1Jd3nO2VGb8wFNDZPSfgT06tvsatCYwqmYyClJ3RKDzUb6xbBfzD-sqiwS1sD8EHiSzYLckBHKnCEgoM0-BLtO7Y1KvbtVaPCntDuSaRhV_OoYVyqXZph9imUwZWpBzfM6P0ln0hSU-VWj-0NelfrQ69P8NKU23thwc6t52SycF8HpisLAmgIW-e9R7ehQXqg_uGvLQnXqq5MgyjDMe6BdwZfIKfjVwDUgoqTwJDURAvHpO9dp_xpdVFLpXt7iDeScyuhHu4StkT5AKmjpF9RgNRsTL8-TYtfMXLCz9bQKRqvY1gwBAjDMkWPr6pR739EhVcI0pz4vprGyjZp2UpaSJPlfUwlFVwUc3UMHVjvhWQHjHj7vlBdfVZCwec_vji3-4izkNvr55dLx4Tqss0Zrw2V_Blo2GSdpGNdZuHfuqlxjz8H4Qhk3Al2zWbthE2pNhh6kWon-5HeQ
+
+RESPONSE HTTP/1.1 204 No Content
+content-type: text/html; charset=UTF-8
+date: Sun, 29 Nov 2026 11:56:01 GMT
+pragma: no-cache
+expires: Fri, 01 Jan 1990 00:00:00 GMT
+cache-control: no-cache, must-revalidate
+cross-origin-resource-policy: cross-origin
+access-control-allow-origin: https://www.youtube.com
+access-control-allow-credentials: true
+x-content-type-options: nosniff
+server: Video Stats Server
+content-length: 0
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

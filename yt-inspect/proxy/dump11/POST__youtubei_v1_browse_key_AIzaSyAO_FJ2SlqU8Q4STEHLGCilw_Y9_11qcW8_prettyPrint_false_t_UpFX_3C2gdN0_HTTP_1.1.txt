@@ -1,0 +1,31 @@
+REQUEST POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=UpFX_3C2gdN0 HTTP/1.1
+
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 7.1.2; Fire OS 6.0) Cobalt/22.lts.3.306369-gold (unlike Gecko) v8/8.8.278.8-jit gles Starboard/13, Amazon_ATV_mediatek8695_2019/NS6294 (Amazon, AFTMM, Wireless) com.amazon.firetv.youtube/22.3.r2.v66.0
+referer: https://www.youtube.com/tv
+accept-encoding: gzip, deflate
+x-goog-visitor-id: CgtRajhKa3FHV29FZyj9-K3YBjIKCgJNQRIEGgAgHEgBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UERCU05KQ1o5UHhZYnB6UjFXVURTazRUTlMwYWtFLVZVb0JaMXpwaWxBUWtGSlhVa0htSk1aZnpRTEUtTnJZN29zb3ctMEcyeGtXSnhoR1ZlZmhGU3d5cktxdUxhTkdOZHZUUVNva1JGX2JPNzR5YkdWTWI1a0pJS0diY0czclRBQjYwX2tsTXcxS3lvOS14eEQ3aHVkWkZ0SlNpbHd0aXBiRmlSRHpoRWxPTnZBaWxrN0ZVODdTZ0ZNa1VCSEZqMWFoTDF1UFdGWmJnVkFmbUxTUWt6TU8yY3dfdEs5MGJxanBzZUFiY0RRWHNJYjdKMmcyeWtXRVBfb1lERmJJYW8xZ2tvTmh5aVlYbmdHN0dzNDBBd0dBOA%3D%3D
+content-type: application/json
+content-length: 1207
+host: www.youtube.com
+connection: Keep-Alive
+
+
+BODY
+{"context":{"client":{"clientName":"TVHTML5","clientVersion":"7.20260901.15.00","clientScreen":"WATCH","userAgent":"Mozilla/5.0 (Linux armeabi-v7a; Android 7.1.2; Fire OS 6.0) Cobalt/22.lts.3.306369-gold (unlike Gecko) v8/8.8.278.8-jit gles Starboard/13, Amazon_ATV_mediatek8695_2019/NS6294 (Amazon, AFTMM, Wireless) com.amazon.firetv.youtube/22.3.r2.v66.0","browserName":"Cobalt","browserVersion":"22.lts.3.306369-gold","tvAppInfo":{"appQuality":"TV_APP_QUALITY_FULL_ANIMATION","zylonLeftNav":true},"webpSupport":false,"animatedWebpSupport":true,"acceptLanguage":"fr-FR","acceptRegion":"FR","utcOffsetMinutes":"0","visitorData":"CgtRajhKa3FHV29FZyj9-K3YBjIKCgJNQRIEGgAgHEgBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UERCU05KQ1o5UHhZYnB6UjFXVURTazRUTlMwYWtFLVZVb0JaMXpwaWxBUWtGSlhVa0htSk1aZnpRTEUtTnJZN29zb3ctMEcyeGtXSnhoR1ZlZmhGU3d5cktxdUxhTkdOZHZUUVNva1JGX2JPNzR5YkdWTWI1a0pJS0diY0czclRBQjYwX2tsTXcxS3lvOS14eEQ3aHVkWkZ0SlNpbHd0aXBiRmlSRHpoRWxPTnZBaWxrN0ZVODdTZ0ZNa1VCSEZqMWFoTDF1UFdGWmJnVkFmbUxTUWt6TU8yY3dfdEs5MGJxanBzZUFiY0RRWHNJYjdKMmcyeWtXRVBfb1lERmJJYW8xZ2tvTmh5aVlYbmdHN0dzNDBBd0dBOA%3D%3D"},"user":{"enableSafetyMode":false,"lockedSafetyMode":false}},"racyCheckOk":true,"contentCheckOk":true,"browseId":"default"}
+
+RESPONSE HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+vary: Referer
+content-encoding: gzip
+date: Sun, 29 Nov 2026 01:14:58 GMT
+server: scaffolding on HTTPServer2
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+{"responseContext":{"serviceTrackingParams":[{"service":"GFEEDBACK","params":[{"key":"browse_id","value":"FEtopics"},{"key":"browse_id_prefix","value":""},{"key":"logged_in","value":"0"}]}],"maxAgeSeconds":0,"responseId":"IhMIyIXarICsmAMVa8FCBR0c0g7v"},"contents":{"tvBrowseRenderer":{"content":{"tvSurfaceContentRenderer":{"content":{"sectionListRenderer":{"contents":[{"searchBarRenderer":{"trackingParams":"CAUQoqIKGAAiEwjIhdqsgKyYAxVrwUIFHRzSDu8=","hack":true}},{"feedNudgeRenderer":{"title":{"runs":[{"text":"Personnalisez YouTube"}],"accessibility":{"accessibilityData":{"label":"Personnalisez YouTube"}}},"subtitle":{"runs":[{"text":"Connectez-vous pour découvrir les dernières vidéos en fonction de vos centres d'intérêt, ou utilisez la recherche pour trouver des vidéos en étant déconnecté."}],"accessibility":{"accessibilityData":{"label":"Connectez-vous pour découvrir les dernières vidéos en fonction de vos centres d'intérêt, ou utilisez la recherche pour trouver des vidéos en étant déconnecté."}}},"primaryButton":{"buttonRenderer":{"isDisabled":false,"text":{"runs":[{"text":"Se connecter"}],"accessibility":{"accessibilityData":{"label":"Se connecter"}}},"trackingParams":"CAQQ-McGIhMIyIXarICsmAMVa8FCBR0c0g7v","command":{"clickTrackingParams":"CAQQ-McGIhMIyIXarICsmAMVa8FCBR0c0g7vygEEOAlfDQ==","commandExecutorCommand":{"commands":[{"clickTrackingParams":"CAQQ-McGIhMIyIXarICsmAMVa8FCBR0c0g7vygEEOAlfDQ==","signInEndpoint":{"nextEndpoint":{"clickTrackingParams":"CAQQ-McGIhMIyIXarICsmAMVa8FCBR0c0g7vygEEOAlfDQ==","browseEndpoint":{"browseId":"FEwhat_to_watch"}}}},{"clickTrackingParams":"CAQQ-McGIhMIyIXarICsmAMVa8FCBR0c0g7vygEEOAlfDQ==","feedbackEndpoint":{"feedbackToken":"AB9zfpI07qIuQIiAGFn2xSfJX7UeeypLlRHxoCcszXRpZ_127PngQLyLit2SDx3fGfUQ3V2VMQ4NCbQ_1BldDRuAF9SeD6Ymn8FK_d6zQ7ZSVOuZM-laRDFm2wmbbsEcZjqXYE0ZIoe7Dky8G6vEfF1zwZXfKQB-jAJsYQOQ5_hsqG0f8RPCjRarvOkKIlofGst-RbXohmNSA-OqMz8Di1O53uTSszlmcg"}}]}}}},"impressionEndpoint":{"clickTrackingParams":"CAMQ7_AMGAEiEwjIhdqsgKyYAxVrwUIFHRzSDu_KAQQ4CV8N","feedbackEndpoint":{"feedbackToken":"AB9zfpKRJ20u0rDIrVSUXCM9UlLXM5CmCh11YXAyshJwau4c2kMx9t55YEDjq1Qtb3FHn2R8Fjooj73C979fPkRbQisU8u5p-GaYc51mSF9todvXaSSNISjAlHRtXuwpDyVpwtfXwI-beM4RnUgD1EB2TBTWGi3Hfey_wyyWpdtFWd0cECdVqoweK7Rsfyxub7zz8XRFt_K1KGgAOOs_T__ViZbDZ-1p8g"}},"trackingParams":"CAMQ7_AMGAEiEwjIhdqsgKyYAxVrwUIFHRzSDu8=","style":"FEED_NUDGE_STYLE_BUTTONS","applyModernizedStyle":true,"enableHorizontalButtons":false,"contentsLocation":"FEED_NUDGE_CONTENTS_LOCATION_LEFT","trimStyle":"FEED_NUDGE_TRIM_STYLE_NO_TRIM","backgroundStyle":"FEED_NUDGE_BACKGROUND_STYLE_ACCENT_GRADIENT","disableDropShadow":false}}],"trackingParams":"CAIQui8iEwjIhdqsgKyYAxVrwUIFHRzSDu8="}},"trackingParams":"CAEQ0IwDIhMIyIXarICsmAMVa8FCBR0c0g7v","targetId":"browse-feedFEtopics"}}}},"trackingParams":"CAAQhGciEwjIhdqsgKyYAxVrwUIFHRzSDu_KAQQ4CV8N","frameworkUpdates":{"entityBatchUpdate":{"mutations":[{"entityKey":"EgZ0b3BiYXIg9QEoAQ%3D%3D","type":"ENTITY_MUTATION_TYPE_DELETE","options":{"persistenceOption":"ENTITY_PERSISTENCE_OPTION_INMEMORY_AND_PERSIST"}}],"timestamp":{"seconds":"1795914898","nanos":829117764}}}}

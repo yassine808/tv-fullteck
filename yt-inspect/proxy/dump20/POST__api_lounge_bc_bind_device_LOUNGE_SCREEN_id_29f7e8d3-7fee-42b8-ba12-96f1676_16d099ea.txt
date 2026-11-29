@@ -1,0 +1,37 @@
+REQUEST POST /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=29f7e8d3-7fee-42b8-ba12-96f1676123c4&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixjSmItR3BuQ3NISnFoMEZ4bFBrZEZmc1hPa0dMMFMwSmJVclhDTEg2R1BBPRILCLKMsNgGEMCdpEs%3D&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4tHzvnQdZTX1I1nRjnan7RWtOVylpCOJcbPXuLKQNZhdNEWxyT20dhAgKKFRN8DdVoVKogMuwtwDtLxmxb1LglNknke9npRallvM8kEMWmqA8P-vQiPwgTR3csIehcE2hVv0i7pj55rIpHb2yFH8LDOKQt0yzvhT9VprcVkgEcW8BwWops&VER=8&v=2&SID=3682C9F9C007F69A&RID=89572&AID=4&gsessionid=3hO4pcAQ6vNTUO6E_RUEI8dwAJ_PKbCOIdlbpr6lTM4&zx=g0cnzraoaa43&t=1 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 124
+content-type: application/x-www-form-urlencoded
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: DEVICE_INFO=ChxOemN4TXpVME56QXhPVE13TURNME5qazNNdz09EKWMsNgGGKWMsNgG; yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=COfTu7_S376AGhD9vsDHg62YAxilz_yThK2YAw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795950283,"aA":1795950283,"It":0}; S=youtube_lounge_remote=3hO4pcAQ6vNTUO6E_RUEI8dwAJ_PKbCOIdlbpr6lTM4
+
+
+BODY
+count=1&ofs=2&req0__sc=setDiscoveryDeviceId&req0_discoveryDeviceId=&req0_loungeDeviceId=29f7e8d3-7fee-42b8-ba12-96f1676123c4
+
+RESPONSE HTTP/1.1 200 OK
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Sun, 29 Nov 2026 11:05:09 GMT
+content-type: text/plain; charset=utf-8
+content-encoding: gzip
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+server: GSE
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+8
+[1,5,16]

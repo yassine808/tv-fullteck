@@ -1,0 +1,58 @@
+REQUEST GET /s/_/kabuki/_/js/k=kabuki.base_cr.en_US.wH1qXVi-cg8.es6.O/ck=kabuki.base_cr.0ipYxjevjNQ.L.CO.O/am=AAAAAACgIQCoIAAQAZhBCpKGAg/d=1/exm=DYEaYc,ExM27,GJjy7d,H4yxTb,HZgGtc,HpJhd,ISXryd,JFqBjd,LIz9J,MBIy0b,NcwsS,OoTvYc,QihACe,SXZxU,TCNhee,VPMWWc,YIRiad,aqohWb,base,dWGIDd,dxoPbf,fBP14d,g3Teq,hfnUMe,iGSLje,jjTYge,ld1uBb,mTWISc,main,s8cxdd,sLflkd,tPoMT,ueuEUd,x7x0Ac,yErUp,z1bKr/excm=main/ed=1/rs=ANjRhVm8mCEtA4JVfUw8OSfvFa2PC68MuA/m=O1dTS HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgGw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09ELCDsNgGGLCDsNgG; yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CKmx56Pa3petFhCY8Oj2ga2YAxiOour3ga2YAw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795949685,"aA":1795949685,"It":0}
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+accept-ranges: bytes
+vary: Accept-Encoding, Origin
+content-encoding: gzip
+content-type: text/javascript; charset=UTF-8
+access-control-allow-credentials: true
+content-security-policy-report-only: require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/youtube-tv-h5-scs-key
+cross-origin-resource-policy: cross-origin
+cross-origin-opener-policy: same-origin; report-to="youtube-tv-h5-scs-key"
+report-to: {"group":"youtube-tv-h5-scs-key","max_age":2592000,"endpoints":[{"url":"https://csp.withgoogle.com/csp/report-to/youtube-tv-h5-scs-key"}]}
+content-length: 1441
+date: Sun, 29 Nov 2026 10:54:54 GMT
+expires: Mon, 29 Nov 2027 10:54:54 GMT
+cache-control: public, max-age=31536000
+last-modified: Tue, 24 Nov 2026 03:24:53 GMT
+x-content-type-options: nosniff
+server: sffe
+x-xss-protection: 0
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY
+this._yttv=this._yttv||{};(function(_){var window=this;
+try{
+_.B_=function(a){if(!a)return!1;var b=_.Wv(_.E.get(_.eq),a,"PRE_APP_USER_SETTING_FOR_LIVING_ROOM"),c;(c=b===!1)||(c=(a&&_.B("enableAccountLock",!1)&&!_.B("disableAccountLockGlobally",!1)?!!_.Wv(_.E.get(_.eq),a,"ACCOUNT_CODE",!1):!1)&&b!==!0);return!c};
+}catch(e){_._DumpException(e)}
+try{
+var lSc=function(a){return!!a&&_.B_(a)&&_.Ah(a)&&!_.Rl(a)},mSc=function(a,b,c,d,e,f){if(Array.isArray(c))for(let g=0;g<c.length;g++)mSc(a,b,c[g],d,e,f);else(b=_.eFa(b,c,d||a.handleEvent,e,f||a.B||a))&&(a.j[b.key]=b)},nSc=function(a,b){var c=new _.bF;mSc(c,a,"tick",b)},oSc={command:"getPartnerId"},pSc={command:"recommend",operation:"upsert"},qSc={command:"recommend",operation:"delete"},q2=function(a){_.v(function*(){if(_.B("preAppLauncherIgnoreDailyRefreshLimit",!1)||_.dD(a.od,"pre_app_launcher_refresh",
+1)!==1)try{a.wG(),yield rSc(a,a.Jp(oSc))}catch(b){_.D(b,"WARNING")}finally{a.fD()}})},r2=function(a){var b=Object.assign({},qSc,{recs_response:{deleteReason:"USER_LOG_OUT"}});return a.Jp(b)},tSc=function(a,b){return _.v(function*(){try{var c=yield a.Tj(b)}catch(g){return _.D(g,"WARNING"),r2(a)}a.od.za("pre_app_launcher_refresh");var d,e,f;return(c=(d=c)==null?void 0:(e=d.contents)==null?void 0:(f=e.mediaActionsRenderer)==null?void 0:f.shelves)&&c.length!==0?sSc(a,c):r2(a)})},uSc=function(a,b){return _.v(function*(){r2(a);
+var c,d,e,f=(c=yield a.Tj(b))==null?void 0:(d=c.contents)==null?void 0:(e=d.mediaActionsRenderer)==null?void 0:e.shelves;a.od.za("pre_app_launcher_refresh");return sSc(a,f)})},rSc=function(a,b){return _.v(function*(){if(b==null||!b.partner_id)throw Error("rj");return!lSc(a.identity)||_.B("preAppLauncherNoOp",!1)?r2(a):_.B("isGtvAmatiGcl",!1)?tSc(a,b.partner_id):uSc(a,b.partner_id)})},sSc=function(a,b){return a.Jp(Object.assign({},pSc,{recs_response:{shelves:b}}))},vSc=function(a){var b=_.B("preAppLauncherRefreshIntervalMinutes",
+0);if(b>0){let c=new _.nf;nSc(c,()=>{q2(a)});c.setInterval(b*60*1E3+_.Gl());c.start()}},wSc=class{constructor(){this.VA=null;this.xa=_.E.get(_.aq);this.Bb=_.E.get(_.an);this.Ha=_.E.get(_.Im);this.od=_.E.get(_.Ou);this.U=_.Zr.getInstance();_.rs(this.xa,()=>{this.od.clear("pre_app_launcher_refresh")})}Ms(){this.Ha.dc(()=>{q2(this)})}wG(){var a=_.E.get(_.gn).recommendations;a.isSupported()&&a.open()&&(this.VA=a);if(!this.VA)throw Error("Sj");}Tj(a){return _.Tf(this.Bb.fetch({path:"/youtubei/v1/browse",
+identity:this.identity,payload:{browseId:"FEpre_app_recommendations",browseRequestSupportedMetadata:{mediaActionsBrowseParams:{partnerId:a}}}}))}fD(){var a;(a=this.VA)==null||a.close()}Jp(a){if(!this.VA)throw Error("Sj");a=_.Bq(a);return(a=this.VA.send(a))&&a.byteLength!==0&&_.Cq(a)?_.Cq(a):{}}initialize(){var a=this;return _.v(function*(){a.identity=yield a.xa.get();lSc(a.identity)&&(a.Ms(),vSc(a));var b=_.ms();a.iZ?b.Lb(a.iZ):a.iZ=_.rj(b,()=>{q2(a)},0);a.U.oa(new _.N("PRE_APP_USER_SETTINGS_UPDATED"),
+a,()=>{a.od.clear("pre_app_launcher_refresh");q2(a)})})}};_.T(_.dBc,()=>new wSc);
+}catch(e){_._DumpException(e)}
+try{
+_.q("O1dTS");
+
+_.r();
+}catch(e){_._DumpException(e)}
+})(this._yttv);
+// Google Inc.

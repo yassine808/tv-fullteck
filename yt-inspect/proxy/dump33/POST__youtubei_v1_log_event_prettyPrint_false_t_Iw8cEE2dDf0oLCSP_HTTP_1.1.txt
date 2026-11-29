@@ -1,0 +1,41 @@
+REQUEST POST /youtubei/v1/log_event?prettyPrint=false&t=Iw8cEE2dDf0oLCSP HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 3820
+content-type: application/json
+x-goog-visitor-id: CgtBdWtocjZ1aVlxYyiSoLDYBjIKCgJNQRIEGgAgT0gBYrECCq4CQ3Q4QkNBVVNrUUVCREI2UEROeERGaE56ZnhGS214RmRiTHUtbjlTWklIMW83QWVmX3c3Y2t3NlJQWHFEYlBWTFdBV3Z4cUhuSDJrblAxcWRfd3hwUTVTWTRtdVdvT3F6Wmc3Z0p6RW9oLWg3YUthd0I0UElQU0NLN0hSOVRxZkUzTmRKYlppNXdkcFNPMWVRNzVUNTJfU0tqbGtDSW1ETnFoVjNRV0hfa09DZm1SSU9sa3FzNVRwVnFURXJkVDA3YlU3STg4YkllV1VSS0FVeVJRRWNXUFZxeDFZb212bWtERmlmWnpwZlNRQ3ctcnRtcHNXRndULWZaNFotUm9hbTNYM2VrbXU4aUw3RUQyaWVPRTJFRVBEbl9QSTZEcDRqbmlRTjRaS1lNM1pHRFE%3D
+x-goog-request-time: 1795952660195
+x-youtube-page-cl: 1028594149
+x-youtube-client-version: 7.20261123.19.00
+x-youtube-page-label: youtube.kabuki.web_20261123_19_RC00
+x-youtube-lava-device-context: Cg4yMDI2MTExN18wMF8wMBIxCAAQABgBIAEoATABOABAAUgAUAFYAGABaANwAHoAgQEAAAAAAAAAAIgBAJABAJgBABoGCAYSAhAOGgcIBxIDEI8L
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxic1MX9ha2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09ELGesNgGGI+QsNgG; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgTw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795952660,"aA":1795952660,"It":0}
+
+
+BODY
+{"context":{"client":{"screenWidthPoints":1920,"screenHeightPoints":1080,"utcOffsetMinutes":0,"hl":"fr","gl":"MA","remoteHost":"196.74.230.163","deviceMake":"huanglong","deviceModel":"SMART_TV","visitorData":"CgtBdWtocjZ1aVlxYyiSoLDYBjIKCgJNQRIEGgAgT0gBYrECCq4CQ3Q4QkNBVVNrUUVCREI2UEROeERGaE56ZnhGS214RmRiTHUtbjlTWklIMW83QWVmX3c3Y2t3NlJQWHFEYlBWTFdBV3Z4cUhuSDJrblAxcWRfd3hwUTVTWTRtdVdvT3F6Wmc3Z0p6RW9oLWg3YUthd0I0UElQU0NLN0hSOVRxZkUzTmRKYlppNXdkcFNPMWVRNzVUNTJfU0tqbGtDSW1ETnFoVjNRV0hfa09DZm1SSU9sa3FzNVRwVnFURXJkVDA3YlU3STg4YkllV1VSS0FVeVJRRWNXUFZxeDFZb212bWtERmlmWnpwZlNRQ3ctcnRtcHNXRndULWZaNFotUm9hbTNYM2VrbXU4aUw3RUQyaWVPRTJFRVBEbl9QSTZEcDRqbmlRTjRaS1lNM1pHRFE%3D","userAgent":"Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340,gzip(gfe)","clientName":"TVHTML5","clientVersion":"7.20261123.19.00","osName":"Android","osVersion":"15","originalUrl":"https://www.youtube.com/tv","theme":"CLASSIC","screenPixelDensity":2,"platform":"TV","clientFormFactor":"UNKNOWN_FORM_FACTOR","webpSupport":false,"configInfo":{"appInstallData":"CJOgsNgGEPaMuCIQyfaAExDK-4ATEMGP0BwQ3orTHBCM_v8SEL22rgUQuIy4IhDLztMcEJzl0hwQ8cbSHBCN5NEcEOiz0hwQ6ozTHBDkt9EcELjkzhwQ2vfOHBCHrM4cENOK0xwQn8-AExDM364FEJ2h0xwQ8Z7THBDevM4cEPDe0RwQgc3OHBCZjbEFEParsAUQsIbPHBD82tIcEL230xwQvv7SHBD1ldMcEKe_0xwQpKnRHBDV7tIcELqMuCIQrtbPHBDq1tMcEL3G0xwQ8bTQHBDTpNIcEL2KsAUQ8ZywBRCWr9IcEJmv0hwQvKTQHBCc1dMcEJ3f0xwQ0NLTHBDZqdMcEOyw0xwQ3anTHBDBxNMcEOa60xwQnsbTHBC-utMcEJfC0xwQobvTHBDWn9McENDG0RwQnonSHBD31NMcEK_40RwQibDOHBCrkdEcEL340hwQu_zSHBClrdMcEM2Q0xwQ-9DTHBD8jLgiEOzN0BwQg6GBExD-rdMcKmRDQU1TUlJWRy1acS1ETGlVRXBRQ25SdTk4QV9jRk5BRTh3VEpCUmQ1RU1VQlc0U2Q2UXZsckFTVHpBTzI1QWJraFJlc3V3UHctUVc4andtMlltZUptd2E0WV9rdTdUWWRCdz09MAA%3D","hotHashData":"CJOgsNgGEhQxNjA0OTI3MDk3Nzg4NDQ1MjIwNxiToLDYBjoyQUhocUFpMGJlNmFqNXRVVXpqanhTYzhnRnpiekp6dlZSVHBkY3ZLdU16ek9VekVOcmc%3D"},"screenDensityFloat":1,"tvAppInfo":{"appQuality":"TV_APP_QUALITY_FULL_ANIMATION","jsEngineString":"v8/8.8.278.17-jit","systemIntegrator":"hl20","releaseVehicle":"COBALT_RELEASE_VEHICLE_ANDROID_TV","androidOsExperience":"ANDROID_OS_EXPERIENCE_WATSON","androidBuildFingerprint":"MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys","cobaltAppVersion":"5.30.340","cobaltStarboardVersion":"16","androidPlayServicesVersion":"214857033","voiceCapability":{"hasSoftMicSupport":true,"hasHardMicSupport":true,"useHoldToTalkPrompt":false},"signedInAccountCount":0,"supportsNativeScrolling":false,"watchPageInfo":{"watchPageVersion":"WATCH_PAGE_VERSION_V2025","combineChannelSdEntrypoints":false,"enableDirectToChannelPage":false,"disableSpeedBumps":false,"enablePivotHeaderNavigationButtons":false}},"browserName":"Cobalt","browserVersion":"25.lts.30.1034943-gold","platformDetail":"PLATFORM_DETAIL_ATV","chipset":"huanglong_0","firmwareVersion":"240905.015.A2","deviceExperimentId":"ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09EJKgsNgGGI-QsNgG","rolloutToken":"CNWFiM7nyL_0ARCYsYSMha2YAxic1MX9ha2YAw%3D%3D","windowWidthPoints":1920,"windowHeightPoints":1080,"mediaCapabilities":{"videoFormatCapabilities":[{"videoCodec":4}]}},"user":{"enableSafetyMode":false},"request":{"internalExperimentFlags":[],"consistencyTokenJars":[]},"adSignalsInfo":{"advertisingId":"2f30a1a8-2036-45a2-8635-b5513081ab28","advertisingIdSignalType":"DEVICE_ID_TYPE_CONNECTED_TV_IFA","limitAdTracking":false}},"events":[{"eventTimeMs":1795952660171,"tvhtml5UnexpectedRestart":{"currentStartupTimestampSec":1795952660,"lastStartupTimestampSec":1795952532,"clientDocumentNonce":"eSUg1pd4K54rgmF7"},"context":{"lastActivityMs":"107"}}],"serializedClientEventId":{"serializedEventId":"EhAMa4m5M4_u6dgPj5SEkAo","clientCounter":"14423"}}
+
+RESPONSE HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+vary: Referer
+content-encoding: gzip
+date: Sun, 29 Nov 2026 11:44:20 GMT
+server: scaffolding on HTTPServer2
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+{"responseContext":{}}

@@ -1,0 +1,39 @@
+REQUEST POST /api/stats/qoe?fmt=248&afmt=251&cpn=3Pg5NbcxRn3iCYV-&el=leanback&content_v=dQw4w9WgXcQ&ns=yt&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76670629%2C494889%2C26564110%2C34656%2C77668%2C47006%2C126941%2C16509%2C6257%2C16949%2C100702%2C15105%2C25059%2C4174%2C30446%2C18706%2C26008%2C14207%2C5634%2C8601%2C661%2C30665%2C2565%2C9500%2C55472%2C61794%2C43494%2C57043%2C1972%2C1168%2C8131%2C1538%2C28667%2C4115%2C57750%2C10304%2C3026%2C26539%2C3844%2C1433%2C17065%2C6470%2C22506%2C2513%2C52606%2C3%2C14788%2C293%2C32038%2C3253%2C760%2C2390%2C5814%2C2266%2C4783%2C14414%2C9098%2C4811%2C4975%2C2264%2C389%2C9666%2C1814%2C3498%2C772%2C4261%2C752%2C1626%2C441%2C5795%2C1312%2C4341%2C12321%2C150%2C1899%2C28%2C3130%2C1481%2C444%2C423%2C3663%2C351%2C551%2C1731%2C9578%2C1643%2C2515%2C1956%2C380%2C10461%2C788%2C1292%2C311%2C3%2C761%2C503%2C5792%2C2012%2C86%2C12%2C43%2C24%2C3%2C203%2C3023%2C9490%2C70%2C412%2C3950%2C3095%2C4833%2C4328%2C1572%2C1221%2C1554%2C2084%2C4751%2C199%2C3834%2C439%2C1047%2C6839%2C4975%2C614%2C6676%2C9809&cl=1027832176&adformat=15_2_1&dai=unspecified&seq=5&adcontext=CAESEwjojbTxh62YAxU3rHwGHTjJBoYgASgEMAE&docid=DP-i9JIEJ60&ei=sgoMa4fZCbji8uMP6b6kiAo&event=streamingstats&plid=AAZhaH41OE57ZNcI&caoe=2&capsv=214857033&cbrand=huanglong&cbr=Cobalt&cbrver=25.lts.30.1034943-gold&ccrv=13&c=TVHTML5&cver=7.20261123.19.00&ctheme=CLASSIC&cplayer=UNIPLAYER&cmodel=SMART_TV&cos=Android&cosver=15&cplatform=TV&bwe=42.783:984104,47.961:984104,50.005:984104&cmt=42.783:10.056,47.961:10.056,50.005:10.056&bh=42.783:0.000,47.961:0.000,50.005:0.000&vps=50.005:B&qclc=ChAzUGc1TmJjeFJuM2lDWVYtEAU HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 2403
+content-type: text/plain;charset=UTF-8
+x-goog-visitor-id: CgtVNDRxUDdmalFpdyislbDYBjIKCgJNQRIEGgAgS0gBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UERMbklLSXFHbDZYOGF2eEd1MkdTaGJvY2RJazVIcG9jQjlMZUtPeS1rcmRuTXJtWWxiMnpGa1pkQmFQZWFHMS1hOXNGZ21sRXNVdnp0cXF3TlJmVDFSNTBUT2xBbG0yRmVISFRYYmJfS2lSTURXaW85RW1abkdWa29PUUFyUGlIUzVNZ1FGYXlNdkdIdGc1MEt2RTlKWjJOVGl3M2FQQ1U1eFdLcWNfVkJEMGp5ZWhfOWF3MURDZ0ZNa1VCSEZqMWFzMEJRazZlU2UtNE1UdDlSSXlXM0NtaDh4RE9aOHpFME8tWlgybjc1OEtCVHlVWTlpV3lFNzdEYmpWM29vMTVUR2lJLTZuSzFLbmlCdnFJUnNXeTNnTQ%3D%3D
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxic1MX9ha2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09ELOSsNgGGI+QsNgG; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgSw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795951278,"aA":1795951278,"It":0}; S=youtube_lounge_remote=5E5LIVaQul-y71kJJNGsLH3jOYAakCXVvkIhUBYRY4c
+
+
+BODY
+error=42.783%3Aqoe.longrebuffer%3A%3A10.056%3Ans.yt%3Bel.adunit%3Bcpn.3Pg5NbcxRn3iCYV-%3Bver.2%3Bcmt.10.056%3Bfmt.248%3Bfs.0%3Brt.42.769%3Badformat.15_2_1%3Bcontent_v.dQw4w9WgXcQ%3Blact.48984%3Bcl.1027832176%3Bmos.0%3Bstate.9%3Bvolume.100%3Bcaoe.2%3Bcapsv.214857033%3Bcbrand.huanglong%3Bcbr.Cobalt%3Bcbrver.25.lts.30.1034943-gold%3Bccrv.13%3Bc.TVHTML5%3Bcver.7.20261123.19.00%3Bctheme.CLASSIC%3Bcplayer.UNIPLAYER%3Bcmodel.SMART_TV%3Bcos.Android%3Bcosver.15%3Bcplatform.TV%3Bautoplay.1%3Bsautoplay.1%3Bdelay.28%3Bhl.fr_FR%3Bcr.MA%3Blen.178.441%3Bafmt.251%3Bmuted.0%3Bdocid.DP-i9JIEJ60%3Bei.sgoMa4fZCbji8uMP6b6kiAo%3Bplid.AAZhaH41OE57ZNcI%3Badcontext.CAESEwjojbTxh62YAxU3rHwGHTjJBoYgASgEMAE%3Baqi.sQoMa6jxJrfY8uMPuJKbsAg%3Bhost_cpn.whIuJnVYV1zPMc5f%3Bof.BxxvRzYmLqFg7zqpbtdwaw%3Bvct.10.056%3Bvd.178.441%3Bvpl.0.000-10.056%3Bvbu.0.000-5.499%3Bvbs.0.000-178.441%3Bvpa.0%3Bvsk.0%3Bven.0%3Bvpr.1%3Bvrs.4%3Bvns.2%3Bvec.null%3Bvemsg.%3Bvvol.0.9749897718429565%3Bvdom.1%3Bvsrc.1%3Bvw.1920%3Bvh.1080%3Bdvf.0%3Btvf.132%3Blct.10.056%3Blsk.0%3Blmf.0%3Blbw.984104.096%3Blhd.0.433%3Blst.0.000%3Blaa.itag_251_type_3_src_reslicemakeSliceInfosMediaBytes_segsrc_reslicemakeSliceInfosMediaBytes_seg_0_range_569-152744_time_0.0-10.0_off_0_len_152176_end_1%3Blva.itag_248_type_3_src_reslicemakeSliceInfosMediaBytes_segsrc_reslicemakeSliceInfosMediaBytes_seg_0_range_829-643971_time_0.0-5.5_off_0_len_643143_end_1%3Blar.itag_251_type_3_src_reslicemakeSliceInfosMediaBytes_segsrc_reslicemakeSliceInfosMediaBytes_seg_0_range_569-152744_time_0.0-10.0_off_0_len_152176_end_1%3Blvr.itag_248_type_3_src_reslicemakeSliceInfosMediaBytes_segsrc_reslicemakeSliceInfosMediaBytes_seg_0_range_829-643971_time_0.0-5.5_off_0_len_643143_end_1%3Blaq.0%3Blvq.0%3Blab.0.000-10.001%3Blvb.0.000-5.499%3BreqBlocked.ratelimited%3Blsrt.12372%3Brelative_loudness.-4.090%3Boptimal_format.1080p%3Buser_qual.0%3Brelease_version.youtube.player.web_20261122_05_RC00%3Bdebug_videoId.DP-i9JIEJ60%3Bwsd.30058%3Bwtd.18%3Bwn.timeout%3Bwdup.0%2C47.961%3Anet.connect%3A%3A10.056%3Arn.28%3Brt.41%3Blb.0%3Bstall.0%3Bht.NaN%3Belt.NaN%3Belb.0%3Bulb.0%3Bult.0%3Bpb.1%3Bpt.433%3Bse.0%3Bshost.rr2---sn-apn7en7e.googlevideo.com%3Bptime.10056%3Brtype.0%3Bbrl.i.251_st.0_e.10001_d.10001_sn.1_en.1%3Bi.248_st.0_e.5500_d.5500_sn.1_en.1%3Bps.%3Breq.sabr&ctmp=sundrn%3At.47913%3Bb.0%3Blt.10.055905%2Csundrn%3At.47913%3Bb.0%3Blt.10.055905%2Csundrn%3At.47914%3Bb.0%3Blt.10.055905
+
+RESPONSE HTTP/1.1 204 No Content
+content-type: text/html; charset=UTF-8
+date: Sun, 29 Nov 2026 11:22:14 GMT
+pragma: no-cache
+expires: Fri, 01 Jan 1990 00:00:00 GMT
+cache-control: no-cache, must-revalidate
+cross-origin-resource-policy: cross-origin
+access-control-allow-origin: https://www.youtube.com
+access-control-allow-credentials: true
+x-content-type-options: nosniff
+server: Video Stats Server
+content-length: 0
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

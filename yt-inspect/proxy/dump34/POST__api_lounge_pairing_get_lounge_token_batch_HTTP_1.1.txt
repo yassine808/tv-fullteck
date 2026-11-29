@@ -1,0 +1,44 @@
+REQUEST POST /api/lounge/pairing/get_lounge_token_batch HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 75
+x-goog-visitor-id: CgtjVk1MeFRERG9KSSijobDYBjIKCgJNQRIEGgAgD0gBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UEREMTdleUx2aERaWDlkZTVYSW5ZUklXa3d2OG9kQjF6S2lpR1dGdVF2X3VEYUxrS3dSanE5YXBzSW1SanZZY3Q4UWFsN05ER0dHdU9CSC1aMjBhUlZqN0ZMeE40VlhOOVU5YWRLNVRYdW9sWV9wOE5Qb3FpYUM3bUtCVkd6VkF5OTEwZDVaeWlRY2VyUE1UcUxXTlN1bElqb1pKM0piVEVjUzgycUNUT0FQYVZOQjhGWFRpcGp5Z0ZNa1VCSEZqMWFsOHdVVHlzR0d3WTRtRV9iME80dDA4aUt4dFFjSG5CbXRnRk1DSHB2OWFhNXBQVW02SkxIWExOckVrcXdTNXJlTHhQTjhwMzlEbUpGbUlVa2Y3ZHpnYw%3D%3D
+x-youtube-client-name: 7
+x-youtube-client-version: 7.20261123.19.00
+x-youtube-page-cl: 1028594149
+x-youtube-page-label: youtube.kabuki.web_20261123_19_RC00
+x-youtube-utc-offset: 0
+x-youtube-ad-signals: dt=1795952804225&flash=0&frm&u_tz&u_his&u_h=1080&u_w=1920&u_ah=1080&u_aw=1920&u_cd=24&bc=24&bih=1080&biw=1920&brdim=%2C%2C0%2C0%2C1920%2C%2C1920%2C1080%2C1920%2C1080&vis=1&wgl&ca_type=image
+content-type: application/x-www-form-urlencoded
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CNWFiM7nyL_0ARCYsYSMha2YAxic1MX9ha2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME9URXlNelUyT0RNM09UazVNdz09ELGesNgGGI+QsNgG; VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgDw%3D%3D; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795952805,"aA":1795952805,"It":0}
+
+
+BODY
+screen_ids=7a924198c8a922e30f22390765c084a92a8710636135b3850fbf3a046dfc680c
+
+RESPONSE HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+content-encoding: gzip
+date: Sun, 29 Nov 2026 11:46:57 GMT
+expires: Sun, 29 Nov 2026 11:46:57 GMT
+cache-control: private, max-age=0
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+content-security-policy: frame-ancestors 'self'
+x-xss-protection: 1; mode=block
+server: GSE
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+{"screens":[{"screenId":"7a924198c8a922e30f22390765c084a92a8710636135b3850fbf3a046dfc680c","refreshIntervalInMillis":1123200000,"remoteRefreshIntervalMs":79200000,"refreshIntervalMs":1123200000,"loungeTokenLifespanMs":1209600000,"loungeToken":"AELpD4ugUO01PEHJMoMvCOcGg9QcJOfzTmRJsEuy-s4aec6btEBcHMajBE2lE0ApJ7CNXcICZ2GNBTtIkkfdLq1bY5iaXam2xFN8Gd-kE6ReefoASKMruyWRVXcFXnjrtxYDlfezbuEOdqFqNRPooO35aO5Zip5I9dmNd4SN8XgL4zjJge4xNmw","remoteRefreshIntervalInMillis":79200000,"expiration":1797076017416}]}

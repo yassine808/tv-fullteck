@@ -1,0 +1,37 @@
+REQUEST GET /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=24d78507-f991-469b-8226-cc3eca301599&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4siJ388O0POJio2uHAKVtH9GfZaICcWCmQBY44pstJwYXJTyao7EMS-hZlzMjAsOcLSuovsN9QF6M4_MHRsnrPOr0ofP5O2TLGx_Nr_nbzCtzRGgFNzIcHRN2k6j0UWg1t5pfbJcVXQhLknTDHR3EDe04h4QuOwYmF7PUoRMYtIkqe0DkU&VER=8&v=2&RID=rpc&SID=CB11F0780686B404&CI=1&AID=22&gsessionid=CFpDTHr8Q5gJCfylkIOEp07gCnKV1OVRi4Fj8OnXSY0&TYPE=xmlhttp&zx=30qbdwmbrc04&t=1 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgGw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09ELCDsNgGGLCDsNgG; yt-dev.storage-integrity=true; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795948976,"aA":1795949343,"It":0}; S=youtube_lounge_remote=CFpDTHr8Q5gJCfylkIOEp07gCnKV1OVRi4Fj8OnXSY0
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Sun, 29 Nov 2026 10:52:57 GMT
+content-type: text/plain; charset=utf-8
+transfer-encoding: chunked
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+server: GSE
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY
+17
+[[23,["noop"]]
+]
+17
+[[24,["noop"]]
+]

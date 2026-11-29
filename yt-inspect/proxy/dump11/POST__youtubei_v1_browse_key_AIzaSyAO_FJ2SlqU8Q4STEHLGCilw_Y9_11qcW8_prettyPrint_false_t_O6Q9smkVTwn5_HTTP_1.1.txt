@@ -1,0 +1,31 @@
+REQUEST POST /youtubei/v1/browse?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8&prettyPrint=false&t=O6Q9smkVTwn5 HTTP/1.1
+
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 7.1.2; Fire OS 6.0) Cobalt/22.lts.3.306369-gold (unlike Gecko) v8/8.8.278.8-jit gles Starboard/13, Amazon_ATV_mediatek8695_2019/NS6294 (Amazon, AFTMM, Wireless) com.amazon.firetv.youtube/22.3.r2.v66.0
+referer: https://www.youtube.com/tv
+accept-encoding: gzip, deflate
+x-goog-visitor-id: CgtRajhKa3FHV29FZyj9-K3YBjIKCgJNQRIEGgAgHEgBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UERCU05KQ1o5UHhZYnB6UjFXVURTazRUTlMwYWtFLVZVb0JaMXpwaWxBUWtGSlhVa0htSk1aZnpRTEUtTnJZN29zb3ctMEcyeGtXSnhoR1ZlZmhGU3d5cktxdUxhTkdOZHZUUVNva1JGX2JPNzR5YkdWTWI1a0pJS0diY0czclRBQjYwX2tsTXcxS3lvOS14eEQ3aHVkWkZ0SlNpbHd0aXBiRmlSRHpoRWxPTnZBaWxrN0ZVODdTZ0ZNa1VCSEZqMWFoTDF1UFdGWmJnVkFmbUxTUWt6TU8yY3dfdEs5MGJxanBzZUFiY0RRWHNJYjdKMmcyeWtXRVBfb1lERmJJYW8xZ2tvTmh5aVlYbmdHN0dzNDBBd0dBOA%3D%3D
+content-type: application/json
+content-length: 1215
+host: www.youtube.com
+connection: Keep-Alive
+
+
+BODY
+{"context":{"client":{"clientName":"TVHTML5","clientVersion":"7.20260901.15.00","clientScreen":"WATCH","userAgent":"Mozilla/5.0 (Linux armeabi-v7a; Android 7.1.2; Fire OS 6.0) Cobalt/22.lts.3.306369-gold (unlike Gecko) v8/8.8.278.8-jit gles Starboard/13, Amazon_ATV_mediatek8695_2019/NS6294 (Amazon, AFTMM, Wireless) com.amazon.firetv.youtube/22.3.r2.v66.0","browserName":"Cobalt","browserVersion":"22.lts.3.306369-gold","tvAppInfo":{"appQuality":"TV_APP_QUALITY_FULL_ANIMATION","zylonLeftNav":true},"webpSupport":false,"animatedWebpSupport":true,"acceptLanguage":"fr-FR","acceptRegion":"FR","utcOffsetMinutes":"0","visitorData":"CgtRajhKa3FHV29FZyj9-K3YBjIKCgJNQRIEGgAgHEgBYqoCCqcCQ3RvQkNBVVNqQUVCREI2UERCU05KQ1o5UHhZYnB6UjFXVURTazRUTlMwYWtFLVZVb0JaMXpwaWxBUWtGSlhVa0htSk1aZnpRTEUtTnJZN29zb3ctMEcyeGtXSnhoR1ZlZmhGU3d5cktxdUxhTkdOZHZUUVNva1JGX2JPNzR5YkdWTWI1a0pJS0diY0czclRBQjYwX2tsTXcxS3lvOS14eEQ3aHVkWkZ0SlNpbHd0aXBiRmlSRHpoRWxPTnZBaWxrN0ZVODdTZ0ZNa1VCSEZqMWFoTDF1UFdGWmJnVkFmbUxTUWt6TU8yY3dfdEs5MGJxanBzZUFiY0RRWHNJYjdKMmcyeWtXRVBfb1lERmJJYW8xZ2tvTmh5aVlYbmdHN0dzNDBBd0dBOA%3D%3D"},"user":{"enableSafetyMode":false,"lockedSafetyMode":false}},"racyCheckOk":true,"contentCheckOk":true,"browseId":"FEsubscriptions"}
+
+RESPONSE HTTP/1.1 200 OK
+content-type: application/json; charset=UTF-8
+vary: Referer
+content-encoding: gzip
+date: Sun, 29 Nov 2026 01:14:58 GMT
+server: scaffolding on HTTPServer2
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+{"responseContext":{"serviceTrackingParams":[{"service":"GFEEDBACK","params":[{"key":"browse_id","value":"FEsubscriptions"},{"key":"browse_id_prefix","value":""},{"key":"logged_in","value":"0"}]}],"maxAgeSeconds":0,"responseId":"IhMIy-W9rICsmAMVky0GAB3Bmhbu"},"contents":{"tvBrowseRenderer":{"content":{"tvSurfaceContentRenderer":{"content":{"genericPromoRenderer":{"title":{"runs":[{"text":"Découvrez les nouveautés de vos chaînes préférées"}]},"bodyText":{"runs":[{"text":"Connectez-vous pour accéder à vos abonnements"}]},"actionButton":{"buttonRenderer":{"isDisabled":false,"text":{"runs":[{"text":"Se connecter"}]},"navigationEndpoint":{"clickTrackingParams":"CAMQ8FsiEwjL5b2sgKyYAxWTLQYAHcGaFu7KAQQ4CV8N","signInEndpoint":{"nextEndpoint":{"clickTrackingParams":"CAMQ8FsiEwjL5b2sgKyYAxWTLQYAHcGaFu7KAQQ4CV8N","browseEndpoint":{"browseId":"FEsubscriptions"}}}},"trackingParams":"CAMQ8FsiEwjL5b2sgKyYAxWTLQYAHcGaFu4="}},"trackingParams":"CAIQ4ToiEwjL5b2sgKyYAxWTLQYAHcGaFu4="}},"header":{"tvSurfaceHeaderRenderer":{"title":{"runs":[{"text":"Abonnements"}]}}},"trackingParams":"CAEQ0IwDIhMIy-W9rICsmAMVky0GAB3Bmhbu"}}}},"trackingParams":"CAAQhGciEwjL5b2sgKyYAxWTLQYAHcGaFu7KAQQ4CV8N"}

@@ -1,0 +1,34 @@
+REQUEST GET /pagead/adview?ai=CoEk6HgQMa6XbFoOB7_UPwtHt-ALw-oqniwH1gsCdshZkEAEgAGD5A4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAH83MKSKKkCkCxtdHqWUz6oAwSqBJsCT9DAKhbsAAHzESsrPHewTy2TbppvrauJyu6FvK2Jn6jeS9HN5Jx96Tv-2QDuTahdXy-kLGh8e_oHEKQgZ7HrfGfDBPGPlHBW1C0FDG3s6OQ3pqbuJivnDgTvbz-EQ2kTrcBHVzE6iYKVh54CPHo5UThemihrftyYjHtPNhMYZoFdzmlF9D_q2bSoHnrgGRfrzkFKun8nAxgZT96p5GRTtTyXUzsYxx0f7M2UEj_LXx1qSd1Wc58GJnBtdCXQgz5icNadNwSwWzj4X97hKXJyHtqAGeBrMhsQNm0rx0keurqGwAni5N_wDDKqA-LYC8SdwtIP2ZeWG_hcihq1VUblXOOBYeWFBLCBk_UWcEmkbtau54RwvvLYsM4AxMAEtcnihOwFiAWWvtG8W5IFDQgSMJuomdaC8dy-3QGSBQgIE3jps6zzAqAGVdgGBYAH_JST8gKQBwSoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsdwbqAewm7ECqAf9srECqAfIz7ECqAfJz7ECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAee6rECqAef6rECqAf467ECqAe86rECqAfv8bECqAf8r7ECqAeT4bECqAe3qbECqAeXurECqAfpq7ECkggLM1gxemlDckdWQnOoCAHSCC4IgEEQARheMgKCAjoPgEKAwICAgICAgAKqgIAYSNmg0jVQFFjQ0eHOga2YA2AByAkXyAmPAboLTwgDEAUYBiAHKAEwHEAHSABYCGAAaABwAYgBAJgBAaIBCAoAqAIE2AIC2AEBgAIBiAIUqAIAtQISug8-oAMAugMFdmlncnHFA4Xr0T_QAwDSDAIQAbgT____________AbAUA8AVgYCAQIoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBCgAMADSFwoSAv1OGIIBIgEA&sigh=oTc0iWRRR_A&cid=CAASqgHkaBqd13cj22TEdnXlqCK5zr05vtdq26EklZqxvpVARPXMl3LH1OKzfLJdKif0uKWJwVHQsH6Kgt6Yb2Dy96RE0mFjIl7lrZJFNMfWEDdRYFdXlSO97Eie2SYxqBOq7wIYeZppn5K-VaxAG9Lb3JeEgtb_Zn1YdxbKLrQmjnqHGFfLF2CjSUMqtiIS4DxCNNARXXlOK0Ro-L9AhQsdH3WqKeXnva1UX4NZTg HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgGw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09ELCDsNgGGLCDsNgG; yt-dev.storage-integrity=true; S=youtube_lounge_remote=CFpDTHr8Q5gJCfylkIOEp07gCnKV1OVRi4Fj8OnXSY0; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795948976,"aA":1795949597,"It":0}
+
+
+BODY
+
+
+RESPONSE HTTP/1.1 200 OK
+p3p: policyref="https://www.googleadservices.com/pagead/p3p.xml", CP="NOI DEV PSA PSD IVA IVD OTP OUR OTR IND OTC"
+timing-allow-origin: *
+cross-origin-resource-policy: cross-origin
+content-security-policy: script-src 'none'; object-src 'none'
+access-control-allow-origin: *
+access-control-allow-credentials: true
+content-type: text/html; charset=UTF-8
+x-content-type-options: nosniff
+date: Sun, 29 Nov 2026 10:53:20 GMT
+server: cafe
+content-length: 0
+x-xss-protection: 0
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+
+
+BODY

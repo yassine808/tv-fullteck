@@ -1,0 +1,37 @@
+REQUEST POST /api/lounge/bc/bind?device=LOUNGE_SCREEN&id=24d78507-f991-469b-8226-cc3eca301599&obfuscatedGaiaId&name=YouTube%20on%20TV&app=lb-v4&theme=cl&capabilities=dsp%2Cdpa%2Cmic%2Cntb%2Cads%2Casw%2Capw%2Cpas%2Cdcn%2Cdcp%2Cdrq%2Csvq%2Csads&activeDeviceCapabilities=1&cst=m&mdxVersion=2&screenIdSecret=CixuWi1pOFJEYWI3NklEVFg1TllBZk9oSFM0bk44SlRXcWJZZjVLUW9HMExRPRIMCLeDsNgGEIiMwLsC&enforce_screen_id_secret_validation=true&loungeIdToken=AELpD4tB8HSh7P43heygbDR1KJXsH0MUi4AOUDq7MXhY_oz08CajKbJmcTHDNazHkqrJv6Dy1_gqvsf1SFtHH0aDu3y3i9dWlcp3Rfnc5QFcMVF5O7MZ_cmWtKafREwK-4xwm7i36mLMp_GQpL6lCp5CDnBQorE6pLRuTwt0w6WkKnU6J6DDDz0&VER=8&v=2&SID=56CCDC167D4851C5&RID=77928&AID=4&gsessionid=AUd-sU3dOSD1_eoLOQqCXJ1n7qkTm_7PX-VzJU4oOAw&zx=98902guc6h77&t=1 HTTP/1.1
+
+host: www.youtube.com
+connection: keep-alive
+content-length: 514
+content-type: application/x-www-form-urlencoded
+sec-ch-ua-co-android-build-fingerprint: MediaTek/m7332_eu/m7332_eu:15/PPR2.180905.006.A1/builder06101951:userdebug/dev-keys
+sec-ch-ua-co-android-os-experience: Watson
+sec-ch-ua-co-android-play-services-version: 214857033
+origin: https://www.youtube.com
+user-agent: Mozilla/5.0 (Linux armeabi-v7a; Android 15) Cobalt/25.lts.30.1034943-gold (unlike Gecko) v8/8.8.278.17-jit gles Starboard/16, HL20_ATV_huanglong_0/AP3A.240905.015.A2 (huanglong, SMART_TV) com.google.android.youtube.tv/5.30.340
+accept-encoding: gzip, deflate, br
+accept-language: fr-FR
+cookie: VISITOR_PRIVACY_METADATA=CgJNQRIEGgAgGw%3D%3D; yt-dev.storage-integrity=true; __Secure-ROLLOUT_TOKEN=CKmx56Pa3petFhCY8Oj2ga2YAxiOour3ga2YAw%3D%3D; DEVICE_INFO=ChxOemN4TXpVME1qRXhPREk1TmpreU5qVXhOZz09EPqJsNgGGLCDsNgG; yt.leanback.default::unexpected-restart-dirty-bit-cookie={"startTime":1795949819,"aA":1795949819,"It":0}; S=youtube_lounge_remote=AUd-sU3dOSD1_eoLOQqCXJ1n7qkTm_7PX-VzJU4oOAw
+
+
+BODY
+count=3&ofs=3&req0__sc=onStateChange&req0_state=1081&req0_currentTime=0&req0_duration=19&req0_loadedTime=0&req0_seekableStartTime=0&req0_seekableEndTime=19.686&req0_cpn=KoOXmm5zrOkOEw9A&req0_playabilityStatus=OK&req1__sc=onPlaybackSpeedChanged&req1_playbackSpeed=-1&req1_playbackSpeedInfo=%7B%22playbackSpeed%22%3A1%2C%22isContentSupportVSP%22%3Afalse%7D&req2__sc=onVideoQualityChanged&req2_videoId=VlUcWj37578&req2_qualityLevel=1080&req2_availableQualityLevels=%5B0%2C2160%2C1440%2C1080%2C720%2C480%2C360%2C240%5D
+
+RESPONSE HTTP/1.1 200 OK
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+date: Sun, 29 Nov 2026 10:57:13 GMT
+content-type: text/plain; charset=utf-8
+content-encoding: gzip
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+server: GSE
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+connection: close
+transfer-encoding: chunked
+
+
+BODY
+8
+[1,5,16]
