@@ -140,7 +140,7 @@ live system.
 | `evidence\audit-20261128\`, `evidence\audit-home\` | raw read-only captures from the firmware and HOME audits |
 | `docs\` | `FIRMWARE-AUDIT.md`, `BOOT-AUDIT.md`, `DEEP-AUDIT.md`, `PACKAGE-AUDIT.md`, plans, progress, project story, ad-blocker write-up |
 | `scripts\ci\`, `.github\workflows\ci.yml` | the four CI checks every push must pass (section 9) |
-| `appsootvideo\` | start-up animation generator (`BootAnim.java`, `make.ps1`) |
+| `apps\bootvideo\` | start-up animation generator (`BootAnim.java`, `make.ps1`) |
 | `README.md` | master log: what was done, why, and how to revert |
 | `todo.md` | open work; tick items as they are pushed |
 
