@@ -31,6 +31,11 @@ if git grep -I -n -E '(psk|PreSharedKey)[" ]*[=:>][" ]*"?[^"<* ]{8,}' -- . ':!*.
   while read -r l; do bad "possible Wi-Fi key: ${l:0:120}"; done </tmp/psk.txt
 fi
 
+# account credentials captured in traffic dumps: OAuth refresh/access tokens and Google session cookies
+if git grep -I -l -E 'refresh_token["=: ]+[^"&, ]{20,}|ya29\.[A-Za-z0-9_-]{20,}|(SAPISID|__Secure-[13]PSID|LOGIN_INFO)=[^;" ]{20,}' -- . >/tmp/tok.txt; then
+  bad "$(wc -l </tmp/tok.txt) tracked file(s) hold OAuth tokens or Google session cookies (first: $(head -1 /tmp/tok.txt)); revoke them and purge from history"
+fi
+
 echo "== README.md append-only"
 base=${BASE:-}
 if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then

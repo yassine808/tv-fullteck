@@ -268,6 +268,10 @@ passwords; do not reuse them for anything real.
   `com.tvhome.modern` is installed. That service, when on, opens Projectivy by
   itself after a burst of real-remote BACK presses; `input keyevent` does not
   reproduce it, so test that path with the physical remote.
+- **`yt-inspect\proxy\dump*\` holds live account credentials.** The MITM captures
+  include 7 Google OAuth refresh tokens (found 2026-11-30, tracked since `ca4811d`).
+  Never make this repository public while they are in its history, never paste a dump
+  anywhere, and treat new captures as secrets (CI job 4 fails on them).
 - **PowerShell variables are case-insensitive.** `$s` and `$S` are the same
   variable; a scratch path in `$S` silently replaces the serial in `$s`.
 

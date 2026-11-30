@@ -1766,3 +1766,17 @@ All four passed locally before the first push (job 4: 51 images verified, 2 min 
 
 Also added: `apps\bootvideo\` (start-up animation generator, `BootAnim.java` + `make.ps1`); the video itself is
 not encoded or installed yet.
+
+### Repository NOT made public: account tokens in the YouTube traffic dumps (2026-11-30)
+
+Pre-publication scan of the whole history (`git log --all`): 2031 tracked files under `yt-inspect\proxy\dump*\`
+are raw MITM captures of the TV's YouTube traffic. 7 of them hold **Google OAuth refresh tokens with real values**
+(`refresh_token` followed by 20+ characters; counted, not printed), in history since `ca4811d` (2026-11-29).
+50 files mention `refresh_token`, 20 `SAPISID`, 13 `LOGIN_INFO`. A refresh token stays valid until revoked.
+No private keys, Wi-Fi keys or held-back dumps (`meta\*WifiConfigStore*` etc.) are tracked; author emails are
+GitHub noreply or `yassine@local`.
+
+Decision: the repository stays **private**. Making it public needs, in order: revoke the TV's YouTube/Google
+sessions (Google account > Security > Your devices), purge `yt-inspect/proxy/dump*` from all history
+(`git filter-repo --path-glob 'yt-inspect/proxy/dump*' --invert-paths`), force-push, then change visibility.
+CI job 4 now detects these credential shapes and fails until that is done.
