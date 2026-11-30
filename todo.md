@@ -13,5 +13,16 @@
 - [ ] startup animation instead of the plain "fullteck" screen (generator + frames done; MP4 encode needs ffmpeg approval, then install as /data/local/bootvideo.mp4)
 - [x] 4 CI checks (build, PowerShell, shell/init scripts, repo hygiene)
 - [x] secrets: .env ignored, CI check 5 scans full history (no secrets found; the "7 tokens" were JS code)
-- [ ] make the GitHub repo public: waiting on a decision about images/ (device data), third-party APKs, and the account email in 3 evidence files
+- [x] make the GitHub repo public (account e-mail scrubbed from history first)
 - [x] push the CI commits (all 5 checks green on GitHub)
+
+## Next
+
+- [x] vendor design skills (impeccable, taste-skill) into .claude/skills; impeccable teach -> PRODUCT.md
+- [ ] startup animation: encode with ffmpeg (needs winget install Gyan.FFmpeg or approval), install /data/local/bootvideo.mp4, prove with a reboot
+- [ ] shutdown animation: check what the firmware supports (shutdownanimation / vendor hook)
+- [ ] home redesign with impeccable (new-work: DESIGN.md first), all TV features in one row, resume / what's on
+- [ ] language choice in Réglages (which languages: undecided)
+- [ ] sound bug at power-off: TV must be on to read /data/local/tmp/sleep.log
+- [ ] auto-updater: clarify what it means
+
