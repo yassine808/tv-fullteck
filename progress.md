@@ -41,3 +41,20 @@
   0 missing, exit 0; `sh -n` clean; javac exit 0 for Mitm and four app trees.
 - Next: commit the six backup scripts + four device scripts + README entry,
   push, then wait for the TV before any bench run.
+
+### 2026-11-30 — TV live in scrcpy, panel raised to 1080p120
+
+- Goal: mirror the TV on the PC, then apply the highest real display mode.
+- Done: the TV had moved to `192.168.1.45:5555` (DHCP); a /24 sweep on port 5555
+  found it. scrcpy 5.0.1 mirrors it after dropping `--no-audio` (the TV audio
+  encoder throws and kills the session). The panel has **no 4K mode**: only
+  1280x720 and 1920x1080 at 20/30/60/120 Hz. Set 1920x1080 @ `120.00001` plus
+  `min_refresh_rate=120` / `peak_refresh_rate=120`. Updated the stale `.22`
+  serial in six scripts, `AGENTS.md`, and added the change + revert block to
+  `README.md`, a display row to `bench\results.csv`, and the 4K finding to
+  `bench\README.md`.
+- Verified: `mActiveSfDisplayMode` id 7, `vsyncRate=120.00001`; SurfaceFlinger
+  `VSYNC period: 8333333 ns`; preference reads `1920 1080 120.00001`; scrcpy
+  still running; parser OK on all nine `.ps1`.
+- Next: baseline bench rows (boot needs reboots — ask first). Reboot persistence
+  of the display mode is documented as by-design but not yet tested.

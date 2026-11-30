@@ -1507,3 +1507,69 @@ scripts wrote to `D:\projects\tv-backup\`, which does not exist.
 **Revert:** PC-only. `git revert` the commit titled
 "Fix backup/restore/measurement scripts and device-state paths". There is no
 device state to undo.
+
+---
+
+### Panel set to 1920x1080 @ 120 Hz (2026-11-30)
+
+The TV was pinned to 60 Hz by a user preference. The panel exposes no 4K mode at
+all, so the highest real configuration is 1080p120.
+
+Measured modes (`dumpsys display` -> `mSupportedModes`, display 0):
+
+```
+1280x720  @ 20, 30, 60, 120
+1920x1080 @ 20, 30, 60, 120
+```
+
+Before:
+
+```
+cmd display get-user-preferred-display-mode -> 1920 1080 60.0
+settings get system min_refresh_rate        -> null
+settings get system peak_refresh_rate       -> null
+mActiveSfDisplayMode -> 1920x1080, vsyncRate=60.0
+```
+
+Change (three commands; the first alone did not raise the render cap, the TV
+stayed at 60/20 Hz until the minimum was pinned):
+
+```
+adb shell cmd display set-user-preferred-display-mode 1920 1080 120.00001
+adb shell settings put system peak_refresh_rate 120
+adb shell settings put system min_refresh_rate 120
+```
+
+After:
+
+```
+cmd display get-user-preferred-display-mode -> 1920 1080 120.00001
+settings get system min_refresh_rate        -> 120
+settings get system peak_refresh_rate       -> 120
+mActiveSfDisplayMode -> 1920x1080, vsyncRate=120.00001
+dumpsys SurfaceFlinger -> VSYNC period: 8333333 ns
+```
+
+The exact `120.00001` matters: the HAL reports the mode as `120.00001`, and a
+preference of `120` matched no mode (`mUserPreferredModeId=-1`) until the value
+matched the float. `min_refresh_rate=120` pins the panel there instead of letting
+it idle down to 20 Hz.
+
+Persistence: `cmd display` and `settings` are both persistent stores, so the mode
+survives reboot by design. Not reboot-tested in this session.
+
+**Revert:**
+
+```
+adb shell cmd display set-user-preferred-display-mode 1920 1080 60
+adb shell settings delete system peak_refresh_rate
+adb shell settings delete system min_refresh_rate
+```
+
+Then confirm `get-user-preferred-display-mode` returns `1920 1080 60.0` and
+`dumpsys SurfaceFlinger | grep "VSYNC period"` returns `16666667 ns`.
+
+**ADB address.** The TV came back on the network at `192.168.1.45:5555`, not
+`.22`; the lease moved. All script defaults now use `.45`, and `AGENTS.md` says
+the address is DHCP, so run `adb devices` first. The older `.22` entries above are
+history, not current state.

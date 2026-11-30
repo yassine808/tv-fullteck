@@ -60,8 +60,11 @@ adb shell cmd display set-user-preferred-display-mode <w> <h> <hz>
 
 Procedure: enumerate the modes, then pick 3840x2160 at the highest Hz the panel
 lists. If no 4K mode exists, record that in `results.csv` (`test=display`) and use
-1920x1080 at the highest listed Hz — README shows a 120 Hz mode on this panel while
-the device was left pinned at 60.
+1920x1080 at the highest listed Hz.
+
+Measured 2026-11-30 (`dumpsys display`, display 0): **no 4K mode exists.** The
+panel lists only `1280x720` and `1920x1080`, each at 20 / 30 / 60 / 120 Hz. The
+highest real configuration is `1920x1080 @ 120`, and the TV is set to it.
 
 Do not trust `mActiveModeId` alone: confirm `vsyncRate` from SurfaceFlinger.
 

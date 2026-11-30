@@ -1,1 +1,2 @@
 date,tag,test,metric,value,unit,condition,notes
+2026-11-30,hz120,display,hz,120.00001,Hz,1920x1080 active mode id 7,no 4K mode on panel; before=60.0 Hz mode id 5; revert block in README.md

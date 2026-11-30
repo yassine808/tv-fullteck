@@ -33,7 +33,8 @@ stalled. All nine edited `.ps1` files parse clean.
 
 Known defects being fixed:
 
-- `yt-adblock.ps1` stale serial `192.168.1.45:5555` (device is `.22`).
+- Scripts hardcoded a stale serial: the TV had moved to `192.168.1.45:5555`
+  (DHCP), all defaults updated, `AGENTS.md` now says to check `adb devices`.
 - Docs pointing at the old folder `D:\projects\tv-backup\`.
 - `launcher\build.ps1` building from a `%TEMP%` copy instead of the repo.
 - `cleanup-pass2.ps1` cp1252/UTF-8 mojibake.
@@ -81,9 +82,9 @@ Display target:
 1. Enumerate real modes first: `dumpsys display` → `mSupportedModes`.
 2. Set 3840x2160 at the highest refresh the panel lists
    (`cmd display set-user-preferred-display-mode 3840 2160 <hz>`).
-3. If the panel has no 4K mode, record that fact in `bench\README.md` and use
-   1920x1080 at the highest listed Hz (README shows a 120 Hz mode exists;
-   the device was pinned to 60).
+3. ~~If the panel has no 4K mode~~ **Measured 2026-11-30: there is no 4K mode.**
+   `mSupportedModes` for display 0 lists only 1280x720 and 1920x1080, each at
+   20/30/60/120 Hz. Highest real configuration is 1920x1080 @ 120, applied.
 4. One row in `results.csv` per configuration, with the measured `vsyncRate`.
 
 Note: `ignore_app_preferred_refresh_rate_request=true` on this build, so the panel
@@ -127,4 +128,7 @@ mounted Class B partition. Keep the direct-cable recovery path available.
 - [x] Agent A stopped; its six scripts finished by the parent
 - [x] PowerShell parser pass on all nine edited scripts
 - [x] `verify.ps1` image hash pass: 56 verified, 0 corrupt, 0 missing
+- [x] TV mirrored on the PC with scrcpy 5.0.1 (`--no-audio`: the TV's audio encoder
+      crashes and kills scrcpy)
+- [x] Panel set to 1920x1080 @ 120 Hz; no 4K mode exists on this panel
 - [x] Everything committed and pushed
