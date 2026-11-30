@@ -214,50 +214,65 @@ public class LightStage extends View {
         Canvas c = new Canvas(b);
         Paint q = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
 
-        q.setShader(new LinearGradient(0, 0, 0, bh, new int[]{GROUND_TOP, GROUND_MID, GROUND_LOW},
-                new float[]{0f, .55f, 1f}, Shader.TileMode.CLAMP));
+        // ground: warm dark grey where the light falls (left), deep navy away from it (right)
+        q.setShader(new LinearGradient(0, 0, bw, 0, new int[]{0xFF17151A, 0xFF111219, 0xFF0B0E18},
+                new float[]{0f, .45f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, bw, bh, q);
+        q.setShader(new LinearGradient(0, 0, 0, bh, new int[]{0x00000000, 0x00000000, 0x33000000},
+                new float[]{0f, .6f, 1f}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, bw, bh, q);
 
-        // the air the light falls through: a broad, very soft glow over the left
-        q.setShader(new RadialGradient(bw * .2f, bh * .05f, bw * .55f,
-                new int[]{withA(pal[0], 0x36), withA(pal[0], 0x14), 0}, new float[]{0f, .45f, 1f}, Shader.TileMode.CLAMP));
-        c.drawRect(0, 0, bw, bh, q);
+        // the light: one broad, very soft cone from just above the top edge (~18 % across), spreading
+        // down and a little left, gone by two thirds of the height; no hard beams
+        float sx = bw * .18f, sy = -bh * .08f;
+        q.setMaskFilter(new BlurMaskFilter(bw * .07f, BlurMaskFilter.Blur.NORMAL));
+        Path cone = new Path();
+        cone.moveTo(sx - bw * .07f, sy);
+        cone.lineTo(sx + bw * .09f, sy);
+        cone.lineTo(sx + bw * .26f, bh * .70f);
+        cone.lineTo(sx - bw * .24f, bh * .70f);
+        cone.close();
+        q.setShader(new LinearGradient(0, sy, 0, bh * .7f,
+                new int[]{withA(pal[1], 0xB4), withA(pal[0], 0x5C), withA(pal[0], 0x20), withA(pal[0], 0)},
+                new float[]{0f, .3f, .66f, 1f}, Shader.TileMode.CLAMP));
+        c.drawPath(cone, q);
 
-        // the beams: from a source just above the top edge, ~17 % across, fanning down and right
-        float sx = bw * .17f, sy = -bh * .12f;
-        float[][] beams = {   // angle from vertical (+ = right), half-width at the end (of bw), strength, length (of bh)
-                {-6f, .040f, .30f, .62f}, {1f, .022f, .46f, .70f}, {6f, .050f, .40f, .74f}, {12f, .018f, .52f, .70f},
-                {17f, .036f, .36f, .64f}, {24f, .026f, .30f, .58f}, {31f, .050f, .20f, .52f}};
-        q.setMaskFilter(new BlurMaskFilter(bw * .012f, BlurMaskFilter.Blur.NORMAL));
-        for (float[] be : beams) {
-            double a = Math.toRadians(be[0]);
-            float len = bh * be[3];
+        // inside the cone, a few faint streaks of brighter light, as through dust
+        q.setMaskFilter(new BlurMaskFilter(bw * .022f, BlurMaskFilter.Blur.NORMAL));
+        float[][] streaks = {{-10f, .030f, .28f}, {-2f, .022f, .40f}, {6f, .035f, .32f}, {14f, .020f, .22f}};
+        for (float[] st : streaks) {
+            double a = Math.toRadians(st[0]);
+            float len = bh * .62f;
             float ex = sx + (float) Math.sin(a) * len, ey = sy + (float) Math.cos(a) * len;
-            float half = bw * be[1];
+            float half = bw * st[1];
             float nx = (float) Math.cos(a) * half, ny = -(float) Math.sin(a) * half;
             Path path = new Path();
-            path.moveTo(sx - nx * .2f, sy - ny * .2f);
-            path.lineTo(sx + nx * .2f, sy + ny * .2f);
+            path.moveTo(sx - nx * .3f, sy - ny * .3f);
+            path.lineTo(sx + nx * .3f, sy + ny * .3f);
             path.lineTo(ex + nx, ey + ny);
             path.lineTo(ex - nx, ey - ny);
             path.close();
-            int a0 = (int) (255 * be[2]);
+            int a0 = (int) (255 * st[2]);
             q.setShader(new LinearGradient(sx, sy, ex, ey,
-                    new int[]{withA(pal[1], a0), withA(pal[0], a0 * 2 / 5), withA(pal[0], 0)},
-                    new float[]{0f, .38f, 1f}, Shader.TileMode.CLAMP));
+                    new int[]{withA(pal[1], a0), withA(pal[0], a0 / 3), withA(pal[0], 0)},
+                    new float[]{0f, .45f, 1f}, Shader.TileMode.CLAMP));
             c.drawPath(path, q);
         }
         q.setMaskFilter(null);
-        // where the light enters: a bright, soft source at the top edge
-        q.setShader(new RadialGradient(sx + bw * .02f, 0, bw * .16f,
-                new int[]{withA(pal[1], 0xB0), withA(pal[0], 0x40), 0}, new float[]{0f, .35f, 1f}, Shader.TileMode.CLAMP));
+
+        // the source glow at the top edge, and the light it spills over the whole left side
+        q.setShader(new RadialGradient(sx, 0, bw * .2f,
+                new int[]{withA(pal[1], 0x70), withA(pal[0], 0x26), 0}, new float[]{0f, .4f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, bw, bh, q);
+        q.setShader(new RadialGradient(bw * .16f, bh * .3f, bw * .5f,
+                new int[]{withA(pal[0], 0x1C), withA(pal[0], 0x0A), 0}, new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, bw, bh, q);
 
-        // cool haze low on the left, lying flat on the floor of the stage
-        RadialGradient haze = new RadialGradient(bw * .2f, bh * .86f, bw * .5f,
-                new int[]{withA(pal[4], 0xC8), withA(pal[4], 0x58), 0}, new float[]{0f, .45f, 1f}, Shader.TileMode.CLAMP);
+        // cool haze: a long horizontal band of blue-grey mist low on the left
+        RadialGradient haze = new RadialGradient(bw * .22f, bh * .8f, bw * .42f,
+                new int[]{withA(pal[4], 0xB0), withA(pal[4], 0x50), 0}, new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP);
         Matrix flat = new Matrix();
-        flat.setScale(1f, .38f, bw * .2f, bh * .86f);
+        flat.setScale(1.25f, .2f, bw * .22f, bh * .8f);
         haze.setLocalMatrix(flat);
         q.setShader(haze);
         c.drawRect(0, 0, bw, bh, q);

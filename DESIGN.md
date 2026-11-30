@@ -110,8 +110,9 @@ The ground is dark slate; colour comes from the apps' own banners and from four 
   If nothing is live, there is no amber on screen.
 
 ### Neutral
-- **Stage** (`LightStage`): near-black blue-charcoal ground (#0D0F16 -> #0B0D13 -> #101219), soft rays entering
-  from just above the top-left corner, cool haze lying low on the left, a vignette, and a deep field of light
+- **Stage** (`LightStage`): ground from warm dark grey on the lit left (#17151A) to deep navy on the right
+  (#0B0E18); one broad, very soft cone of light from just above the top-left with faint streaks inside it and a
+  warm spill over the left half; cool haze as a horizontal band low on the left, a vignette, and a deep field of light
   motes (300: sharp pin-points, glowing mid motes, large out-of-focus discs at the bottom left and on the
   right) in a band rising from the lower left to the right. Each line has its own light, cross-faded in 0.9 s:
   **gold** for Récents (rays #E6CFC0, motes #E2A85A), **violet** for Applications (#DCC8EC, #B98AF2), **azure**

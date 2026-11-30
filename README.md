@@ -1939,3 +1939,11 @@ applies to decoded video only.
 - Start-up animation: ground lifts from black, the light blooms out of its source, motes stream out of the light
   into the band; text at 0.9 s, tiles cascade from 1.15 s.
 - Delivered while navigating (119 frames, two runs): 56 fps (3 gaps > 25 ms) and 60 fps (0 gaps).
+
+### Home background light matched to the reference (2026-11-30)
+
+The light is now one broad, very soft cone from just above the top edge (~18 % across) with four faint streaks
+inside it, a glow at the source and a warm spill over the left half; the ground runs from warm dark grey on the
+lit left to deep navy on the right; the cool haze is a long horizontal band low on the left. No hard beams.
+Still one baked layer per palette (gold / violet / azure). Delivered while navigating: 60 fps, 0 gaps > 25 ms
+(119 frames).
