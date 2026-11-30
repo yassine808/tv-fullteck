@@ -4,42 +4,134 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aperçu écran de veille</title>
+<!--
+  Preview params (optional):  ?at=18:40   start the clock at a given local time
+                              ?speed=120  run time faster (120× → 2 min per second)
+  e.g. screensaver.html?at=05:30&speed=180 to watch dawn break over Fajr.
+-->
 <style>
-  @font-face { font-family: Inter; src: url(data:font/ttf;base64,{{INTER}}) format('truetype'); font-weight: 100 900; }
-  @font-face { font-family: Kufi;  src: url(data:font/ttf;base64,{{KUFI}})  format('truetype'); font-weight: 100 900; }
-  html, body { margin: 0; height: 100%; overflow: hidden; cursor: none; }
-  body { background: radial-gradient(120% 90% at 50% 0%, #101216 0%, #07080A 60%); color: #F2F3F5;
-         display: flex; align-items: center; justify-content: center;
-         opacity: 0; animation: in 1.6s ease-out .2s forwards; }
-  @keyframes in { to { opacity: 1; } }
-  .wrap { text-align: center; }
-  #time { font: 250 15vw/0.9 Inter, sans-serif; font-variation-settings: 'opsz' 32;
-          letter-spacing: -0.045em; font-feature-settings: 'tnum' 1, 'cv11' 1; transition: opacity .6s ease; }
-  #fr   { font: 500 1.5vw/1 Inter, sans-serif; text-transform: uppercase; letter-spacing: .28em;
-          color: #9AA1AC; margin-top: 2vw; transition: opacity .6s ease; }
-  #hijri{ font: 300 1.75vw/1.5 Kufi, sans-serif; color: #C9A86A; direction: rtl; margin-top: 1vw; transition: opacity .6s ease; }
-  .rule { width: 4vw; height: 1px; background: rgba(255,255,255,.16); margin: 2.4vw auto 2.2vw; }
-  #prayers { display: flex; align-items: flex-end; justify-content: center; gap: 3.2vw; direction: rtl; }
-  .p { display: flex; flex-direction: column; align-items: center; color: #6E7581;
-       transition: color .8s ease, transform .8s ease; transform-origin: 50% 100%; }
-  .p .n { font: 400 1.45vw/1.3 Kufi, sans-serif; }
-  .p .t { font: 400 1.6vw/1.2 Inter, sans-serif; font-feature-settings: 'tnum' 1; letter-spacing: .02em; direction: ltr; }
-  .p.next { color: #F2F3F5; transform: scale(1.45); }
-  .p.next .n { color: #C9A86A; }
-  .p.next .t { font-weight: 500; }
-  #place { font: 500 .95vw/1 Inter, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #4C525C; margin-top: 2.6vw; }
-  .fade { opacity: 0; }
+  @font-face { font-family: Inter;    src: url(data:font/ttf;base64,{{INTER}})    format('truetype'); font-weight: 100 900; }
+  @font-face { font-family: Fraunces; src: url(data:font/ttf;base64,{{FRAUNCES}}) format('truetype'); font-weight: 100 900; }
+  @font-face { font-family: Amiri;    src: url(data:font/ttf;base64,{{AMIRI}})    format('truetype'); font-weight: 400; }
+
+  :root {
+    --ink:  #EFE8DC;
+    --ink2: rgba(239,232,220,.64);
+    --ink3: rgba(239,232,220,.34);
+    --gold: #DCBD80;
+    --gold2: rgba(220,189,128,.55);
+    --mist: rgba(150,160,190,.10);
+  }
+  html, body { margin: 0; height: 100%; overflow: hidden; cursor: none; background: #04060C; }
+  body { color: var(--ink); opacity: 0; transition: opacity 2.6s ease; }
+  body.ready { opacity: 1; }
+
+  /* ── background layers ─────────────────────────────────── */
+  .layer { position: fixed; inset: 0; pointer-events: none; }
+  #sky canvas, #stars canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #sky canvas { transition: opacity 6s linear; }
+  #stars { transition: opacity 8s ease; }
+  #stars canvas:nth-child(1) { animation: twinkle 9s ease-in-out infinite alternate; }
+  #stars canvas:nth-child(2) { animation: twinkle 13s ease-in-out -6s infinite alternate; }
+  @keyframes twinkle { from { opacity: .3; } to { opacity: 1; } }
+  #mist { left: -25%; right: -25%; top: 56%; bottom: 8%;
+          background: radial-gradient(38% 50% at 28% 50%, var(--mist), transparent 72%),
+                      radial-gradient(30% 42% at 70% 58%, var(--mist), transparent 72%),
+                      radial-gradient(26% 36% at 50% 40%, var(--mist), transparent 72%);
+          transition: background 8s linear;
+          animation: mist 240s ease-in-out infinite alternate; }
+  @keyframes mist { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
+  #veil { background:
+            radial-gradient(58% 52% at 50% 44%, rgba(3,4,9,.46), rgba(3,4,9,0) 72%),
+            linear-gradient(to bottom, rgba(3,4,9,.30), rgba(3,4,9,0) 34%); }
+  #grain { opacity: .055; background-size: 220px 220px; }
+
+  /* ── foreground ────────────────────────────────────────── */
+  #stage { position: fixed; inset: 0; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; padding-bottom: 1vw; box-sizing: border-box;
+           transition: transform 6s linear; text-shadow: 0 0 .5em rgba(2,3,8,.35); }
+
+  .slot { display: inline-grid; justify-items: center; width: calc(var(--dw, .6) * 1em); }
+  .slot > span, .swap > span { grid-area: 1 / 1; will-change: transform, opacity, filter; }
+  .sep  { display: inline-block; text-align: center; }
+  .swap { display: inline-grid; justify-items: center; }
+
+  #clock { font-family: Fraunces, serif; font-weight: 200; font-size: 15.5vw; line-height: 1;
+           font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 0;
+           font-variant-numeric: lining-nums; direction: ltr; display: flex; align-items: baseline;
+           color: var(--ink); }
+  #clock .sep { width: .3em; transform: translateY(-.06em); color: var(--gold);
+                animation: breathe 5s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { opacity: .28; } 50% { opacity: .7; } }
+
+  #greg  { font: 400 1.02vw/1 Inter, sans-serif; letter-spacing: .44em; text-transform: uppercase;
+           color: var(--ink2); margin-top: .6vw; padding-left: .44em; }
+  #hijri { font: 400 2.05vw/1.5 Amiri, serif; color: var(--gold); direction: rtl; margin-top: .55vw; }
+
+  .orn { display: flex; align-items: center; gap: 1.1vw; margin: 1.5vw 0 1.3vw; }
+  .orn i { display: block; width: 7vw; height: 1px; }
+  .orn i:first-child { background: linear-gradient(90deg, transparent, var(--gold2)); }
+  .orn i:last-child  { background: linear-gradient(270deg, transparent, var(--gold2)); }
+  .orn svg { width: 1.05vw; height: 1.05vw; opacity: .8; }
+
+  /* prayer timeline */
+  #tl { position: relative; width: 64vw; height: 8.4vw; }
+  #tl .line { position: absolute; left: 0; right: 0; top: 3.4vw; height: 1px;
+              background: linear-gradient(90deg, transparent, rgba(239,232,220,.2) 9%, rgba(239,232,220,.2) 91%, transparent); }
+  .stop { position: absolute; top: 0; width: 12vw; margin-left: -6vw; height: 100%;
+          transition: opacity 2s ease; }
+  .stop > * { position: absolute; left: 0; right: 0; text-align: center;
+              transition: color 1.8s ease, transform 1.8s cubic-bezier(.2,.8,.2,1), opacity 1.8s ease; }
+  .stop .n  { top: 0; height: 2.85vw; display: flex; align-items: flex-end; justify-content: center;
+              font: 400 1.55vw/1 Amiri, serif; color: var(--ink2); transform-origin: 50% 100%; }
+  .stop .dot { top: 3.4vw; left: 50%; right: auto; width: .38vw; height: .38vw; margin: -.19vw 0 0 -.19vw;
+               border-radius: 50%; background: rgba(239,232,220,.38);
+               transition: background 1.8s, box-shadow 1.8s, transform 1.8s; }
+  .stop .t  { top: 3.95vw; font-family: Fraunces, serif; font-weight: 300; font-size: 1.55vw; line-height: 1.2;
+              font-variation-settings: 'opsz' 40, 'SOFT' 50, 'WONK' 0; font-variant-numeric: lining-nums;
+              color: var(--ink2); direction: ltr; transform-origin: 50% 0; }
+  .stop .t .sep { width: .3em; }
+  .stop .c  { top: 6.5vw; font: 500 .68vw/1 Inter, sans-serif; letter-spacing: .3em; text-transform: uppercase;
+              color: var(--gold); opacity: 0; padding-left: .3em; }
+  .stop.past { opacity: .5; }
+  .stop.on .n   { color: var(--gold); transform: scale(1.28); }
+  .stop.on .t   { color: var(--ink); transform: scale(1.3); }
+  .stop.on .c   { opacity: .9; }
+  .stop.on .dot { background: var(--gold); transform: scale(1.7);
+                  box-shadow: 0 0 .7vw .18vw rgba(220,189,128,.5); }
+
+  #bead { position: absolute; top: 3.4vw; left: 50%; width: 0; height: 0;
+          transition: left 3s cubic-bezier(.4,0,.2,1), opacity 2s ease; }
+  #bead::before { content: ''; position: absolute; width: .44vw; height: .44vw; margin: -.22vw;
+                  border-radius: 50%; background: #F6E3B4; box-shadow: 0 0 .9vw .25vw rgba(246,227,180,.32); }
+  #bead::after  { content: ''; position: absolute; top: -.5px; left: 0; width: 7vw; height: 1px;
+                  background: linear-gradient(90deg, rgba(220,189,128,.55), transparent); }
+
+  #place { font: 500 .66vw/1 Inter, sans-serif; letter-spacing: .55em; text-transform: uppercase;
+           color: var(--ink3); margin-top: .9vw; padding-left: .55em; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div id="time"></div>
-  <div id="fr"></div>
-  <div id="hijri"></div>
-  <div class="rule"></div>
-  <div id="prayers"></div>
+<div class="layer" id="sky"><canvas></canvas><canvas></canvas></div>
+<div class="layer" id="stars"><canvas></canvas><canvas></canvas></div>
+<div class="layer" id="mist"></div>
+<div class="layer" id="veil"></div>
+
+<div id="stage">
+  <div id="clock"></div>
+  <div id="greg" class="swap"></div>
+  <div id="hijri" class="swap"></div>
+  <div class="orn"><i></i>
+    <svg viewBox="-10 -10 20 20" fill="none" stroke="#DCBD80" stroke-width=".9">
+      <rect x="-6" y="-6" width="12" height="12"/><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)"/>
+      <circle r="1.4" fill="#DCBD80" stroke="none"/>
+    </svg><i></i></div>
+  <div id="tl"><div class="line"></div><div id="bead"></div></div>
   <div id="place">Rabat · Salé</div>
 </div>
+
+<div class="layer" id="grain"></div>
+
 <script>
   // Same rules as ClockDream.java / PrayerTimes.java.
   const HIJRI_OFFSET_DAYS = -1;
@@ -55,7 +147,7 @@
     const D = jd - 2451545.0, g = fix(357.529 + 0.98560028 * D, 360), q = fix(280.459 + 0.98564736 * D, 360);
     const L = fix(q + 1.915 * Math.sin(rad(g)) + 0.020 * Math.sin(rad(2 * g)), 360), e = 23.439 - 0.00000036 * D;
     const RA = fix(deg(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(L)), Math.cos(rad(L)))) / 15, 24);
-    return { decl: deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(L)))), eqt: q / 15 - RA };
+    return { decl: deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(L)))), eqt: q / 15 - RA, L };
   }
   function prayerTimes(date) {
     const y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
@@ -80,42 +172,320 @@
     return out;
   }
 
+  /* ── clock source (real time, or simulated via ?at= & ?speed=) ───────── */
+  const qs = new URLSearchParams(location.search);
+  const SPEED = Math.max(1, +qs.get('speed') || 1);
+  const T0 = Date.now();
+  let OFFSET = 0;
+  if (/^\d{1,2}:\d{2}$/.test(qs.get('at') || '')) {
+    const [H, M] = qs.get('at').split(':').map(Number), d = new Date(); d.setHours(H, M, 0, 0);
+    OFFSET = d - T0;
+  }
+  const clockNow = () => new Date(T0 + OFFSET + (Date.now() - T0) * SPEED);
+
+  /* ── helpers ─────────────────────────────────────────────────────────── */
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
   const hm = dt => pad(dt.getHours()) + ':' + pad(dt.getMinutes());
-  function set(el, txt) {
-    if (el.textContent === txt) return;
-    if (!el.textContent) { el.textContent = txt; return; }
-    el.classList.add('fade');
-    setTimeout(() => { el.textContent = txt; el.classList.remove('fade'); }, 600);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const rgba = (c, a = 1) => `rgba(${c.map(Math.round).join(',')},${a})`;
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+
+  /* ── motion: soft digit roll ─────────────────────────────────────────────
+     The old version faded the WHOLE clock to 0 and swapped the text → visible
+     blink every minute. Now only the glyphs that change move: the old one lifts
+     and dissolves, the new one rises in behind it. Nothing else is touched.  */
+  const OUT = { duration: 900,  easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' };
+  const IN  = { duration: 1400, easing: 'cubic-bezier(.16,1,.3,1)',  fill: 'backwards' };
+  function swapGlyph(box, text, delay, lift = .3, blur = .045) {
+    const olds = [...box.children];
+    const nw = document.createElement('span'); nw.textContent = text; box.appendChild(nw);
+    if (delay < 0) { olds.forEach(o => o.remove()); return; }
+    for (const o of olds) {
+      o.getAnimations().forEach(a => a.finish());
+      o.animate([{ transform: 'translateY(0)', opacity: 1, filter: 'blur(0)' },
+                 { transform: `translateY(-${lift}em)`, opacity: 0, filter: `blur(${blur}em)` }],
+                { ...OUT, delay }).onfinish = () => o.remove();
+    }
+    nw.animate([{ transform: `translateY(${lift}em)`, opacity: 0, filter: `blur(${blur}em)` },
+                { transform: 'translateY(0)', opacity: 1, filter: 'blur(0)' }],
+               { ...IN, delay: delay + 200 });
   }
-  // build prayer cells once
+  // fixed-format digits ("00:00"): one slot per digit, cascades right → left like an odometer
+  function roller(el, tpl) {
+    const slots = [...tpl].map(ch => {
+      const s = document.createElement('span');
+      if (/\d/.test(ch)) s.className = 'slot'; else { s.className = 'sep'; s.textContent = ch; }
+      el.appendChild(s); return s;
+    });
+    let cur = null;
+    return (str, animate = true) => {
+      if (str === cur) return;
+      const prev = cur; cur = str;
+      const idx = [];
+      for (let i = 0; i < str.length; i++) if (slots[i].className === 'slot' && (!prev || prev[i] !== str[i])) idx.push(i);
+      idx.reverse().forEach((i, k) => swapGlyph(slots[i], str[i], prev && animate ? k * 120 : -1));
+    };
+  }
+  // free text: the whole line rises gently into place
+  function swapper(el) {
+    let cur = null;
+    return (str, animate = true) => {
+      if (str === cur) return;
+      const first = cur === null; cur = str;
+      swapGlyph(el, str, first || !animate ? -1 : 0, .45, .08);
+    };
+  }
+  // measure the widest digit so slots are exactly glyph-wide (no jitter, no gaps)
+  function fitDigits(el) {
+    const probe = document.createElement('span'); probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+    el.appendChild(probe);
+    let w = 0; for (let d = 0; d <= 9; d++) { probe.textContent = d; w = Math.max(w, probe.getBoundingClientRect().width); }
+    const fs = parseFloat(getComputedStyle(probe).fontSize); probe.remove();
+    el.style.setProperty('--dw', (w / fs + .01).toFixed(3));
+  }
+
+  /* ── sky: sun & moon over Rabat, painted to match the hour ───────────── */
+  function altAz(Hdeg, dec) {
+    const p = rad(LAT), h = rad(Hdeg), d = rad(dec);
+    return { alt: deg(Math.asin(Math.sin(p) * Math.sin(d) + Math.cos(p) * Math.cos(d) * Math.cos(h))),
+             A: deg(Math.atan2(Math.sin(h), Math.cos(h) * Math.sin(p) - Math.tan(d) * Math.cos(p))) }; // from south, + west
+  }
+  function sky(now) {
+    const jd = now.getTime() / 864e5 + 2440587.5, s = sun(jd);
+    const eqt = s.eqt - 24 * Math.round(s.eqt / 24), ut = (now.getTime() / 36e5) % 24;
+    const H = (ut + LNG / 15 + eqt - 12) * 15, sunP = altAz(H, s.decl);
+    const SYN = 29.530588853, age = fix((now - Date.UTC(2000, 0, 6, 18, 14)) / 864e5, SYN);
+    const elong = age / SYN * 360, mlam = s.L + elong;
+    const moonP = altAz(H - elong, deg(Math.asin(Math.sin(rad(23.44)) * Math.sin(rad(mlam)))));
+    return { sun: sunP, moon: { ...moonP, phase: age / SYN } };
+  }
+  // zenith / mid / horizon colours by sun altitude — kept deliberately dim and desaturated
+  const PAL = [
+    [-90, '#03050B', '#060915', '#0A0F1D'],
+    [-18, '#04060E', '#090D1B', '#111628'],
+    [-12, '#070A1A', '#131A33', '#272238'],
+    [ -6, '#0C1330', '#2A2848', '#5B3B4B'],
+    [ -2, '#152046', '#44385B', '#A0604E'],
+    [  2, '#1B2C52', '#4E5376', '#C58A5F'],
+    [  8, '#203860', '#4E6587', '#A58C76'],
+    [ 20, '#1D3A5E', '#3B5A7E', '#7D8B95'],
+    [ 90, '#1A3860', '#33567E', '#6A8395'],
+  ].map(([a, ...c]) => [a, ...c.map(hex)]);
+  function palette(alt) {
+    let i = 0; while (i < PAL.length - 2 && alt > PAL[i + 1][0]) i++;
+    const [a0, ...c0] = PAL[i], [a1, ...c1] = PAL[i + 1], t = clamp((alt - a0) / (a1 - a0));
+    return c0.map((c, k) => mix(c, c1[k], t));
+  }
+  const HORIZON = .69;
+  const RIDGES = [  // base height, [amplitude, frequency, phase]…  — far → near
+    [.690, [[.016, 2.1, .3], [.008, 5.3, 1.7], [.003, 13, 2.2]]],
+    [.772, [[.022, 1.6, 2.1], [.009, 4.1, .4], [.0035, 11, 1.1]]],
+    [.872, [[.028, 1.2, 4.0], [.011, 3.3, 2.6], [.004, 9, .3]]],
+  ];
+  const ridgeY = (r, xn) => RIDGES[r][0] + RIDGES[r][1].reduce((s, [a, f, p]) => s + a * Math.sin(f * 2 * Math.PI * xn + p), 0);
+  const screenX = A => .5 + .42 * (A / 120);
+  const screenY = alt => HORIZON - alt / 70 * .62;
+  function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const LIGHTS = (() => { const r = rng(7), out = [];
+    for (let i = 0; i < 34; i++) { const xn = i < 24 ? .83 + r() * .16 : .03 + r() * .12, ly = r() < .6 ? 1 : 2;
+      out.push([xn, ly, .004 + r() * .02, .3 + r() * .7]); } return out; })();
+
+  function paintSky(cv, now) {
+    const W = cv.width, H = cv.height, g = cv.getContext('2d'), S = sky(now), alt = S.sun.alt;
+    const [z, m, h] = palette(alt), night = clamp((-alt - 3) / 12);
+    // sky
+    let gr = g.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, rgba(z)); gr.addColorStop(.42, rgba(m)); gr.addColorStop(HORIZON, rgba(h)); gr.addColorStop(1, rgba(mix(h, z, .5)));
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    // sun glow near the horizon (dawn / dusk), soft haze by day
+    const sx = screenX(S.sun.A) * W, sy = screenY(alt) * H;
+    const glow = Math.exp(-Math.pow((alt + 1) / 7, 2));
+    if (glow > .01) {
+      const cy = Math.min(sy, HORIZON * H + H * .03);
+      gr = g.createRadialGradient(sx, cy, 0, sx, cy, W * .6);
+      gr.addColorStop(0, `rgba(255,170,112,${.42 * glow})`); gr.addColorStop(.35, `rgba(240,140,110,${.16 * glow})`); gr.addColorStop(1, 'rgba(240,140,110,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    }
+    if (alt > 4) {
+      const d = clamp((alt - 4) / 20), cy = Math.max(sy, -H * .25);
+      gr = g.createRadialGradient(sx, cy, 0, sx, cy, W * .9);
+      gr.addColorStop(0, `rgba(255,240,220,${.11 * d})`); gr.addColorStop(1, 'rgba(255,240,220,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    }
+    // moon — real phase, bright limb turned toward the sun
+    const M = S.moon, illum = (1 - Math.cos(2 * Math.PI * M.phase)) / 2;
+    if (M.alt > -3 && illum > .015) {
+      const mx = screenX(M.A) * W, my = screenY(M.alt) * H, r = H * .017, vis = .3 + .7 * night;
+      gr = g.createRadialGradient(mx, my, 0, mx, my, r * 7);
+      gr.addColorStop(0, `rgba(244,236,216,${.16 * illum * vis})`); gr.addColorStop(1, 'rgba(244,236,216,0)');
+      g.fillStyle = gr; g.fillRect(mx - r * 7, my - r * 7, r * 14, r * 14);
+      g.save(); g.translate(mx, my); g.rotate(Math.atan2(sy - my, sx - mx));
+      g.fillStyle = `rgba(244,236,216,${.05 * vis})`; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();  // earthshine
+      const c = Math.cos(2 * Math.PI * M.phase);
+      g.fillStyle = `rgba(246,238,220,${.9 * vis})`; g.beginPath();
+      g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, false);
+      g.ellipse(0, 0, r * Math.abs(c), r, 0, Math.PI / 2, -Math.PI / 2, c > 0);
+      g.fill(); g.restore();
+    }
+    // three ridges of hills, receding into haze
+    const base = mix(h, z, .45), ink = [6, 7, 12];
+    const cols = [mix(ink, base, .55), mix(ink, base, .30), mix(ink, base, .13)];
+    for (let r = 0; r < 3; r++) {
+      g.beginPath(); g.moveTo(0, H);
+      for (let x = 0; x <= W + 8; x += 8) g.lineTo(x, ridgeY(r, x / W) * H);
+      g.lineTo(W, H); g.closePath();
+      gr = g.createLinearGradient(0, (RIDGES[r][0] - .04) * H, 0, H);
+      gr.addColorStop(0, rgba(cols[r])); gr.addColorStop(1, rgba(mix(cols[r], ink, .6)));
+      g.fillStyle = gr; g.fill();
+      if (r === 1) minaret(g, .905 * W, ridgeY(1, .905) * H + 2, H, rgba(cols[1]), night);
+      for (const [xn, ly, dy, a] of LIGHTS) if (ly === r && night > 0) {
+        const lx = xn * W, lyy = (ridgeY(r, xn) + dy) * H, rr = H * .0013;
+        g.fillStyle = `rgba(255,196,128,${.55 * a * night})`; g.beginPath(); g.arc(lx, lyy, rr, 0, 7); g.fill();
+      }
+    }
+    return { night, mist: mix(h, [200, 205, 225], .35), mistA: .07 + .06 * (1 - night) };
+  }
+  // a square Maghrebi minaret on the far ridge, its lantern lit after dark
+  function minaret(g, x, y, H, col, night) {
+    const w = H * .013, h = H * .068, lw = w * .46, lh = h * .2;
+    g.fillStyle = col;
+    g.fillRect(x - w * 5.6, y - h * .16, w * 5.3, h * .16 + 3);
+    g.beginPath(); g.ellipse(x - w * 3, y - h * .16, w * 1.15, w * .95, 0, Math.PI, 0); g.fill();
+    g.fillRect(x - w / 2, y - h, w, h + 3);
+    for (let i = 0; i < 4; i++) g.fillRect(x - w / 2 + i * (w - w * .16) / 3, y - h - w * .26, w * .16, w * .27);
+    g.fillRect(x - lw / 2, y - h - lh, lw, lh);
+    g.beginPath(); g.ellipse(x, y - h - lh, lw * .5, lw * .42, 0, Math.PI, 0); g.fill();
+    const top = y - h - lh - lw * .42;
+    g.fillRect(x - w * .035, top - w * .75, w * .07, w * .75);
+    [[.55, .1], [.33, .085], [.14, .07]].forEach(([k, r]) => { g.beginPath(); g.arc(x, top - w * k, w * r, 0, 7); g.fill(); });
+    if (night > 0) {
+      const ly = y - h - lh * .55, gr = g.createRadialGradient(x, ly, 0, x, ly, w * 2.2);
+      gr.addColorStop(0, `rgba(255,200,130,${.45 * night})`); gr.addColorStop(1, 'rgba(255,200,130,0)');
+      g.fillStyle = gr; g.fillRect(x - w * 2.2, ly - w * 2.2, w * 4.4, w * 4.4);
+      g.fillStyle = `rgba(255,214,150,${.85 * night})`; g.fillRect(x - lw * .17, y - h - lh * .78, lw * .34, lh * .5);
+    }
+  }
+  function paintStars(cvs) {
+    const r = rng(42);
+    cvs.forEach(cv => cv.getContext('2d').clearRect(0, 0, cv.width, cv.height));
+    for (let i = 0; i < 190; i++) {
+      const cv = cvs[i % 2], g = cv.getContext('2d'), W = cv.width, H = cv.height;
+      const xn = r(), yn = Math.pow(r(), 1.35) * (ridgeY(0, xn) - .03), b = Math.pow(r(), 2.2), sz = (.5 + b * 1.1) * H / 1080;
+      g.fillStyle = `rgba(232,236,255,${.25 + .6 * b})`; g.beginPath(); g.arc(xn * W, yn * H, sz, 0, 7); g.fill();
+    }
+  }
+
+  let front = 0;
+  const skyCv = [...document.querySelectorAll('#sky canvas')], starCv = [...document.querySelectorAll('#stars canvas')];
+  function size() {
+    const k = Math.min(devicePixelRatio || 1, 1.5), W = Math.round(innerWidth * k), H = Math.round(innerHeight * k);
+    [...skyCv, ...starCv].forEach(c => { c.width = W; c.height = H; });
+    paintStars(starCv);
+  }
+  function renderSky(now, instant) {
+    const back = skyCv[1 - front], fr = skyCv[front];
+    back.style.transition = 'none'; back.style.opacity = instant ? 1 : 0;
+    back.style.zIndex = 2; fr.style.zIndex = 1;
+    const info = paintSky(back, now);
+    if (!instant) { back.getBoundingClientRect(); back.style.transition = ''; back.style.opacity = 1; }
+    front = 1 - front;
+    const st = $('stars');
+    if (instant) { st.style.transition = 'none'; st.style.opacity = (info.night * .9).toFixed(3); st.getBoundingClientRect(); st.style.transition = ''; }
+    else st.style.opacity = (info.night * .9).toFixed(3);
+    document.documentElement.style.setProperty('--mist', rgba(info.mist, info.mistA.toFixed(3)));
+  }
+
+  /* ── build ───────────────────────────────────────────────────────────── */
+  const setClock = roller($('clock'), '00:00');
+  const setGreg = swapper($('greg')), setHijri = swapper($('hijri'));
+  const X = { fajr: 90, dhuhr: 70, asr: 50, maghrib: 30, isha: 10 };  // right → left, as Arabic reads
+  const stops = {};
   for (const [k, ar] of NAMES) {
-    const c = document.createElement('div'); c.className = 'p'; c.id = 'p-' + k;
-    c.innerHTML = `<div class="n">${ar}</div><div class="t"></div>`;
-    $('prayers').appendChild(c);
+    const c = document.createElement('div'); c.className = 'stop'; c.style.left = X[k] + '%';
+    c.innerHTML = `<div class="n">${ar}</div><div class="dot"></div><div class="t"></div><div class="c swap"></div>`;
+    $('tl').appendChild(c);
+    stops[k] = { el: c, setT: roller(c.querySelector('.t'), '00:00'), setC: swapper(c.querySelector('.c')) };
   }
-  function update() {
-    const now = new Date();
-    set($('time'), hm(now));
-    set($('fr'), now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+  const until = ms => { const m = Math.max(0, Math.ceil(ms / 60000 - .01));
+    return m >= 60 ? `dans ${Math.floor(m / 60)} h ${pad(m % 60)}` : `dans ${m} min`; };
+
+  let lastHi = null, lastBead = null;
+  function update(first) {
+    const now = clockNow(), anim = !first;
+    setClock(hm(now), anim);
+    setGreg(now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), anim);
     const h = new Date(now.getTime() + HIJRI_OFFSET_DAYS * 86400000);
-    set($('hijri'), h.toLocaleDateString('ar-MA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'latn' }).replace(/\s*هـ\s*$/, '') + ' هـ');
+    setHijri(h.toLocaleDateString('ar-MA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'latn' }).replace(/\s*هـ\s*$/, '') + ' هـ', anim);
 
     const pt = prayerTimes(now);
     // highlighted = current prayer for its first minutes, else the next one (tomorrow's Fajr after Isha)
     let hi = null;
     for (const [k] of NAMES) if (now >= pt[k] && now - pt[k] < NOW_WINDOW_MIN * 60000) hi = k;
     if (!hi) hi = (NAMES.find(([k]) => pt[k] > now) || ['fajr'])[0];
-    const show = (hi === 'fajr' && now > pt.isha) ? prayerTimes(new Date(now.getTime() + 86400000)) : pt;
+    const tomorrow = prayerTimes(new Date(now.getTime() + 86400000));
+    const show = (hi === 'fajr' && now > pt.isha) ? tomorrow : pt;
     for (const [k] of NAMES) {
-      const c = $('p-' + k);
-      c.querySelector('.t').textContent = hm(k === 'fajr' ? show.fajr : pt[k]);
-      c.classList.toggle('next', k === hi);
+      const s = stops[k], at = k === 'fajr' ? show.fajr : pt[k], on = k === hi;
+      s.setT(hm(at), anim);
+      s.setC(now >= at ? 'maintenant' : until(at - now), anim && on && lastHi === hi);
+      s.el.classList.toggle('on', on);
+      s.el.classList.toggle('past', !on && now >= at);
     }
+    lastHi = hi;
+
+    // the bead travels along the day; at night it slips off the left edge and comes back from the right
+    let pos;
+    const order = NAMES.map(([k]) => k);
+    if (now < pt.fajr || now >= pt.isha) {
+      const a = now < pt.fajr ? prayerTimes(new Date(now.getTime() - 86400000)).isha : pt.isha;
+      const b = now < pt.fajr ? pt.fajr : tomorrow.fajr, f = clamp((now - a) / (b - a));
+      pos = f < .5 ? 10 - 20 * f : 100 - (f - .5) * 20;
+    } else {
+      let i = 0; while (i < 3 && now >= pt[order[i + 1]]) i++;
+      const f = clamp((now - pt[order[i]]) / (pt[order[i + 1]] - pt[order[i]]));
+      pos = X[order[i]] + (X[order[i + 1]] - X[order[i]]) * f;
+    }
+    const bead = $('bead');
+    if (lastBead === null || Math.abs(pos - lastBead) > 40) { bead.style.transition = 'none'; bead.getBoundingClientRect(); }
+    bead.style.left = pos.toFixed(2) + '%';
+    bead.style.opacity = clamp(Math.min(pos, 100 - pos) / 7).toFixed(2);
+    if (bead.style.transition) { bead.getBoundingClientRect(); bead.style.transition = ''; }
+    lastBead = pos;
+
+    renderSky(now, first);
+
+    // OLED care: the whole composition wanders a few whole pixels over the hours
+    const t = now.getTime() / 60000;
+    const dx = Math.round(Math.sin(t / 37) * innerWidth * .006), dy = Math.round(Math.cos(t / 53) * innerWidth * .0045);
+    $('stage').style.transform = `translate(${dx}px, ${dy}px)`;
   }
-  update();
-  setTimeout(() => { update(); setInterval(update, 60000); }, 60000 - Date.now() % 60000 + 50);
+
+  // film grain: breaks up 8-bit banding in the dark gradients on a TV panel
+  (() => { const c = document.createElement('canvas'); c.width = c.height = 220; const g = c.getContext('2d'), im = g.createImageData(220, 220);
+    for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    g.putImageData(im, 0, 0); $('grain').style.backgroundImage = `url(${c.toDataURL()})`; })();
+
+  /* ── start: wait for the fonts so the first frame is the real one ───── */
+  function schedule() {
+    if (SPEED > 1) { setInterval(update, Math.max(250, 60000 / SPEED)); return; }
+    const tick = () => { update(); setTimeout(tick, 60000 - Date.now() % 60000 + 60); };
+    setTimeout(tick, 60000 - Date.now() % 60000 + 60);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+  }
+  const fonts = Promise.all(['200 100px Fraunces', '300 20px Fraunces', '20px Amiri', '400 20px Inter', '500 20px Inter']
+    .map(f => document.fonts.load(f, '0123456789:')));
+  Promise.race([fonts, new Promise(r => setTimeout(r, 2500))]).then(() => {
+    size();
+    fitDigits($('clock')); fitDigits($('tl').querySelector('.t'));
+    $('tl').style.setProperty('--dw', $('tl').querySelector('.t').style.getPropertyValue('--dw'));
+    update(true);
+    requestAnimationFrame(() => document.body.classList.add('ready'));
+    schedule();
+  });
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { size(); fitDigits($('clock')); renderSky(clockNow(), true); }, 200); });
 </script>
 </body>
 </html>
