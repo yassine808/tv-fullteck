@@ -27,7 +27,8 @@ Constraints (from `AGENTS.md`):
 | D | TV apps | `homebridge\`, `tv-hdmi-tiles\`, `tv-sources-app\`, `launcher\` | `javac --release 8`, parser |
 | E | Docs | `README.md`, `AGENTS.md`, audits, ad-block doc, story | paths/serials cross-checked |
 
-Status: C and D finished (8 + 10 fixes). A, B, E in progress.
+Status: C, D and E finished (8 + 10 fixes + doc corrections, committed `8c1f3ac`).
+A and B still running.
 
 Known defects being fixed:
 
@@ -118,8 +119,9 @@ mounted Class B partition. Keep the direct-cable recovery path available.
 
 - [x] Plan written
 - [x] `progress.md` created
-- [x] Agents C and D finished, reports reviewed
-- [ ] Agents A, B, E finished
-- [ ] Central verification (parser, javac, diff scope)
-- [ ] `bench\` scaffold committed
+- [x] Agents C, D, E finished, reports reviewed
+- [x] `bench\` scaffold committed (`97e5ad2`)
+- [x] Central javac verification: Mitm + 4 app trees, exit 0
+- [ ] Agents A, B finished
+- [ ] PowerShell parser pass on edited scripts
 - [ ] Everything committed and pushed
