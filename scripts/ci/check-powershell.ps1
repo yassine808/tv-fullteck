@@ -38,7 +38,8 @@ foreach ($f in $files) {
         if ($first -notmatch '^\s*(#|<#)') {
             $fail.Add("$f : must start with a header comment (what it does, usage)")
         }
-        if ($text -match 'C:\\Tools\\android-re') {
+        # this checker itself names the rule, so it is the one file allowed to contain the text
+        if ($f -ne 'scripts/ci/check-powershell.ps1' -and $text -match 'C:\\Tools\\android-re') {
             $fail.Add("$f : uses the dead C:\Tools\android-re path; resolve adb as ..\tools\platform-tools\adb.exe")
         }
     }

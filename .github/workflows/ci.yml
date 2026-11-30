@@ -30,6 +30,7 @@ jobs:
       - name: Build launcher, homebridge, screensaver (+ boot animation generator)
         run: bash scripts/ci/build-apps.sh
       - uses: actions/upload-artifact@v4
+        continue-on-error: true   # convenience copy; a full artifact quota must not fail the build
         with:
           name: ci-apks
           path: ci-out/*/*.apk
