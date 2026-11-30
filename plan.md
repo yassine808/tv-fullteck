@@ -27,8 +27,9 @@ Constraints (from `AGENTS.md`):
 | D | TV apps | `homebridge\`, `tv-hdmi-tiles\`, `tv-sources-app\`, `launcher\` | `javac --release 8`, parser |
 | E | Docs | `README.md`, `AGENTS.md`, audits, ad-block doc, story | paths/serials cross-checked |
 
-Status: C, D and E finished (8 + 10 fixes + doc corrections, committed `8c1f3ac`).
-A and B still running.
+Status: all five areas done. C, D and E committed in `8c1f3ac`; B in the
+script-fix commit; A's files were taken over by the parent after the agent
+stalled. All nine edited `.ps1` files parse clean.
 
 Known defects being fixed:
 
@@ -122,6 +123,8 @@ mounted Class B partition. Keep the direct-cable recovery path available.
 - [x] Agents C, D, E finished, reports reviewed
 - [x] `bench\` scaffold committed (`97e5ad2`)
 - [x] Central javac verification: Mitm + 4 app trees, exit 0
-- [ ] Agents A, B finished
-- [ ] PowerShell parser pass on edited scripts
+- [x] Agent B finished: 4 files
+- [x] Agent A stopped; its six scripts finished by the parent
+- [x] PowerShell parser pass on all nine edited scripts
+- [x] `verify.ps1` image hash pass: 56 verified, 0 corrupt, 0 missing
 - [ ] Everything committed and pushed

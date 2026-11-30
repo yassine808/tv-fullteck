@@ -57,6 +57,8 @@ $script:P = @{
     completed  = @()
 }
 
+$script:failed = @()
+
 function Save-Progress {
     $script:P.updated = (Get-Date).ToString('o')
     try {
@@ -272,13 +274,17 @@ function Dump-Partition {
             try { [void]$p.WaitForExit(5000) } catch { }
         }
 
-        if (-not $stalled) { break }
+        $lenNow = if (Test-Path $out) { (Get-Item $out).Length } else { [int64]0 }
+        if ($lenNow -ge $ExpectedBytes) { break }
 
-        Log ("STALL {0} at {1:N1} MB - adb stream dead, reconnecting (attempt {2}/{3})" -f `
-            $Name, ($total / 1MB), $attempt, $maxAttempts)
+        # A clean EOF before the expected size is a dropped link too: without this,
+        # one hiccup at 90 % was reported as SHORT and killed the whole phase.
+        $why = if ($stalled) { 'STALL' } else { 'SHORT' }
+        Log ("{0} {1} at {2:N1} MB - stream ended early, reconnecting (attempt {3}/{4})" -f `
+            $why, $Name, ($total / 1MB), $attempt, $maxAttempts)
         if ($attempt -ge $maxAttempts) {
             $script:P.state   = 'error'
-            $script:P.message = "stalled on $Name after $attempt attempts"
+            $script:P.message = "$($why.ToLower()) on $Name after $attempt attempts"
             Save-Progress
             return $null
         }
@@ -313,7 +319,7 @@ function Dump-Partition {
 
     if ($ExpectedBytes -le 100MB) {
         $devHash = (& $adb -s $serial shell "sha256sum /dev/block/by-name/$Name") -join ''
-        $devHash = ($devHash -split '\s+')[0]
+        $devHash = (($devHash -split '\s+')[0]).Trim()
         if ($devHash -eq $locHash) {
             $mode = 'device'
             Log ("OK    {0}  {1} MB  {2}s  {3} MB/s  sha256 {4} verified vs device" -f `
@@ -360,7 +366,7 @@ $systemNames   = @('system','vendor','product','odm','cdata')
 $userdataNames = @('userdata')
 
 function Invoke-PartitionSet {
-    param([string[]]$Names)
+    param([string[]]$Names, [string]$Manifest = $Phase)
 
     $map = Get-PartitionMap
     $present = @($Names | Where-Object { $map.ContainsKey($_) })
@@ -388,12 +394,22 @@ function Invoke-PartitionSet {
                 sha256    = $row.sha256
                 verify    = $row.verify
             }
+        } else {
+            $script:failed += $n
         }
     }
 
-    $mf = Join-Path $metaDir "manifest_$Phase.csv"
-    $manifest | Export-Csv -Path $mf -NoTypeInformation -Encoding UTF8
-    Log "manifest written: $mf"
+    # -Phase all runs three sets; without a distinct manifest each run would
+    # overwrite the same file and only the last set (userdata) would survive.
+    $mf = Join-Path $metaDir "manifest_$Manifest.csv"
+    if ($manifest.Count -eq 0) {
+        # Never replace a good manifest with an empty one: an all-failed run
+        # used to export zero rows and wipe the hashes verify.ps1 needs.
+        Log "WARN  no images captured; $mf left untouched"
+    } else {
+        $manifest | Export-Csv -Path $mf -NoTypeInformation -Encoding UTF8
+        Log "manifest written: $mf"
+    }
 
     $script:P.state   = 'complete'
     $script:P.message = "$($manifest.Count) images"
@@ -430,11 +446,21 @@ function Invoke-GptBackup {
         $psi.CreateNoWindow         = $true
 
         $p = [System.Diagnostics.Process]::Start($psi)
+        # Drain stderr too: a full pipe would block dd and stall the copy.
+        $null = $p.StandardError.ReadToEndAsync()
         $fs = [System.IO.File]::Create($out)
         try { $p.StandardOutput.BaseStream.CopyTo($fs) }
         finally { $fs.Close(); $p.WaitForExit() }
 
-        Log ("OK    {0}  {1} bytes" -f $j.Name, (Get-Item $out).Length)
+        $len  = (Get-Item $out).Length
+        $want = [int64]$cnt * 512
+        if (($p.ExitCode -ne 0) -or ($len -ne $want)) {
+            # a 0-byte or truncated dd used to be logged as OK
+            Log ("SHORT {0}  {1}/{2} bytes  dd exit {3}" -f $j.Name, $len, $want, $p.ExitCode)
+            $script:failed += $j.Name
+        } else {
+            Log ("OK    {0}  {1} bytes" -f $j.Name, $len)
+        }
     }
 }
 
@@ -442,7 +468,7 @@ function Invoke-Meta {
     Log 'collecting metadata'
     $script:P.state   = 'meta'
     $script:P.current = 'metadata'
-    $script:P.phaseTotal = 17
+    $script:P.phaseTotal = 20   # 16 shell dumps + 4 pulled files
     $script:P.phaseDone  = 0
     Save-Progress
 
@@ -514,11 +540,28 @@ if ($Only) {
         $script:P.plan = @($Only); $script:P.count = 1
         $script:P.phaseTotal = $map[$Only].Bytes; $script:P.index = 1
         Save-Progress
-        [void](Dump-Partition -Name $Only -ExpectedBytes $map[$Only].Bytes)
+        $row = Dump-Partition -Name $Only -ExpectedBytes $map[$Only].Bytes
+        if (-not $row) { exit 2 }
+        # Keep manifest_<phase>.csv in step with the single-partition dump,
+        # otherwise verify.ps1 later reports CORRUPT against the stale hash.
+        $mf   = Join-Path $metaDir "manifest_$Phase.csv"
+        $rows = if (Test-Path $mf) { @(Import-Csv $mf) } else { @() }
+        $rows = @($rows | Where-Object { $_.partition -ne $Only })
+        $rows += [pscustomobject]@{
+            partition = $row.partition
+            node      = $map[$Only].Node
+            bytes     = $row.bytes
+            actual    = $row.actual
+            sha256    = $row.sha256
+            verify    = $row.verify
+        }
+        $rows | Export-Csv -Path $mf -NoTypeInformation -Encoding UTF8
+        Log "manifest updated: $mf"
         $script:P.state = 'complete'; Save-Progress
     } else {
         Log "no such partition: $Only"
         $script:P.state = 'error'; $script:P.message = "no such partition: $Only"; Save-Progress
+        exit 1
     }
     exit 0
 }
@@ -528,10 +571,18 @@ switch ($Phase) {
     'system'   { Invoke-PartitionSet -Names $systemNames }
     'userdata' { Invoke-PartitionSet -Names $userdataNames }
     'meta'     { Invoke-Meta; $script:P.state = 'complete'; Save-Progress }
-    'all'      { Invoke-GptBackup; Invoke-PartitionSet -Names $criticalNames
-                 Invoke-PartitionSet -Names $systemNames
-                 Invoke-PartitionSet -Names $userdataNames
+    'all'      { Invoke-GptBackup; Invoke-PartitionSet -Names $criticalNames -Manifest 'critical'
+                 Invoke-PartitionSet -Names $systemNames -Manifest 'system'
+                 Invoke-PartitionSet -Names $userdataNames -Manifest 'userdata'
                  Invoke-Meta }
+}
+
+if ($script:failed.Count -gt 0) {
+    # A failed partition used to leave the script exiting 0 with a partial manifest.
+    Log ("ERROR: {0} partition(s) failed: {1}" -f $script:failed.Count, ($script:failed -join ', '))
+    $script:P.state = 'error'; $script:P.message = "failed: $($script:failed -join ',')"; Save-Progress
+    Log '=== DONE (with errors) ==='
+    exit 2
 }
 
 Log '=== DONE ==='

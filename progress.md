@@ -4,13 +4,13 @@
 
 - [x] `plan.md` written: five-agent bug-fix sweep, disjoint file sets
 - [x] `progress.md` created (this file)
-- [ ] Agent A — backup pipeline scripts
-- [ ] Agent B — device-state scripts
-- [ ] Agent C — `Mitm.java` proxy
-- [ ] Agent D — TV apps (Java + build scripts)
-- [ ] Agent E — documentation consistency
-- [ ] Review all reports, reconcile overlaps
-- [ ] Central verification (PS parser, javac, git diff scope)
+- [x] Agent A — backup pipeline scripts (agent stalled; parent finished)
+- [x] Agent B — device-state scripts
+- [x] Agent C — `Mitm.java` proxy
+- [x] Agent D — TV apps (Java + build scripts)
+- [x] Agent E — documentation consistency
+- [x] Review all reports, reconcile overlaps
+- [ ] Central verification (PS parser done, javac done, image hash done)
 - [ ] Commit by group and push
 
 ## Log
@@ -27,3 +27,17 @@
 - Verified: `adb devices` empty; scrcpy standalone exits 1 with
   "ERROR: Could not find any ADB device"; `images\` untouched (git status).
 - Next: run the five agents, then consolidate and push.
+
+### 2026-11-30 — sweep consolidated: scripts fixed, plan and bench committed
+
+- Goal: finish the five-agent bug sweep, verify centrally, commit and push;
+  extend the plan with benchmarks, 4K/highest-Hz, and a safe remote procedure.
+- Done: C (proxy, 8 fixes), D (apps, 10 fixes), E (docs) committed `8c1f3ac`.
+  B finished four files. A stalled after one edit, so the parent finished
+  `backup.ps1`, `restore.ps1`, `verify.ps1`, `watch.ps1`, `progress.ps1`,
+  `bootloop.ps1`. `bench\README.md` + `bench\results.csv` committed `97e5ad2`;
+  plan rewritten with the 4K target and remote runbook `98f8386`.
+- Verified: parser OK on nine `.ps1`; `verify.ps1` 56 verified / 0 corrupt /
+  0 missing, exit 0; `sh -n` clean; javac exit 0 for Mitm and four app trees.
+- Next: commit the six backup scripts + four device scripts + README entry,
+  push, then wait for the TV before any bench run.

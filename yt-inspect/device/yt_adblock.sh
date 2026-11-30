@@ -127,7 +127,7 @@ apk_ready() {
 
 apk_off() {
   [ -n "$BASE" ] || BASE=$(base_apk)
-  [ -n "$BASE" ] && [ "$(stat -c %s "$BASE" 2>/dev/null)" = "$PATCHED_SIZE" ] && {
+  [ -n "$BASE" ] && [ "${PATCHED_SIZE:-0}" -gt 0 ] && [ "$(stat -c %s "$BASE" 2>/dev/null)" = "$PATCHED_SIZE" ] && {
     am force-stop $PKG
     umount "$BASE" 2>/dev/null || umount -l "$BASE"
     [ "$(stat -c %s "$BASE" 2>/dev/null)" = "$PATCHED_SIZE" ] || say "patched base.apk unmounted"
@@ -141,8 +141,8 @@ if [ "$1" = "status" ]; then
   b=$(base_apk); echo "base.apk      : $(stat -c %s "$b" 2>/dev/null) bytes (patched=$PATCHED_SIZE stock=$STOCK_SIZE)"
   echo "ip rule       : $(ip rule show | grep "^$PREF:")"
   echo "table $TABLE     : $(ip route show table $TABLE | tr '\n' ';')"
-  echo "nat redirect  : $(iptables -t nat -S OUTPUT | grep -c "realm 0x$REALM")"
-  echo "quic reject   : $(iptables -S OUTPUT | grep -c "realm 0x$REALM")"
+  echo "nat redirect  : $(iptables -t nat -S OUTPUT | grep -c "realm 0x0*$REALM")"
+  echo "quic reject   : $(iptables -S OUTPUT | grep -c "realm 0x0*$REALM")"
   exit 0
 fi
 

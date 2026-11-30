@@ -9,13 +9,14 @@
 param(
     [Parameter(Mandatory=$true)][string]$Partition,
     [Parameter(Mandatory=$true)][string]$Image,
+    [string]$Serial = '192.168.1.22:5555',
     [switch]$Force
 )
 
 $ErrorActionPreference = 'Stop'
 $root   = $PSScriptRoot
 $adb    = Join-Path $root '..\tools\platform-tools\adb.exe'
-$serial = '192.168.1.22:5555'
+$serial = $Serial
 
 function Fail($msg) { Write-Host "REFUSED: $msg" -ForegroundColor Red; exit 1 }
 
@@ -52,8 +53,21 @@ if ($imgBytes -ne $devBytes) {
 }
 
 # mounted check
-$mounts = & $adb -s $serial shell mount
-$isMounted = $mounts | Where-Object { $_ -match $node }
+# Anchor on path boundaries: an unanchored match of mmcblk0p3 also hits
+# mmcblk0p33 and refuses a perfectly valid restore.
+$mounts = & $adb -s $serial shell cat /proc/mounts
+$nodePat = '(^|/)' + [regex]::Escape($node) + '(\s|$)'
+$namePat = '/dev/block/by-name/' + [regex]::Escape($Partition) + '(\s|$)'
+$isMounted = $mounts | Where-Object { $_ -match $nodePat -or $_ -match $namePat }
+
+# Class B partitions are mounted through device-mapper while Android runs, so
+# their mmcblk node may not appear in /proc/mounts at all. Refuse them outright.
+$classB = @('system','vendor','product','odm','cdata','userdata')
+$booted = ((& $adb -s $serial shell getprop sys.boot_completed) -join '').Trim()
+if ($booted -eq '1' -and $classB -contains $Partition) {
+    Fail "$Partition is a Class B partition; restore it from recovery, never on a booted system"
+}
+
 if ($isMounted) {
     Write-Host ""
     Write-Host "This partition is currently mounted:" -ForegroundColor Yellow
@@ -84,6 +98,10 @@ $psi.RedirectStandardError  = $true
 $psi.CreateNoWindow         = $true
 
 $p = [System.Diagnostics.Process]::Start($psi)
+# Drain both pipes while copying: adb and dd can otherwise block on a full
+# stderr buffer and deadlock the write.
+$outTask = $p.StandardOutput.ReadToEndAsync()
+$errTask = $p.StandardError.ReadToEndAsync()
 $fs = [System.IO.File]::OpenRead((Resolve-Path $Image))
 try {
     $fs.CopyTo($p.StandardInput.BaseStream)
@@ -94,11 +112,17 @@ try {
 $p.WaitForExit()
 $sw.Stop()
 
+$ddErr = $errTask.Result
+if ($p.ExitCode -ne 0) {
+    Write-Host ("dd failed (exit {0}): {1}" -f $p.ExitCode, $ddErr.Trim()) -ForegroundColor Red
+    exit 2
+}
+
 Write-Host ("written in {0:N1}s" -f $sw.Elapsed.TotalSeconds)
 
 # read back and compare hashes
 Write-Host "verifying..."
-$devHash = ((& $adb -s $serial shell "sha256sum /dev/block/by-name/$Partition") -join '') -split '\s+' | Select-Object -First 1
+$devHash = (((& $adb -s $serial shell "sha256sum /dev/block/by-name/$Partition") -join '').Trim() -split '\s+' | Select-Object -First 1)
 $locHash = (Get-FileHash -Path $Image -Algorithm SHA256).Hash.ToLower()
 
 if ($devHash -eq $locHash) {

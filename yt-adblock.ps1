@@ -19,17 +19,21 @@
 param(
     [Parameter(Position = 0)]
     [ValidateSet('deploy', 'start', 'stop', 'status', 'install-boot')]
-    [string]$Action = 'status'
+    [string]$Action = 'status',
+
+    [string]$Serial = '192.168.1.22:5555'
 )
 
 $ErrorActionPreference = 'Stop'
 
-$Adb      = 'C:\Tools\android-re\sdk\platform-tools\adb.exe'
-$Serial   = '192.168.1.45:5555'
-$JavaHome = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot'
-$D8       = 'C:\Tools\android-re\sdk\build-tools\35.0.0\d8.bat'
-$ProxyDir = 'D:\projects\tv-backup\yt-inspect\proxy'
-$DevDir   = 'D:\projects\tv-backup\yt-inspect\device'
+$root     = $PSScriptRoot
+$Adb      = Join-Path $root '..\tools\platform-tools\adb.exe'
+if (-not (Test-Path $Adb)) { throw "adb not found at $Adb" }
+$JavaHome = $env:JAVA_HOME
+if (-not $JavaHome) { $JavaHome = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot' }
+$D8       = Join-Path $root '..\tools\android-sdk\build-tools\35.0.0\d8.bat'
+$ProxyDir = Join-Path $root 'yt-inspect\proxy'
+$DevDir   = Join-Path $root 'yt-inspect\device'
 $Remote   = '/data/local/yt-adblock'
 
 function Sh([string]$Cmd) {
@@ -73,8 +77,12 @@ function Do-Status { Write-Host (Sh "sh $Remote/yt_adblock.sh status") }
 
 function Do-Deploy {
     Connect-Device
-    $env:JAVA_HOME = $JavaHome
-    $env:PATH = "$JavaHome\bin;$env:PATH"
+    if (Test-Path (Join-Path $JavaHome 'bin\javac.exe')) {
+        $env:JAVA_HOME = $JavaHome
+        $env:PATH = "$JavaHome\bin;$env:PATH"
+    }
+    if (-not (Get-Command javac -ErrorAction SilentlyContinue)) { throw "javac not found: install JDK 21 and set JAVA_HOME (looked in $JavaHome)" }
+    if (-not (Test-Path $D8)) { throw "d8 not found at $D8" }
     New-Item -ItemType Directory -Force "$ProxyDir\ac2", "$ProxyDir\ao2" | Out-Null
     & javac --release 8 -nowarn -d "$ProxyDir\ac2" "$ProxyDir\src\Mitm.java"
     if ($LASTEXITCODE -ne 0) { throw 'javac failed' }
@@ -86,6 +94,9 @@ function Do-Deploy {
 
     Sh "touch $Remote/disabled" | Out-Null          # let the running service stand down
     Start-Sleep -Seconds 7
+    # stop it before overwriting yt_adblock.sh: sh reads a script lazily, so
+    # replacing the file under a running supervisor feeds it garbage
+    Stop-Supervisor
     Sh "mkdir -p $Remote/certs $Remote/dump" | Out-Null
     Push "$ProxyDir\ao2\classes.dex" "$Remote/mitm.dex"
     Push "$ProxyDir\certs3\chain.pem" "$Remote/certs/chain.pem"
@@ -96,7 +107,6 @@ function Do-Deploy {
     }
     Sh "chmod 755 $Remote/yt_adblock.sh; chown system:system $Remote/base-labca.apk; chmod 644 $Remote/base-labca.apk; chcon u:object_r:apk_data_file:s0 $Remote/base-labca.apk" | Out-Null
     # restart the supervisor so it runs the new script and the new dex
-    Stop-Supervisor
     Sh "rm -f $Remote/disabled" | Out-Null
     Start-Service
     Do-Status

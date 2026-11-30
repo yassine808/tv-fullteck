@@ -1,4 +1,4 @@
-# cleanup-pass2.ps1 — second removal pass for Fulltech TV-E6W
+# cleanup-pass2.ps1 - second removal pass for Fulltech TV-E6W
 #
 # Removes packages that are unused on this TV, verifies the result, and prints
 # a before/after snapshot. Every removal is reversible:
@@ -15,7 +15,8 @@ param(
 )
 
 $ErrorActionPreference = "Continue"
-$adb = "D:\projects\tools\platform-tools\adb.exe"
+$adb = Join-Path $PSScriptRoot '..\tools\platform-tools\adb.exe'
+if (-not (Test-Path $adb)) { Write-Host "adb not found at $adb"; exit 1 }
 
 function Dev([string]$cmd) {
     & $adb -s $Serial shell $cmd 2>&1
@@ -31,7 +32,14 @@ Write-Host "=== connect ==="
 & $adb connect $Serial | Out-Null
 & $adb -s $Serial wait-for-device
 Write-Host ("uptime: " + ((Dev "cat /proc/uptime") -join ''))
-Write-Host ("boot_completed: " + ((Dev "getprop sys.boot_completed") -join ''))
+$boot = ((Dev "getprop sys.boot_completed") -join '').Trim()
+Write-Host ("boot_completed: $boot")
+if ($boot -ne "1") {
+    # without this an unreachable device reads as "all targets installed=false" (exit 0)
+    Write-Host ""
+    Write-Host "RESULT: device not reachable or not booted (sys.boot_completed='$boot'); nothing was removed"
+    exit 3
+}
 
 Write-Host ""
 Write-Host "=== before ==="

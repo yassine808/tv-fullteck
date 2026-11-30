@@ -1,6 +1,8 @@
 # verify.ps1 - re-hash every image and compare against the manifests
 #
 #   powershell -File verify.ps1
+#
+# Read-only. Exits 0 only when every manifest row hashes clean.
 
 $ErrorActionPreference = 'Continue'
 $root   = $PSScriptRoot
@@ -9,6 +11,12 @@ $metaDir= Join-Path $root 'meta'
 
 $manifests = Get-ChildItem -Path $metaDir -Filter 'manifest_*.csv' -ErrorAction SilentlyContinue
 if (-not $manifests) { Write-Host 'no manifests found - run a backup phase first'; exit 1 }
+
+function Short([string]$s) {
+    if ([string]::IsNullOrWhiteSpace($s)) { return '(none)' }
+    if ($s.Length -le 16) { return $s }
+    return $s.Substring(0, 16)
+}
 
 $ok = 0; $bad = 0; $missing = 0
 
@@ -22,11 +30,22 @@ foreach ($mf in $manifests) {
             Write-Host ("  MISSING  {0}" -f $r.partition) -ForegroundColor Yellow
             $missing++; continue
         }
-        $h = (Get-FileHash -Path $img -Algorithm SHA256).Hash
-        if ($h -ieq $r.sha256) {
+        $expect = "$($r.sha256)".Trim()
+        if (-not $expect) {
+            # an empty hash used to throw on Substring and leave the row uncounted
+            Write-Host ("  NO HASH  {0}  manifest row has no sha256" -f $r.partition) -ForegroundColor Yellow
+            $bad++; continue
+        }
+        try {
+            $h = (Get-FileHash -Path $img -Algorithm SHA256 -ErrorAction Stop).Hash
+        } catch {
+            Write-Host ("  UNREADABLE {0}  {1}" -f $r.partition, $_.Exception.Message) -ForegroundColor Red
+            $bad++; continue
+        }
+        if ($h -ieq $expect) {
             $ok++
         } else {
-            Write-Host ("  CORRUPT  {0}  expected {1} got {2}" -f $r.partition, $r.sha256.Substring(0,16), $h.Substring(0,16)) -ForegroundColor Red
+            Write-Host ("  CORRUPT  {0}  expected {1} got {2}" -f $r.partition, (Short $expect), (Short $h)) -ForegroundColor Red
             $bad++
         }
     }

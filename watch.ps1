@@ -21,7 +21,7 @@ Clear-Host
 
 function Format-Eta {
     param([double]$Seconds)
-    if ($Seconds -le 0) { return '00:00' }
+    if ($Seconds -le 0) { return '--:--' }   # same unknown-state glyph as backup.ps1
     if ($Seconds -gt 359999) { return '--:--' }
     $t = [TimeSpan]::FromSeconds([math]::Round($Seconds))
     if ($t.TotalHours -ge 1) { return ('{0}:{1:00}:{2:00}' -f [int]$t.TotalHours, $t.Minutes, $t.Seconds) }

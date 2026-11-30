@@ -265,12 +265,29 @@ $form.Add_Paint({
     $g.DrawLine($dp, 28, 250, $W - 28, 250)
     $dp.Dispose()
 
-    Draw-Text $g 'PARTITIONS' $fCap $cFaint 30 260
+    # rows: six fit between y=280 and the footer at 486. A 52-partition plan
+    # used to draw every row, so everything past ~6 was off the form.
+    $maxRows  = 6
+    $plan     = @($script:S.plan)
+    $planCount = $plan.Count
+    $curIdx   = 0
+    for ($i = 0; $i -lt $planCount; $i++) {
+        if ($plan[$i] -eq $script:S.current) { $curIdx = $i; break }
+    }
+    $first = [math]::Max(0, $curIdx - [int][math]::Floor($maxRows / 2))
+    if (($first + $maxRows) -gt $planCount) { $first = [math]::Max(0, $planCount - $maxRows) }
+    $last  = [math]::Min($planCount - 1, $first + $maxRows - 1)
+
+    if ($planCount -gt 0) {
+        Draw-Text $g ("PARTITIONS  {0}-{1} of {2}" -f ($first + 1), ($last + 1), $planCount) $fCap $cFaint 30 260
+    } else {
+        Draw-Text $g 'PARTITIONS' $fCap $cFaint 30 260
+    }
 
     # rows
     $y = 280
-    for ($i = 0; $i -lt $script:S.plan.Count; $i++) {
-        $name = $script:S.plan[$i]
+    for ($i = $first; $i -le $last; $i++) {
+        $name = $plan[$i]
         $hit  = $script:S.completed | Where-Object { $_.partition -eq $name } | Select-Object -First 1
 
         $rowR = [System.Drawing.RectangleF]::new([float]28, [float]($y - 4), [float]664, [float]26)

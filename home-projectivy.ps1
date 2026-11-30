@@ -45,8 +45,7 @@ $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 
 $adb = Join-Path $root '..\tools\platform-tools\adb.exe'
-if (-not (Test-Path $adb)) { $adb = 'C:\Tools\android-re\sdk\platform-tools\adb.exe' }
-if (-not (Test-Path $adb)) { Write-Host "adb not found" -ForegroundColor Red; exit 1 }
+if (-not (Test-Path $adb)) { Write-Host "adb not found at $adb" -ForegroundColor Red; exit 1 }
 
 $projPkg     = 'com.spocky.projengmenu'
 $projHome    = 'com.spocky.projengmenu/.ui.home.MainActivity'
@@ -150,6 +149,11 @@ if ($Revert) {
     Sh "mount -o remount,rw /" | Out-Null
     Sh "mkdir -p $bridgeDir" | Out-Null
     & $adb -s $Serial push $bridgeApk "$bridgeDir/HomeBridge.apk" | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Sh "mount -o remount,ro /" | Out-Null
+        Write-Host "FAILED: could not push $bridgeApk to $bridgeDir" -ForegroundColor Red
+        exit 2
+    }
     Sh "chmod 755 $bridgeDir; chmod 644 $bridgeDir/HomeBridge.apk" | Out-Null
     Sh "chown root:root $bridgeDir $bridgeDir/HomeBridge.apk" | Out-Null
     Sh "restorecon -R $bridgeDir" | Out-Null

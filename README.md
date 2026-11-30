@@ -1458,3 +1458,52 @@ Verified: `Test-Path` on `D:\Projects\tv-fullteck`,
 `C:\Tools` and the Adoptium JDK path - both False.
 
 **Revert:** documentation only - delete this section.
+
+---
+
+### Script correctness sweep (2026-11-30)
+
+PC-side only. No command in this section was sent to the TV, and nothing under
+`images\`, `meta\` or `logs\` was written.
+
+**What was wrong.** The backup, restore and measurement scripts had failure
+modes that reported success: a dropped stream was fatal instead of retried, a
+failed dump still exited 0, a good manifest could be overwritten by an empty one,
+and `dd` results were logged without checking size or exit code. The restore
+mount guard could both miss a mounted partition and refuse an unmounted one. Two
+scripts wrote to `D:\projects\tv-backup\`, which does not exist.
+
+| File | Defect | Fix |
+|---|---|---|
+| `backup.ps1` | `-Phase all` wrote `manifest_all.csv` three times; only the userdata set survived | writes `manifest_critical.csv`, `manifest_system.csv`, `manifest_userdata.csv` |
+| `backup.ps1` | failed/short partitions were counted nowhere and the run exited 0 | `$script:failed` collected, exit 2, no empty manifest export |
+| `backup.ps1` | a clean EOF before the expected size was treated as fatal | retries it like a stall, up to 5 attempts |
+| `backup.ps1` | GPT/boot-area `dd` output logged `OK` at any size or exit code | compared against `count * 512`, failures recorded |
+| `backup.ps1` | `-Only` left `manifest_<phase>.csv` stale and a missing name exited 0 | manifest row merged, missing name exits 1 |
+| `backup.ps1` | metadata progress total said 17 for 20 writes | 20 |
+| `backup.ps1` | device `sha256sum` output not trimmed | trimmed before compare |
+| `restore.ps1` | mount check matched `mmcblk0p3` inside `mmcblk0p33`; dm-mounted Class B partitions can be absent from `mount` | anchored `/proc/mounts` match; Class B refused while booted |
+| `restore.ps1` | stderr never drained (deadlock risk), `dd` exit code ignored | both pipes drained, non-zero exit aborts |
+| `restore.ps1` | no `-Serial`; device hash not trimmed | parameter added, hash trimmed |
+| `verify.ps1` | a read error or empty `sha256` threw past the counters and could exit 0 | counted as bad, exit 2 |
+| `watch.ps1` | ETA 0 rendered `00:00` while `backup.ps1` rendered `--:--` | `--:--` |
+| `progress.ps1` | 46 rows at 30 px were drawn into a 520 px form; past ~6 invisible | 6-row window paged around the current partition |
+| `bootloop.ps1` | wrote to dead `D:\projects\tv-backup\`; header only when absent; tag unquoted; fixed sleeps read the previous boot | repo-local CSV, header on empty, quoted tag, `sys.boot_completed` poll |
+| `yt-adblock.ps1` | serial `.45`; dead `C:\Tools`/`D:\projects` paths; supervisor overwritten while running | `.22` + `-Serial`; paths from `$PSScriptRoot`/`JAVA_HOME`; stop before push |
+| `cleanup-pass2.ps1` | mojibake; unchecked adb; offline device printed success | ASCII, path check, `boot_completed` guard exits 3 |
+| `home-projectivy.ps1` | dead `C:\Tools` fallback; unchecked bridge APK push | fallback removed, push failure exits 2 |
+| `yt_adblock.sh` | status grepped `realm 0x7` but iptables prints `0x00000007`; `apk_off` trusted an empty `PATCHED_SIZE` | `0x0*` match; size must be greater than 0 |
+
+**Verified.**
+
+- `[System.Management.Automation.Language.Parser]::ParseFile` on all nine edited
+  `.ps1` files: `PARSE OK` each.
+- `powershell -File verify.ps1`: `verified: 56   corrupt: 0   missing: 0`,
+  exit 0 — the sealed set still matches its manifests.
+- `sh -n yt-inspect\device\yt_adblock.sh`: exit 0.
+- `javac --release 8` for `Mitm.java` and the four app trees: exit 0 (details in
+  the `8c1f3ac` entry above).
+
+**Revert:** PC-only. `git revert` the commit titled
+"Fix backup/restore/measurement scripts and device-state paths". There is no
+device state to undo.
