@@ -14,7 +14,7 @@ public final class Glyphs {
 
     public static final int HDMI = 1, SHARE = 2, GLOBE = 3, GEAR = 4, GRID = 5,
             BTN_OK = 6, BTN_MENU = 7, BTN_LR = 8, BTN_BACK = 9, BTN_UD = 10, DOTS = 11,
-            SLIDERS = 12, MOON = 13, SOUND = 14, DISPLAY = 15, WIFI = 16, INFO = 17;
+            SLIDERS = 12, MOON = 13, SOUND = 14, DISPLAY = 15, WIFI = 16, INFO = 17, LANG = 18;
 
     /** Network status icons (Windows-tray style). */
     public static final int NET_OFFLINE = -1, NET_ETHERNET = 100;   // 0..4 = Wi-Fi bars
@@ -203,6 +203,24 @@ public final class Glyphs {
                 c.drawCircle(12, 19.2f, 1.6f, P);
                 break;
             }
+            case LANG:   // a speech bubble with two lines of text
+                PATH.reset();
+                PATH.moveTo(4, 6.5f);
+                PATH.quadTo(4, 4.5f, 6, 4.5f);
+                PATH.lineTo(18, 4.5f);
+                PATH.quadTo(20, 4.5f, 20, 6.5f);
+                PATH.lineTo(20, 14.5f);
+                PATH.quadTo(20, 16.5f, 18, 16.5f);
+                PATH.lineTo(11, 16.5f);
+                PATH.lineTo(7, 20);
+                PATH.lineTo(7, 16.5f);
+                PATH.lineTo(6, 16.5f);
+                PATH.quadTo(4, 16.5f, 4, 14.5f);
+                PATH.close();
+                c.drawPath(PATH, P);
+                c.drawLine(8, 9, 16, 9, P);
+                c.drawLine(8, 12.5f, 13.5f, 12.5f, P);
+                break;
             case INFO:
                 c.drawCircle(12, 12, 9, P);
                 c.drawLine(12, 11, 12, 16.5f, P);

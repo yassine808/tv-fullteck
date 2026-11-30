@@ -1,0 +1,14 @@
+# [2026-11-30] Play the start-up animation /data/local/bootvideo.mp4 at power-on.
+#
+# The vendor boot player (/system/bin/bootvideo, started `on init` by bootvideo.rc)
+# only plays when service.bootop.type is "bootvideo"; the firmware leaves it at
+# "bootanim", so the player logged "property is not bootvideo" and exited.
+# Setting it at early-init, before the player starts, selects the video.
+# The video comes from apps/bootvideo (make.ps1). Without the file the player
+# simply has nothing to show.
+#
+# Revert: delete /system/etc/init/bootvideo_on.rc (and optionally
+# /data/local/bootvideo.mp4), reboot.
+
+on early-init
+    setprop service.bootop.type bootvideo

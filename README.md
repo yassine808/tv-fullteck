@@ -1858,3 +1858,45 @@ changed (e.g. `ca4811d`, `35bd557` named in older entries now have new ids; same
 
 Published as-is by decision: the partition images under `images\` (including per-unit data in
 `securestore.img` and `factorydata.img`) and the third-party APKs.
+
+### Console home 4.0 (TV-standard layout), Langue, start-up video live (2026-11-30)
+
+Design: impeccable run (`PRODUCT.md`, surface brief `.impeccable/surfaces/...homeactivity...md`, seed
+`c90cb05b4a67edd7`). The family chose "Le standard des TV" over the rolled direction; craft bar PS5 home +
+Steam Big Picture.
+
+Home (`com.tvhome.modern`, installed with `adb install -r apps\launcher\tvhome.apk`):
+- featured area about the focused item (title, one meta line, Ouvrir / Afficher / Reprendre); "Récents" row of
+  16:9 banners ordered by last use; "Entrées et fonctions" row with HDMI 1-3 (live signal, amber lamp), Partage
+  d'écran, Réseau, Réglages, Langue, Téléviseur; both rows always on screen.
+- "En cours" line when a named app is playing (media sessions via a notification listener that reads no
+  notifications).
+- Réglages > Langue: Français / English for the home and Réglages (`L.t(fr, en)` on every label); "Langue du
+  téléviseur" opens the system picker. Arabic deferred (needs a right-to-left layout).
+- Grants: `appops set com.tvhome.modern GET_USAGE_STATS allow`,
+  `cmd notification allow_listener com.tvhome.modern/com.tvhome.modern.MediaListener`.
+- Fix: `AuroraView` could run two drawing threads after a quick pause/resume, crashing in Skia
+  (`SIGSEGV ... SkCanvas::attemptBlurredRRectDraw`, tombstone 22:11:32); now one thread at a time.
+  Stress (3x Home / Réglages / Back): 0 crashes.
+- Measured while navigating: 119 frames, delivered 59 fps (median interval 16.6 ms, 1 gap > 25 ms).
+
+Start-up video: the vendor player only plays when `service.bootop.type=bootvideo`; the firmware leaves it at
+`bootanim` (log: "property is not bootvideo"). New `/system/etc/init/bootvideo_on.rc` (sha256 `42640b23...a0f3`)
+sets it at early-init. Video `/data/local/bootvideo.mp4` (sha256 `b89d7ba7...b19c`, from `apps\bootvideo`), also
+copied to `/data/local/strbootvideo.mp4`, the player's slot for waking from standby (not verifiable remotely).
+Verified after reboot: player started at 2.2 s, its UI thread at 6.1 s, 5.3 s CPU by 13.7 s (before: exited at
+once); `boot_progress_enable_screen` 15.9 s; HOME = `com.tvhome.modern`.
+
+Spotify / Stremio background app-ops: still `allow` after two reboots.
+
+Power-off sound: standby test log shows no app starting audio at screen-off (audio HAL only logs
+`screen_state=off`); the firmware sends HOME at standby, which homebridge forwards twice. Cause not found yet.
+
+### Revert
+
+    adb install -r -d <previous tvhome.apk>
+    adb shell appops set com.tvhome.modern GET_USAGE_STATS default
+    adb shell cmd notification disallow_listener com.tvhome.modern/com.tvhome.modern.MediaListener
+    adb root; adb remount
+    adb shell rm /system/etc/init/bootvideo_on.rc /data/local/bootvideo.mp4 /data/local/strbootvideo.mp4
+    adb reboot

@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <!-- hour format mirrored into Settings.System; needs `appops set ... WRITE_SETTINGS allow` -->
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <!-- last-used order of the apps row; needs `appops set ... GET_USAGE_STATS allow` -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
 
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -47,6 +49,16 @@
             android:name=".SettingsProvider"
             android:authorities="com.tvhome.modern.settings"
             android:exported="true" />
+
+        <!-- lets the home read active media sessions (now playing); reads no notifications -->
+        <service
+            android:name=".MediaListener"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
 
         <activity
             android:name=".ProbeActivity"

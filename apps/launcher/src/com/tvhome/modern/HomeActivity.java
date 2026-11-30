@@ -61,14 +61,12 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Console-style home screen for the Fulltech TV-E6W (1920x1080, absolute px).
- *
- * Layout follows the console idiom: two tabs (apps, inputs & system) share one row of
- * square tiles near the top; the focused tile grows, stays pinned at the left anchor and
- * shows its name beside it; the rest of the screen is the focused item's world — its
- * artwork blurred full-bleed behind everything, a large title, an action button and a row
- * of glass info cards. Focus is handled here, not by the Android focus system, so every
- * move is one smooth, interruptible animation with a sound.
+ * The TV's home screen (1920x1080, absolute px), the category standard built at the craft of a
+ * console home: a featured area about whatever is focused, then two rows always on screen:
+ * "Récents" (installed apps, last used first, 16:9 banners) and "Entrées et fonctions" (HDMI
+ * inputs with live signal, screen sharing, network, Réglages, language, TV settings). Focus is
+ * handled here, not by the Android focus system, so every move is one smooth, interruptible
+ * animation with a sound. Labels follow Réglages > Langue (see {@link L}).
  */
 public class HomeActivity extends Activity implements Choreographer.FrameCallback {
 
@@ -85,9 +83,11 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         }
     }
 
-    private static final int ANCHOR = 120, GAP = 24;
-    private static final int FS = 208, IS = 136, ROW_Y = 156;   // focused / idle tile size, row top
-    private static final int HERO_Y = 560;
+    private static final int ANCHOR = 120, GAP = 26;
+    private static final int APP_FW = 400, APP_FH = 225, APP_IW = 304;   // app tile: focused 16:9, idle width
+    private static final int SYS_FW = 300, SYS_FH = 169, SYS_IW = 248;   // feature tile
+    private static final int APPS_Y = 540, SYS_Y = 836;                  // row tops
+    private static final int HERO_Y = 196;
     private static final int[] HDMI_IDS = {9, 10, 11};   // CVTE ids for HDMI 1..3 (see TvApi)
 
     private static final String[] FAVOURITES = {
@@ -101,8 +101,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     private final Sfx sfx = new Sfx();
     private FrameLayout root;
     private AuroraView aurora;
-    private TextView heroTitle, heroSub, focusName;
-    private TabsView tabs;
+    private TextView heroTitle, heroSub, homeTitle, nowLine, appsLabel, sysLabel;
     private StatusView status;
     private ActionView actionBtn;
     private ParticleView particles;
@@ -114,18 +113,22 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     private Tile netTile;
     private final int[] sel = {0, 0};
     private int zone = 0;
-    private final float[] rowAlpha = {1f, 0f};
+    private final float[] rowAlpha = {1f, .62f};
     private final float[] scroll = {0f, 0f};
     private boolean ticking;
     private long lastNanos;
     private boolean introDone;
     private Tile heroTile;
+    private Usage.Playing playing;
+    private int langLoaded = -1;
 
     // ---------------------------------------------------------------- lifecycle
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        L.load(this);
+        langLoaded = Prefs.get(this, Prefs.LANG);
         root = new FrameLayout(this);
         root.setClipChildren(false);
         aurora = new AuroraView(this);
@@ -137,31 +140,37 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         particles = new ParticleView(this);
         root.addView(particles, new FrameLayout.LayoutParams(-1, -1));
 
-        tabs = new TabsView(this);
-        root.addView(tabs);
-        place(tabs, ANCHOR - 4, 52, 1000, 64);
+        homeTitle = text(34, 0xFFFFFFFF, "sans-serif-medium", 0);
+        homeTitle.setText(L.t("Accueil", "Home"));
+        place(homeTitle, ANCHOR, 62, 400, 48);
+        nowLine = text(26, 0xFFF2C66A, "sans-serif", 0);
+        place(nowLine, ANCHOR + 260, 70, 900, 40);
         status = new StatusView(this);
         root.addView(status);
         place(status, W - 120 - 900, 44, 900, 90);
 
-        focusName = text(30, 0xFFFFFFFF, "sans-serif-medium", 0);
-        place(focusName, 0, ROW_Y + FS / 2 - 20, 460, 44);
-
-        heroTitle = text(96, 0xFFFFFFFF, "sans-serif-light", -.02f);
-        place(heroTitle, ANCHOR - 4, HERO_Y, 1500, 118);
-        heroSub = text(26, 0x99F4F6FA, "sans-serif", .04f);
-        place(heroSub, ANCHOR, HERO_Y + 126, 1500, 40);
+        heroTitle = text(76, 0xFFFFFFFF, "sans-serif-light", -.02f);
+        place(heroTitle, ANCHOR - 4, HERO_Y, 1500, 96);
+        heroSub = text(26, 0xB3F4F6FA, "sans-serif", .04f);
+        place(heroSub, ANCHOR, HERO_Y + 104, 1500, 40);
         actionBtn = new ActionView(this);
         root.addView(actionBtn);
-        place(actionBtn, ANCHOR, HERO_Y + 196, 900, 76);
+        place(actionBtn, ANCHOR, HERO_Y + 160, 900, 76);
+
+        appsLabel = text(28, 0xCCF4F6FA, "sans-serif-medium", 0);
+        appsLabel.setText(L.t("Récents", "Recent"));
+        place(appsLabel, ANCHOR, APPS_Y - 48, 900, 40);
+        sysLabel = text(28, 0xCCF4F6FA, "sans-serif-medium", 0);
+        sysLabel.setText(L.t("Entrées et fonctions", "Inputs and features"));
+        place(sysLabel, ANCHOR, SYS_Y - 48, 900, 40);
 
         hints = new HintView(this);
         root.addView(hints);
-        place(hints, ANCHOR, 992, 1700, 44);
+        place(hints, ANCHOR, 1028, 1700, 40);
 
         buildSystemRow();
         setContentView(root);
-        for (View v : new View[]{tabs, status, heroTitle, heroSub, actionBtn, hints}) {
+        for (View v : new View[]{homeTitle, nowLine, status, heroTitle, heroSub, actionBtn, appsLabel, sysLabel, hints}) {
             v.setAlpha(0f);
             v.animate().alpha(1f).setStartDelay(150).setDuration(900).start();
         }
@@ -181,7 +190,12 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     @Override
     protected void onResume() {
         super.onResume();
+        if (Prefs.get(this, Prefs.LANG) != langLoaded) {
+            recreate();   // every label is built in onCreate
+            return;
+        }
         applyPrefs();
+        handler.post(nowPlayingTick);
         if ((DBG & 1) == 0) {
             aurora.start();
         }
@@ -198,6 +212,53 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         particles.stop();
         stopNetwork();
         handler.removeCallbacks(clockTick);
+        handler.removeCallbacks(nowPlayingTick);
+    }
+
+    /** What is playing, refreshed every 4 s while the home is visible. */
+    private final Runnable nowPlayingTick = new Runnable() {
+        @Override
+        public void run() {
+            Usage.Playing np = Usage.nowPlaying(HomeActivity.this);
+            boolean changed = (np == null) != (playing == null)
+                    || (np != null && !(String.valueOf(np.pkg) + np.title).equals(String.valueOf(playing.pkg) + playing.title));
+            playing = np;
+            if (changed) {
+                showNowPlaying();
+                if (heroTile != null) {
+                    applyHero(heroTile);
+                }
+            }
+            handler.postDelayed(this, 4000);
+        }
+    };
+
+    private String appLabel(String pkg) {
+        for (Tile t : apps) {
+            if (t.pkg != null && t.pkg.equals(pkg)) {
+                return t.title;
+            }
+        }
+        return null;
+    }
+
+    private void showNowPlaying() {
+        String app = playing != null && playing.pkg != null ? appLabel(playing.pkg) : null;
+        if (app == null) {
+            nowLine.setText("");   // "something plays" with no name helps nobody: say nothing
+            return;
+        }
+        StringBuilder b = new StringBuilder(L.t("En cours", "Now playing"));
+        if (app != null) {
+            b.append("  ·  ").append(app);
+        }
+        if (playing.title != null && !playing.title.isEmpty()) {
+            b.append("  ·  ").append(playing.title);
+            if (playing.artist != null && !playing.artist.isEmpty()) {
+                b.append(" - ").append(playing.artist);
+            }
+        }
+        nowLine.setText(b.toString());
     }
 
     /** Re-reads Settings: they may have changed while the settings screen was open. */
@@ -261,52 +322,58 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         v.setLayoutParams(lp);
     }
 
-    private void addTile(Tile t, int index) {
+    private void addTile(Tile t, int index, int y) {
         root.addView(t, new FrameLayout.LayoutParams(t.fw, t.fh, Gravity.TOP | Gravity.START));
-        t.setTranslationY(ROW_Y);
+        t.setTranslationY(y);
         t.setAlpha(0f);
         t.setTag(SystemClock.uptimeMillis() + 260 + index * 45L);   // appear time: cascade
+    }
+
+    private Tile feature(String title, String sub, int glyph, int tint, String kind) {
+        Tile t = Tile.system(this, SYS_FW, SYS_FH, title, sub, glyph, tint);
+        t.kind = kind;
+        t.verb = L.t("Ouvrir", "Open");
+        sys.add(t);
+        return t;
+    }
+
+    private void openSettings(String section) {
+        Intent i = new Intent(this, SettingsActivity.class);
+        if (section != null) {
+            i.putExtra("section", section);
+        }
+        startActivity(i);
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 
     private void buildSystemRow() {
         int[] tints = {0xFF4B5BD6, 0xFF6A4BD6, 0xFF8A4BC8};
         for (int i = 0; i < 3; i++) {
             final int idx = i;
-            Tile t = Tile.system(this, FS, "HDMI " + (i + 1), "Entrée", Glyphs.HDMI, tints[i]);
+            Tile t = feature("HDMI " + (i + 1), "…", Glyphs.HDMI, tints[i], L.t("Entrée HDMI", "HDMI input"));
             t.action = () -> openInput(idx);
-            t.kind = "Entrée HDMI";
-            t.verb = "Afficher";
+            t.verb = L.t("Afficher", "Show");
             hdmiInfo(t, i, "…");
             hdmi[i] = t;
-            sys.add(t);
         }
-        Tile share = Tile.system(this, FS, "Partage", "Code de l'écran", Glyphs.SHARE, 0xFF2E9C9A);
+        Tile share = feature(L.t("Partage d'écran", "Screen sharing"), L.t("Téléphone, PC", "Phone, PC"),
+                Glyphs.SHARE, 0xFF2E9C9A, L.t("Partage d'écran sans fil", "Wireless screen sharing"));
         share.action = () -> start("com.maxhub.screenshare.server.tv",
                 "com.maxhub.screenshare.server.ui.TVMainActivity", null);
-        share.kind = "Partage d'écran sans fil";
-        share.info = new String[]{"MODE", "Recopie d'écran", "CONNEXION", "Code affiché à l'ouverture"};
-        sys.add(share);
-        netTile = Tile.system(this, FS, "Réseau", "…", Glyphs.GLOBE, 0xFF2F7FD0);
+        netTile = feature(L.t("Réseau", "Network"), "…", Glyphs.GLOBE, 0xFF2F7FD0, L.t("Connexion", "Connection"));
         netTile.action = () -> start("com.cvte.settings", "com.cvte.settings.Settings$NetworkSettings",
                 "android.settings.NETWORK_SETTINGS");
-        netTile.kind = "Connexion";
-        netTile.verb = "Réglages réseau";
-        sys.add(netTile);
-        Tile prefs = Tile.system(this, FS, "Réglages", "Accueil · veille · sons", Glyphs.SLIDERS, 0xFF3A6FD8);
-        prefs.action = () -> {
-            startActivity(new Intent(this, SettingsActivity.class));
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        };
-        prefs.kind = "Réglages de l'accueil";
-        prefs.verb = "Ouvrir";
-        sys.add(prefs);
-        Tile set = Tile.system(this, FS, "Téléviseur", "Image · Son · Réseau", Glyphs.GEAR, 0xFF5D6B82);
+        Tile prefs = feature(L.t("Réglages", "Settings"), L.t("Accueil, veille, sons", "Home, idle, sounds"),
+                Glyphs.SLIDERS, 0xFF3A6FD8, L.t("Réglages de l'accueil", "Home settings"));
+        prefs.action = () -> openSettings(null);
+        Tile lang = feature(L.t("Langue", "Language"), L.NAMES[L.en() ? 1 : 0], Glyphs.LANG, 0xFF4E7FA8,
+                L.t("Langue de l'accueil", "Home language"));
+        lang.action = () -> openSettings("lang");
+        Tile set = feature(L.t("Téléviseur", "TV settings"), L.t("Image, son, sources", "Picture, sound, sources"),
+                Glyphs.GEAR, 0xFF5D6B82, L.t("Paramètres du téléviseur", "TV settings"));
         set.action = () -> start("com.cvte.settings", "com.cvte.settings.Settings", "android.settings.SETTINGS");
-        set.kind = "Paramètres du téléviseur";
-        set.info = new String[]{"IMAGE", "Mode, rétroéclairage", "SON", "Sortie, égaliseur", "SYSTÈME", "Langue, date"};
-        sys.add(set);
         for (int i = 0; i < sys.size(); i++) {
-            addTile(sys.get(i), i);
+            addTile(sys.get(i), i, SYS_Y);
         }
     }
 
@@ -358,13 +425,13 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             }
             Bitmap src;
             if (ban != null) {
-                src = render(ban, FS * 2, FS * 9 / 8);   // 2x: crisp when the tile is focused
+                src = render(ban, APP_FW, APP_FH);   // the tile's focused size: sampled 1:1
                 a.tint = dominant(src);
-                a.art = composeBanner(src, FS);
+                a.art = src;
             } else {
                 Bitmap icon = render(ri.loadIcon(pm), 192, 192);
                 a.tint = dominant(icon);
-                a.art = composeIcon(icon, a.tint, FS);
+                a.art = composeIconWide(icon, a.tint, APP_FW, APP_FH);
                 src = a.art;
             }
             a.hero = blur(src);
@@ -384,9 +451,17 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             out.add(a);
         }
         final List<String> fav = Arrays.asList(FAVOURITES);
+        final Map<String, Long> used = Usage.lastUsed(this);
         Collections.sort(out, new Comparator<AppInfo>() {
             @Override
             public int compare(AppInfo x, AppInfo y) {
+                // last used first; never-used apps after them, favourites first, then A to Z
+                Long ux = used.get(x.pkg), uy = used.get(y.pkg);
+                if (ux != null || uy != null) {
+                    if (ux == null) return 1;
+                    if (uy == null) return -1;
+                    if (!ux.equals(uy)) return uy > ux ? 1 : -1;
+                }
                 int fx = fav.indexOf(x.pkg), fy = fav.indexOf(y.pkg);
                 fx = fx < 0 ? 99 : fx;
                 fy = fy < 0 ? 99 : fy;
@@ -405,12 +480,13 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         apps.clear();
         int index = 0;
         for (AppInfo a : list) {
-            Tile t = Tile.app(this, FS, a.label, a.pkg, a.art, a.hero, a.tint);
+            Tile t = Tile.app(this, APP_FW, APP_FH, a.label, a.pkg, a.art, a.hero, a.tint);
             t.kind = a.category;
+            t.verb = L.t("Ouvrir", "Open");
             t.info = new String[]{"VERSION", a.version, "MISE À JOUR", a.updated};
             final String pkg = a.pkg;
             t.action = () -> launch(pkg);
-            addTile(t, first ? index : 0);
+            addTile(t, first ? index : 0, APPS_Y);
             if (pkg.equals(keep)) {
                 sel[0] = index;
             }
@@ -418,7 +494,6 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             index++;
         }
         sel[0] = Math.min(sel[0], Math.max(0, apps.size() - 1));
-        focusName.bringToFront();
         heroTile = null;
         if (first) {
             scroll[0] = target(0);
@@ -476,6 +551,25 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         Paint sh = new Paint();
         sh.setShader(new LinearGradient(0, s2 * .55f, 0, s2, 0x00000000, 0x38000000, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, s2, s2, sh);
+        return out;
+    }
+
+    /** 16:9 tile art for an app with no banner: its icon centred on a lit card of its own colour. */
+    static Bitmap composeIconWide(Bitmap icon, int tint, int w, int h) {
+        Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(out);
+        float[] hsv = new float[3];
+        Color.colorToHSV(tint, hsv);
+        int hi = Color.HSVToColor(new float[]{hsv[0], Math.min(hsv[1], .6f), .55f});
+        int lo = Color.HSVToColor(new float[]{(hsv[0] + 20) % 360, Math.min(hsv[1], .7f), .2f});
+        Paint p = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
+        p.setShader(new LinearGradient(0, 0, w * .5f, h, hi, lo, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, w, h, p);
+        p.setShader(new RadialGradient(w * .5f, h * .45f, h * .9f, 0x38FFFFFF, 0, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, w, h, p);
+        p.setShader(null);
+        float is = h * .56f;
+        c.drawBitmap(icon, null, new RectF((w - is) / 2f, (h - is) / 2f, (w + is) / 2f, (h + is) / 2f), p);
         return out;
     }
 
@@ -670,7 +764,6 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         aurora.setTint(cur.tint, !animate && !introDone);
         aurora.setArt(cur.hero);
         particles.setTint(cur.tint);
-        focusName.setText(cur.title);
         if (cur != heroTile) {
             heroTile = cur;
             swapHero(cur, animate);
@@ -681,14 +774,20 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
     private void applyHero(Tile t) {
         heroTitle.setText(t.title);
+        boolean isPlaying = playing != null && t.pkg != null && t.pkg.equals(playing.pkg);
         String sub;
-        if (t.pkg == null) {
+        if (isPlaying) {
+            sub = L.t("En cours", "Playing");
+            if (playing.title != null && !playing.title.isEmpty()) {
+                sub += "   ·   " + playing.title;
+            }
+        } else if (t.pkg == null) {
             sub = t.getSub() != null ? t.kind + "   ·   " + t.getSub() : t.kind;
         } else {
             sub = t.info.length > 1 && !"—".equals(t.info[1]) ? t.kind + "   ·   version " + t.info[1] : t.kind;
         }
-        heroSub.setText(sub.toUpperCase(Locale.FRENCH));
-        actionBtn.set(t.verb, t.pkg != null);
+        heroSub.setText(sub.toUpperCase(L.locale()));
+        actionBtn.set(isPlaying ? L.t("Reprendre", "Resume") : t.verb, t.pkg != null);
     }
 
     /** Live data changed under the focused tile (HDMI signal, IP): update without a transition. */
@@ -723,7 +822,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     // ---------------------------------------------------------------- motion
 
     private float target(int r) {
-        return sel[r] * (float) (IS + GAP);
+        return sel[r] * (float) ((r == 0 ? APP_IW : SYS_IW) + GAP);
     }
 
     private void kick() {
@@ -744,7 +843,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         long now = SystemClock.uptimeMillis();
 
         for (int r = 0; r < 2; r++) {
-            float ta = zone == r ? 1f : 0f;
+            float ta = zone == r ? 1f : .62f;   // both rows stay on screen; the other one rests dimmed
             float d = ta - rowAlpha[r];
             rowAlpha[r] = Math.abs(d) < .002f ? ta : rowAlpha[r] + d * ks;
             moving |= rowAlpha[r] != ta;
@@ -752,15 +851,13 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             scroll[r] = Math.abs(ts - scroll[r]) < .3f ? ts : scroll[r] + (ts - scroll[r]) * ks;
             moving |= scroll[r] != ts;
         }
-        tabs.setPos(rowAlpha[1] / Math.max(.001f, rowAlpha[0] + rowAlpha[1]));
 
         boolean appearing = false;
-        Tile focused = current();
         for (int r = 0; r < 2; r++) {
             List<Tile> row = r == 0 ? apps : sys;
             float x = ANCHOR - scroll[r];
-            // the inactive tab's row sinks and fades; the active one rises into place
-            float lift = (1f - rowAlpha[r]) * (r == zone ? 34f : -22f);
+            float iw = r == 0 ? APP_IW : SYS_IW;
+            int rowY = r == 0 ? APPS_Y : SYS_Y;
             for (int i = 0; i < row.size(); i++) {
                 Tile t = row.get(i);
                 float tf = i == sel[r] ? 1f : 0f;
@@ -769,7 +866,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 t.f = Math.abs(tf - t.f) < .002f ? tf : t.f + (tf - t.f) * kf;
                 t.ring = Math.abs(tr - t.ring) < .004f ? tr : t.ring + (tr - t.ring) * kf;
                 moving |= t.f != tf || t.ring != tr || t.animating();
-                float w = IS + (t.fw - IS) * t.f;
+                float w = iw + (t.fw - iw) * t.f;
                 float s = (w / t.fw) * t.pressScale();
                 t.setScaleX(s);
                 t.setScaleY(s);
@@ -781,7 +878,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 if (a < 1f) {
                     appearing = true;
                 }
-                t.setTranslationY(ROW_Y + (1f - e) * 40f + lift);
+                t.setTranslationY(rowY + (1f - e) * 40f);
                 float past = i < sel[r] ? .22f : 1f;   // tiles that scrolled past the anchor
                 float va = e * past * rowAlpha[r];
                 t.setAlpha(va);
@@ -791,13 +888,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                         t.invalidate();
                     }
                 }
-                if (t == focused) {
-                    focusName.setTranslationX(x + w + 26f);
-                    focusName.setTranslationY(lift + (w - FS) / 2f);
-                    focusName.setAlpha(Math.max(0f, (t.f - .35f) / .65f) * e * rowAlpha[r]);
-                }
-                // the focused tile opens a gap for its name, like a console's icon row
-                x += w + GAP + t.labelW * t.f;
+                x += w + GAP;
             }
         }
         if (!appearing && !introDone && !apps.isEmpty()) {
@@ -870,7 +961,8 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         for (int i = 0; i < 3; i++) {
             EntityInputSource s = byId.get(HDMI_IDS[i]);
             if (s != null) {
-                String sig = s.isConnected() ? "Connecté" : "Aucun signal";
+                String sig = s.isConnected() ? L.t("Signal détecté", "Signal") : L.t("Aucun signal", "No signal");
+                hdmi[i].live = s.isConnected();
                 hdmi[i].setSub(sig);
                 hdmiInfo(hdmi[i], i, sig);
                 refreshHero(hdmi[i]);
@@ -890,7 +982,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     private void updateClock() {
         Calendar now = Calendar.getInstance();
         int h = now.get(Calendar.HOUR_OF_DAY);
-        String date = new SimpleDateFormat("EEEE d MMMM", Locale.FRENCH).format(new Date());
+        String date = new SimpleDateFormat("EEEE d MMMM", L.locale()).format(new Date());
         status.setClock(Prefs.clock(this, now), Prefs.on(this, Prefs.SHOW_DATE) ? date : "");
         handler.removeCallbacks(clockTick);
         handler.postDelayed(clockTick, 60000 - System.currentTimeMillis() % 60000 + 50);
@@ -1038,53 +1130,6 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         }
     }
 
-    /** Two tabs; a glass pill slides under the active one (position follows the row fade). */
-    static final class TabsView extends View {
-        private static final String[] NAMES = {"Applications", "Entrées & système"};
-        private final TextPaint p = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
-        private final Paint pill = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final RectF r = new RectF();
-        private final float[] x = new float[2], w = new float[2];
-        private float pos;
-
-        TabsView(Context c) {
-            super(c);
-            p.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            p.setTextSize(28);
-            float cx = 0;
-            for (int i = 0; i < 2; i++) {
-                w[i] = p.measureText(NAMES[i]) + 52;
-                x[i] = cx;
-                cx += w[i] + 10;
-            }
-        }
-
-        void setPos(float v) {
-            if (Math.abs(v - pos) > .001f) {
-                pos = v;
-                invalidate();
-            }
-        }
-
-        @Override
-        protected void onDraw(Canvas c) {
-            float px = x[0] + (x[1] - x[0]) * pos, pw = w[0] + (w[1] - w[0]) * pos;
-            float bw = 36, bx = px + 26 + (pw - 52 - bw) / 2f;
-            pill.setStyle(Paint.Style.FILL);
-            pill.setColor(0x40FFFFFF);
-            r.set(bx - 10, 55, bx + bw + 10, 63);
-            c.drawRoundRect(r, 4, 4, pill);   // glow
-            pill.setColor(0xFFFFFFFF);
-            r.set(bx, 57, bx + bw, 61);
-            c.drawRoundRect(r, 2, 2, pill);
-            for (int i = 0; i < 2; i++) {
-                float on = i == 0 ? 1f - pos : pos;
-                p.setColor(Tile.blend(0x73F4F6FA, 0xFFFFFFFF, on));
-                c.drawText(NAMES[i], x[i] + 26, 42, p);
-            }
-        }
-    }
-
     /** The hero's primary button (white pill) and, for apps, a round "more" button. */
     static final class ActionView extends View {
         private final TextPaint p = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
@@ -1164,8 +1209,9 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             float x = 0;
             int[] g = zone == 0 ? new int[]{Glyphs.BTN_OK, Glyphs.BTN_MENU, Glyphs.BTN_LR, Glyphs.BTN_UD}
                     : new int[]{Glyphs.BTN_OK, Glyphs.BTN_LR, Glyphs.BTN_UD, Glyphs.BTN_BACK};
-            String[] s = zone == 0 ? new String[]{"Ouvrir", "Infos de l'appli", "Naviguer", "Entrées & système"}
-                    : new String[]{"Ouvrir", "Naviguer", "Applications", "Retour"};
+            String[] s = zone == 0
+                    ? new String[]{L.t("Ouvrir", "Open"), L.t("Infos de l'appli", "App info"), L.t("Naviguer", "Move"), L.t("Entrées et fonctions", "Inputs and features")}
+                    : new String[]{L.t("Ouvrir", "Open"), L.t("Naviguer", "Move"), L.t("Applications", "Apps"), L.t("Retour", "Back")};
             for (int i = 0; i < g.length; i++) {
                 Glyphs.draw(c, g[i], x + 15, 22, 28, 0x80F4F6FA);
                 c.drawText(s[i], x + 42, 30, p);

@@ -33,9 +33,11 @@ public final class Prefs {
     public static final String MOTION = "motion";               // animated background
     public static final String ART = "art";                     // focused app's artwork behind the screen
     public static final String SHOW_DATE = "show_date";
+    // language
+    public static final String LANG = "lang";                   // 0 French, 1 English (L.NAMES)
 
     public static final String[] KEYS = {DREAM_MIN, SLEEP_MIN, DREAM_ANIM, DREAM_PRAYERS, DREAM_HIJRI, DREAM_DIM,
-            SFX, SFX_LEVEL, SFX_INTRO, CLOCK24, PARTICLES, MOTION, ART, SHOW_DATE};
+            SFX, SFX_LEVEL, SFX_INTRO, CLOCK24, PARTICLES, MOTION, ART, SHOW_DATE, LANG};
 
     private Prefs() {
     }
@@ -46,6 +48,7 @@ public final class Prefs {
             case SLEEP_MIN: return 60;
             case DREAM_DIM: return 1;
             case SFX_LEVEL: return 2;
+            case LANG: return 0;
             default: return 1;
         }
     }

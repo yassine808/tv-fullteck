@@ -52,6 +52,7 @@ public class Tile extends View {
     private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint fx = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final TextPaint titleP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint subP = new TextPaint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rect = new RectF();
     private final RectF tmp = new RectF();
     private Shader body, gloss, glow, shineShader;
@@ -67,11 +68,14 @@ public class Tile extends View {
         NAME.setTextSize(30);
     }
 
-    private Tile(Context ctx, int size, String title, String pkg, Bitmap art, Bitmap hero,
+    /** Live state on a system tile (an input with signal): its status line gets an amber lamp. */
+    public boolean live;
+
+    private Tile(Context ctx, int w, int h, String title, String pkg, Bitmap art, Bitmap hero,
                  int tint, int glyph, String sub) {
         super(ctx);
-        this.fw = size;
-        this.fh = size;
+        this.fw = w;
+        this.fh = h;
         this.title = title;
         this.pkg = pkg;
         this.art = art;
@@ -92,14 +96,15 @@ public class Tile extends View {
         stroke.setStyle(Paint.Style.STROKE);
         titleP.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         titleP.setColor(0xFFF4F6FA);
+        subP.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
     }
 
-    public static Tile app(Context ctx, int size, String title, String pkg, Bitmap art, Bitmap hero, int tint) {
-        return new Tile(ctx, size, title, pkg, art, hero, tint, 0, null);
+    public static Tile app(Context ctx, int w, int h, String title, String pkg, Bitmap art, Bitmap hero, int tint) {
+        return new Tile(ctx, w, h, title, pkg, art, hero, tint, 0, null);
     }
 
-    public static Tile system(Context ctx, int size, String title, String sub, int glyph, int tint) {
-        return new Tile(ctx, size, title, null, null, null, tint, glyph, sub);
+    public static Tile system(Context ctx, int w, int h, String title, String sub, int glyph, int tint) {
+        return new Tile(ctx, w, h, title, null, null, null, tint, glyph, sub);
     }
 
     public void setSub(String s) {
@@ -172,14 +177,28 @@ public class Tile extends View {
         fill.setShader(null);
 
         if (glyph != 0) {
+            // 16:9 feature card: icon top-left, title, then the live status line
             fx.setShader(glow);
             c.drawRoundRect(rect, radius, radius, fx);
             fx.setShader(null);
-            Glyphs.draw(c, glyph, w / 2f, h * .42f, h * .38f, 0xFFF4F6FA);
-            titleP.setTextSize(h * .115f);
-            titleP.setAlpha((int) (190 + 65 * f));
-            c.drawText(title, (w - titleP.measureText(title)) / 2f, h * .84f, titleP);
+            float pad = h * .17f, gs = h * .30f;
+            Glyphs.draw(c, glyph, pad + gs / 2f, pad + gs / 2f, gs, 0xFFF4F6FA);
+            titleP.setTextSize(h * .17f);
+            titleP.setAlpha((int) (215 + 40 * f));
+            c.drawText(title, pad, h * .70f, titleP);
             titleP.setAlpha(255);
+            if (sub != null) {
+                float sx = pad;
+                if (live) {
+                    fx.setColor(0xFFF2B233);
+                    c.drawCircle(pad + h * .035f, h * .845f, h * .035f, fx);
+                    sx += h * .1f;
+                }
+                subP.setTextSize(h * .12f);
+                subP.setColor(live ? 0xFFF2C66A : 0xA6F4F6FA);
+                c.drawText(TextUtils.ellipsize(sub, subP, w - sx - pad, TextUtils.TruncateAt.END).toString(),
+                        sx, h * .88f, subP);
+            }
         }
 
         // glass: top sheen + hairline edge

@@ -102,7 +102,14 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         panel = new Panel(this);
         root.addView(panel, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
+        L.load(this);
         build();
+        if ("lang".equals(getIntent().getStringExtra("section"))) {
+            cat = cats.size() - 1;
+            col = 1;
+            hlCat = cat;
+            colMix = 1f;
+        }
         sfx.init(this);
         applySound();
         panel.setAlpha(0f);
@@ -178,58 +185,68 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
     }
 
     private void build() {
-        Cat idle = new Cat(Glyphs.MOON, "Écran de veille");
-        idle.opts.add(choice(Prefs.DREAM_MIN, "Démarrer après", "Sans activité sur l'accueil ou une appli, et quand rien ne joue.",
+        Cat idle = new Cat(Glyphs.MOON, L.t("Écran de veille", "Screensaver"));
+        idle.opts.add(choice(Prefs.DREAM_MIN, L.t("Démarrer après", "Start after"), L.t("Sans activité sur l'accueil ou une appli, et quand rien ne joue.", "With no activity on the home or in an app, and nothing playing."),
                 new int[]{1, 2, 3, 5, 10, 15, 30, 0},
-                new String[]{"1 min", "2 min", "3 min", "5 min", "10 min", "15 min", "30 min", "Jamais"}));
-        idle.opts.add(choice(Prefs.SLEEP_MIN, "Mise en veille du téléviseur", "Éteint l'écran après cette durée sans activité.",
-                new int[]{30, 60, 120, 240, 0}, new String[]{"30 min", "1 h", "2 h", "4 h", "Jamais"}));
-        idle.opts.add(toggle(Prefs.DREAM_ANIM, "Ciel animé", "Un ciel qui suit l'heure du jour et dérive lentement derrière l'horloge."));
-        idle.opts.add(toggle(Prefs.DREAM_PRAYERS, "Heures de prière", "Les cinq prières de Rabat-Salé sous la date."));
-        idle.opts.add(toggle(Prefs.DREAM_HIJRI, "Date hégirienne", "La date du calendrier hégirien sous la date du jour."));
-        idle.opts.add(choice(Prefs.DREAM_DIM, "Luminosité", "Plus doux la nuit, et protège la dalle des marques.",
-                new int[]{0, 1, 2}, new String[]{"Normale", "Douce", "Très douce"}));
-        idle.opts.add(action("Aperçu", "Lance l'écran de veille maintenant. Une touche le ferme.", this::previewDream));
+                new String[]{"1 min", "2 min", "3 min", "5 min", "10 min", "15 min", "30 min", L.t("Jamais", "Never")}));
+        idle.opts.add(choice(Prefs.SLEEP_MIN, L.t("Mise en veille du téléviseur", "TV standby"), L.t("Éteint l'écran après cette durée sans activité.", "Turns the screen off after this long without activity."),
+                new int[]{30, 60, 120, 240, 0}, new String[]{"30 min", "1 h", "2 h", "4 h", L.t("Jamais", "Never")}));
+        idle.opts.add(toggle(Prefs.DREAM_ANIM, L.t("Ciel animé", "Animated sky"), L.t("Un ciel qui suit l'heure du jour et dérive lentement derrière l'horloge.", "A sky that follows the time of day and drifts slowly behind the clock.")));
+        idle.opts.add(toggle(Prefs.DREAM_PRAYERS, L.t("Heures de prière", "Prayer times"), L.t("Les cinq prières de Rabat-Salé sous la date.", "The five Rabat-Salé prayer times under the date.")));
+        idle.opts.add(toggle(Prefs.DREAM_HIJRI, L.t("Date hégirienne", "Hijri date"), L.t("La date du calendrier hégirien sous la date du jour.", "The Hijri calendar date under today's date.")));
+        idle.opts.add(choice(Prefs.DREAM_DIM, L.t("Luminosité", "Brightness"), L.t("Plus doux la nuit, et protège la dalle des marques.", "Softer at night, and protects the panel from burn-in."),
+                new int[]{0, 1, 2}, new String[]{L.t("Normale", "Normal"), L.t("Douce", "Soft"), L.t("Très douce", "Very soft")}));
+        idle.opts.add(action(L.t("Aperçu", "Preview"), L.t("Lance l'écran de veille maintenant. Une touche le ferme.", "Starts the screensaver now. Any key closes it."), this::previewDream));
         cats.add(idle);
 
-        Cat sound = new Cat(Glyphs.SOUND, "Sons");
-        sound.opts.add(toggle(Prefs.SFX, "Effets sonores", "Les sons doux quand on navigue et qu'on ouvre une appli."));
-        sound.opts.add(choice(Prefs.SFX_LEVEL, "Volume des effets", "Indépendant du volume du téléviseur.",
-                new int[]{1, 2, 3}, new String[]{"Doux", "Moyen", "Fort"}));
-        sound.opts.add(toggle(Prefs.SFX_INTRO, "Son d'accueil", "Un accord lent quand l'accueil s'affiche après le démarrage."));
+        Cat sound = new Cat(Glyphs.SOUND, L.t("Sons", "Sounds"));
+        sound.opts.add(toggle(Prefs.SFX, L.t("Effets sonores", "Sound effects"), L.t("Les sons doux quand on navigue et qu'on ouvre une appli.", "The soft sounds when you move and open an app.")));
+        sound.opts.add(choice(Prefs.SFX_LEVEL, L.t("Volume des effets", "Effects volume"), L.t("Indépendant du volume du téléviseur.", "Separate from the TV volume."),
+                new int[]{1, 2, 3}, new String[]{L.t("Doux", "Soft"), L.t("Moyen", "Medium"), L.t("Fort", "Loud")}));
+        sound.opts.add(toggle(Prefs.SFX_INTRO, L.t("Son d'accueil", "Welcome sound"), L.t("Un accord lent quand l'accueil s'affiche après le démarrage.", "A slow chord when the home appears after start-up.")));
         cats.add(sound);
 
-        Cat disp = new Cat(Glyphs.DISPLAY, "Affichage");
-        disp.opts.add(choice(Prefs.CLOCK24, "Format de l'heure", "Pour l'accueil et l'écran de veille.",
+        Cat disp = new Cat(Glyphs.DISPLAY, L.t("Affichage", "Display"));
+        disp.opts.add(choice(Prefs.CLOCK24, L.t("Format de l'heure", "Time format"), L.t("Pour l'accueil et l'écran de veille.", "For the home and the screensaver."),
                 new int[]{1, 0}, new String[]{"24 h · 18:30", "12 h · 6:30 PM"}));
-        disp.opts.add(toggle(Prefs.SHOW_DATE, "Date sous l'heure", "Affiche le jour et la date en haut à droite."));
-        disp.opts.add(toggle(Prefs.MOTION, "Fond animé", "Lumières et vagues qui bougent lentement. Désactivé : fond fixe."));
-        disp.opts.add(toggle(Prefs.PARTICLES, "Particules", "Poussière de lumière qui flotte devant le fond."));
-        disp.opts.add(toggle(Prefs.ART, "Image de l'appli en fond", "L'image de l'appli sélectionnée, floutée, derrière l'accueil."));
+        disp.opts.add(toggle(Prefs.SHOW_DATE, L.t("Date sous l'heure", "Date under the time"), L.t("Affiche le jour et la date en haut à droite.", "Shows the day and date at the top right.")));
+        disp.opts.add(toggle(Prefs.MOTION, L.t("Fond animé", "Animated background"), L.t("Lumières et vagues qui bougent lentement. Désactivé : fond fixe.", "Lights and waves that move slowly. Off: a still background.")));
+        disp.opts.add(toggle(Prefs.PARTICLES, L.t("Particules", "Particles"), L.t("Poussière de lumière qui flotte devant le fond.", "Specks of light floating in front of the background.")));
+        disp.opts.add(toggle(Prefs.ART, L.t("Image de l'appli en fond", "App artwork behind"), L.t("L'image de l'appli sélectionnée, floutée, derrière l'accueil.", "The selected app's artwork, blurred, behind the home.")));
         cats.add(disp);
 
-        Cat net = new Cat(Glyphs.WIFI, "Réseau");
-        Opt wifi = new Opt(TOGGLE, "#wifi", "Wi-Fi", "Active ou coupe le Wi-Fi du téléviseur.");
+        Cat net = new Cat(Glyphs.WIFI, L.t("Réseau", "Network"));
+        Opt wifi = new Opt(TOGGLE, "#wifi", "Wi-Fi", L.t("Active ou coupe le Wi-Fi du téléviseur.", "Turns the TV's Wi-Fi on or off."));
         net.opts.add(wifi);
-        net.opts.add(info("Connexion", this::netName));
-        net.opts.add(info("Adresse IP", this::ip));
+        net.opts.add(info(L.t("Connexion", "Connection"), this::netName));
+        net.opts.add(info(L.t("Adresse IP", "IP address"), this::ip));
         net.opts.add(info("Signal", this::signal));
-        net.opts.add(action("Paramètres réseau", "Réseaux, mots de passe, Ethernet, proxy.", () -> start(
+        net.opts.add(action(L.t("Paramètres réseau", "Network settings"), L.t("Réseaux, mots de passe, Ethernet, proxy.", "Networks, passwords, Ethernet, proxy."), () -> start(
                 "com.cvte.settings", "com.cvte.settings.Settings$NetworkSettings", Settings.ACTION_WIFI_SETTINGS)));
         cats.add(net);
 
-        Cat sys = new Cat(Glyphs.INFO, "Système");
-        sys.opts.add(info("Modèle", () -> Build.MANUFACTURER + " " + Build.MODEL));
+        Cat sys = new Cat(Glyphs.INFO, L.t("Système", "System"));
+        sys.opts.add(info(L.t("Modèle", "Model"), () -> Build.MANUFACTURER + " " + Build.MODEL));
         sys.opts.add(info("Android", () -> Build.VERSION.RELEASE + " · API " + Build.VERSION.SDK_INT));
-        sys.opts.add(info("Stockage libre", this::storage));
-        sys.opts.add(info("Mémoire libre", this::memory));
-        sys.opts.add(info("Allumé depuis", this::uptime));
-        sys.opts.add(info("Accueil", () -> "version " + version()));
-        sys.opts.add(action("Paramètres du téléviseur", "Image, son, sources, langue, date et heure.",
+        sys.opts.add(info(L.t("Stockage libre", "Free storage"), this::storage));
+        sys.opts.add(info(L.t("Mémoire libre", "Free memory"), this::memory));
+        sys.opts.add(info(L.t("Allumé depuis", "Up for"), this::uptime));
+        sys.opts.add(info(L.t("Accueil", "Home"), () -> L.t("version ", "version ") + version()));
+        sys.opts.add(action(L.t("Paramètres du téléviseur", "TV settings"), L.t("Image, son, sources, langue, date et heure.", "Picture, sound, sources, language, date and time."),
                 () -> start("com.cvte.settings", "com.cvte.settings.Settings", Settings.ACTION_SETTINGS)));
-        sys.opts.add(action("Toutes les applications", "Forcer l'arrêt, vider le cache, désinstaller.",
+        sys.opts.add(action(L.t("Toutes les applications", "All apps"), L.t("Forcer l'arrêt, vider le cache, désinstaller.", "Force stop, clear cache, uninstall."),
                 () -> start(null, null, Settings.ACTION_APPLICATION_SETTINGS)));
         cats.add(sys);
+
+        Cat lang = new Cat(Glyphs.LANG, L.t("Langue", "Language"));
+        lang.opts.add(choice(Prefs.LANG, L.t("Langue de l'accueil", "Home language"),
+                L.t("Pour l'accueil et ses réglages. L'arabe viendra avec une mise en page de droite à gauche.",
+                        "For the home and its settings. Arabic will come with a right-to-left layout."),
+                new int[]{0, 1}, L.NAMES));
+        lang.opts.add(action(L.t("Langue du téléviseur", "TV language"),
+                L.t("La langue des menus du téléviseur et des applis.", "The language of the TV menus and the apps."),
+                () -> start(null, null, Settings.ACTION_LOCALE_SETTINGS)));
+        cats.add(lang);
     }
 
     // ------------------------------------------------------------------ values
@@ -292,6 +309,14 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
             }
             sfx.play(Sfx.SELECT);
         }
+        if (Prefs.LANG.equals(o.key)) {
+            L.load(this);
+            Intent again = new Intent(this, SettingsActivity.class).putExtra("section", "lang");
+            finish();
+            startActivity(again);
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            return;
+        }
         if (Prefs.SFX_LEVEL.equals(o.key)) {
             applySound();
             sfx.play(Sfx.SELECT);   // let the new level be heard
@@ -306,7 +331,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
     private void setWifi(boolean on) {
         WifiManager wm = (WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
         boolean ok = wm != null && wm.setWifiEnabled(on);
-        say(ok ? (on ? "Wi-Fi activé" : "Wi-Fi coupé") : "Le système a refusé : ouvrez Paramètres réseau");
+        say(ok ? (on ? L.t("Wi-Fi activé", "Wi-Fi on") : L.t("Wi-Fi coupé", "Wi-Fi off")) : L.t("Le système a refusé : ouvrez Paramètres réseau", "The system refused: open Network settings"));
         handler.postDelayed(panel::invalidate, 1500);
     }
 
@@ -324,10 +349,10 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
     private String netName() {
         NetworkCapabilities c = caps();
         if (c == null) {
-            return "Hors ligne";
+            return L.t("Hors ligne", "Offline");
         }
         if (c.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) {
-            return "Câble Ethernet";
+            return L.t("Câble Ethernet", "Ethernet cable");
         }
         if (Build.VERSION.SDK_INT >= 29 && c.getTransportInfo() instanceof WifiInfo) {
             String s = ((WifiInfo) c.getTransportInfo()).getSSID();
@@ -360,22 +385,22 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
             return "—";
         }
         if (c.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) {
-            return "Câble";
+            return L.t("Câble", "Cable");
         }
         int rssi = c.getSignalStrength();
-        String q = rssi > -58 ? "Excellent" : rssi > -67 ? "Bon" : rssi > -76 ? "Moyen" : "Faible";
+        String q = rssi > -58 ? L.t("Excellent", "Excellent") : rssi > -67 ? L.t("Bon", "Good") : rssi > -76 ? L.t("Moyen", "Medium") : L.t("Faible", "Weak");
         return q + " · " + rssi + " dBm";
     }
 
     private String storage() {
         StatFs s = new StatFs(Environment.getDataDirectory().getPath());
-        return gb(s.getAvailableBytes()) + " sur " + gb(s.getTotalBytes());
+        return gb(s.getAvailableBytes()) + L.t(" sur ", " of ") + gb(s.getTotalBytes());
     }
 
     private String memory() {
         ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
         ((ActivityManager) getSystemService(ACTIVITY_SERVICE)).getMemoryInfo(mi);
-        return gb(mi.availMem) + " sur " + gb(mi.totalMem);
+        return gb(mi.availMem) + L.t(" sur ", " of ") + gb(mi.totalMem);
     }
 
     private static String gb(long b) {
@@ -585,9 +610,9 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
 
         @Override
         protected void onDraw(Canvas c) {
-            c.drawText("Réglages", LEFT_X, 150, title);
+            c.drawText(L.t("Réglages", "Settings"), LEFT_X, 150, title);
             small.setColor(0x8CF4F6FA);
-            c.drawText("Accueil · écran de veille · téléviseur", LEFT_X + 2, 192, small);
+            c.drawText(L.t("Accueil · écran de veille · téléviseur", "Home · screensaver · TV"), LEFT_X + 2, 192, small);
 
             // left: categories
             float hy = LIST_Y + hlCat * CAT_H;
@@ -661,7 +686,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                 }
             } else {
                 small.setColor(0x80F4F6FA);
-                c.drawText("OK ou ▶ pour entrer  ·  RETOUR pour revenir à l'accueil", OPT_X, 1000, small);
+                c.drawText(L.t("OK ou Droite pour entrer  ·  Retour pour revenir à l'accueil", "OK or Right to enter  ·  Back to return home"), OPT_X, 1000, small);
             }
 
             // transient message

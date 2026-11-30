@@ -46,7 +46,8 @@ public class AuroraView extends View implements Choreographer.FrameCallback {
     private volatile Bitmap front = ring[0];
     private final Canvas off = new Canvas();
     private final Object lock = new Object();
-    private Thread worker;
+    private volatile Thread worker;
+    private Thread lastWorker;   // the thread stop() released; start() waits for it
     public long lastRenderMs;
     private final Paint paint = new Paint();
     private final Paint blit = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
@@ -156,9 +157,23 @@ public class AuroraView extends View implements Choreographer.FrameCallback {
         dstCol[i][2] = Color.blue(c);
     }
 
+    /**
+     * One drawing thread at a time: the canvas and the buffer ring are not thread-safe. A quick
+     * pause/resume (Home pressed while the activity restarts) used to start a second thread while
+     * the first was still in its loop, and two threads drawing on {@code off} crashed in Skia
+     * (SIGSEGV in SkCanvas::attemptBlurredRRectDraw, 2026-11-30). Each thread now runs only while it
+     * is the current {@code worker}, and start() waits for the previous one to leave.
+     */
     public void start() {
-        if (running) {
+        if (running && worker != null) {
             return;
+        }
+        Thread old = worker != null ? worker : lastWorker;
+        if (old != null && old != Thread.currentThread()) {
+            try {
+                old.join(200);
+            } catch (InterruptedException ignored) {
+            }
         }
         running = true;
         worker = new Thread(new Runnable() {
@@ -166,7 +181,7 @@ public class AuroraView extends View implements Choreographer.FrameCallback {
             public void run() {
                 android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
                 long prev = SystemClock.uptimeMillis();
-                while (running) {
+                while (running && worker == Thread.currentThread()) {
                     long now = SystemClock.uptimeMillis();
                     float elapsed = (now - prev) / 1000f;
                     stepColours(Math.min(.1f, elapsed));
@@ -186,7 +201,11 @@ public class AuroraView extends View implements Choreographer.FrameCallback {
                     postInvalidateOnAnimation();
                     long wait = 40 - (SystemClock.uptimeMillis() - now);
                     if (wait > 0) {
-                        SystemClock.sleep(wait);
+                        try {
+                            Thread.sleep(wait);
+                        } catch (InterruptedException e) {
+                            return;
+                        }
                     }
                 }
             }
@@ -196,7 +215,12 @@ public class AuroraView extends View implements Choreographer.FrameCallback {
 
     public void stop() {
         running = false;
+        Thread old = worker;
         worker = null;
+        lastWorker = old;
+        if (old != null) {
+            old.interrupt();   // wakes it from its frame sleep so it leaves the loop promptly
+        }
     }
 
     @Override
