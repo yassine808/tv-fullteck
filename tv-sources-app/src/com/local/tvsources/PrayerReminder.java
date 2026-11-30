@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.graphics.PixelFormat;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
@@ -38,11 +39,17 @@ public class PrayerReminder extends BroadcastReceiver {
     @Override
     public void onReceive(Context ctx, Intent intent) {
         Context app = ctx.getApplicationContext();
-        if (ACTION_FIRE.equals(intent.getAction())) {
+        // onReceive() is documented to receive a null intent in some cases; without this
+        // guard the receiver crashes before it can re-arm the next alarm.
+        if (intent != null && ACTION_FIRE.equals(intent.getAction())) {
             int i = intent.getIntExtra(EXTRA_INDEX, -1);
             long t = intent.getLongExtra(EXTRA_TIME, 0);
-            // ignore stale alarms (e.g. delivered late after a long standby)
-            if (i >= 0 && Math.abs(System.currentTimeMillis() - t) < 10 * 60_000L) show(app, i, t);
+            // ignore stale alarms (e.g. delivered late after a long standby) and any
+            // index that would not exist in PrayerTimes.AR
+            if (i >= 0 && i < PrayerTimes.AR.length
+                    && Math.abs(System.currentTimeMillis() - t) < 10 * 60_000L) {
+                show(app, i, t);
+            }
         }
         scheduleNext(app);
     }
@@ -61,7 +68,10 @@ public class PrayerReminder extends BroadcastReceiver {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         AlarmManager am = ctx.getSystemService(AlarmManager.class);
         if (am == null) return;
-        if (am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, when, pi);
+        // canScheduleExactAlarms() is API 31; this app declares minSdk 28, where exact
+        // alarms need no user grant and the call would throw NoSuchMethodError.
+        boolean exact = Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms();
+        if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, when, pi);
         else am.setWindow(AlarmManager.RTC_WAKEUP, when, 60_000, pi);
     }
 

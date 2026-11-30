@@ -66,7 +66,7 @@ The rules exist **only** while both of these are true: the proxy answers and the
 - `stop` put the stock apk back (8262729 bytes).
 - The last check showed 47 requests through the service with 0 errors.
 
-## 6. How to control it (from `D:\projects\tv-backup`)
+## 6. How to control it (from `D:\Projects\tv-fullteck`)
 
 ```
 .\yt-adblock.ps1 status        # show state
@@ -86,8 +86,8 @@ On the TV itself: `touch /data/local/yt-adblock/disabled` turns it off, and `rm`
 
 ## Files changed on the PC
 
-- `D:\projects\tv-backup\yt-inspect\proxy\src\Mitm.java`: proxy fixes
-- `D:\projects\tv-backup\yt-inspect\device\yt_adblock.sh`: new, the on-TV supervisor
-- `D:\projects\tv-backup\yt-inspect\device\yt_adblock.rc`: new, the boot service (not installed yet)
-- `D:\projects\tv-backup\yt-adblock.ps1`: rewritten control script
-- `D:\projects\tv-backup\README.md`: documentation updated
+- `D:\Projects\tv-fullteck\yt-inspect\proxy\src\Mitm.java`: proxy fixes
+- `D:\Projects\tv-fullteck\yt-inspect\device\yt_adblock.sh`: new, the on-TV supervisor
+- `D:\Projects\tv-fullteck\yt-inspect\device\yt_adblock.rc`: new, the boot service (not installed yet)
+- `D:\Projects\tv-fullteck\yt-adblock.ps1`: rewritten control script
+- `D:\Projects\tv-fullteck\README.md`: documentation updated

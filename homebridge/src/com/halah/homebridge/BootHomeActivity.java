@@ -109,13 +109,7 @@ public class BootHomeActivity extends Activity {
     @Override
     protected void onDestroy() {
         handler.removeCallbacksAndMessages(null);
-        if (unlockReceiver != null) {
-            try {
-                unregisterReceiver(unlockReceiver);
-            } catch (IllegalArgumentException ignored) {
-            }
-            unlockReceiver = null;
-        }
+        unregisterUnlockReceiver();
         super.onDestroy();
     }
 
@@ -135,25 +129,40 @@ public class BootHomeActivity extends Activity {
             return;
         }
         lastForwardAt = now;
-        handler.removeCallbacksAndMessages(null);
-        if (unlockReceiver != null) {
-            try {
-                unregisterReceiver(unlockReceiver);
-            } catch (IllegalArgumentException ignored) {
-            }
-            unlockReceiver = null;
-        }
 
         if (startTarget(PROJECTIVY)) {
+            finishForward();
             return;
         }
         // Projectivy is gone or broken: fall back to whatever else can be home
         // (the vendor launcher stays installed for exactly this reason).
         ComponentName other = otherHome();
         if (other != null && startTarget(other)) {
+            finishForward();
             return;
         }
+        // Nothing to forward to yet. Keep the unlock poll armed: tearing it down here
+        // would leave the bridge resident with no retry until the next reboot.
+        handler.removeCallbacks(poll);
+        handler.postDelayed(poll, POLL_MS);
         Log.w(TAG, "no home target available, staying resident");
+    }
+
+    /** Stops the unlock watch once the launcher is actually on screen. */
+    private void finishForward() {
+        handler.removeCallbacksAndMessages(null);
+        unregisterUnlockReceiver();
+    }
+
+    private void unregisterUnlockReceiver() {
+        if (unlockReceiver == null) {
+            return;
+        }
+        try {
+            unregisterReceiver(unlockReceiver);
+        } catch (IllegalArgumentException ignored) {
+        }
+        unlockReceiver = null;
     }
 
     private boolean startTarget(ComponentName target) {

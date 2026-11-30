@@ -52,12 +52,15 @@ authoritative, and this file only summarises the rules that keep it true.
 | Direct-cable ADB | `192.168.42.2:5555` (~6.8 MB/s vs ~1.6 MB/s on Wi-Fi) |
 | Shell | `adb root`; adbd comes up as root on every boot |
 
-- Serials are **hardcoded per script and have drifted** (`yt-adblock.ps1` still
-  says `192.168.1.45:5555`). Always `adb devices` first; pass `-Serial` where the
+- Serials are **hardcoded per script and have drifted**. This TV is
+  `192.168.1.22:5555`; `192.168.1.45:5555` appears in older text and is not this
+  device. As of 2026-11-30 `yt-adblock.ps1` still hardcodes
+  `192.168.1.45:5555`, so always `adb devices` first and pass `-Serial` where the
   script supports it.
-- The adb binary also drifts: `D:\projects\tools\platform-tools\adb.exe` (what
-  `..\tools\platform-tools\adb.exe` resolves to) and
-  `C:\Tools\android-re\sdk\platform-tools\adb.exe` both exist. Both work.
+- The adb binary is `..\tools\platform-tools\adb.exe`
+  (`D:\Projects\tools\platform-tools\adb.exe`). The fallback several scripts
+  hardcode, `C:\Tools\android-re\sdk\platform-tools\adb.exe`, **does not exist on
+  this machine** — `C:\Tools` is absent entirely. Trust `..\tools`.
 - `adb root` is needed for `dd`, `/system`, `/cdata`. SELinux is permissive at
   boot and flips to **enforcing 60 s later** (`vendor-rc\selinux_enforce.*`) —
   do privileged work early, or account for the flip.
@@ -110,7 +113,7 @@ live system.
 | `backup.ps1` / `restore.ps1` / `verify.ps1` / `watch.ps1` / `progress.ps1` | backup pipeline |
 | `bootloop.ps1` / `boot-runs.csv` | boot-time measurement harness and its results |
 | `home-projectivy.ps1`, `homebridge\` | Projectivy as HOME + direct-boot bridge APK (source, keystore, `build.ps1`) |
-| `yt-adblock.ps1`, `yt-inspect\device\`, `yt-inspect\proxy\` | on-TV YouTube ad blocker: control script, supervisor shell, `Mitm.java` (1022 lines) |
+| `yt-adblock.ps1`, `yt-inspect\device\`, `yt-inspect\proxy\` | on-TV YouTube ad blocker: control script, supervisor shell, `Mitm.java` (~1.1k lines) |
 | `yt-patch\` | CA-patched YouTube APK experiments, `mkasset.ps1`, screenshots, scratch scripts |
 | `vendor-rc\` | copies of every `/system/etc/init` + shell file pushed to the device, `.orig` for originals |
 | `launcher\`, `tv-hdmi-tiles\`, `tv-sources-app\` | small Java TV apps (source + `build.ps1` + signed APK) |
@@ -135,16 +138,16 @@ No Gradle anywhere. Every app builds with `javac --release 8` → `d8` → `aapt
 
 | Tool | Path |
 |---|---|
-| JDK 21 | `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot` |
-| build-tools 35 | `C:\Tools\android-re\sdk\build-tools\35.0.0` or `D:\projects\tools\android-sdk\build-tools\35.0.0` |
-| `android.jar` | `...\platforms\android-34\android.jar` (35 for `homebridge`) |
+| JDK 21 | **not installed here.** Every `build.ps1` hardcodes `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot`; that directory does not exist. Install a JDK 21 and set `JAVA_HOME` before building, or the scripts fail at `javac`. |
+| build-tools | `D:\Projects\tools\android-sdk\build-tools\35.0.0` (34.0.0 also present). The `C:\Tools\android-re\sdk\...` path the scripts hardcode is dead. |
+| `android.jar` | `D:\Projects\tools\android-sdk\platforms\android-34\android.jar` — android-34 is the only platform installed, so `homebridge` has no android-35 jar to compile against on this machine. |
 
 | App | Build | Notes |
 |---|---|---|
 | `homebridge` | `powershell -File homebridge\build.ps1` | privileged `/system/priv-app/HomeBridge`, signed with `homebridge.jks` |
 | `tv-sources-app` | `powershell -File tv-sources-app\build.ps1` | assets added with `jar uf0` (aapt2 mangles asset paths on Windows) |
 | `tv-hdmi-tiles` | `powershell -File tv-hdmi-tiles\build.ps1` | five APKs from one template, signed with `tv-sources-app\tvsources.keystore` |
-| `launcher` | `powershell -File launcher\build.ps1` | **stale**: builds from `%TEMP%\opencode\launcher`, not this folder; `tvhome.apk` here is the last good artifact |
+| `launcher` | `powershell -File launcher\build.ps1` | **stale**: hardcodes `C:\Users\halah\AppData\Local\Temp\opencode\...` for `$proj`, `$sdk` and `$jdk`, none of which exist on this machine, so it cannot run as written; `tvhome.apk` in this folder is the last good artifact |
 
 `yt-adblock.ps1 deploy` compiles `yt-inspect\proxy\src\Mitm.java` itself
 (`javac --release 8`, `d8 --min-api 26`), pushes the dex, patched APK and
@@ -165,9 +168,10 @@ passwords; do not reuse them for anything real.
 - `param(...)` block next, with defaults for `-Serial`.
 - `$ErrorActionPreference = 'Stop'` for scripts that must not half-run,
   `'Continue'` for audit/measurement scripts that should keep going.
-- Resolve adb as a variable with a fallback:
-  `Join-Path $PSScriptRoot '..\tools\platform-tools\adb.exe'`, fallback
-  `C:\Tools\android-re\sdk\platform-tools\adb.exe`.
+- Resolve adb as `Join-Path $PSScriptRoot '..\tools\platform-tools\adb.exe'`. Do
+  not reintroduce the old `C:\Tools\android-re\sdk\platform-tools\adb.exe`
+  fallback — `C:\Tools` does not exist on this machine, so the fallback silently
+  points `$adb` at nothing.
 - Keep `.ps1` files ASCII. `cleanup-pass2.ps1` already has mojibake from a
   cp1252/UTF-8 round trip; do not add more. Write generated XML as UTF-8 **without
   BOM** (`New-Object Text.UTF8Encoding $false`).

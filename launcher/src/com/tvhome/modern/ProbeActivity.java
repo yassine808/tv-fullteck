@@ -17,21 +17,33 @@ public class ProbeActivity extends Activity {
 
     private static final String TAG = "TvProbe";
 
+    private final Handler handler = new Handler(Looper.getMainLooper());
+
+    /** Kept as a field so onDestroy can drop it from TvApi's pending list. */
+    private final Runnable probe = new Runnable() {
+        @Override
+        public void run() {
+            handler.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    dump();
+                    finish();
+                }
+            }, 600);
+        }
+    };
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        TvApi.connect(this, new Runnable() {
-            @Override
-            public void run() {
-                new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        dump();
-                        finish();
-                    }
-                }, 600);
-            }
-        });
+        TvApi.connect(this, probe);
+    }
+
+    @Override
+    protected void onDestroy() {
+        handler.removeCallbacksAndMessages(null);
+        TvApi.drop(probe);
+        super.onDestroy();
     }
 
     private void dump() {

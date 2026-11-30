@@ -44,12 +44,37 @@ public final class TvApi {
 
     private static IBinder managerBinder;
     private static IBinder inputBinder;
-    private static boolean connecting;
-    private static boolean connected;
+    private static boolean connecting;   // bindService() call in flight
+    private static boolean bound;        // live connection to the vendor service
+    private static boolean connected;    // the input-source sub-API resolved
     private static final List<Runnable> PENDING = new ArrayList<>();
 
     private TvApi() {
     }
+
+    /** One connection for the whole process: connect() must not leak one per call. */
+    private static final ServiceConnection CONN = new ServiceConnection() {
+        @Override
+        public void onServiceConnected(ComponentName name, IBinder service) {
+            managerBinder = service;
+            inputBinder = resolveInputBinder(service);
+            connected = inputBinder != null;
+            bound = true;
+            connecting = false;
+            Log.i(TAG, "TvApi connected, inputSource=" + (inputBinder != null));
+            flush();
+        }
+
+        @Override
+        public void onServiceDisconnected(ComponentName name) {
+            managerBinder = null;
+            inputBinder = null;
+            connected = false;
+            bound = false;
+            connecting = false;
+            Log.w(TAG, "TvApi disconnected");
+        }
+    };
 
     public static synchronized void connect(Context ctx, Runnable onReady) {
         if (onReady != null) {
@@ -59,35 +84,15 @@ public final class TvApi {
             }
             PENDING.add(onReady);
         }
-        if (connecting || connected) {
+        if (connecting || bound) {
             return;
         }
         connecting = true;
         Intent intent = new Intent(ACTION);
         intent.setPackage(PKG);
-        ServiceConnection conn = new ServiceConnection() {
-            @Override
-            public void onServiceConnected(ComponentName name, IBinder service) {
-                managerBinder = service;
-                inputBinder = resolveInputBinder(service);
-                connected = inputBinder != null;
-                connecting = false;
-                Log.i(TAG, "TvApi connected, inputSource=" + (inputBinder != null));
-                flush();
-            }
-
-            @Override
-            public void onServiceDisconnected(ComponentName name) {
-                managerBinder = null;
-                inputBinder = null;
-                connected = false;
-                connecting = false;
-                Log.w(TAG, "TvApi disconnected");
-            }
-        };
         boolean ok;
         try {
-            ok = ctx.getApplicationContext().bindService(intent, conn, Context.BIND_AUTO_CREATE);
+            ok = ctx.getApplicationContext().bindService(intent, CONN, Context.BIND_AUTO_CREATE);
         } catch (Throwable t) {
             ok = false;
             Log.w(TAG, "TvApi bind threw: " + t);
@@ -97,6 +102,11 @@ public final class TvApi {
             Log.w(TAG, "TvApi bindService returned false");
             flush();
         }
+    }
+
+    /** Drops an onReady callback that has not run yet (its activity is going away). */
+    static synchronized void drop(Runnable onReady) {
+        PENDING.remove(onReady);
     }
 
     private static void flush() {

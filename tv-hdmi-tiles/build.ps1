@@ -1,13 +1,20 @@
 ﻿# Builds the one-tap Projectivy tiles: HDMI 1/2/3, TV, Paramètres (one small app each).
+# Usage: powershell -File tv-hdmi-tiles\build.ps1
+# Writes tv-hdmi-tiles\*.apk; does not touch the TV.
 $ErrorActionPreference = 'Stop'
-$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot'
-$jdk  = "$env:JAVA_HOME\bin"
-$sdk  = 'D:\projects\tools\android-sdk'
+$jdkHome = $env:JAVA_HOME
+if (-not $jdkHome) { $jdkHome = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot' }
+$jdk  = Join-Path $jdkHome 'bin'
+if (-not (Test-Path (Join-Path $jdk 'javac.exe'))) {
+  throw "No JDK found: set JAVA_HOME to a JDK 21 ('$jdkHome' has no bin\javac.exe)."
+}
+$env:JAVA_HOME = $jdkHome
+$sdk  = 'D:\Projects\tools\android-sdk'
 $bt   = "$sdk\build-tools\35.0.0"
 $jar  = "$sdk\platforms\android-34\android.jar"
 $root = $PSScriptRoot
-$art  = 'D:\projects\tv-backup\tv-sources-app\res\drawable-xhdpi'
-$ks   = 'D:\projects\tv-backup\tv-sources-app\tvsources.keystore'
+$art  = Join-Path $root '..\tv-sources-app\res\drawable-xhdpi'
+$ks   = Join-Path $root '..\tv-sources-app\tvsources.keystore'
 
 # id (package suffix), label, banner, icon, cmd, launch
 $tiles = @(
@@ -48,7 +55,12 @@ foreach ($t in $tiles) {
   Push-Location "$b\dex"; & "$jdk\jar.exe" uf "$b\unsigned.apk" classes.dex; Pop-Location
 
   & "$bt\zipalign.exe" -f 4 "$b\unsigned.apk" "$b\aligned.apk"
-  & "$bt\apksigner.bat" sign --ks $ks --ks-pass pass:tvsources --key-pass pass:tvsources --out "$root\$id.apk" "$b\aligned.apk"
+  if ($LASTEXITCODE) { throw "zipalign failed ($id)" }
+  & "$bt\apksigner.bat" sign --ks $ks --ks-pass pass:tvsources --key-pass pass:tvsources --out "$b\signed.apk" "$b\aligned.apk"
   if ($LASTEXITCODE) { throw "apksigner failed ($id)" }
+  & "$bt\apksigner.bat" verify "$b\signed.apk"
+  if ($LASTEXITCODE) { throw "apksigner verify failed ($id)" }
+  # Replace the last-good artifact only once the new one signs and verifies.
+  Copy-Item "$b\signed.apk" "$root\$id.apk" -Force
 }
 Get-ChildItem "$root\*.apk" | Select-Object Name, Length

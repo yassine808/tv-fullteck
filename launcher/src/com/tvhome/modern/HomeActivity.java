@@ -76,6 +76,14 @@ public class HomeActivity extends Activity implements Card.Listener {
         }
     };
 
+    /** Kept as a field so onDestroy can drop it from TvApi's pending list. */
+    private final Runnable onTvApiReady = new Runnable() {
+        @Override
+        public void run() {
+            refreshInputs();
+        }
+    };
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -345,18 +353,20 @@ public class HomeActivity extends Activity implements Card.Listener {
         updateNetwork();
         handler.removeCallbacks(ticker);
         handler.post(ticker);
-        TvApi.connect(this, new Runnable() {
-            @Override
-            public void run() {
-                refreshInputs();
-            }
-        });
+        TvApi.connect(this, onTvApiReady);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
         handler.removeCallbacks(ticker);
+    }
+
+    @Override
+    protected void onDestroy() {
+        handler.removeCallbacksAndMessages(null);
+        TvApi.drop(onTvApiReady);
+        super.onDestroy();
     }
 
     /** Marks each HDMI tile with the live plug state reported by the middleware. */

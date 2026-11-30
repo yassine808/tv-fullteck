@@ -109,6 +109,8 @@ public class MainActivity extends Activity {
         new Thread(() -> {
             final String cur = Actions.currentSource();
             runOnUiThread(() -> {
+                // The getprop lookup can outlive the activity (rotation, back).
+                if (isFinishing() || isDestroyed()) return;
                 for (int i = 0; i < inputCards.size(); i++) {
                     String tag = (String) inputCards.get(i).getTag();
                     boolean on = cur.equalsIgnoreCase(tag) || (cur.equalsIgnoreCase("DTV") && tag.equals("DVBT"));

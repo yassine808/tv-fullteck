@@ -154,7 +154,7 @@ as **root** (`seclabel u:r:su:s0`) on every `sys.boot_completed=1`. That script 
 Both automatic triggers were removed; the service definition is kept, so a manual
 `start tvapionboot` still works. Original file backed up to
 `/data/local/tmp/init.tvapiservice.rc.orig` and
-`D:\projects\tv-backup\vendor-rc\init.tvapiservice.rc`.
+`D:\Projects\tv-fullteck\vendor-rc\init.tvapiservice.rc`.
 
 | Check | Before | After |
 |---|---|---|

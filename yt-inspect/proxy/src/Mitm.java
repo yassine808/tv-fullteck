@@ -190,10 +190,19 @@ public class Mitm {
 
     static void tunnel(Socket c, InputStream in, OutputStream out, String host, byte[] pre) throws Exception {
         Socket up = new Socket();
-        up.connect(new InetSocketAddress(host, 443), 10000);
+        try {
+            up.connect(new InetSocketAddress(host, 443), 10000);
+            if (pre.length > 0) {
+                OutputStream uout0 = up.getOutputStream();
+                uout0.write(pre);
+                uout0.flush();
+            }
+        } catch (Exception e) {
+            closeQuietly(up);
+            throw e;
+        }
         InputStream uin = up.getInputStream();
         OutputStream uout = up.getOutputStream();
-        if (pre.length > 0) { uout.write(pre); uout.flush(); }
         Thread t = new Thread(() -> pipe(uin, out, c, up));
         t.setDaemon(true);
         t.start();
@@ -247,7 +256,15 @@ public class Mitm {
         pumpUp.setDaemon(true);
         pumpUp.start();
 
-        SSLSocket tls = accepted.get(15, TimeUnit.SECONDS);
+        SSLSocket tls;
+        try {
+            tls = accepted.get(15, TimeUnit.SECONDS);
+        } catch (Exception e) {
+            // No TLS session: drop the loopback listener and bridge too, or both
+            // leak for as long as the proxy runs.
+            closeQuietly(bridge, sss);
+            throw e;
+        }
         tls.setSoTimeout(30000);
         boolean media = host.endsWith("googlevideo.com");
         if (media) log("  == TLS ok " + host + "  " + tls.getSession().getProtocol()
@@ -321,32 +338,37 @@ public class Mitm {
         }
 
         SSLSocket up = (SSLSocket) clientCtx.getSocketFactory().createSocket(host, 443);
-        up.setSoTimeout(60000);
-        InputStream uin = up.getInputStream();
-        OutputStream uout = up.getOutputStream();
-
-        StringBuilder req = new StringBuilder();
-        req.append(reqLine).append("\r\n");
-        for (Map.Entry<String, String> e : h.entrySet()) {
-            String k = e.getKey();
-            if (k.equals("proxy-connection") || k.equals("connection")) continue;
-            req.append(k).append(": ").append(e.getValue()).append("\r\n");
-        }
-        req.append("Connection: close\r\n\r\n");
-        uout.write(req.toString().getBytes(StandardCharsets.ISO_8859_1));
-        if (body.length > 0) uout.write(body);
-        uout.flush();
-
-        String statusLine = readLine(uin);
-        Map<String, String> rh = readHeaders(uin);
-        String ctype0 = rh.getOrDefault("content-type", "?");
-        boolean chunkedUp = rh.getOrDefault("transfer-encoding", "").toLowerCase(Locale.ROOT).contains("chunked");
-        int rcl = parseInt(rh.get("content-length"), -1);
-        log("  <- " + statusLine + "  " + ctype0 + "  cl=" + rcl + (chunkedUp ? " chunked" : ""));
+        String statusLine;
+        Map<String, String> rh;
         byte[] rbody;
-        if (chunkedUp || rcl >= 0) rbody = readBody(uin, rh);
-        else rbody = readToEof(uin);
-        up.close();
+        try {
+            up.setSoTimeout(60000);
+            InputStream uin = up.getInputStream();
+            OutputStream uout = up.getOutputStream();
+
+            StringBuilder req = new StringBuilder();
+            req.append(reqLine).append("\r\n");
+            for (Map.Entry<String, String> e : h.entrySet()) {
+                String k = e.getKey();
+                if (k.equals("proxy-connection") || k.equals("connection")) continue;
+                req.append(k).append(": ").append(e.getValue()).append("\r\n");
+            }
+            req.append("Connection: close\r\n\r\n");
+            uout.write(req.toString().getBytes(StandardCharsets.ISO_8859_1));
+            if (body.length > 0) uout.write(body);
+            uout.flush();
+
+            statusLine = readLine(uin);
+            rh = readHeaders(uin);
+            String ctype0 = rh.getOrDefault("content-type", "?");
+            boolean chunkedUp = rh.getOrDefault("transfer-encoding", "").toLowerCase(Locale.ROOT).contains("chunked");
+            int rcl = parseInt(rh.get("content-length"), -1);
+            log("  <- " + statusLine + "  " + ctype0 + "  cl=" + rcl + (chunkedUp ? " chunked" : ""));
+            if (chunkedUp || rcl >= 0) rbody = readBody(uin, rh);
+            else rbody = readToEof(uin);
+        } finally {
+            closeQuietly(up);
+        }
 
         String enc = rh.getOrDefault("content-encoding", "").toLowerCase(Locale.ROOT);
         boolean decoded = false;
@@ -364,13 +386,14 @@ public class Mitm {
         }
         if (ctype.toLowerCase(Locale.ROOT).contains("vnd.yt-ump")) {
             log("  ** media UMP: " + umpSummary(rbody));
-            if (Boolean.getBoolean("umpfilter") && CONTENT_ID != null) {
-                LAST_UMP_AD_ONLY = false;
-                byte[] filtered = filterUmp(rbody, CONTENT_ID, true);
+            String anchorId = CONTENT_ID;
+            if (Boolean.getBoolean("umpfilter") && anchorId != null) {
+                LAST_UMP_AD_ONLY.set(Boolean.FALSE);
+                byte[] filtered = filterUmp(rbody, anchorId, true);
                 if (filtered != null) {
                     log("  ** media UMP filtered: " + rbody.length + " -> " + filtered.length + "B");
                     rbody = filtered;
-                    if (LAST_UMP_AD_ONLY && sid != null) {
+                    if (LAST_UMP_AD_ONLY.get() && sid != null) {
                         AD_SESSIONS.put(sid, filtered);
                         log("  ** ad SABR session remembered: " + sid);
                     }
@@ -409,9 +432,15 @@ public class Mitm {
             req.append(k).append(": ").append(e.getValue()).append("\r\n");
         }
         req.append("Connection: close\r\n\r\n");
-        uout.write(req.toString().getBytes(StandardCharsets.ISO_8859_1));
-        if (body.length > 0) uout.write(body);
-        uout.flush();
+        try {
+            uout.write(req.toString().getBytes(StandardCharsets.ISO_8859_1));
+            if (body.length > 0) uout.write(body);
+            uout.flush();
+        } catch (IOException e) {
+            // The reader thread that normally closes this socket was never started.
+            closeQuietly(up);
+            throw e;
+        }
 
         Thread up2down = new Thread(() -> {
             byte[] buf = new byte[65536];
@@ -445,8 +474,18 @@ public class Mitm {
         if (reqLine == null) { log("  ** no request line from " + host); return; }
         Map<String, String> h = readHeaders(tin);
 
+        boolean reqChunked = h.getOrDefault("transfer-encoding", "").toLowerCase(Locale.ROOT).contains("chunked");
         int cl = parseInt(h.get("content-length"), 0);
-        byte[] body = cl > 0 ? readN(tin, cl) : new byte[0];
+        byte[] body;
+        if (reqChunked) {
+            // A chunked request has no Content-Length; without this it would be
+            // forwarded header-only and the upstream would wait for chunks.
+            body = readBody(tin, h);
+            h.remove("transfer-encoding");
+            h.put("content-length", Integer.toString(body.length));
+        } else {
+            body = cl > 0 ? readN(tin, cl) : new byte[0];
+        }
 
         boolean initPlayback = host.endsWith("googlevideo.com") && reqLine.contains("/initplayback");
         if (initPlayback) {
@@ -493,28 +532,34 @@ public class Mitm {
         }
 
         SSLSocket up = (SSLSocket) clientCtx.getSocketFactory().createSocket(host, 443);
-        up.setSoTimeout(30000);
-        InputStream uin = up.getInputStream();
-        OutputStream uout = up.getOutputStream();
+        String statusLine;
+        Map<String, String> rh;
+        byte[] rbody;
+        try {
+            up.setSoTimeout(30000);
+            InputStream uin = up.getInputStream();
+            OutputStream uout = up.getOutputStream();
 
-        StringBuilder req = new StringBuilder();
-        req.append(reqLine).append("\r\n");
-        for (Map.Entry<String, String> e : h.entrySet()) {
-            String k = e.getKey();
-            if (k.equals("proxy-connection") || k.equals("connection")) continue;
-            String v = e.getValue();
-            if (k.equals("accept-encoding")) v = "gzip";
-            req.append(k).append(": ").append(v).append("\r\n");
+            StringBuilder req = new StringBuilder();
+            req.append(reqLine).append("\r\n");
+            for (Map.Entry<String, String> e : h.entrySet()) {
+                String k = e.getKey();
+                if (k.equals("proxy-connection") || k.equals("connection")) continue;
+                String v = e.getValue();
+                if (k.equals("accept-encoding")) v = "gzip";
+                req.append(k).append(": ").append(v).append("\r\n");
+            }
+            req.append("Connection: close\r\n\r\n");
+            uout.write(req.toString().getBytes(StandardCharsets.ISO_8859_1));
+            if (body.length > 0) uout.write(body);
+            uout.flush();
+
+            statusLine = readLine(uin);
+            rh = readHeaders(uin);
+            rbody = readToEof(uin);
+        } finally {
+            closeQuietly(up);
         }
-        req.append("Connection: close\r\n\r\n");
-        uout.write(req.toString().getBytes(StandardCharsets.ISO_8859_1));
-        if (body.length > 0) uout.write(body);
-        uout.flush();
-
-        String statusLine = readLine(uin);
-        Map<String, String> rh = readHeaders(uin);
-        byte[] rbody = readToEof(uin);
-        up.close();
 
         if (rh.getOrDefault("transfer-encoding", "").toLowerCase(Locale.ROOT).contains("chunked")) {
             rbody = dechunk(rbody);
@@ -530,17 +575,12 @@ public class Mitm {
 
         if (initPlayback && Boolean.getBoolean("umpfilter")
                 && rh.getOrDefault("content-type", "").toLowerCase(Locale.ROOT).contains("vnd.yt-ump")) {
-            String before = CONTENT_ID;
             byte[] filtered = filterUmp(rbody, null, false);
             if (filtered != null) {
                 log("  ** UMP filter applied: " + rbody.length + " -> " + filtered.length + "B");
                 rbody = filtered;
             } else {
                 log("  ** UMP filter: parse failed or no ad, passing through");
-            }
-            if (CONTENT_ID != null && !CONTENT_ID.equals(before)) {
-                AD_SESSIONS.clear();
-                log("  ** ad SABR cache cleared for " + CONTENT_ID);
             }
         }
 
@@ -606,11 +646,13 @@ public class Mitm {
 
     /** UMP varint: length is encoded in the number of leading 1 bits of the first byte. */
     static long umpVarint(byte[] d, int[] p) {
+        if (p[0] < 0 || p[0] >= d.length) throw new IllegalArgumentException("UMP varint past end");
         int b0 = d[p[0]++] & 0xFF;
         int size = 0;
         for (int i = 1; i <= 5; i++) if ((b0 & (128 >> (i - 1))) == 0) { size = i; break; }
         if (size == 0) throw new IllegalArgumentException("bad UMP varint 0x" + Integer.toHexString(b0));
         if (size == 1) return b0;
+        if (d.length - p[0] < size - 1) throw new IllegalArgumentException("truncated UMP varint");
         if (size == 5) {
             long v = (d[p[0]] & 0xFFL) | ((d[p[0] + 1] & 0xFFL) << 8)
                     | ((d[p[0] + 2] & 0xFFL) << 16) | ((d[p[0] + 3] & 0xFFL) << 24);
@@ -697,6 +739,7 @@ public class Mitm {
     }
 
     static boolean containsAscii(byte[] d, int off, int len, String s) {
+        if (s.isEmpty()) return false;
         byte[] t = s.getBytes(StandardCharsets.ISO_8859_1);
         if (len < t.length) return false;
         outer:
@@ -709,8 +752,27 @@ public class Mitm {
 
     static volatile String CONTENT_ID = null;
 
-    /** Set by filterUmp when the response carried no content parts at all. */
-    static volatile boolean LAST_UMP_AD_ONLY = false;
+    /** Holds the content-id change and the ad-body cache clear in one step. */
+    static final Object CONTENT_LOCK = new Object();
+
+    /**
+     * Records the content id learned from an initplayback response. A new id
+     * means a new video, so ad bodies cached for the previous one are dropped
+     * while the id is replaced: no request can see a half-updated cache.
+     */
+    static void learnContentId(String id) {
+        synchronized (CONTENT_LOCK) {
+            if (id.equals(CONTENT_ID)) return;
+            CONTENT_ID = id;
+            AD_SESSIONS.clear();
+            log("  ** ad SABR cache cleared for " + id);
+        }
+    }
+
+    /** Per-thread result of the last filterUmp call: the body had no content parts. */
+    static final ThreadLocal<Boolean> LAST_UMP_AD_ONLY = new ThreadLocal<Boolean>() {
+        @Override protected Boolean initialValue() { return Boolean.FALSE; }
+    };
 
     /** Onesie session id -> the tiny body we answered an ad-only request with. */
     static final Map<String, byte[]> AD_SESSIONS = new ConcurrentHashMap<>();
@@ -751,22 +813,25 @@ public class Mitm {
         if (parts.size() < 4) return null;
 
         String contentId = anchor;
-        if (contentId == null) {
+        if (contentId == null || contentId.isEmpty()) {
+            contentId = null;
             for (int[] pt : parts) {
                 if (pt[0] != 20) continue;
                 String[] mh = mediaHeader(body, pt[2], pt[3]);
-                if (mh[0] != null) { contentId = mh[0]; break; }
+                if (mh[0] != null && !mh[0].isEmpty()) { contentId = mh[0]; break; }
             }
+            if (contentId == null) return null;
+            // Learned from this body: this is an initplayback, so the cache of
+            // the previous video is dropped here, atomically with the id swap.
+            learnContentId(contentId);
         }
-        if (contentId == null) return null;
-        CONTENT_ID = contentId;
 
         Set<Integer> adStreams = new HashSet<>();
         Set<String> adIds = new HashSet<>();
         for (int[] pt : parts) {
             if (pt[0] != 20) continue;
             String[] mh = mediaHeader(body, pt[2], pt[3]);
-            if (mh[0] != null && !mh[0].equals(contentId)) {
+            if (mh[0] != null && !mh[0].isEmpty() && !mh[0].equals(contentId)) {
                 adIds.add(mh[0]);
                 try { adStreams.add(Integer.parseInt(mh[1])); } catch (Exception ignored) { }
             }
@@ -779,11 +844,15 @@ public class Mitm {
             int type = pt[0], hdr = pt[1], pay = pt[2], size = pt[3];
             boolean drop = false;
             if (mediaMode) {
-                // Default "dropmedia": keep the ad header and end marker so
-                // the client sees an instantly-finished stream. "dropstream"
-                // removes the ad stream entirely (its MEDIA_END may collide
-                // with content stream indices and end the real video).
-                String mm = System.getProperty("umpmedia", "dropmedia");
+                // "dropstream" removes the ad stream entirely (header, media,
+                // end): its MEDIA_END may collide with content stream indices
+                // and end the real video. "dropmedia" keeps the header and end
+                // marker but drops the media; measured on the TV, the client
+                // aborts playback after ~9 s. An unknown value must not fall
+                // back to that mode.
+                String mm = System.getProperty("umpmedia", "dropstream").trim().toLowerCase(Locale.ROOT);
+                if (!mm.equals("dropstream") && !mm.equals("dropmedia") && !mm.endsWith("policy"))
+                    mm = "dropstream";
                 if (mm.equals("dropstream")) {
                     if (type == 20) {
                         String[] mh = mediaHeader(body, pay, size);
@@ -830,7 +899,7 @@ public class Mitm {
                 if (pt[3] > 0 && !adStreams.contains(body[pt[2]] & 0xFF)) keptMedia++;
             }
         }
-        LAST_UMP_AD_ONLY = keptMedia == 0;
+        LAST_UMP_AD_ONLY.set(keptMedia == 0);
         log("  ** UMP" + (mediaMode ? "(media)" : "") + ": content=" + contentId
                 + " adStreams=" + adStreams + " adIds=" + adIds
                 + " dropped=" + dropped + " " + body.length + "->" + out.size());
@@ -1082,6 +1151,7 @@ public class Mitm {
             try { n = Integer.parseInt(sz, 16); } catch (Exception e) { break; }
             i = j + 2;
             if (n == 0) break;
+            if (i >= in.length) break;          // truncated chunk header, no data
             out.write(in, i, Math.min(n, in.length - i));
             i += n + 2;
         }

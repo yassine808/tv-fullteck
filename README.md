@@ -1420,3 +1420,41 @@ base.apk unmounted, http_proxy cleared, adb reverse removed, proxy stopped.
 `yt-patch\restore-final.sh` does the same from the device side and prints the
 verification counters (sys=145 apex=145, user=0, proxy=null, redirects=0,
 base.apk=8262729 bytes).
+
+---
+
+### Documentation corrections (2026-11-30)
+
+Three stale identifiers had spread through the docs: an old folder name, an old
+device address, and a toolchain path that only ever existed on another machine.
+Nothing on the TV and nothing under `images\` changed; this entry records the
+drift and the correct values. Earlier entries above are left exactly as written -
+they are history, per the append-only rule.
+
+| What | Old value in some commands | Correct value |
+|---|---|---|
+| Project folder | `D:\projects\tv-backup` | `D:\Projects\tv-fullteck` |
+| TV Wi-Fi serial | `192.168.1.45:5555` | `192.168.1.22:5555` |
+| adb binary fallback | `C:\Tools\android-re\sdk\platform-tools\adb.exe` | `..\tools\platform-tools\adb.exe` |
+
+- **Folder.** The working tree was renamed from `tv-backup` to `tv-fullteck`. Any
+  command block above that starts with `D:\projects\tv-backup\...` will not
+  resolve; read it as `D:\Projects\tv-fullteck\...`.
+- **Serial.** `192.168.1.45:5555` is not this TV. It answers on
+  `192.168.1.22:5555` over Wi-Fi and `192.168.42.2:5555` over the direct cable.
+  `yt-adblock.ps1` still hardcodes the old address, so run `adb devices` first.
+- **Toolchain.** `C:\Tools` does not exist on this machine. The only working SDK
+  root is `D:\Projects\tools\`; the hardcoded
+  `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot` is also absent,
+  so `build.ps1` scripts need `JAVA_HOME` set before they will run.
+
+Corrected in place (operational text only): `TV-YouTube-AdBlock-2026-11-29.md`,
+`Fulltech-TV-Project-Story-Day1-to-Now.md`, `BOOT-AUDIT.md`, and `AGENTS.md`.
+
+Verified: `Test-Path` on `D:\Projects\tv-fullteck`,
+`D:\Projects\tools\platform-tools\adb.exe`,
+`D:\Projects\tools\android-sdk\build-tools\35.0.0` and
+`D:\Projects\tools\android-sdk\platforms\android-34\android.jar` - all True;
+`C:\Tools` and the Adoptium JDK path - both False.
+
+**Revert:** documentation only - delete this section.

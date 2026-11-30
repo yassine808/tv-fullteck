@@ -27,7 +27,7 @@
   - Read the hardware: board `TPSK759S.PC822` (CVTE), SoC Hi3751V570, firmware `allupgrade_hisi570_an15_8G_1P5G_ref60.bin`, Android 15, 8 GB eMMC / 1.5 GB RAM, serial `J25110522-0A00144`, Morocco/French market. The lock came from the shop launcher `com.stark.store`.
   - Made **ADB persist across reboots** (`persist.adb.tcp.port=5555` + `persist.sys.usb.config=adb` written to the binary persistent store) and **verified it by rebooting** — ADB came back by itself.
 - Set up a **live mirror + controller**: scrcpy window plus a custom always-on-top WinForms side panel firing ADB key events (D-pad, Back/Home/Menu, volume, power, a Settings shortcut). Fixed a 125% DPI scaling bug that pushed the panel off-screen.
-- Started a **full system backup** into `D:\projects\tv-backup\`.
+- Started a **full system backup** into `D:\Projects\tv-fullteck\`.
 
 ### C. Completing the backup (same evening, resumed session)
 - Built a proper backup toolchain: `backup.ps1` (phased, resumable, hash-verified raw dumper), `restore.ps1`, `verify.ps1`, a README with the full partition map, plus `images\`, `meta\`, `logs\`.
@@ -63,7 +63,7 @@
 - **Rebuilt the YouTube ad blocker to run entirely on the TV** (no PC needed), redirecting **only YouTube's uid** via policy routing + route realms (this kernel has no `xt_owner`/BPF), and **fail-open**: the redirect only exists while the proxy is healthy and the patched APK is mounted — otherwise YouTube just runs stock instead of losing network.
 - **Fixed two real proxy bugs:** large responses were truncated (~224 KiB) because the socket closed mid-send; and ad-stripping could corrupt the JSON. Added a "if it doesn't parse, send the original" safety net.
 - **Verified:** clean cold start with no masthead ad, pre-rolls dropped and video playing, other apps untouched, kill-the-proxy test recovers in ~1.5 s, `stop` restores the stock APK.
-- **Control:** `D:\projects\tv-backup\yt-adblock.ps1  status | start | stop | deploy | install-boot`.
+- **Control:** `D:\Projects\tv-fullteck\yt-adblock.ps1  status | start | stop | deploy | install-boot`.
 - **Open item:** it won't auto-start after a reboot until the service is copied into `/system` — writing there was blocked by the permission check, so run `.\yt-adblock.ps1 install-boot` yourself (or `start` it after each reboot).
 
 ---

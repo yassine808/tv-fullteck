@@ -1,11 +1,21 @@
-# Builds com.halah.homebridge (direct-boot HOME bridge)
+# Builds com.halah.homebridge (direct-boot HOME bridge) from this folder.
+# Usage: powershell -File homebridge\build.ps1
+# Writes homebridge\homebridge.apk; does not touch the TV.
 $ErrorActionPreference = "Stop"
 
-$bt   = "C:\Tools\android-re\sdk\build-tools\35.0.0"
-$jar  = "C:\Tools\android-re\sdk\platforms\android-35\android.jar"
-$jdk  = "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot"
-$root = "D:\projects\tv-backup\homebridge"
+$bt   = "D:\Projects\tools\android-sdk\build-tools\35.0.0"
+# android-34 is the only platform installed here, and the manifest targets 34.
+$jar  = "D:\Projects\tools\android-sdk\platforms\android-34\android.jar"
+$root = $PSScriptRoot
 $out  = Join-Path $root "build"
+
+$jdkHome = $env:JAVA_HOME
+if (-not $jdkHome) { $jdkHome = "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot" }
+$jdk = $jdkHome
+if (-not (Test-Path (Join-Path $jdk "bin\javac.exe"))) {
+    throw "No JDK found: set JAVA_HOME to a JDK 21 ('$jdk' has no bin\javac.exe)."
+}
+if (-not (Test-Path $jar)) { throw "android.jar not found: $jar" }
 
 $env:JAVA_HOME = $jdk
 $env:PATH = "$jdk\bin;$env:PATH"
@@ -42,8 +52,12 @@ if (-not (Test-Path $ks)) {
     if ($LASTEXITCODE -ne 0) { throw "keytool failed" }
 }
 
-& "$bt\apksigner.bat" sign --ks $ks --ks-pass pass:homebridge --key-pass pass:homebridge --out (Join-Path $root "homebridge.apk") (Join-Path $out "aligned.apk")
+& "$bt\apksigner.bat" sign --ks $ks --ks-pass pass:homebridge --key-pass pass:homebridge --out (Join-Path $out "homebridge.apk") (Join-Path $out "aligned.apk")
 if ($LASTEXITCODE -ne 0) { throw "apksigner sign failed" }
 
-& "$bt\apksigner.bat" verify --print-certs (Join-Path $root "homebridge.apk")
+& "$bt\apksigner.bat" verify --print-certs (Join-Path $out "homebridge.apk")
+if ($LASTEXITCODE -ne 0) { throw "apksigner verify failed" }
+
+# Replace the last-good artifact only once the new one signs and verifies.
+Copy-Item (Join-Path $out "homebridge.apk") (Join-Path $root "homebridge.apk") -Force
 Write-Host "OK: $root\homebridge.apk"
