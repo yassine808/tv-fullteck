@@ -1,6 +1,6 @@
 ## TODO
 
-- [ ] keep some background apps running (like spotify etc)
+- [ ] keep some background apps running (like spotify etc) - Spotify + Stremio unrestricted 2026-11-30; verify after a reboot
 - [ ] bug sound when tv turned off
 - [ ] auto-updater
 
@@ -14,4 +14,4 @@
 - [x] 4 CI checks (build, PowerShell, shell/init scripts, repo hygiene)
 - [x] secrets: .env ignored, CI check 5 scans full history (no secrets found; the "7 tokens" were JS code)
 - [ ] make the GitHub repo public: waiting on a decision about images/ (device data), third-party APKs, and the account email in 3 evidence files
-- [ ] push the CI commit: needs `gh auth refresh -h github.com -s workflow`
+- [x] push the CI commits (all 5 checks green on GitHub)

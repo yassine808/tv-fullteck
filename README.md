@@ -1821,3 +1821,29 @@ home 3.0, homebridge 1.4 (`641977bc...`), `tv_idle.sh` (`a66c65e7...`), `project
 ### Revert
 
     adb install -r -d apks\original\com.local.tvsources-1.1-vc3-installed.apk
+
+### Spotify and Stremio may run in the background again (2026-11-30)
+
+What was wrong: both apps had the app-ops `RUN_ANY_IN_BACKGROUND` and `RUN_IN_BACKGROUND` set to `ignore`
+(not set by any script in this repo; vendor policy or a Settings toggle). Effects in
+`dumpsys activity exit-info com.spotify.tv.android`: the 19:32 boot crash
+`ForegroundServiceDidNotStartInTimeException` (its media service could not start), and repeated kills.
+They were the only two third-party apps restricted.
+
+Changed:
+
+    adb shell cmd appops set com.spotify.tv.android RUN_ANY_IN_BACKGROUND allow
+    adb shell cmd appops set com.spotify.tv.android RUN_IN_BACKGROUND allow
+    adb shell dumpsys deviceidle whitelist +com.spotify.tv.android
+    (same three for com.stremio.one)
+
+Verified: `cmd appops get` reads `allow` for both ops on both apps; both are on the deviceidle whitelist.
+Still to verify: that it survives a reboot (the vendor may re-apply it). "Too many empty procs" kills of an idle,
+non-playing Spotify are normal Android cache trimming and are not prevented on purpose.
+
+### Revert
+
+    adb shell cmd appops set com.spotify.tv.android RUN_ANY_IN_BACKGROUND ignore
+    adb shell cmd appops set com.spotify.tv.android RUN_IN_BACKGROUND ignore
+    adb shell dumpsys deviceidle whitelist -com.spotify.tv.android
+    (same three for com.stremio.one)
