@@ -70,8 +70,18 @@ public final class Sfx {
         }, "sfx-synth").start();
     }
 
+    /** From Settings: sounds on/off, level 1 (soft) .. 3 (loud), and the start-up chord. */
+    public boolean enabled = true, introEnabled = true;
+    public float level = 1f;
+
+    public void configure(boolean on, int lvl, boolean intro) {
+        enabled = on;
+        introEnabled = intro;
+        level = lvl <= 1 ? .55f : lvl >= 3 ? 1.45f : 1f;
+    }
+
     public void play(int which) {
-        if (pool == null) {
+        if (pool == null || !enabled || (which == INTRO && !introEnabled)) {
             return;
         }
         if (which == MOVE) {
@@ -87,7 +97,7 @@ public final class Sfx {
             }
             return;
         }
-        float vol = MASTER * (which == INTRO ? 0.8f : which == MOVE ? 0.7f : 1f);
+        float vol = Math.min(1f, MASTER * level) * (which == INTRO ? 0.8f : which == MOVE ? 0.7f : 1f);
         float rate = (which == MOVE || which == ROW) ? 0.985f + random.nextFloat() * 0.03f : 1f;
         pool.play(ids[which], vol, vol, 1, 0, rate);
     }

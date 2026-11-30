@@ -33,13 +33,14 @@ Write-Host "=== aapt2 compile ==="
 & "$bt\aapt2.exe" compile --dir "$root\res" -o "$out\compiled\res.zip"
 if ($LASTEXITCODE -ne 0) { throw "aapt2 compile failed" }
 
+# target 28: the last API level whose apps may still switch Wi-Fi on/off themselves
 Write-Host "=== aapt2 link ==="
 & "$bt\aapt2.exe" link -o "$out\base.apk" -I "$aj" `
     --manifest "$root\AndroidManifest.xml" `
     "$out\compiled\res.zip" `
     --java "$out\gen" `
-    --min-sdk-version 21 --target-sdk-version 34 `
-    --version-code 2 --version-name "2.0" `
+    --min-sdk-version 21 --target-sdk-version 28 `
+    --version-code 3 --version-name "3.0" `
     --auto-add-overlay
 if ($LASTEXITCODE -ne 0) { throw "aapt2 link failed" }
 

@@ -35,9 +35,15 @@ public class AuroraView extends View implements Choreographer.FrameCallback {
     private static final boolean GRAIN = false;   // a second full-screen pass: too costly on this GPU
     private static final float R = 100f;   // shader radius; scaled per blob via its local matrix
 
-    // double buffer: the worker paints `back`, then swaps it with `front` under the lock
-    private Bitmap front = Bitmap.createBitmap(BW, BH, Bitmap.Config.ARGB_8888);
-    private Bitmap back = Bitmap.createBitmap(BW, BH, Bitmap.Config.ARGB_8888);
+    // Ring of 4 buffers. onDraw only records a reference: the RenderThread uploads the pixels a
+    // frame later. With two buffers the worker could be repainting the very bitmap being uploaded,
+    // which tears (half old, half new). A buffer is repainted only 3 publishes (~120 ms) after it
+    // was last published, long after any frame that used it has been drawn.
+    private final Bitmap[] ring = {
+            Bitmap.createBitmap(BW, BH, Bitmap.Config.ARGB_8888), Bitmap.createBitmap(BW, BH, Bitmap.Config.ARGB_8888),
+            Bitmap.createBitmap(BW, BH, Bitmap.Config.ARGB_8888), Bitmap.createBitmap(BW, BH, Bitmap.Config.ARGB_8888)};
+    private int next = 1;
+    private volatile Bitmap front = ring[0];
     private final Canvas off = new Canvas();
     private final Object lock = new Object();
     private Thread worker;
@@ -76,7 +82,13 @@ public class AuroraView extends View implements Choreographer.FrameCallback {
     private final Paint artPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
     private final RectF artDst = new RectF();
     private LinearGradient left;
-    private static final float ART_ALPHA = .82f, ART_FADE = 700f;
+    private static final float ART_ALPHA = .62f, ART_FADE = 700f;
+
+    /** Settings: animate the background at all, and show the focused app's artwork. */
+    public volatile boolean motion = true, artEnabled = true;
+    private float clock;   // animation time; frozen while motion is off
+    private final android.graphics.Path wave = new android.graphics.Path();
+    private final Paint wavePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private static final float[][] PATH = {   // ax, ay, wx, wy, phase x, phase y, radius
             {.30f, .22f, .041f, .057f, 0.0f, 1.3f, 1.05f},
@@ -156,14 +168,19 @@ public class AuroraView extends View implements Choreographer.FrameCallback {
                 long prev = SystemClock.uptimeMillis();
                 while (running) {
                     long now = SystemClock.uptimeMillis();
-                    stepColours(Math.min(.1f, (now - prev) / 1000f));
+                    float elapsed = (now - prev) / 1000f;
+                    stepColours(Math.min(.1f, elapsed));
                     prev = now;
+                    Bitmap back = ring[next];
+                    next = (next + 1) % ring.length;
                     off.setBitmap(back);
-                    render((now - t0) / 1000f);
+                    float step = elapsed;
+                    if (motion) {
+                        clock += Math.min(.1f, Math.max(0f, step));
+                    }
+                    render(clock);
                     synchronized (lock) {
-                        Bitmap t = front;
                         front = back;
-                        back = t;
                     }
                     lastRenderMs = SystemClock.uptimeMillis() - now;
                     postInvalidateOnAnimation();
@@ -238,6 +255,46 @@ public class AuroraView extends View implements Choreographer.FrameCallback {
         paint.setShader(shade);
         off.drawRect(0, 0, BW, BH, paint);
         paint.setShader(null);
+        drawWaves(t);   // last: light sits on top of the shading, like a glow
+    }
+
+    /**
+     * Two translucent ribbons of light flowing across the lower half, like a slow tide:
+     * each is the band between two sine curves, lit by a vertical gradient. Drawn in the
+     * low-resolution buffer, so the stretch to full screen leaves them perfectly soft.
+     */
+    private void drawWaves(float t) {
+        for (int k = 0; k < 2; k++) {
+            float base = BH * (k == 0 ? .66f : .74f);
+            float amp = BH * (k == 0 ? .07f : .05f);
+            float thick = BH * (k == 0 ? .1f : .07f);
+            float sp = k == 0 ? .09f : -.07f;
+            wave.reset();
+            int steps = 32;
+            for (int i = 0; i <= steps; i++) {
+                float xx = BW * i / (float) steps;
+                float yy = base + amp * (float) Math.sin(xx / BW * 5.2f + t * sp * 6f + k * 1.7f)
+                        + amp * .45f * (float) Math.sin(xx / BW * 11f - t * sp * 4f);
+                if (i == 0) {
+                    wave.moveTo(xx, yy);
+                } else {
+                    wave.lineTo(xx, yy);
+                }
+            }
+            for (int i = steps; i >= 0; i--) {
+                float xx = BW * i / (float) steps;
+                float yy = base + thick * (.6f + .4f * (float) Math.sin(xx / BW * 3.1f + t * .2f + k))
+                        + amp * (float) Math.sin(xx / BW * 4.4f + t * sp * 5f + k * 2.3f);
+                wave.lineTo(xx, yy);
+            }
+            wave.close();
+            int c = col(k == 0 ? 2 : 3, 255);
+            int lit = Tile.blend(c, 0xFFFFFFFF, .45f);
+            wavePaint.setShader(new LinearGradient(0, base - amp, 0, base + thick + amp,
+                    new int[]{(lit & 0x00FFFFFF) | 0x6E000000, (c & 0x00FFFFFF) | 0x33000000, 0},
+                    new float[]{0f, .45f, 1f}, Shader.TileMode.CLAMP));
+            off.drawPath(wave, wavePaint);
+        }
     }
 
     private void drawArt(float t) {   // worker thread only
@@ -282,7 +339,7 @@ public class AuroraView extends View implements Choreographer.FrameCallback {
         } else {
             prevValid = false;
         }
-        if (artCur != null) {
+        if (artCur != null && artEnabled) {
             artPaint.setAlpha(prevValid ? (int) (255 * p) : 255);
             if (!prevValid && p < 1f) {
                 artPaint.setAlpha((int) (255 * p));   // first picture: fade in from the colour field

@@ -13,7 +13,8 @@ import android.graphics.RectF;
 public final class Glyphs {
 
     public static final int HDMI = 1, SHARE = 2, GLOBE = 3, GEAR = 4, GRID = 5,
-            BTN_OK = 6, BTN_MENU = 7, BTN_LR = 8, BTN_BACK = 9, BTN_UD = 10, DOTS = 11;
+            BTN_OK = 6, BTN_MENU = 7, BTN_LR = 8, BTN_BACK = 9, BTN_UD = 10, DOTS = 11,
+            SLIDERS = 12, MOON = 13, SOUND = 14, DISPLAY = 15, WIFI = 16, INFO = 17;
 
     /** Network status icons (Windows-tray style). */
     public static final int NET_OFFLINE = -1, NET_ETHERNET = 100;   // 0..4 = Wi-Fi bars
@@ -151,6 +152,62 @@ public final class Glyphs {
                 PATH.lineTo(12, 17.5f);
                 PATH.lineTo(14.5f, 15);
                 c.drawPath(PATH, P);
+                break;
+            case SLIDERS:
+                c.drawLine(4, 7, 20, 7, P);
+                c.drawLine(4, 12, 20, 12, P);
+                c.drawLine(4, 17, 20, 17, P);
+                P.setStyle(Paint.Style.FILL);
+                c.drawCircle(15, 7, 2.3f, P);
+                c.drawCircle(8.5f, 12, 2.3f, P);
+                c.drawCircle(13, 17, 2.3f, P);
+                break;
+            case MOON:
+                PATH.reset();
+                PATH.moveTo(15.5f, 4.2f);
+                PATH.cubicTo(9.5f, 4.6f, 5.5f, 9.4f, 6.6f, 14.8f);
+                PATH.cubicTo(7.7f, 20.2f, 14.6f, 22.4f, 19.6f, 17.6f);
+                PATH.cubicTo(14.2f, 18.2f, 10.6f, 13.4f, 12.2f, 8.8f);
+                PATH.cubicTo(12.9f, 6.8f, 14.1f, 5.3f, 15.5f, 4.2f);
+                PATH.close();
+                c.drawPath(PATH, P);
+                break;
+            case SOUND:
+                PATH.reset();
+                PATH.moveTo(4, 9.5f);
+                PATH.lineTo(7.5f, 9.5f);
+                PATH.lineTo(12, 5.5f);
+                PATH.lineTo(12, 18.5f);
+                PATH.lineTo(7.5f, 14.5f);
+                PATH.lineTo(4, 14.5f);
+                PATH.close();
+                c.drawPath(PATH, P);
+                R.set(10.5f, 8.5f, 17.5f, 15.5f);
+                c.drawArc(R, -50, 100, false, P);
+                R.set(9, 5, 21, 19);
+                c.drawArc(R, -50, 100, false, P);
+                break;
+            case DISPLAY:
+                R.set(3, 4.5f, 21, 16.5f);
+                c.drawRoundRect(R, 2, 2, P);
+                c.drawLine(8.5f, 20, 15.5f, 20, P);
+                c.drawLine(12, 16.5f, 12, 20, P);
+                break;
+            case WIFI: {
+                float[] radii = {4.5f, 9f, 13.5f};
+                for (float r : radii) {
+                    R.set(12 - r, 19.5f - r, 12 + r, 19.5f + r);
+                    c.drawArc(R, -135, 90, false, P);
+                }
+                P.setStyle(Paint.Style.FILL);
+                c.drawCircle(12, 19.2f, 1.6f, P);
+                break;
+            }
+            case INFO:
+                c.drawCircle(12, 12, 9, P);
+                c.drawLine(12, 11, 12, 16.5f, P);
+                P.setStyle(Paint.Style.FILL);
+                c.drawCircle(12, 7.8f, 1.2f, P);
                 break;
             case DOTS:
                 P.setStyle(Paint.Style.FILL);

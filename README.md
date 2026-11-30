@@ -1689,3 +1689,33 @@ Unchanged on purpose: `images\`, `meta\`, `logs\` (restore point), `vendor-rc\`,
 (its scratch scripts hardcode their own paths). Scripts now resolve the repo root as `$PSScriptRoot\..\..`.
 Verified: all nine scripts parse; `scripts\device\home-projectivy.ps1 -Status` runs and reads the TV.
 `.gitattributes` keeps `*.sh` / `*.rc` LF so device scripts survive a Windows checkout.
+
+### Console home 3.0: Settings screen, minimal PS5-style home, idle time from Settings (2026-11-30)
+
+What changed on the TV:
+
+| Item | Change |
+|---|---|
+| `com.tvhome.modern` 3.0 | new **Réglages** screen (tile in *Entrées & système*): idle screen (start after 1-30 min / never, TV standby 30 min-4 h / never, animated sky, prayer times, Hijri date, brightness, preview), sounds (on/off, level, start-up chord), display (12/24 h, date, animated background, particles, app artwork), network (Wi-Fi on/off, name, IP, signal), system (model, Android, free storage/memory, uptime) |
+| home | minimal redesign: light-weight title, one meta line, no info cards; text tabs with a sliding underline; floating light particles (90, three depths, parallax on moves); two flowing light ribbons in the background |
+| target SDK | 34 -> **28**, the last level whose apps may call `WifiManager.setWifiEnabled` |
+| app-op | `appops set com.tvhome.modern WRITE_SETTINGS allow` (hour format mirrored into `system time_12_24`) |
+| `/system/bin/tv_idle.sh` | sha256 `2f8c034f...8dc8` -> `a66c65e7...9e85`: reads `dream_min` / `sleep_min` from `/data/data/com.tvhome.modern/shared_prefs/settings.xml` every loop, 0 = never; defaults 3 / 60 as before |
+
+Bug fixed on the way: the background thread painted into a bitmap the RenderThread could still be
+uploading (two-buffer swap), which tore the frame - a hard-edged rectangle in a screenshot
+(brightness 12 -> 69 within 4 px at y 352, gone 6 s later). Now a ring of 4 buffers.
+
+Verified: Settings change (RIGHT/LEFT on "Démarrer après") lands in `settings.xml` and in
+`content query --uri content://com.tvhome.modern.settings/all`; `tv_idle.sh` passes `sh -n` on the TV and its
+`pref()` parser returns `5` from a test file; service `running` after restart. Frames while navigating
+(643 frames): 50th 36 ms / 90th 44 ms, GPU 50th 7 ms - unchanged by the particles.
+Not tested from here: the Wi-Fi switch (turning Wi-Fi off would drop this adb session).
+
+### Revert
+
+    adb install -r -d <previous tvhome.apk>          # or: adb uninstall com.tvhome.modern
+    adb shell appops set com.tvhome.modern WRITE_SETTINGS default
+    adb root; adb remount
+    adb push vendor-rc\tv_idle.sh.orig /system/bin/tv_idle.sh
+    adb shell "chmod 755 /system/bin/tv_idle.sh; chown root:shell /system/bin/tv_idle.sh; stop tv_idle; start tv_idle"
