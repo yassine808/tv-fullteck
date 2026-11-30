@@ -127,4 +127,4 @@ mounted Class B partition. Keep the direct-cable recovery path available.
 - [x] Agent A stopped; its six scripts finished by the parent
 - [x] PowerShell parser pass on all nine edited scripts
 - [x] `verify.ps1` image hash pass: 56 verified, 0 corrupt, 0 missing
-- [ ] Everything committed and pushed
+- [x] Everything committed and pushed
