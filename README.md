@@ -1910,3 +1910,18 @@ the TV: it found French category names in English mode and 20 px status lines on
 (categories through `L.t`, status 23 px) and rechecked on the TV. Recorded decision: focus and the primary button
 are white, not the blue the direction contract first named. The home language was set back to Français after
 the test.
+
+### Home background: lit stage with reactive bokeh (2026-11-30)
+
+The blurred colour field (`AuroraView`, 256x144 stretched) and the old particles are replaced by `LightStage`,
+matched to the user's reference image: near-black blue-charcoal ground, seven warm-peach light rays from above the
+top-left corner, grey haze low left, and a band of amber bokeh through the middle, drawn crisp at full resolution.
+Focus moves push the motes against the move (depth-scaled) and brighten them briefly. The app-artwork backdrop and
+its Réglages option are gone with it.
+
+Frame cost, delivered while navigating (119 frames each): first version 41 fps (25 gaps > 25 ms); motes batched
+into `drawPoints` 52 fps; ground + rays + haze baked into one half-resolution layer 58 / 57 fps (0 / 2 gaps).
+
+4K: not possible for the interface. `dumpsys display` lists only 1280x720 and 1920x1080 modes (20/30/60/120 Hz);
+the active mode is already 1920x1080 @ 120 (panel `T550QVN10`). The SoC outputs its UI plane at 1080p; 4K
+applies to decoded video only.

@@ -100,11 +100,10 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Sfx sfx = new Sfx();
     private FrameLayout root;
-    private AuroraView aurora;
+    private LightStage stage;
     private TextView heroTitle, heroSub, homeTitle, nowLine, appsLabel, sysLabel;
     private StatusView status;
     private ActionView actionBtn;
-    private ParticleView particles;
     private HintView hints;
 
     private final List<Tile> apps = new ArrayList<>();
@@ -131,14 +130,12 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         langLoaded = Prefs.get(this, Prefs.LANG);
         root = new FrameLayout(this);
         root.setClipChildren(false);
-        aurora = new AuroraView(this);
-        root.addView(aurora, new FrameLayout.LayoutParams(-1, -1));
+        stage = new LightStage(this);
+        root.addView(stage, new FrameLayout.LayoutParams(-1, -1));
         if ((DBG & 8) != 0) {
-            aurora.setVisibility(View.GONE);
+            stage.setVisibility(View.GONE);
         }
 
-        particles = new ParticleView(this);
-        root.addView(particles, new FrameLayout.LayoutParams(-1, -1));
 
         homeTitle = text(34, 0xFFFFFFFF, "sans-serif-medium", 0);
         homeTitle.setText(L.t("Accueil", "Home"));
@@ -197,7 +194,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         applyPrefs();
         handler.post(nowPlayingTick);
         if ((DBG & 1) == 0) {
-            aurora.start();
+            stage.start();
         }
         startNetwork();
         updateClock();
@@ -208,8 +205,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     @Override
     protected void onPause() {
         super.onPause();
-        aurora.stop();
-        particles.stop();
+        stage.stop();
         stopNetwork();
         handler.removeCallbacks(clockTick);
         handler.removeCallbacks(nowPlayingTick);
@@ -264,15 +260,8 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     /** Re-reads Settings: they may have changed while the settings screen was open. */
     private void applyPrefs() {
         sfx.configure(Prefs.on(this, Prefs.SFX), Prefs.get(this, Prefs.SFX_LEVEL), Prefs.on(this, Prefs.SFX_INTRO));
-        aurora.motion = Prefs.on(this, Prefs.MOTION);
-        aurora.artEnabled = Prefs.on(this, Prefs.ART);
-        if (Prefs.on(this, Prefs.PARTICLES) && (DBG & 8) == 0) {
-            particles.setVisibility(View.VISIBLE);
-            particles.start();
-        } else {
-            particles.stop();
-            particles.setVisibility(View.GONE);
-        }
+        stage.setMotion(Prefs.on(this, Prefs.MOTION));
+        stage.setParticles(Prefs.on(this, Prefs.PARTICLES));
     }
 
     @Override
@@ -689,7 +678,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                     return;
                 }
                 sel[zone] = n;
-                particles.nudge(d);
+                stage.nudge(d);
                 sfx.play(Sfx.MOVE);
                 focusChanged(true);
                 return;
@@ -761,9 +750,6 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         if (animate) {
             cur.shine();
         }
-        aurora.setTint(cur.tint, !animate && !introDone);
-        aurora.setArt(cur.hero);
-        particles.setTint(cur.tint);
         if (cur != heroTile) {
             heroTile = cur;
             swapHero(cur, animate);

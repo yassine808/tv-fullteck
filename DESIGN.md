@@ -7,6 +7,9 @@ colors:
   sofa-white: "#F4F6FA"
   focus-white: "#FFFFFF"
   secondary-ink: "#B3F4F6FA"
+  stage-ground: "#101219"
+  stage-ray: "#E9B9A0"
+  stage-mote: "#FFB27A"
   lamp-amber: "#F2B233"
   lamp-amber-text: "#F2C66A"
   hdmi-indigo: "#4B5BD6"
@@ -106,8 +109,11 @@ The ground is dark slate; colour comes from the apps' own banners and from four 
   If nothing is live, there is no amber on screen.
 
 ### Neutral
-- **Night Slate** (#0E1116) and **Dusk Slate** (#1A1F27): the ground, under the blurred artwork of the focused
-  item (dimmed to ~60 % and shaded towards the left and bottom so text stays legible).
+- **Stage** (`LightStage`): a near-black blue-charcoal ground (#101219 -> #0E1016), seven soft warm-peach light
+  rays (#E9B9A0) entering from just above the top-left corner, grey haze low on the left, and a band of amber
+  bokeh (#FFB27A, hot cores #FFD2A8) through the middle of the screen. The motes are crisp at full resolution;
+  on every focus move they drift against it (nearer ones faster) and glow up for a moment. Ground, rays and
+  haze are one baked layer (a second full-screen layer cost ~7 fps on this GPU).
 - **Secondary Ink** (#F4F6FA at 70 %): meta lines, row headings, hints.
 
 ### Feature tints
@@ -162,13 +168,14 @@ this hardware).
   and name, clock (12/24 h per Réglages) and optional date.
 - **Hints**: drawn remote-button glyphs with their action, 22 px at 45 % ink.
 - **Motion**: exponential smoothing (focus 85 ms, scroll 130 ms); hero text slides 16 px out, 22 px in over
-  380 ms; tiles cascade in on first show; background colour follows focus over ~1.2 s.
+  380 ms; tiles cascade in on first show; the bokeh answers every move (push against it, relax over ~0.8 s).
 
 ## Do's and Don'ts
 
 - Do keep both rows on screen and every TV feature in the second row; add a feature there, not in a new row.
 - Do reserve amber for live state and pure white for focus.
-- Do measure delivered frame rate on the TV after visual changes (59 fps target while navigating).
+- Do measure delivered frame rate on the TV after visual changes (58-59 fps target while navigating); keep the
+  background to one full-screen layer.
 - Don't add a third row, ad or "featured content" banners, or small text below 22 px.
 - Don't add eyebrow labels above headings, gradient text, glass as decoration, or emoji/Unicode icons.
 - Don't show a state you cannot name ("En cours" without the app stays hidden).

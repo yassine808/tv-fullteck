@@ -80,8 +80,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
     private final List<Cat> cats = new ArrayList<>();
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Sfx sfx = new Sfx();
-    private AuroraView aurora;
-    private ParticleView particles;
+    private LightStage stage;
     private Panel panel;
     private int col = 0, cat = 0, row = 0;
     private float hlCat, hlRow, colMix;   // animated highlight positions
@@ -94,11 +93,8 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         FrameLayout root = new FrameLayout(this);
-        aurora = new AuroraView(this);
-        aurora.setTint(0xFF3550A0, true);
-        root.addView(aurora, new FrameLayout.LayoutParams(-1, -1));
-        particles = new ParticleView(this);
-        root.addView(particles, new FrameLayout.LayoutParams(-1, -1));
+        stage = new LightStage(this);
+        root.addView(stage, new FrameLayout.LayoutParams(-1, -1));
         panel = new Panel(this);
         root.addView(panel, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
@@ -121,22 +117,16 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
     @Override
     protected void onResume() {
         super.onResume();
-        aurora.motion = Prefs.on(this, Prefs.MOTION);
-        aurora.start();
-        if (Prefs.on(this, Prefs.PARTICLES)) {
-            particles.setVisibility(View.VISIBLE);
-            particles.start();
-        } else {
-            particles.setVisibility(View.GONE);
-        }
+        stage.setMotion(Prefs.on(this, Prefs.MOTION));
+        stage.setParticles(Prefs.on(this, Prefs.PARTICLES));
+        stage.start();
         handler.post(refresh);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        aurora.stop();
-        particles.stop();
+        stage.stop();
         handler.removeCallbacks(refresh);
     }
 
@@ -212,7 +202,6 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         disp.opts.add(toggle(Prefs.SHOW_DATE, L.t("Date sous l'heure", "Date under the time"), L.t("Affiche le jour et la date en haut à droite.", "Shows the day and date at the top right.")));
         disp.opts.add(toggle(Prefs.MOTION, L.t("Fond animé", "Animated background"), L.t("Lumières et vagues qui bougent lentement. Désactivé : fond fixe.", "Lights and waves that move slowly. Off: a still background.")));
         disp.opts.add(toggle(Prefs.PARTICLES, L.t("Particules", "Particles"), L.t("Poussière de lumière qui flotte devant le fond.", "Specks of light floating in front of the background.")));
-        disp.opts.add(toggle(Prefs.ART, L.t("Image de l'appli en fond", "App artwork behind"), L.t("L'image de l'appli sélectionnée, floutée, derrière l'accueil.", "The selected app's artwork, blurred, behind the home.")));
         cats.add(disp);
 
         Cat net = new Cat(Glyphs.WIFI, L.t("Réseau", "Network"));
@@ -488,6 +477,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                     }
                     row = n;
                 }
+                stage.nudge(d);
                 sfx.play(Sfx.MOVE);
                 break;
             }
