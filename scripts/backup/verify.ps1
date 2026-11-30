@@ -1,11 +1,11 @@
 # verify.ps1 - re-hash every image and compare against the manifests
 #
-#   powershell -File verify.ps1
+#   powershell -File scripts\backup\verify.ps1
 #
 # Read-only. Exits 0 only when every manifest row hashes clean.
 
 $ErrorActionPreference = 'Continue'
-$root   = $PSScriptRoot
+$root   = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path   # repo root: scripts live in scripts\<group>\
 $imgDir = Join-Path $root 'images'
 $metaDir= Join-Path $root 'meta'
 

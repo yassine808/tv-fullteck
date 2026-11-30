@@ -1,9 +1,9 @@
 # home-projectivy.ps1 - make Projectivy Launcher the system HOME, or revert
 #
-#   powershell -File home-projectivy.ps1            # apply
-#   powershell -File home-projectivy.ps1 -Revert    # back to the vendor launcher
-#   powershell -File home-projectivy.ps1 -Status    # read-only check
-#   powershell -File home-projectivy.ps1 -Reboot    # apply, then reboot
+#   powershell -File scripts\device\home-projectivy.ps1            # apply
+#   powershell -File scripts\device\home-projectivy.ps1 -Revert    # back to the vendor launcher
+#   powershell -File scripts\device\home-projectivy.ps1 -Status    # read-only check
+#   powershell -File scripts\device\home-projectivy.ps1 -Reboot    # apply, then reboot
 #
 # Why this exists:
 #   CVTE's CvteHomeManager builds the HOME intent as
@@ -42,7 +42,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$root = $PSScriptRoot
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path   # repo root: scripts live in scripts\<group>\
 
 $adb = Join-Path $root '..\tools\platform-tools\adb.exe'
 if (-not (Test-Path $adb)) { Write-Host "adb not found at $adb" -ForegroundColor Red; exit 1 }
@@ -57,7 +57,7 @@ $propLine    = 'ro.CVT_EN_COMMON_HOME_INTENT'
 $bridgePkg   = 'com.halah.homebridge'
 $bridgeHome  = 'com.halah.homebridge/.BootHomeActivity'
 $bridgeDir   = '/system/priv-app/HomeBridge'
-$bridgeApk   = Join-Path $root 'homebridge\homebridge.apk'
+$bridgeApk   = Join-Path $root 'apps\homebridge\homebridge.apk'
 
 if (-not $Serial) {
     $lines = @(& $adb devices | Select-Object -Skip 1 | Where-Object { $_ -match '^\S+\s+device' })
@@ -143,7 +143,7 @@ if ($Revert) {
 } else {
     if (-not (Test-Path $bridgeApk)) {
         Write-Host "FAILED: bridge APK missing at $bridgeApk" -ForegroundColor Red
-        Write-Host "        build it with: powershell -File homebridge\build.ps1" -ForegroundColor Red
+        Write-Host "        build it with: powershell -File apps\homebridge\build.ps1" -ForegroundColor Red
         exit 2
     }
     Sh "mount -o remount,rw /" | Out-Null

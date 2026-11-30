@@ -1,10 +1,10 @@
-﻿# === Files GitHub HARD-REJECTS (>100 MB). Back these up offline. ===
+# === Files GitHub HARD-REJECTS (>100 MB). Back these up offline. ===
 images/userdata.img
 images/system.img
 images/vendor.img
 images/product.img
 images/cdata.img
-apks-original/com.flare.hubtv.apk
+apks/original/com.flare.hubtv.apk
 
 # === SECRETS held back (private keys + device credentials). Not published. ===
 *.key
@@ -17,5 +17,7 @@ meta/*.db
 # Regenerable decompiled output; contains Windows-reserved filenames (aux.java) git cannot open
 yt-inspect/jadx/
 
-# launcher build intermediates
-launcher/build/
+# app build intermediates (every app rebuilds them)
+apps/launcher/build/
+apps/homebridge/build/homebridge.apk
+apps/homebridge/build/*.idsig

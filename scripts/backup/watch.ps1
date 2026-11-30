@@ -1,11 +1,11 @@
 # watch.ps1 - terminal progress bar for backup.ps1
 #
-#   powershell -File watch.ps1
+#   powershell -File scripts\backup\watch.ps1
 #
 # Reads meta\progress.json (written several times per second by backup.ps1)
 # and redraws one screen in place. Ctrl+C to quit; it never touches the dump.
 
-$root     = $PSScriptRoot
+$root     = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path   # repo root: scripts live in scripts\<group>\
 $progFile = Join-Path $root 'meta\progress.json'
 
 $Host.UI.RawUI.WindowTitle = 'TV BACKUP'

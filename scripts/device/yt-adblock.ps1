@@ -26,7 +26,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$root     = $PSScriptRoot
+$root     = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path   # repo root: scripts live in scripts\<group>\
 $Adb      = Join-Path $root '..\tools\platform-tools\adb.exe'
 if (-not (Test-Path $Adb)) { throw "adb not found at $Adb" }
 $JavaHome = $env:JAVA_HOME

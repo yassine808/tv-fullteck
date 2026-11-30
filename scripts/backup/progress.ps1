@@ -1,6 +1,6 @@
 # progress.ps1 - live backup dashboard
 #
-#   powershell -File progress.ps1
+#   powershell -File scripts\backup\progress.ps1
 #
 # Read-only view over meta\progress.json (written by backup.ps1 several times
 # per second). Safe to open, close and reopen at any point during a run.
@@ -14,7 +14,7 @@ public class DpiHelper { [DllImport("user32.dll")] public static extern bool Set
 [void][DpiHelper]::SetProcessDPIAware()
 [void][System.Windows.Forms.Application]::EnableVisualStyles()
 
-$root     = $PSScriptRoot
+$root     = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path   # repo root: scripts live in scripts\<group>\
 $progFile = Join-Path $root 'meta\progress.json'
 
 # ---------------- palette ----------------

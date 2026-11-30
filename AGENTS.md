@@ -71,26 +71,40 @@ authoritative, and this file only summarises the rules that keep it true.
 
 ## 3. Commands
 
+Run everything from the repo root. Scripts find the repo root themselves
+(`$PSScriptRoot\..\..`), so the working directory does not matter for paths,
+but every usage line below is written relative to the root.
+
 ```powershell
 # Backup / integrity
-powershell -File backup.ps1 -Phase critical        # critical | system | userdata | meta | all
-powershell -File backup.ps1 -Phase critical -Only misc
-powershell -File backup.ps1 -Phase system -Serial 192.168.42.2:5555
-powershell -File verify.ps1                        # re-hash all 56 images vs manifests
-powershell -File watch.ps1                         # live TUI progress (read-only)
-powershell -File progress.ps1                      # same data as a GUI window
+powershell -File scripts\backup\backup.ps1 -Phase critical   # critical | system | userdata | meta | all
+powershell -File scripts\backup\backup.ps1 -Phase critical -Only misc
+powershell -File scripts\backup\backup.ps1 -Phase system -Serial 192.168.42.2:5555
+powershell -File scripts\backup\verify.ps1                   # re-hash all 56 images vs manifests
+powershell -File scripts\backup\watch.ps1                    # live TUI progress (read-only)
+powershell -File scripts\backup\progress.ps1                 # same data as a GUI window
 
 # Restore (Class A: unmounted partitions only)
-powershell -File restore.ps1 -Partition panel -Image images\panel.img
+powershell -File scripts\backup\restore.ps1 -Partition panel -Image images\panel.img
 
 # Measurement
-powershell -File bootloop.ps1 -Count 3 -Tag "baseline"   # appends to boot-runs.csv
+powershell -File scripts\measure\bootloop.ps1 -Count 3 -Tag "baseline"   # appends to bench\boot-runs.csv
 
 # Device state
-powershell -File home-projectivy.ps1 -Status       # also: (apply) | -Revert | -Reboot
-powershell -File yt-adblock.ps1 status             # deploy | start | stop | install-boot
-powershell -File cleanup-pass2.ps1 -VerifyOnly     # package removal pass 2
+powershell -File scripts\device\home-projectivy.ps1 -Status   # also: (apply) | -Revert | -Reboot
+powershell -File scripts\device\yt-adblock.ps1 status         # deploy | start | stop | install-boot
+powershell -File scripts\device\cleanup-pass2.ps1 -VerifyOnly # package removal pass 2
+
+# Apps (each writes its signed APK next to its build.ps1; none touches the TV)
+powershell -File apps\launcher\build.ps1        # console home, com.tvhome.modern
+powershell -File apps\homebridge\build.ps1      # HOME bridge, com.halah.homebridge
+powershell -File apps\tv-sources-app\build.ps1  # screensaver + tiles, com.local.tvsources
+powershell -File apps\tv-hdmi-tiles\build.ps1   # five HDMI shortcut APKs
 ```
+
+`home-projectivy.ps1` (apply) predates the console home: it points the HOME role
+back at Projectivy. HOME now ends in `com.tvhome.modern` through `homebridge` 1.4
+(README, 2026-11-30) — do not run the apply mode unless you mean to undo that.
 
 `backup.ps1` resumes truncated images, has a 45 s stall watchdog, and skips
 complete ones — re-running a phase is safe. `restore.ps1` refuses on size
@@ -110,18 +124,28 @@ live system.
 | `images\` | 56 raw partition images — **the restore point** |
 | `meta\` | manifests, `SHA256SUMS.txt`, `partition_table.csv`, `cmdline.txt`, system dumps, `progress.json` |
 | `logs\` | one log per backup run |
-| `backup.ps1` / `restore.ps1` / `verify.ps1` / `watch.ps1` / `progress.ps1` | backup pipeline |
-| `bootloop.ps1` / `boot-runs.csv` | boot-time measurement harness and its results |
-| `home-projectivy.ps1`, `homebridge\` | Projectivy as HOME + direct-boot bridge APK (source, keystore, `build.ps1`) |
-| `yt-adblock.ps1`, `yt-inspect\device\`, `yt-inspect\proxy\` | on-TV YouTube ad blocker: control script, supervisor shell, `Mitm.java` (~1.1k lines) |
-| `yt-patch\` | CA-patched YouTube APK experiments, `mkasset.ps1`, screenshots, scratch scripts |
+| `scripts\backup\` | backup pipeline: `backup.ps1`, `restore.ps1`, `verify.ps1`, `watch.ps1`, `progress.ps1` |
+| `scripts\device\` | device-state scripts: `home-projectivy.ps1`, `yt-adblock.ps1`, `cleanup-pass2.ps1` |
+| `scripts\measure\` | `bootloop.ps1`, the boot-time harness |
+| `bench\` | measured results: `boot-runs.csv` (bootloop), `results.csv` |
+| `apps\launcher\` | console home `com.tvhome.modern` (the HOME screen since 2026-11-30) |
+| `apps\homebridge\` | direct-boot HOME bridge APK (source, keystore, `build.ps1`, `.orig-v1.3` revert copy) |
+| `apps\tv-sources-app\` | screensaver `ClockDream`, tiles, prayer reminder; `preview\screensaver.html` |
+| `apps\tv-hdmi-tiles\` | five HDMI shortcut APKs from one template |
 | `vendor-rc\` | copies of every `/system/etc/init` + shell file pushed to the device, `.orig` for originals |
-| `launcher\`, `tv-hdmi-tiles\`, `tv-sources-app\` | small Java TV apps (source + `build.ps1` + signed APK) |
-| `apks-original\` | APKs removed or replaced on the device, kept for reinstall |
-| `audit-20261128\`, `audit-home\` | raw read-only captures from the firmware and HOME audits |
+| `yt-inspect\device\`, `yt-inspect\proxy\` | on-TV YouTube ad blocker: supervisor shell, `Mitm.java` (~1.1k lines) |
+| `yt-patch\` | CA-patched YouTube APK experiments, `mkasset.ps1`, screenshots, scratch scripts (left in place: its scripts hardcode these paths) |
+| `apks\original\`, `apks\new\`, `apks\smarttube\` | APKs removed or replaced on the device, kept for reinstall; newer APKs installed later |
+| `wallpapers\` | wallpapers; `device-orig\` holds the TV's original wallpaper files |
+| `evidence\audit-20261128\`, `evidence\audit-home\` | raw read-only captures from the firmware and HOME audits |
+| `docs\` | `FIRMWARE-AUDIT.md`, `BOOT-AUDIT.md`, `DEEP-AUDIT.md`, `PACKAGE-AUDIT.md`, plans, progress, project story, ad-blocker write-up |
 | `README.md` | master log: what was done, why, and how to revert |
-| `FIRMWARE-AUDIT.md`, `BOOT-AUDIT.md`, `DEEP-AUDIT.md`, `PACKAGE-AUDIT.md` | per-domain audits with evidence |
-| `TV-YouTube-AdBlock-2026-11-29.md`, `Fulltech-TV-Project-Story-Day1-to-Now.md` | ad-blocker design/outcome, project narrative |
+| `todo.md` | open work; tick items as they are pushed |
+
+**Moved on 2026-11-30.** Older README entries and audits name the old
+locations (`backup.ps1` at the root, `launcher\`, `homebridge\`,
+`apks-original\`, `audit-home\`, `BOOT-AUDIT.md` …). Read them through this
+table: the file names did not change, only their folder.
 
 `images\` holds 52 partition images plus `mmcblk0boot0/1`, `disk_head_34sectors`
 and `disk_tail_33sectors`. There is no GPT to reconstruct: the layout is a
@@ -138,16 +162,17 @@ No Gradle anywhere. Every app builds with `javac --release 8` → `d8` → `aapt
 
 | Tool | Path |
 |---|---|
-| JDK 21 | **not installed here.** Every `build.ps1` hardcodes `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot`; that directory does not exist. Install a JDK 21 and set `JAVA_HOME` before building, or the scripts fail at `javac`. |
+| JDK 21 | `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot` — installed (every app built with it on 2026-11-30). Each `build.ps1` uses `JAVA_HOME` first and falls back to this path. |
 | build-tools | `D:\Projects\tools\android-sdk\build-tools\35.0.0` (34.0.0 also present). The `C:\Tools\android-re\sdk\...` path the scripts hardcode is dead. |
 | `android.jar` | `D:\Projects\tools\android-sdk\platforms\android-34\android.jar` — android-34 is the only platform installed, so `homebridge` has no android-35 jar to compile against on this machine. |
 
 | App | Build | Notes |
 |---|---|---|
-| `homebridge` | `powershell -File homebridge\build.ps1` | privileged `/system/priv-app/HomeBridge`, signed with `homebridge.jks` |
-| `tv-sources-app` | `powershell -File tv-sources-app\build.ps1` | assets added with `jar uf0` (aapt2 mangles asset paths on Windows) |
-| `tv-hdmi-tiles` | `powershell -File tv-hdmi-tiles\build.ps1` | five APKs from one template, signed with `tv-sources-app\tvsources.keystore` |
-| `launcher` | `powershell -File launcher\build.ps1` | **stale**: hardcodes `C:\Users\halah\AppData\Local\Temp\opencode\...` for `$proj`, `$sdk` and `$jdk`, none of which exist on this machine, so it cannot run as written; `tvhome.apk` in this folder is the last good artifact |
+| `homebridge` | `powershell -File apps\homebridge\build.ps1` | privileged `/system/priv-app/HomeBridge`, signed with `homebridge.jks` |
+| `tv-sources-app` | `powershell -File apps\tv-sources-app\build.ps1` | assets added with `jar uf0` (aapt2 mangles asset paths on Windows) |
+| `tv-hdmi-tiles` | `powershell -File apps\tv-hdmi-tiles\build.ps1` | five APKs from one template, signed with `apps\tv-sources-app\tvsources.keystore` |
+| `launcher` | `powershell -File apps\launcher\build.ps1` | console home; installs as a normal app (`adb install -r apps\launcher\tvhome.apk`) |
+
 
 `yt-adblock.ps1 deploy` compiles `yt-inspect\proxy\src\Mitm.java` itself
 (`javac --release 8`, `d8 --min-api 26`), pushes the dex, patched APK and
@@ -231,6 +256,16 @@ passwords; do not reuse them for anything real.
   (`chattr +i /data/media/0/StarkStore/download/...`). `chattr -i` before touching it.
 - **ADB over the direct cable** needs the `ip rule ... pref 14000` on the TV, or
   replies leave via `wlan0` and the connection dies.
+- **Device shell scripts must be LF.** `/system/bin/sh` reads a CR as part of the
+  command. `.gitattributes` now forces `*.sh` and `*.rc` to LF on checkout; still
+  compare `sha256sum` on the TV with the repo copy before and after a push.
+- **Projectivy is not HOME any more, but it is still installed.**
+  `projectivy_guard.sh` turns its accessibility service off at boot while
+  `com.tvhome.modern` is installed. That service, when on, opens Projectivy by
+  itself after a burst of real-remote BACK presses; `input keyevent` does not
+  reproduce it, so test that path with the physical remote.
+- **PowerShell variables are case-insensitive.** `$s` and `$S` are the same
+  variable; a scratch path in `$S` silently replaces the serial in `$s`.
 
 ---
 

@@ -2,12 +2,12 @@
 # Device: Fulltech TV-E6W / CVTE TPSK759S.PC822 / Hi3751V570 / Android 15
 #
 # Usage:
-#   powershell -File backup.ps1 -Phase critical
-#   powershell -File backup.ps1 -Phase system
-#   powershell -File backup.ps1 -Phase userdata
-#   powershell -File backup.ps1 -Phase meta
-#   powershell -File backup.ps1 -Phase all
-#   powershell -File backup.ps1 -Phase critical -Only misc
+#   powershell -File scripts\backup\backup.ps1 -Phase critical
+#   powershell -File scripts\backup\backup.ps1 -Phase system
+#   powershell -File scripts\backup\backup.ps1 -Phase userdata
+#   powershell -File scripts\backup\backup.ps1 -Phase meta
+#   powershell -File scripts\backup\backup.ps1 -Phase all
+#   powershell -File scripts\backup\backup.ps1 -Phase critical -Only misc
 #
 # Live progress:
 #   meta\progress.json is rewritten several times per second while dumping.
@@ -22,7 +22,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$root   = $PSScriptRoot
+$root   = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path   # repo root: scripts live in scripts\<group>\
 $adb    = Join-Path $root '..\tools\platform-tools\adb.exe'
 $serial = $Serial
 $imgDir = Join-Path $root 'images'

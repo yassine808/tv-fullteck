@@ -1669,3 +1669,23 @@ back to Projectivy; the guard re-arms Projectivy because the console package is 
     adb shell chmod 755 /system/bin/projectivy_guard.sh
     adb shell chown root:shell /system/bin/projectivy_guard.sh
     adb reboot
+
+### Repository reorganised into folders (2026-11-30)
+
+No device change. Files moved, names unchanged; older entries above use the old paths.
+
+| Old | New |
+|---|---|
+| `backup.ps1`, `restore.ps1`, `verify.ps1`, `watch.ps1`, `progress.ps1` | `scripts\backup\` |
+| `home-projectivy.ps1`, `yt-adblock.ps1`, `cleanup-pass2.ps1` | `scripts\device\` |
+| `bootloop.ps1` / `boot-runs.csv` | `scripts\measure\` / `bench\boot-runs.csv` |
+| `launcher\`, `homebridge\`, `tv-sources-app\`, `tv-hdmi-tiles\` | `apps\...` |
+| `*-AUDIT.md`, `plan*.md`, `progress.md`, project story, ad-blocker write-up | `docs\` |
+| `audit-20261128\`, `audit-home\` | `evidence\...` (the stray `audit-20261128$f.png` is now `evidence\audit-20261128\stray-capture.png`) |
+| `apks-original\`, `apks-new\`, `smarttube\` | `apks\original\`, `apks\new\`, `apks\smarttube\` |
+| `wallpaper\` | `wallpapers\device-orig\` |
+
+Unchanged on purpose: `images\`, `meta\`, `logs\` (restore point), `vendor-rc\`, `yt-inspect\`, `yt-patch\`
+(its scratch scripts hardcode their own paths). Scripts now resolve the repo root as `$PSScriptRoot\..\..`.
+Verified: all nine scripts parse; `scripts\device\home-projectivy.ps1 -Status` runs and reads the TV.
+`.gitattributes` keeps `*.sh` / `*.rc` LF so device scripts survive a Windows checkout.

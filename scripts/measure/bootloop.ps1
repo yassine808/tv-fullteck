@@ -1,16 +1,16 @@
 # Multi-boot measurement: reboot N times, collect the boot timeline each time.
 # Usage: .\bootloop.ps1 -Count 3 -Tag "aot" [-Serial 192.168.1.45:5555]
-# Appends one row per boot to boot-runs.csv next to this script.
+# Appends one row per boot to bench\boot-runs.csv.
 param(
     [int]$Count = 3,
     [string]$Tag = "run",
     [string]$Serial = "192.168.1.45:5555"   # DHCP lease, check adb devices
 )
 $ErrorActionPreference = 'Continue'
-$adb = Join-Path $PSScriptRoot '..\tools\platform-tools\adb.exe'
+$adb = Join-Path $PSScriptRoot '..\..\..\tools\platform-tools\adb.exe'
 if (-not (Test-Path $adb)) { Write-Host "adb not found at $adb"; exit 1 }
 $s   = $Serial
-$out = Join-Path $PSScriptRoot 'boot-runs.csv'
+$out = Join-Path $PSScriptRoot '..\..\bench\boot-runs.csv'
 $header = 'tag,run,start,preload_end,pms_ready,ams_ready,enable_screen,anim_done,launcher_ms'
 if ((-not (Test-Path $out)) -or ((Get-Item $out).Length -eq 0)) {
     Set-Content -Path $out -Value $header -Encoding ASCII

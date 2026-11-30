@@ -1,7 +1,7 @@
 # restore.ps1 - write a backed-up partition image back to the TV
 #
-#   powershell -File restore.ps1 -Partition boot -Image images\boot.img
-#   powershell -File restore.ps1 -Partition panel -Image images\panel.img -Force
+#   powershell -File scripts\backup\restore.ps1 -Partition boot -Image images\boot.img
+#   powershell -File scripts\backup\restore.ps1 -Partition panel -Image images\panel.img -Force
 #
 # DANGER: writing the wrong image to the wrong partition bricks the TV.
 # The script refuses on size mismatch and on mounted partitions.
@@ -14,7 +14,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$root   = $PSScriptRoot
+$root   = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path   # repo root: scripts live in scripts\<group>\
 $adb    = Join-Path $root '..\tools\platform-tools\adb.exe'
 $serial = $Serial
 

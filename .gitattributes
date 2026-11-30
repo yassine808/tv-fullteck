@@ -1,0 +1,10 @@
+# Device-side scripts run under /system/bin/sh: a CR at the end of a line breaks them.
+*.sh  text eol=lf
+*.rc  text eol=lf
+# PowerShell stays CRLF on Windows checkouts; binaries are never converted.
+*.ps1 text eol=crlf
+*.apk binary
+*.img binary
+*.png binary
+*.jks binary
+*.keystore binary
