@@ -30,7 +30,8 @@ import java.util.List;
  * This activity wins it instead (privileged system app, intent-filter priority
  * 1000, direct-boot aware). Its window is transparent and non-focusable, so it is
  * never actually seen: while the user is locked it simply holds the home task, and
- * as soon as the user is unlocked it forwards to the real launcher. Because it also
+ * as soon as the user is unlocked it forwards to the real launcher (the console home
+ * com.tvhome.modern if installed, else Projectivy, else any other HOME app). Because it also
  * wins the post-unlock resolution (strictly higher priority than every other HOME
  * candidate, which makes the platform skip the stored preference), it forwards
  * again on every HOME press. The round trip is a few milliseconds and invisible,
@@ -39,6 +40,9 @@ import java.util.List;
  */
 public class BootHomeActivity extends Activity {
     private static final String TAG = "HomeBridge";
+    /** Console home (launcher\ in this repo): the preferred target since v1.4. */
+    private static final ComponentName CONSOLE = new ComponentName(
+            "com.tvhome.modern", "com.tvhome.modern.HomeActivity");
     private static final ComponentName PROJECTIVY = new ComponentName(
             "com.spocky.projengmenu", "com.spocky.projengmenu.ui.home.MainActivity");
     private static final long POLL_MS = 500;
@@ -130,11 +134,11 @@ public class BootHomeActivity extends Activity {
         }
         lastForwardAt = now;
 
-        if (startTarget(PROJECTIVY)) {
+        if (startTarget(CONSOLE) || startTarget(PROJECTIVY)) {
             finishForward();
             return;
         }
-        // Projectivy is gone or broken: fall back to whatever else can be home
+        // Both launchers are gone or broken: fall back to whatever else can be home
         // (the vendor launcher stays installed for exactly this reason).
         ComponentName other = otherHome();
         if (other != null && startTarget(other)) {

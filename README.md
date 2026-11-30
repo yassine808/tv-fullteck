@@ -1573,3 +1573,99 @@ Then confirm `get-user-preferred-display-mode` returns `1920 1080 60.0` and
 `.22`; the lease moved. All script defaults now use `.45`, and `AGENTS.md` says
 the address is DHCP, so run `adb devices` first. The older `.22` entries above are
 history, not current state.
+
+### Console-style home screen, preview install (2026-11-30)
+
+`launcher\` (`com.tvhome.modern`) was rewritten as a console-style home (plan:
+`plan1.md`): one row of 16:9 app tiles with the focused one pinned at the left
+anchor, a system row (HDMI 1-3 with live signal state, screen share, network,
+settings), a Windows-tray style network icon (Wi-Fi bars from RSSI / RJ45 /
+offline), a slowly drifting tinted background, and calm synthesised UI sounds.
+
+Installed as a **normal app only** - the `HOME` category is *not* in the manifest
+yet, so HOME still resolves through `homebridge` to Projectivy and no chooser can
+appear. Open it with:
+
+    adb shell am start -n com.tvhome.modern/.HomeActivity
+
+Device changes: `adb install -r launcher\tvhome.apk` (versionCode 2) and
+`pm grant com.tvhome.modern android.permission.ACCESS_FINE_LOCATION` (so the
+network name can be shown).
+
+Measured on the TV (`dumpsys gfxinfo ... framestats`, 2 right presses):
+
+| Build | Delivered frame interval | Notes |
+|---|---|---|
+| background rendered on UI thread | 81 ms median | 134 % CPU - rejected |
+| background on worker thread, 256x144, no shadows/grain | 17.1 ms avg (58 fps), 5 gaps > 25 ms | kept |
+
+Issue-draw time stays ~14 ms even with background, focus ring and tile redraws
+disabled (`setprop debug.tvhome.flags 14`), so the remaining cost is the
+compositor's pacing on this 120 Hz panel, not the launcher's drawing.
+
+#### Revert
+
+    adb uninstall com.tvhome.modern
+    adb shell setprop debug.tvhome.flags 0    # only if it was set while testing
+
+### Console home v2: PS5-style layout, and the "Back twice goes to Projectivy" finding (2026-11-30)
+
+What changed (same package `com.tvhome.modern`, reinstalled with `adb install -r launcher\tvhome.apk`):
+square icon row with the focused tile's name beside it, two tabs (Applications / Entrees & systeme,
+UP/DOWN switches), the focused app's artwork blurred full-screen behind everything (cross-fade 700 ms,
+slow drift, rendered on the background thread at 256x144), big title + white "Ouvrir" button + glass info
+cards (version / last update; HDMI signal; Wi-Fi name and IP).
+
+Measured while navigating (`dumpsys gfxinfo`, 616 frames): 50th 36 ms / 90th 40 ms, GPU 50th 7 ms.
+
+Back-button finding: after a burst of real-remote BACK presses the TV jumped to Projectivy. Logcat shows the
+start came from Projectivy itself, not from the launcher finishing:
+
+    START u0 {act=MAIN cat=[HOME,LEANBACK_LAUNCHER] cmp=com.spocky.projengmenu/.ui.home.MainActivity}
+          ... from uid 10004 (com.spocky.projengmenu)
+
+`enabled_accessibility_services` = `com.spocky.projengmenu/...ProjectivyAccessibilityService`
+(capabilities=9: window content + key filtering). The launcher consumes BACK; 8 injected BACKs via
+`input keyevent 4` do not reproduce it, so Projectivy reacts to the physical remote only. Not changed yet.
+
+Revert: `adb uninstall com.tvhome.modern` (nothing else on the device was modified).
+
+### Console home is now HOME and the boot screen; Projectivy stood down (2026-11-30)
+
+What was wrong: HOME always went to Projectivy (`homebridge` 1.3 hardcoded it), and at boot
+`projectivy_guard.sh` re-enabled Projectivy's accessibility service and opened Projectivy ~9 s after the
+bridge had already shown the console home:
+
+    18:27:49 START cmp=com.tvhome.modern/.HomeActivity from uid 10047 (homebridge)
+    18:27:58 START cmp=com.spocky.projengmenu/.ui.home.MainActivity from uid 0 (projectivy_guard)
+
+That service also opens Projectivy after a burst of BACK presses on the real remote (entry above).
+
+What was changed:
+
+| Item | Before | After |
+|---|---|---|
+| `/system/priv-app/HomeBridge/HomeBridge.apk` | 1.3, sha256 `3490fef7...2dbe` | 1.4, sha256 `641977bc...e0b4`: forwards to `com.tvhome.modern` if installed, else Projectivy, else any other HOME |
+| `/system/bin/projectivy_guard.sh` | sha256 `b79a589e...c227` | sha256 `83f1061f...f5f`: if `com.tvhome.modern` is installed, turns Projectivy's accessibility service off and exits |
+| `secure enabled_accessibility_services` | Projectivy service | `null` (set by the guard at each boot) |
+
+Kept installed and enabled: Projectivy and the vendor launcher (fallbacks; the vendor HOME was not touched).
+The previous files are in the repo as `homebridge\homebridge.apk.orig-v1.3` and
+`vendor-rc\projectivy_guard.sh.orig`, and on the TV as `/data/local/tmp/HomeBridge-1.3.orig.apk`.
+
+Verification after reboot: `sys.boot_completed=1`, `topResumedActivity=com.tvhome.modern/.HomeActivity`,
+accessibility services `null`. HOME from Spotify -> `com.tvhome.modern/.HomeActivity`; 8 x BACK stays there.
+
+Quick revert (old behaviour returns at the next boot): `adb uninstall com.tvhome.modern` (homebridge falls
+back to Projectivy; the guard re-arms Projectivy because the console package is gone).
+
+### Revert
+
+    adb root
+    adb remount
+    adb push homebridge\homebridge.apk.orig-v1.3 /system/priv-app/HomeBridge/HomeBridge.apk
+    adb push vendor-rc\projectivy_guard.sh.orig /system/bin/projectivy_guard.sh
+    adb shell chmod 644 /system/priv-app/HomeBridge/HomeBridge.apk
+    adb shell chmod 755 /system/bin/projectivy_guard.sh
+    adb shell chown root:shell /system/bin/projectivy_guard.sh
+    adb reboot

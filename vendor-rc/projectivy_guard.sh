@@ -10,6 +10,11 @@
 #     Android, which rebinds the service by itself, so a movie is never
 #     interrupted.
 # Revert: delete this file and /system/etc/init/projectivy_guard.rc, reboot.
+# [2026-11-30] When the console home (com.tvhome.modern) is installed it is HOME
+# through homebridge, so this script stands Projectivy down instead: it turns its
+# accessibility service off (that service jumps to Projectivy on repeated BACK
+# presses) and exits. Uninstall com.tvhome.modern and the old behaviour returns at
+# the next boot. Revert to the 2026-11-28 version: vendor-rc/projectivy_guard.sh.orig
 PKG=com.spocky.projengmenu
 SVC=$PKG/$PKG.services.ProjectivyAccessibilityService
 
@@ -21,6 +26,14 @@ rebind() {
 }
 
 pm path $PKG >/dev/null 2>&1 || { log -t ProjectivyGuard "not installed, exiting"; exit 0; }
+
+if pm path com.tvhome.modern >/dev/null 2>&1; then
+  sleep 2
+  settings delete secure enabled_accessibility_services
+  settings put secure accessibility_enabled 0
+  log -t ProjectivyGuard "console home installed: Projectivy override off, exiting"
+  exit 0
+fi
 
 sleep 2
 rebind

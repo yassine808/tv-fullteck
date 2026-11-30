@@ -39,7 +39,7 @@ Write-Host "=== aapt2 link ==="
     "$out\compiled\res.zip" `
     --java "$out\gen" `
     --min-sdk-version 21 --target-sdk-version 34 `
-    --version-code 1 --version-name "1.0" `
+    --version-code 2 --version-name "2.0" `
     --auto-add-overlay
 if ($LASTEXITCODE -ne 0) { throw "aapt2 link failed" }
 

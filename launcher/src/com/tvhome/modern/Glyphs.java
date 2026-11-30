@@ -1,0 +1,220 @@
+package com.tvhome.modern;
+
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+
+/**
+ * Every system icon, painted on a 24-unit grid with one stroke style (round caps and
+ * joins, 1.6 units), so HDMI, network, settings and the status-bar icons all read as
+ * one family at any size — no bitmaps to blur when a tile scales.
+ */
+public final class Glyphs {
+
+    public static final int HDMI = 1, SHARE = 2, GLOBE = 3, GEAR = 4, GRID = 5,
+            BTN_OK = 6, BTN_MENU = 7, BTN_LR = 8, BTN_BACK = 9, BTN_UD = 10, DOTS = 11;
+
+    /** Network status icons (Windows-tray style). */
+    public static final int NET_OFFLINE = -1, NET_ETHERNET = 100;   // 0..4 = Wi-Fi bars
+
+    private static final Paint P = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final Path PATH = new Path();
+    private static final RectF R = new RectF();
+
+    private Glyphs() {
+    }
+
+    /** Draws glyph `type` centred at (cx, cy), `size` px square. */
+    public static void draw(Canvas c, int type, float cx, float cy, float size, int color) {
+        float u = size / 24f;
+        c.save();
+        c.translate(cx - size / 2f, cy - size / 2f);
+        c.scale(u, u);
+        P.setColor(color);
+        P.setStyle(Paint.Style.STROKE);
+        P.setStrokeWidth(1.6f);
+        P.setStrokeCap(Paint.Cap.ROUND);
+        P.setStrokeJoin(Paint.Join.ROUND);
+        switch (type) {
+            case HDMI:
+                PATH.reset();
+                PATH.moveTo(3, 8.5f);
+                PATH.lineTo(21, 8.5f);
+                PATH.lineTo(21, 13.2f);
+                PATH.lineTo(18.2f, 16);
+                PATH.lineTo(5.8f, 16);
+                PATH.lineTo(3, 13.2f);
+                PATH.close();
+                c.drawPath(PATH, P);
+                for (int i = 0; i < 5; i++) {
+                    c.drawLine(7.4f + i * 2.3f, 11.6f, 7.4f + i * 2.3f, 12.6f, P);
+                }
+                break;
+            case SHARE:
+                PATH.reset();
+                PATH.moveTo(3, 9.5f);
+                PATH.lineTo(3, 6.5f);
+                PATH.quadTo(3, 5, 4.5f, 5);
+                PATH.lineTo(19.5f, 5);
+                PATH.quadTo(21, 5, 21, 6.5f);
+                PATH.lineTo(21, 17.5f);
+                PATH.quadTo(21, 19, 19.5f, 19);
+                PATH.lineTo(13, 19);
+                c.drawPath(PATH, P);
+                R.set(3 - 6.5f, 19 - 6.5f, 3 + 6.5f, 19 + 6.5f);
+                c.drawArc(R, -90, 90, false, P);
+                R.set(3 - 3.2f, 19 - 3.2f, 3 + 3.2f, 19 + 3.2f);
+                c.drawArc(R, -90, 90, false, P);
+                P.setStyle(Paint.Style.FILL);
+                c.drawCircle(3.6f, 18.4f, .9f, P);
+                break;
+            case GLOBE:
+                c.drawCircle(12, 12, 9, P);
+                R.set(8, 3, 16, 21);
+                c.drawOval(R, P);
+                c.drawLine(3.4f, 9, 20.6f, 9, P);
+                c.drawLine(3.4f, 15, 20.6f, 15, P);
+                break;
+            case GEAR:
+                PATH.reset();
+                for (int k = 0; k < 8; k++) {
+                    double a = Math.PI / 4 * k;
+                    double[] ang = {a - .26, a - .17, a + .17, a + .26};
+                    double[] rad = {7.2, 9.6, 9.6, 7.2};
+                    for (int j = 0; j < 4; j++) {
+                        float x = (float) (12 + rad[j] * Math.cos(ang[j]));
+                        float y = (float) (12 + rad[j] * Math.sin(ang[j]));
+                        if (k == 0 && j == 0) {
+                            PATH.moveTo(x, y);
+                        } else {
+                            PATH.lineTo(x, y);
+                        }
+                    }
+                    double mid = a + Math.PI / 8;
+                    PATH.quadTo((float) (12 + 7.6 * Math.cos(mid - .2)), (float) (12 + 7.6 * Math.sin(mid - .2)),
+                            (float) (12 + 7.2 * Math.cos(a + Math.PI / 4 - .26)),
+                            (float) (12 + 7.2 * Math.sin(a + Math.PI / 4 - .26)));
+                }
+                PATH.close();
+                c.drawPath(PATH, P);
+                c.drawCircle(12, 12, 3, P);
+                break;
+            case GRID:
+                for (int i = 0; i < 3; i++) {
+                    for (int j = 0; j < 3; j++) {
+                        R.set(4 + i * 6, 4 + j * 6, 8 + i * 6, 8 + j * 6);
+                        c.drawRoundRect(R, 1.2f, 1.2f, P);
+                    }
+                }
+                break;
+            case BTN_OK:
+                c.drawCircle(12, 12, 9, P);
+                P.setStyle(Paint.Style.FILL);
+                c.drawCircle(12, 12, 3.4f, P);
+                break;
+            case BTN_MENU:
+                c.drawCircle(12, 12, 9, P);
+                c.drawLine(8, 9, 16, 9, P);
+                c.drawLine(8, 12, 16, 12, P);
+                c.drawLine(8, 15, 16, 15, P);
+                break;
+            case BTN_LR:
+                c.drawCircle(12, 12, 9, P);
+                PATH.reset();
+                PATH.moveTo(9, 9.5f);
+                PATH.lineTo(6.5f, 12);
+                PATH.lineTo(9, 14.5f);
+                PATH.moveTo(15, 9.5f);
+                PATH.lineTo(17.5f, 12);
+                PATH.lineTo(15, 14.5f);
+                c.drawPath(PATH, P);
+                break;
+            case BTN_BACK:
+                c.drawCircle(12, 12, 9, P);
+                PATH.reset();
+                PATH.moveTo(10.5f, 8.5f);
+                PATH.lineTo(7.5f, 11.5f);
+                PATH.lineTo(10.5f, 14.5f);
+                PATH.moveTo(7.8f, 11.5f);
+                PATH.lineTo(13.5f, 11.5f);
+                PATH.quadTo(16.5f, 11.5f, 16.5f, 14);
+                c.drawPath(PATH, P);
+                break;
+            case BTN_UD:
+                c.drawCircle(12, 12, 9, P);
+                PATH.reset();
+                PATH.moveTo(9.5f, 9);
+                PATH.lineTo(12, 6.5f);
+                PATH.lineTo(14.5f, 9);
+                PATH.moveTo(9.5f, 15);
+                PATH.lineTo(12, 17.5f);
+                PATH.lineTo(14.5f, 15);
+                c.drawPath(PATH, P);
+                break;
+            case DOTS:
+                P.setStyle(Paint.Style.FILL);
+                c.drawCircle(6.5f, 12, 1.7f, P);
+                c.drawCircle(12, 12, 1.7f, P);
+                c.drawCircle(17.5f, 12, 1.7f, P);
+                break;
+            default:
+                break;
+        }
+        c.restore();
+    }
+
+    /**
+     * Network status in the Windows 11 tray idiom: a Wi-Fi fan whose lit arcs show signal
+     * (unlit arcs stay faintly visible), an RJ45 jack for cable, a crossed fan for offline.
+     */
+    public static void drawNet(Canvas c, int state, float cx, float cy, float size, int color, int dim) {
+        float u = size / 24f;
+        c.save();
+        c.translate(cx - size / 2f, cy - size / 2f);
+        c.scale(u, u);
+        P.setStrokeCap(Paint.Cap.ROUND);
+        P.setStrokeJoin(Paint.Join.ROUND);
+        if (state == NET_ETHERNET) {
+            P.setStyle(Paint.Style.STROKE);
+            P.setStrokeWidth(1.6f);
+            P.setColor(color);
+            PATH.reset();
+            PATH.moveTo(5, 5);
+            PATH.lineTo(19, 5);
+            PATH.lineTo(19, 15.5f);
+            PATH.lineTo(15.5f, 15.5f);
+            PATH.lineTo(15.5f, 19);
+            PATH.lineTo(8.5f, 19);
+            PATH.lineTo(8.5f, 15.5f);
+            PATH.lineTo(5, 15.5f);
+            PATH.close();
+            c.drawPath(PATH, P);
+            for (int i = 0; i < 4; i++) {
+                c.drawLine(8.6f + i * 2.25f, 8.2f, 8.6f + i * 2.25f, 10.4f, P);
+            }
+        } else {
+            int bars = state < 0 ? 0 : state;
+            P.setStyle(Paint.Style.STROKE);
+            P.setStrokeWidth(2f);
+            float[] radii = {4.5f, 9f, 13.5f};
+            for (int i = 0; i < 3; i++) {
+                P.setColor(bars >= i + 2 ? color : dim);
+                float r = radii[i];
+                R.set(12 - r, 19.5f - r, 12 + r, 19.5f + r);
+                c.drawArc(R, -135, 90, false, P);
+            }
+            P.setStyle(Paint.Style.FILL);
+            P.setColor(bars >= 1 ? color : dim);
+            c.drawCircle(12, 19.2f, 1.7f, P);
+            if (state == NET_OFFLINE) {
+                P.setStyle(Paint.Style.STROKE);
+                P.setStrokeWidth(1.8f);
+                P.setColor(color);
+                c.drawLine(16.5f, 14.5f, 21, 19, P);
+                c.drawLine(21, 14.5f, 16.5f, 19, P);
+            }
+        }
+        c.restore();
+    }
+}

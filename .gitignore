@@ -16,3 +16,6 @@ meta/*.db
 
 # Regenerable decompiled output; contains Windows-reserved filenames (aux.java) git cannot open
 yt-inspect/jadx/
+
+# launcher build intermediates
+launcher/build/
