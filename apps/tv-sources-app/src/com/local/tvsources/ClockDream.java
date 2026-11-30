@@ -1,13 +1,16 @@
 package com.local.tvsources;
 
+import android.database.Cursor;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.icu.text.DateFormat;
 import android.icu.util.Calendar;
 import android.icu.util.IslamicCalendar;
 import android.icu.util.ULocale;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.SpannableString;
+import android.text.style.RelativeSizeSpan;
 import android.service.dreams.DreamService;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -28,7 +31,11 @@ import java.util.Locale;
  *   الفجر  الظهر  العصر  المغرب  العشاء   five prayers, Rabat-Salé; the next (or the one
  *   05:39  12:20  15:00  17:23  18:42    that just started) is enlarged and highlighted
  *   RABAT · SALÉ
- * Nothing moves around; text cross-fades when it changes. Fonts: SIL OFL, assets/fonts.
+ * Text cross-fades when it changes. Behind it a living sky ({@link SkyView}) follows the sun.
+ * Options come from the console home's Settings (content://com.tvhome.modern.settings/all):
+ * animated sky, prayer times, Hijri date, brightness, 12/24 h. If that app is missing, the
+ * defaults below apply. The whole block drifts a few pixels each minute to spare the panel.
+ * Fonts: SIL OFL, assets/fonts.
  */
 public class ClockDream extends DreamService {
 
@@ -37,7 +44,7 @@ public class ClockDream extends DreamService {
     /** a prayer stays highlighted this long after it starts */
     static final long NOW_WINDOW_MS = 15 * 60_000L;
 
-    private static final int WHITE = 0xFFF2F3F5, MUTED = 0xFF6E7581, GOLD = 0xFFC9A86A;
+    private static final int WHITE = 0xFFF2F3F5, MUTED = 0xFF9AA3B0, GOLD = 0xFFD2B172;
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private TextView time, fr, hijri;
@@ -45,6 +52,36 @@ public class ClockDream extends DreamService {
     private final LinearLayout[] pCell = new LinearLayout[5];
     private int highlighted = -2;
     private Typeface interReg, interMed;
+    private SkyView sky;
+    private LinearLayout column;
+    private View dimmer;
+    private boolean anim = true, prayers = true, hijriOn = true, h24 = true;
+    private int dim = 1;
+    private int minuteCount;
+
+    private static final Uri SETTINGS = Uri.parse("content://com.tvhome.modern.settings/all");
+
+    /** Reads the console home's settings; silently keeps the defaults if it is not installed. */
+    private void loadSettings() {
+        try (Cursor c = getContentResolver().query(SETTINGS, null, null, null, null)) {
+            if (c == null) {
+                return;
+            }
+            while (c.moveToNext()) {
+                String k = c.getString(0);
+                int v = c.getInt(1);
+                switch (k) {
+                    case "dream_anim": anim = v != 0; break;
+                    case "dream_prayers": prayers = v != 0; break;
+                    case "dream_hijri": hijriOn = v != 0; break;
+                    case "dream_dim": dim = v; break;
+                    case "clock24": h24 = v != 0; break;
+                    default: break;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+    }
 
     private final ULocale FR = new ULocale("fr_FR");
     private final ULocale AR_HIJRI = new ULocale("ar_MA@calendar=islamic-umalqura;numbers=latn");
@@ -70,15 +107,15 @@ public class ClockDream extends DreamService {
         Typeface kufiReg = font("fonts/NotoKufiArabic.ttf", "'wght' 400");
         Typeface kufiLight = font("fonts/NotoKufiArabic.ttf", "'wght' 300");
 
+        loadSettings();
         FrameLayout root = new FrameLayout(this);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setGradientType(GradientDrawable.RADIAL_GRADIENT);
-        bg.setColors(new int[]{0xFF101216, 0xFF07080A});
-        bg.setGradientCenter(0.5f, 0f);
-        bg.setGradientRadius(vw(110));
-        root.setBackground(bg);
+        root.setBackgroundColor(0xFF05070C);
+        sky = new SkyView(this);
+        sky.setAnimate(anim);
+        root.addView(sky, new FrameLayout.LayoutParams(-1, -1));
 
         LinearLayout col = new LinearLayout(this);
+        column = col;
         col.setOrientation(LinearLayout.VERTICAL);
         col.setGravity(Gravity.CENTER_HORIZONTAL);
         col.setClipChildren(false);
@@ -88,7 +125,7 @@ public class ClockDream extends DreamService {
         time.setFontFeatureSettings("'tnum' 1, 'cv11' 1");
         time.setIncludeFontPadding(false);
 
-        fr = tv(interMed, vw(1.5f), 0xFF9AA1AC);
+        fr = tv(interMed, vw(1.5f), 0xFFC2C8D1);
         fr.setLetterSpacing(0.28f);
         fr.setPadding(0, Math.round(vw(2f)), 0, 0);
 
@@ -130,7 +167,7 @@ public class ClockDream extends DreamService {
             pCell[i] = cell;
         }
 
-        TextView place = tv(interMed, vw(0.95f), 0xFF4C525C);
+        TextView place = tv(interMed, vw(0.95f), 0xFF8A93A1);
         place.setText("RABAT · SALÉ");
         place.setLetterSpacing(0.3f);
         place.setPadding(0, Math.round(vw(2.6f)), 0, 0);
@@ -150,27 +187,42 @@ public class ClockDream extends DreamService {
 
         root.addView(col, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        if (!prayers) {
+            rule.setVisibility(View.GONE);
+            row.setVisibility(View.GONE);
+            place.setVisibility(View.GONE);
+        }
+        if (!hijriOn) {
+            hijri.setVisibility(View.GONE);
+        }
+        // brightness: a black veil over everything (0 normal, 1 soft, 2 very soft)
+        dimmer = new View(this);
+        dimmer.setBackgroundColor(dim <= 0 ? 0x00000000 : dim == 1 ? 0x40000000 : 0x80000000);
+        root.addView(dimmer, new FrameLayout.LayoutParams(-1, -1));
         root.setAlpha(0f);
         setContentView(root);
-        root.animate().alpha(1f).setDuration(450).start();
+        root.animate().alpha(1f).setDuration(1200).start();
     }
 
     @Override
     public void onDreamingStarted() {
         super.onDreamingStarted();
+        sky.start();
         h.post(tick);
     }
 
     @Override
     public void onDreamingStopped() {
         h.removeCallbacks(tick);
+        sky.stop();
         super.onDreamingStopped();
     }
 
     private void update() {
         long nowMs = System.currentTimeMillis();
         Date now = new Date(nowMs);
-        set(time, DateFormat.getPatternInstance("HH:mm", FR).format(now));
+        setClock(now);
+        drift();
         set(fr, DateFormat.getPatternInstance("EEEE d MMMM yyyy", FR).format(now).toUpperCase(Locale.FRENCH));
 
         IslamicCalendar ic = new IslamicCalendar(AR_HIJRI);
@@ -188,7 +240,7 @@ public class ClockDream extends DreamService {
         long fajr = t[0];
         if (hi < 0) { hi = 0; fajr = PrayerTimes.forDay(nowMs + 86_400_000L)[0]; } // after Isha: tomorrow's Fajr
 
-        java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("HH:mm", Locale.FRENCH);
+        java.text.SimpleDateFormat f = new java.text.SimpleDateFormat(h24 ? "HH:mm" : "h:mm", Locale.FRENCH);
         for (int i = 0; i < 5; i++) pTime[i].setText(f.format(new Date(i == 0 ? fajr : t[i])));
 
         if (hi != highlighted) {
@@ -201,6 +253,37 @@ public class ClockDream extends DreamService {
             }
             highlighted = hi;
         }
+    }
+
+    /** 24 h: "18:05". 12 h: "6:05" with a small "PM" beside it. */
+    private void setClock(Date now) {
+        if (h24) {
+            set(time, DateFormat.getPatternInstance("HH:mm", FR).format(now));
+            return;
+        }
+        String hm = new java.text.SimpleDateFormat("h:mm", Locale.FRENCH).format(now);
+        String ap = new java.text.SimpleDateFormat("a", Locale.ENGLISH).format(now).toUpperCase(Locale.ENGLISH);
+        SpannableString sp = new SpannableString(hm + " " + ap);
+        sp.setSpan(new RelativeSizeSpan(.22f), hm.length(), sp.length(), 0);
+        if (sp.toString().contentEquals(time.getText())) {
+            return;
+        }
+        if (time.getText().length() == 0) {
+            time.setText(sp);
+            return;
+        }
+        time.animate().alpha(0f).setDuration(300).withEndAction(() -> {
+            time.setText(sp);
+            time.animate().alpha(1f).setDuration(300).start();
+        }).start();
+    }
+
+    /** OLED care: the text block wanders on a slow 16-minute loop, never more than ~1 % of the screen. */
+    private void drift() {
+        minuteCount++;
+        double a = minuteCount * Math.PI * 2 / 16;
+        column.animate().translationX((float) (Math.sin(a) * vw(1.1f)))
+                .translationY((float) (Math.sin(a * 2) * vw(.6f))).setDuration(8000).start();
     }
 
     /** Soft cross-fade when the text changes; no movement. */
@@ -226,6 +309,8 @@ public class ClockDream extends DreamService {
         t.setTextColor(color);
         t.setGravity(Gravity.CENTER);
         t.setSingleLine(true);
+        // the sky can be bright by day: a soft shadow keeps every line legible on it
+        t.setShadowLayer(vw(1.2f), 0, vw(.08f), 0x66000000);
         return t;
     }
 

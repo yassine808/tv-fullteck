@@ -8,3 +8,4 @@
 *.png binary
 *.jks binary
 *.keystore binary
+*.sh.orig text eol=lf

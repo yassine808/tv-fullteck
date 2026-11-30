@@ -75,6 +75,20 @@ final class PrayerTimes {
     private static double cos(double d) { return Math.cos(Math.toRadians(d)); }
     private static double fix(double a, double b) { a = a - b * Math.floor(a / b); return a < 0 ? a + b : a; }
 
+    /**
+     * Sun over Rabat at an instant: {altitude, hour angle} in degrees. Altitude drives the
+     * screensaver's sky colours; the hour angle (negative = morning) places the sun's glow.
+     */
+    static double[] sunPos(long millis) {
+        double jd = millis / 86_400_000.0 + 2440587.5;
+        double[] s = sun(jd);   // decl, equation of time (hours)
+        double utcH = ((millis % 86_400_000L) + 86_400_000L) % 86_400_000L / 3_600_000.0;
+        double solar = utcH + LNG / 15 + s[1];
+        double H = 15 * (solar - 12);
+        double alt = Math.toDegrees(Math.asin(sin(LAT) * sin(s[0]) + cos(LAT) * cos(s[0]) * cos(H)));
+        return new double[]{alt, fix(H + 180, 360) - 180};
+    }
+
     /** Index of the next prayer strictly after {@code now} today, or -1 if Isha has passed. */
     static int nextIndex(long[] t, long now) {
         for (int i = 0; i < 5; i++) if (t[i] > now) return i;

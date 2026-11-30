@@ -1719,3 +1719,30 @@ Not tested from here: the Wi-Fi switch (turning Wi-Fi off would drop this adb se
     adb root; adb remount
     adb push vendor-rc\tv_idle.sh.orig /system/bin/tv_idle.sh
     adb shell "chmod 755 /system/bin/tv_idle.sh; chown root:shell /system/bin/tv_idle.sh; stop tv_idle; start tv_idle"
+
+### Idle screen 1.2: soft animated sky that follows the sun, settings from the console home (2026-11-30)
+
+Found first: the TV ran `com.local.tvsources` **1.1 (versionCode 3)**, installed 2026-11-30 17:47, whose
+source is not in this repo (it added `BackdropView`, `StageView` and `Ease`; every other class matches the repo
+method for method). Its APK is kept as `apks\original\com.local.tvsources-1.1-vc3-installed.apk`
+(sha256 `c841db05...4f99`). The repo version is now 1.2 (versionCode 4) so it installs over it.
+
+What changed (`apps\tv-sources-app`):
+
+- `SkyView`: the sky colours follow the real sun over Rabat (`PrayerTimes.sunPos`: night, twilight, blue hour,
+  sunrise/sunset, golden hour, a softened day); a warm glow where the sun is; four broad veils of light that take
+  minutes to cross; soft twinkling stars at night. Painted at 160x90 on a worker thread and stretched with
+  filtering, so nothing in the background has an edge. Ring of four buffers (no tearing).
+- `ClockDream` reads the console home's Settings through `content://com.tvhome.modern.settings/all`:
+  animated sky, prayer times, Hijri date, brightness (veil 0 / 25 / 50 %), 12/24 h. The text block drifts on a
+  16-minute loop (about 1 % of the screen) for the panel; secondary text is lighter and shadowed for the day sky.
+- Test hook: `adb shell setprop debug.tvsources.sky_hours N` shifts the sky by N hours (0 = normal).
+
+Measured on the TV while the screensaver runs: 306 frames, 50th 14 ms / 90th 20 ms, GPU 50th 7 ms.
+Screenshots checked at dusk, night and day (`sky_hours` -2, 0, 16).
+
+### Revert
+
+    adb uninstall com.local.tvsources
+    adb install apks\original\com.local.tvsources-1.1-vc3-installed.apk
+    adb shell settings put secure screensaver_components com.local.tvsources/.ClockDream
