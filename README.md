@@ -1780,3 +1780,20 @@ Decision: the repository stays **private**. Making it public needs, in order: re
 sessions (Google account > Security > Your devices), purge `yt-inspect/proxy/dump*` from all history
 (`git filter-repo --path-glob 'yt-inspect/proxy/dump*' --invert-paths`), force-push, then change visibility.
 CI job 4 now detects these credential shapes and fails until that is done.
+
+### Correction: no OAuth tokens in the dumps; CI check 5 scans the whole history (2026-11-30)
+
+The entry above ("Repository NOT made public") was wrong about the tokens. The 7 matches were
+`refresh_token:c.<field>` in YouTube's minified JavaScript, not tokens; the three `POST /o/oauth2/token` captures
+are all `"error"` responses. Re-checked across every tracked dump: 0 values for SID, HSID, SSID, APISID, SAPISID,
+`__Secure-*PSID`, LOGIN_INFO; 0 `Authorization` headers; 0 Gmail addresses; one anonymous `VISITOR_INFO1_LIVE`.
+The hygiene rule now matches real token shapes only (`1//0...`, `ya29.`). `.env` is git-ignored.
+
+New CI check 5 (`scripts/ci/check-secrets.sh`): every line ever added on every branch, against private keys,
+Google OAuth tokens and session cookies, GitHub/AWS/Slack/Stripe/OpenAI-style keys and Wi-Fi keys, plus any
+committed `.env`. Current history (25 commits): clean. Negative test in a scratch repo: a GitHub token and a
+`1//0` token that were committed and then deleted, and a committed `.env`, were all reported.
+
+Still personal or third-party before going public: one Google account e-mail (54 times) in
+`evidence\audit-20261128\hunt\content_observers.txt`, `hunt\jobs.txt`, `raw\jobs_full.txt`; per-unit data in
+`images\securestore.img` (9788 non-zero bytes) and `images\factorydata.img` (1528); 45 third-party or patched APKs.

@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# CI check 5: secrets leak scan over the WHOLE history, not just the current tree:
+# a secret deleted in a later commit is still published by every clone.
+# Scans every line ever added, on every branch, for credential shapes, and refuses
+# any commit that ever tracked a .env file. Prints file and commit, never the value.
+# Usage: scripts/ci/check-secrets.sh            (needs full history: fetch-depth 0)
+set -uo pipefail
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+cd "$ROOT"
+fail=0
+
+# name|regex  (POSIX ERE). Google API keys (AIza...) are not listed: YouTube ships its public
+# web keys inside its own JavaScript, which the traffic dumps contain by design.
+RULES='private key|-----BEGIN (RSA |EC |DSA |OPENSSH |ENCRYPTED |PGP )?PRIVATE KEY( BLOCK)?-----
+Google OAuth refresh token|1//0[0-9A-Za-z_-]{30,}
+Google OAuth access token|ya29\.[0-9A-Za-z_-]{30,}
+Google session cookie|(^|[ ;"])(SAPISID|__Secure-[13]PSID|__Secure-[13]PAPISID|LOGIN_INFO|HSID|SSID)=[A-Za-z0-9_/-]{16,}
+GitHub token|gh[pousr]_[A-Za-z0-9]{36,}
+GitHub fine-grained token|github_pat_[A-Za-z0-9_]{60,}
+AWS access key|(^|[^A-Za-z0-9+/])AKIA[0-9A-Z]{16}([^A-Za-z0-9+/=]|$)
+Slack token|xox[baprs]-[0-9A-Za-z-]{10,}
+Stripe live key|sk_live_[0-9A-Za-z]{20,}
+OpenAI/Anthropic key|sk-(ant-|proj-)?[A-Za-z0-9_-]{32,}
+Wi-Fi key|(psk|PreSharedKey|wpa_passphrase)[" ]*[=:>][" ]*"?[^"<*$ ]{8,}'
+
+echo "== .env files in history"
+if git log --all --format='%h' --name-only --diff-filter=A | grep -E '(^|/)\.env(\..+)?$' | grep -vE '\.example$' >/tmp/env.txt; then
+  while read -r f; do echo "FAIL a commit added $f (secrets belong in an untracked .env)"; done </tmp/env.txt
+  fail=1
+fi
+
+echo "== credential shapes in every added line of every commit"
+commits=$(git rev-list --all | wc -l)
+alt=$(printf '%s\n' "$RULES" | cut -d'|' -f2- | paste -sd'|' -)
+# -U0: only the changed lines; binary files (APKs, images, dex) are skipped by git as "Binary files differ"
+git log --all -p -U0 --no-color --format='@@COMMIT %h' >/tmp/hist.txt 2>/dev/null
+awk '/^@@COMMIT /{c=$2; next} /^\+\+\+ b\//{f=substr($0,7); next} /^\+/{print c "\t" f "\t" substr($0,2)}' /tmp/hist.txt \
+  | grep -aE -- "$alt" >/tmp/hits.txt || true
+if [ -s /tmp/hits.txt ]; then
+  while IFS=$'\t' read -r c f line; do
+    while IFS='|' read -r name rx; do
+      if printf "%s" "$line" | grep -aqE -- "$rx"; then echo "FAIL $name in $f (commit $c)"; fi
+    done <<<"$RULES"
+  done </tmp/hits.txt | sort -u | head -50
+  fail=1
+fi
+echo "scanned $commits commits"
+rm -f /tmp/hist.txt
+
+[ "$fail" = 0 ] && echo "no secrets found in history"
+exit "$fail"

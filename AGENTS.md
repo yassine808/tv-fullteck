@@ -139,7 +139,7 @@ live system.
 | `wallpapers\` | wallpapers; `device-orig\` holds the TV's original wallpaper files |
 | `evidence\audit-20261128\`, `evidence\audit-home\` | raw read-only captures from the firmware and HOME audits |
 | `docs\` | `FIRMWARE-AUDIT.md`, `BOOT-AUDIT.md`, `DEEP-AUDIT.md`, `PACKAGE-AUDIT.md`, plans, progress, project story, ad-blocker write-up |
-| `scripts\ci\`, `.github\workflows\ci.yml` | the four CI checks every push must pass (section 9) |
+| `scripts\ci\`, `.github\workflows\ci.yml` | the five CI checks every push must pass (section 9) |
 | `apps\bootvideo\` | start-up animation generator (`BootAnim.java`, `make.ps1`) |
 | `README.md` | master log: what was done, why, and how to revert |
 | `todo.md` | open work; tick items as they are pushed |
@@ -268,10 +268,12 @@ passwords; do not reuse them for anything real.
   `com.tvhome.modern` is installed. That service, when on, opens Projectivy by
   itself after a burst of real-remote BACK presses; `input keyevent` does not
   reproduce it, so test that path with the physical remote.
-- **`yt-inspect\proxy\dump*\` holds live account credentials.** The MITM captures
-  include 7 Google OAuth refresh tokens (found 2026-11-30, tracked since `ca4811d`).
-  Never make this repository public while they are in its history, never paste a dump
-  anywhere, and treat new captures as secrets (CI job 4 fails on them).
+- **Secrets live in `.env`, never in git.** `.env` is ignored; CI job 5 scans every
+  line ever added on every branch and fails on credential shapes or a committed `.env`.
+  `yt-inspect\proxy\dump*\` are raw YouTube captures: on 2026-11-30 they held no
+  token or sign-in cookie (an earlier note claiming 7 OAuth tokens was wrong - they were
+  `refresh_token:` in YouTube's minified JavaScript). Treat new captures as secret until
+  job 5 says otherwise.
 - **PowerShell variables are case-insensitive.** `$s` and `$S` are the same
   variable; a scratch path in `$S` silently replaces the serial in `$s`.
 
@@ -295,7 +297,7 @@ numbers and say so — do not quietly leave the old conclusion in place.
 
 ## 9. CI
 
-`.github/workflows/ci.yml` runs four jobs on every push and pull request. Run them
+`.github/workflows/ci.yml` runs five jobs on every push and pull request. Run them
 locally before pushing; each is a plain script:
 
 | # | Job | Local command | Fails when |
@@ -304,6 +306,7 @@ locally before pushing; each is a plain script:
 | 2 | PowerShell | `powershell -File scripts\ci\check-powershell.ps1` | a `.ps1` does not parse; has non-ASCII without a UTF-8 BOM; a script under `scripts\` or `apps\` lacks its header comment or uses the dead `C:\Tools\android-re` path |
 | 3 | Device scripts | `bash scripts/ci/check-device-scripts.sh` | a device `.sh`/`.rc` has CRLF; a `vendor-rc` script lacks `#!/system/bin/sh` or fails `sh -n` / shellcheck errors; an init service runs a script with no copy in the repo |
 | 4 | Hygiene | `BASE=<old commit> bash scripts/ci/check-hygiene.sh` | a tracked file is over 95 MB; a private key or a held-back credential dump is tracked; README.md lost or changed a line; a tracked `images\` file no longer matches `meta\SHA256SUMS.txt` |
+| 5 | Secrets | `bash scripts/ci/check-secrets.sh` | any line ever added, on any branch, matches a private key, Google OAuth token or session cookie, GitHub/AWS/Slack/Stripe/OpenAI-style key or Wi-Fi key; or any commit ever added a `.env` |
 
 The builds in CI are signed with a throwaway key generated per run; the lab
 keys in the repo are never used there. Job 4 takes about 3 minutes locally

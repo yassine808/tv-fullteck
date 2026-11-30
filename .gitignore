@@ -24,3 +24,8 @@ apps/homebridge/build/*.idsig
 
 # CI build output (scripts/ci/build-apps.sh)
 ci-out/
+
+# local secrets (CI check 5 fails if one is ever committed)
+.env
+.env.*
+!.env.example

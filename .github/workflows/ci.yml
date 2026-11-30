@@ -73,3 +73,15 @@ jobs:
         env:
           BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: bash scripts/ci/check-hygiene.sh
+
+  secrets:
+    name: 5 · Secrets leak scan (whole history, every branch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch every branch
+        run: git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+      - name: Credential shapes in every line ever added; no committed .env
+        run: bash scripts/ci/check-secrets.sh
