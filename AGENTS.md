@@ -139,6 +139,8 @@ live system.
 | `wallpapers\` | wallpapers; `device-orig\` holds the TV's original wallpaper files |
 | `evidence\audit-20261128\`, `evidence\audit-home\` | raw read-only captures from the firmware and HOME audits |
 | `docs\` | `FIRMWARE-AUDIT.md`, `BOOT-AUDIT.md`, `DEEP-AUDIT.md`, `PACKAGE-AUDIT.md`, plans, progress, project story, ad-blocker write-up |
+| `scripts\ci\`, `.github\workflows\ci.yml` | the four CI checks every push must pass (section 9) |
+| `appsootvideo\` | start-up animation generator (`BootAnim.java`, `make.ps1`) |
 | `README.md` | master log: what was done, why, and how to revert |
 | `todo.md` | open work; tick items as they are pushed |
 
@@ -197,7 +199,9 @@ passwords; do not reuse them for anything real.
   not reintroduce the old `C:\Tools\android-re\sdk\platform-tools\adb.exe`
   fallback — `C:\Tools` does not exist on this machine, so the fallback silently
   points `$adb` at nothing.
-- Keep `.ps1` files ASCII. `cleanup-pass2.ps1` already has mojibake from a
+- Keep `.ps1` files ASCII, or UTF-8 **with BOM** when a script must carry French UI
+  strings (Windows PowerShell 5.1 reads a BOM-less file as ANSI). CI enforces this.
+  Formerly: "Keep `.ps1` files ASCII." `cleanup-pass2.ps1` already has mojibake from a
   cp1252/UTF-8 round trip; do not add more. Write generated XML as UTF-8 **without
   BOM** (`New-Object Text.UTF8Encoding $false`).
 - Long device operations log to `logs\` and update `meta\progress.json`.
@@ -282,3 +286,21 @@ A device change is finished when all of these are true:
 
 If a measurement contradicts a documented claim, update the doc with the new
 numbers and say so — do not quietly leave the old conclusion in place.
+
+---
+
+## 9. CI
+
+`.github/workflows/ci.yml` runs four jobs on every push and pull request. Run them
+locally before pushing; each is a plain script:
+
+| # | Job | Local command | Fails when |
+|---|---|---|---|
+| 1 | Apps build | `ANDROID_HOME=D:/Projects/tools/android-sdk bash scripts/ci/build-apps.sh` | launcher, homebridge or the screensaver no longer compiles/links/signs, or a manifest names an activity/service/provider/receiver class that was not compiled (an install that would crash on launch) |
+| 2 | PowerShell | `powershell -File scripts\ci\check-powershell.ps1` | a `.ps1` does not parse; has non-ASCII without a UTF-8 BOM; a script under `scripts\` or `apps\` lacks its header comment or uses the dead `C:\Tools\android-re` path |
+| 3 | Device scripts | `bash scripts/ci/check-device-scripts.sh` | a device `.sh`/`.rc` has CRLF; a `vendor-rc` script lacks `#!/system/bin/sh` or fails `sh -n` / shellcheck errors; an init service runs a script with no copy in the repo |
+| 4 | Hygiene | `BASE=<old commit> bash scripts/ci/check-hygiene.sh` | a tracked file is over 95 MB; a private key or a held-back credential dump is tracked; README.md lost or changed a line; a tracked `images\` file no longer matches `meta\SHA256SUMS.txt` |
+
+The builds in CI are signed with a throwaway key generated per run; the lab
+keys in the repo are never used there. Job 4 takes about 3 minutes locally
+(it hashes the 51 tracked images, ~780 MB).

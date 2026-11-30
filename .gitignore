@@ -21,3 +21,6 @@ yt-inspect/jadx/
 apps/launcher/build/
 apps/homebridge/build/homebridge.apk
 apps/homebridge/build/*.idsig
+
+# CI build output (scripts/ci/build-apps.sh)
+ci-out/

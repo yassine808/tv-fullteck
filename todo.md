@@ -10,6 +10,6 @@
 - [x] launcher settings screen: idle time, standby, sounds on/off, Wi-Fi on/off, hour format, idle-screen options, system info
 - [x] home redesign: minimal + premium, animated particle background
 - [x] idle screen: smooth animated background, no sharp detail, reads the new settings
-- [ ] startup animation instead of the plain "fullteck" screen
-- [ ] 4 CI checks (build, PowerShell, shell/init scripts, repo hygiene)
+- [ ] startup animation instead of the plain "fullteck" screen (generator + frames done; MP4 encode needs ffmpeg approval, then install as /data/local/bootvideo.mp4)
+- [x] 4 CI checks (build, PowerShell, shell/init scripts, repo hygiene)
 - [ ] make the GitHub repo public (after a secrets scan)

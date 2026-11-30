@@ -1746,3 +1746,23 @@ Screenshots checked at dusk, night and day (`sky_hours` -2, 0, 16).
     adb uninstall com.local.tvsources
     adb install apks\original\com.local.tvsources-1.1-vc3-installed.apk
     adb shell settings put secure screensaver_components com.local.tvsources/.ClockDream
+
+### CI: four checks on every push (2026-11-30)
+
+No device change. `.github/workflows/ci.yml` + `scripts/ci/`:
+
+1. **Apps build** - launcher, homebridge, screensaver through aapt2 -> javac -> d8 -> zipalign -> apksigner
+   (throwaway CI key), plus a check that every manifest component class was compiled; the boot-animation
+   generator must compile too.
+2. **PowerShell** - all 34 `.ps1` parse; ASCII, or UTF-8 with BOM (three app scripts carry French UI strings
+   behind a BOM; `cleanup-pass2.ps1` keeps its documented exemption); header comment and no dead
+   `C:\Tools\android-re` path under `scripts\` and `apps\`.
+3. **Device scripts** - LF only, `#!/system/bin/sh`, `sh -n`, shellcheck errors, and every init service's
+   script has a copy in the repo.
+4. **Hygiene** - no file over 95 MB, no private keys or held-back credential dumps, README.md append-only
+   against the previous push, and the 51 tracked `images\` files still match `meta\SHA256SUMS.txt`.
+
+All four passed locally before the first push (job 4: 51 images verified, 2 min 49 s).
+
+Also added: `apps\bootvideo\` (start-up animation generator, `BootAnim.java` + `make.ps1`); the video itself is
+not encoded or installed yet.
