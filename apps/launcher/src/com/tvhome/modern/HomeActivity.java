@@ -443,7 +443,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 v = sp > 0 ? v.substring(0, sp) : v;   // "33.9.15-23 [8] [PR] ..." -> "33.9.15-23"
                 a.version = v.length() > 16 ? v.substring(0, 16) + "…" : v;
                 // system apps report the epoch until their first update
-                a.updated = pi.lastUpdateTime < 946684800000L ? "Préinstallée" : df.format(new Date(pi.lastUpdateTime));
+                a.updated = pi.lastUpdateTime < 946684800000L ? L.t("Préinstallée", "Preinstalled") : df.format(new Date(pi.lastUpdateTime));
             } catch (Exception e) {
                 a.version = "—";
                 a.updated = "—";
@@ -635,17 +635,17 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
     private static String category(ApplicationInfo ai) {
         if (Build.VERSION.SDK_INT < 26 || ai == null) {
-            return "Application";
+            return L.t("Application", "App");
         }
         switch (ai.category) {
-            case ApplicationInfo.CATEGORY_GAME: return "Jeu";
-            case ApplicationInfo.CATEGORY_AUDIO: return "Musique & audio";
-            case ApplicationInfo.CATEGORY_VIDEO: return "Vidéo";
-            case ApplicationInfo.CATEGORY_IMAGE: return "Photos";
-            case ApplicationInfo.CATEGORY_SOCIAL: return "Social";
-            case ApplicationInfo.CATEGORY_NEWS: return "Actualités";
-            case ApplicationInfo.CATEGORY_PRODUCTIVITY: return "Outils";
-            default: return "Application";
+            case ApplicationInfo.CATEGORY_GAME: return L.t("Jeu", "Game");
+            case ApplicationInfo.CATEGORY_AUDIO: return L.t("Musique et audio", "Music and audio");
+            case ApplicationInfo.CATEGORY_VIDEO: return L.t("Vidéo", "Video");
+            case ApplicationInfo.CATEGORY_IMAGE: return L.t("Photos", "Photos");
+            case ApplicationInfo.CATEGORY_SOCIAL: return L.t("Social", "Social");
+            case ApplicationInfo.CATEGORY_NEWS: return L.t("Actualités", "News");
+            case ApplicationInfo.CATEGORY_PRODUCTIVITY: return L.t("Outils", "Tools");
+            default: return L.t("Application", "App");
         }
     }
 

@@ -22,7 +22,7 @@
 - [x] startup animation: plays at power-on (bootvideo_on.rc + /data/local/bootvideo.mp4); wake-from-standby copy installed, confirm by eye
 - [ ] shutdown animation: power key = standby (screen off at once, no hook); only real shutdown/reboot could show shutdownanimation.zip - decide
 - [x] home redesign with impeccable: TV standard at PS5/Steam craft, recents, now playing, live HDMI, features row
-- [ ] impeccable finish: review + DESIGN.md
+- [x] impeccable finish: review (in-thread) + DESIGN.md + .impeccable/design.json
 - [x] language choice in Réglages: Français / English (Arabic needs RTL - later)
 - [ ] sound bug at power-off: no app audio at standby in the log; need a description of the sound
 - [ ] auto-updater: clarify what it means

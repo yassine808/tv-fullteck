@@ -1900,3 +1900,13 @@ Power-off sound: standby test log shows no app starting audio at screen-off (aud
     adb root; adb remount
     adb shell rm /system/etc/init/bootvideo_on.rc /data/local/bootvideo.mp4 /data/local/strbootvideo.mp4
     adb reboot
+
+### Home design recorded: DESIGN.md, finish review (2026-11-30)
+
+`DESIGN.md` (north star "Le salon du soir", chosen by the user) and `.impeccable/design.json` describe the built
+home: tokens from the Java sources (colours, type roles, tile and button sizes, motion). The finish review ran
+in-thread (impeccable's documented substitute; its reviewer agents are not installed here) over captures from
+the TV: it found French category names in English mode and 20 px status lines on idle tiles; both fixed
+(categories through `L.t`, status 23 px) and rechecked on the TV. Recorded decision: focus and the primary button
+are white, not the blue the direction contract first named. The home language was set back to Français after
+the test.

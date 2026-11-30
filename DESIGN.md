@@ -1,0 +1,175 @@
+---
+name: Accueil (com.tvhome.modern)
+description: The family TV's home screen - le salon du soir.
+colors:
+  night-slate: "#0E1116"
+  dusk-slate: "#1A1F27"
+  sofa-white: "#F4F6FA"
+  focus-white: "#FFFFFF"
+  secondary-ink: "#B3F4F6FA"
+  lamp-amber: "#F2B233"
+  lamp-amber-text: "#F2C66A"
+  hdmi-indigo: "#4B5BD6"
+  share-teal: "#2E9C9A"
+  network-blue: "#2F7FD0"
+  settings-blue: "#3A6FD8"
+  tv-slate: "#5D6B82"
+typography:
+  display:
+    fontFamily: "sans-serif-light (Roboto Light)"
+    fontSize: "76px"
+    fontWeight: 300
+    letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "sans-serif-medium (Roboto Medium)"
+    fontSize: "34px"
+    fontWeight: 500
+  title:
+    fontFamily: "sans-serif-medium (Roboto Medium)"
+    fontSize: "28px"
+    fontWeight: 500
+  body:
+    fontFamily: "sans-serif (Roboto)"
+    fontSize: "26px"
+    fontWeight: 400
+    letterSpacing: "0.04em"
+  label:
+    fontFamily: "sans-serif (Roboto)"
+    fontSize: "22px"
+    fontWeight: 400
+  clock:
+    fontFamily: "sans-serif-light (Roboto Light)"
+    fontSize: "52px"
+    fontWeight: 300
+    fontFeature: "tnum"
+rounded:
+  tile: "22px"
+  pill: "32px"
+  focus-ring: "30px"
+spacing:
+  margin: "120px"
+  gap: "26px"
+  row-label: "48px"
+components:
+  app-tile:
+    rounded: "{rounded.tile}"
+    width: "400px"
+    height: "225px"
+  app-tile-idle:
+    width: "304px"
+    height: "171px"
+  feature-tile:
+    rounded: "{rounded.tile}"
+    width: "300px"
+    height: "169px"
+  feature-tile-idle:
+    width: "248px"
+    height: "140px"
+  button-primary:
+    backgroundColor: "{colors.sofa-white}"
+    textColor: "{colors.night-slate}"
+    rounded: "{rounded.pill}"
+    height: "64px"
+  button-more:
+    backgroundColor: "#2EFFFFFF"
+    textColor: "{colors.sofa-white}"
+    rounded: "{rounded.pill}"
+    size: "64px"
+---
+
+# Design System: Accueil
+
+## Overview
+
+**Creative North Star: "Le salon du soir"** - the evening living room. The home is watched from the sofa, in a
+dark room, by every age in the family. Everything is big enough to read at three metres, nothing glares, and
+nothing moves faster than the eye can follow. The layout is the category standard (a featured area, then rows)
+played straight at the craft of a console home: one clear focus, one primary action, real artwork and real
+state. It refuses ad banners, endless rows, small type, and any colour that is not doing a job.
+
+The home itself is three bands on a 1920x1080 panel: a top bar (title, now playing, network, clock), a
+featured area about whatever has focus, and two rows that are always on screen: **Récents** (apps, last used
+first) and **Entrées et fonctions** (HDMI inputs with live signal, screen sharing, network, Réglages, language,
+TV settings). The idle screen (ClockDream) is a separate world and is not governed by this file.
+
+## Colors
+
+The ground is dark slate; colour comes from the apps' own banners and from four jobs only.
+
+### Primary
+- **Sofa White** (#F4F6FA): all primary text and the primary button. At night it is the only bright surface
+  besides artwork.
+- **Focus White** (#FFFFFF): the focus ring and nothing else. No other element may use pure white.
+
+### Secondary
+- **Lamp Amber** (#F2B233, text #F2C66A): live state only - an HDMI input with signal, "En cours" (now playing).
+  If nothing is live, there is no amber on screen.
+
+### Neutral
+- **Night Slate** (#0E1116) and **Dusk Slate** (#1A1F27): the ground, under the blurred artwork of the focused
+  item (dimmed to ~60 % and shaded towards the left and bottom so text stays legible).
+- **Secondary Ink** (#F4F6FA at 70 %): meta lines, row headings, hints.
+
+### Feature tints
+- HDMI indigo (#4B5BD6 / #6A4BD6 / #8A4BC8), share teal (#2E9C9A), network blue (#2F7FD0), settings blue
+  (#3A6FD8), TV slate (#5D6B82): low-saturation card gradients that tell the features apart at a glance.
+
+## Typography
+
+One family, the system Roboto, in light weights for size and medium for labels; numbers that update use tabular
+figures so they never shift.
+
+- **Display** (76 px, Light, -0.02 em): the focused item's name in the featured area.
+- **Headline** (34 px, Medium): the screen title "Accueil".
+- **Title** (28 px, Medium): row headings ("Récents", "Entrées et fonctions") and tile titles.
+- **Body** (26 px, tracked 0.04 em, upper case): the one meta line under the display title.
+- **Label** (22 px): status lines on tiles, hints.
+- **Clock** (52 px, Light, tabular figures).
+
+Every label exists in French and English (`L.t(fr, en)`); Arabic is planned with a right-to-left layout.
+
+## Layout
+
+- Fixed 1920x1080 canvas in absolute pixels; 120 px side margins; 26 px between tiles.
+- Top bar at y 50-130. Featured area from y 196 (title, meta line, buttons at y 356).
+- Row headings 48 px above each row: "Récents" row at y 540, "Entrées et fonctions" at y 836, hints at y 1028.
+- Rows scroll horizontally with the focused tile pinned at the left margin; tiles to its left fade to 25 %.
+- The row without focus stays visible at 62 % opacity: both rows are always on screen.
+
+## Elevation & Depth
+
+Flat, layered by light rather than shadow: blurred artwork behind, a glass sheen and a 1.5 px hairline on each
+tile, and a soft drop shadow only under the primary button. No elevation shadows on tiles (they cost GPU time on
+this hardware).
+
+## Shapes
+
+- Tiles: 22 px corners, 16:9. The focused tile grows (app 304 -> 400 px wide) and takes a 4 px white ring 8 px
+  outside it, with a faint 14 px halo.
+- Buttons are full pills (64 px high); the "more" button is a 64 px circle.
+- Icons are drawn on a 24-unit grid, 1.6-unit round-cap strokes, one family (Glyphs.java); never Unicode glyphs.
+
+## Components
+
+- **App tile**: the app's own TV banner at full colour, sampled 1:1 at focused size; apps without a banner show
+  their icon on a lit card of the icon's dominant colour. A light sweep crosses it once when it gains focus.
+- **Feature tile**: tinted glass card, icon top-left, title, status line; an amber lamp before the status when
+  the input is live.
+- **Featured area**: the focused item's name, one upper-case meta line (category and version, or input and
+  signal, or "En cours" and title), primary pill ("Ouvrir", "Afficher", "Reprendre") and, for apps, the "more"
+  circle (app info, also on MENU).
+- **Top bar**: "Accueil", "En cours · app · title" in amber only when the playing app is known, network icon
+  and name, clock (12/24 h per Réglages) and optional date.
+- **Hints**: drawn remote-button glyphs with their action, 22 px at 45 % ink.
+- **Motion**: exponential smoothing (focus 85 ms, scroll 130 ms); hero text slides 16 px out, 22 px in over
+  380 ms; tiles cascade in on first show; background colour follows focus over ~1.2 s.
+
+## Do's and Don'ts
+
+- Do keep both rows on screen and every TV feature in the second row; add a feature there, not in a new row.
+- Do reserve amber for live state and pure white for focus.
+- Do measure delivered frame rate on the TV after visual changes (59 fps target while navigating).
+- Don't add a third row, ad or "featured content" banners, or small text below 22 px.
+- Don't add eyebrow labels above headings, gradient text, glass as decoration, or emoji/Unicode icons.
+- Don't show a state you cannot name ("En cours" without the app stays hidden).
+- Don't add colour that has no job; the apps' banners carry the colour.

@@ -183,7 +183,7 @@ public class Tile extends View {
             fx.setShader(null);
             float pad = h * .17f, gs = h * .30f;
             Glyphs.draw(c, glyph, pad + gs / 2f, pad + gs / 2f, gs, 0xFFF4F6FA);
-            titleP.setTextSize(h * .17f);
+            titleP.setTextSize(h * .18f);
             titleP.setAlpha((int) (215 + 40 * f));
             c.drawText(title, pad, h * .70f, titleP);
             titleP.setAlpha(255);
@@ -194,7 +194,7 @@ public class Tile extends View {
                     c.drawCircle(pad + h * .035f, h * .845f, h * .035f, fx);
                     sx += h * .1f;
                 }
-                subP.setTextSize(h * .12f);
+                subP.setTextSize(h * .135f);   // ~23 px idle, ~23x1.2 focused: readable from the sofa
                 subP.setColor(live ? 0xFFF2C66A : 0xA6F4F6FA);
                 c.drawText(TextUtils.ellipsize(sub, subP, w - sx - pad, TextUtils.TruncateAt.END).toString(),
                         sx, h * .88f, subP);
