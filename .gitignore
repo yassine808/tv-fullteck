@@ -29,3 +29,8 @@ ci-out/
 .env
 .env.*
 !.env.example
+
+# device-audit dumps that contain a Google account e-mail: kept locally, never published
+evidence/audit-20261128/hunt/content_observers.txt
+evidence/audit-20261128/hunt/jobs.txt
+evidence/audit-20261128/raw/jobs_full.txt

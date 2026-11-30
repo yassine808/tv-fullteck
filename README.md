@@ -1847,3 +1847,14 @@ non-playing Spotify are normal Android cache trimming and are not prevented on p
     adb shell cmd appops set com.spotify.tv.android RUN_IN_BACKGROUND ignore
     adb shell dumpsys deviceidle whitelist -com.spotify.tv.android
     (same three for com.stremio.one)
+
+### History scrubbed of one account e-mail; repository made public (2026-11-30)
+
+Before publishing, the only personal data the scans found was one Google account e-mail (54 times) in three
+device-audit dumps. Those three files were removed from every commit on `main` and `screensaver`
+(`git filter-branch --index-filter 'git rm --cached ...'`, old and new paths), are kept on disk, and are now
+git-ignored. Verified: 0 commits of the rewritten history contain the address. Commit ids before this point
+changed (e.g. `ca4811d`, `35bd557` named in older entries now have new ids; same content minus the 3 files).
+
+Published as-is by decision: the partition images under `images\` (including per-unit data in
+`securestore.img` and `factorydata.img`) and the third-party APKs.
