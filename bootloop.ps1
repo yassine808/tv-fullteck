@@ -1,10 +1,10 @@
 # Multi-boot measurement: reboot N times, collect the boot timeline each time.
-# Usage: .\bootloop.ps1 -Count 3 -Tag "aot" [-Serial 192.168.1.22:5555]
+# Usage: .\bootloop.ps1 -Count 3 -Tag "aot" [-Serial 192.168.1.45:5555]
 # Appends one row per boot to boot-runs.csv next to this script.
 param(
     [int]$Count = 3,
     [string]$Tag = "run",
-    [string]$Serial = "192.168.1.22:5555"
+    [string]$Serial = "192.168.1.45:5555"   # DHCP lease, check adb devices
 )
 $ErrorActionPreference = 'Continue'
 $adb = Join-Path $PSScriptRoot '..\tools\platform-tools\adb.exe'

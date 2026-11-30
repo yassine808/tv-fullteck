@@ -21,7 +21,7 @@ param(
     [ValidateSet('deploy', 'start', 'stop', 'status', 'install-boot')]
     [string]$Action = 'status',
 
-    [string]$Serial = '192.168.1.22:5555'
+    [string]$Serial = '192.168.1.45:5555'   # DHCP lease, check adb devices
 )
 
 $ErrorActionPreference = 'Stop'

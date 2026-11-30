@@ -9,7 +9,7 @@
 param(
     [Parameter(Mandatory=$true)][string]$Partition,
     [Parameter(Mandatory=$true)][string]$Image,
-    [string]$Serial = '192.168.1.22:5555',
+    [string]$Serial = '192.168.1.45:5555',   # DHCP lease, check adb devices
     [switch]$Force
 )
 

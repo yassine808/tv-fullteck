@@ -7,10 +7,10 @@
 # Nothing here touches the screensaver (com.cvte.tv.pictorial). Its ad hosts are
 # already blocked in /system/etc/hosts; the clock keeps working.
 #
-# Usage:  powershell -ExecutionPolicy Bypass -File cleanup-pass2.ps1 [-Serial 192.168.1.22:5555]
+# Usage:  powershell -ExecutionPolicy Bypass -File cleanup-pass2.ps1 [-Serial 192.168.1.45:5555]
 
 param(
-    [string]$Serial = "192.168.1.22:5555",
+    [string]$Serial = "192.168.1.45:5555",   # DHCP lease, check adb devices
     [switch]$VerifyOnly
 )
 

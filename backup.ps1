@@ -18,7 +18,7 @@ param(
     [ValidateSet('critical','system','userdata','meta','all')]
     [string]$Phase = 'critical',
     [string]$Only = '',
-    [string]$Serial = '192.168.1.22:5555'
+    [string]$Serial = '192.168.1.45:5555'   # DHCP lease, check adb devices
 )
 
 $ErrorActionPreference = 'Stop'

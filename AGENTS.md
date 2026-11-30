@@ -2,8 +2,9 @@
 
 Working tree for one physical TV: a verified partition-level restore point **and**
 a live modification lab on the same device. There is no build system at the root,
-no test suite, and no server. The "product" is the TV at `192.168.1.22:5555` and
-the evidence in this folder that it can always be put back.
+no test suite, and no server. The "product" is the TV at `192.168.1.45:5555`
+(DHCP; was `.22` earlier) and the evidence in this folder that it can always be
+put back.
 
 Read this before touching anything. `README.md` is the master log; it is long and
 authoritative, and this file only summarises the rules that keep it true.
@@ -48,15 +49,14 @@ authoritative, and this file only summarises the rules that keep it true.
 | Model / board | `SMART_TV` (TV-E6W) / CVTE `TPSK759S.PC822` |
 | SoC | HiSilicon Hi3751V570, `armeabi-v7a`, Android 15 / API 35 |
 | Storage | 7.28 GB eMMC, `mmcblk0`, **52 partitions, no GPT** (`blkdevparts`) |
-| Wi-Fi ADB | `192.168.1.22:5555` |
+| Wi-Fi ADB | `192.168.1.45:5555` (DHCP; was `.22`) |
 | Direct-cable ADB | `192.168.42.2:5555` (~6.8 MB/s vs ~1.6 MB/s on Wi-Fi) |
 | Shell | `adb root`; adbd comes up as root on every boot |
 
-- Serials are **hardcoded per script and have drifted**. This TV is
-  `192.168.1.22:5555`; `192.168.1.45:5555` appears in older text and is not this
-  device. As of 2026-11-30 `yt-adblock.ps1` still hardcodes
-  `192.168.1.45:5555`, so always `adb devices` first and pass `-Serial` where the
-  script supports it.
+- The Wi-Fi address is **DHCP-leased and has moved**. On 2026-11-30 the TV
+  answers at `192.168.1.45:5555`; earlier entries say `.22`, which now times out.
+  Run `adb devices` first, then pass `-Serial` where the script supports it. Do
+  not assume either address; the lease can change again.
 - The adb binary is `..\tools\platform-tools\adb.exe`
   (`D:\Projects\tools\platform-tools\adb.exe`). The fallback several scripts
   hardcode, `C:\Tools\android-re\sdk\platform-tools\adb.exe`, **does not exist on
