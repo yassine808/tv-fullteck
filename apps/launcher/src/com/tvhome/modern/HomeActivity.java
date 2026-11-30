@@ -84,10 +84,11 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     }
 
     private static final int ANCHOR = 120, GAP = 26;
-    private static final int APP_FW = 400, APP_FH = 225, APP_IW = 304;   // app tile: focused 16:9, idle width
-    private static final int SYS_FW = 300, SYS_FH = 169, SYS_IW = 248;   // feature tile
-    private static final int APPS_Y = 540, SYS_Y = 836;                  // row tops
-    private static final int HERO_Y = 196;
+    private static final int TILE_FW = 440, TILE_FH = 248, TILE_IW = 336;   // one row: focused 16:9, idle width
+    private static final int ROW_Y = 640;
+    private static final int HERO_Y = 236;
+    /** The lines the top panel switches between; each has its own light (LightStage palettes). */
+    private static final int RECENT = 0, ALL = 1, INPUTS = 2, LINES = 3;
     private static final int[] HDMI_IDS = {9, 10, 11};   // CVTE ids for HDMI 1..3 (see TvApi)
 
     private static final String[] FAVOURITES = {
@@ -101,19 +102,24 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     private final Sfx sfx = new Sfx();
     private FrameLayout root;
     private LightStage stage;
-    private TextView heroTitle, heroSub, homeTitle, nowLine, appsLabel, sysLabel;
+    private TextView heroTitle, heroSub, nowLine;
+    private LineTabs tabs;
     private StatusView status;
     private ActionView actionBtn;
     private HintView hints;
 
-    private final List<Tile> apps = new ArrayList<>();
-    private final List<Tile> sys = new ArrayList<>();
+    private final List<Tile> recents = new ArrayList<>();   // last used first
+    private final List<Tile> apps = new ArrayList<>();      // every app, A to Z
+    private final List<Tile> sys = new ArrayList<>();       // inputs and TV features
+    @SuppressWarnings("unchecked")
+    private final List<Tile>[] lines = new List[]{recents, apps, sys};
     private final Tile[] hdmi = new Tile[3];
     private Tile netTile;
-    private final int[] sel = {0, 0};
-    private int zone = 0;
-    private final float[] rowAlpha = {1f, .62f};
-    private final float[] scroll = {0f, 0f};
+    private final int[] sel = new int[LINES];
+    private int line = RECENT;
+    private boolean onPanel;   // focus on the top panel instead of the row
+    private final float[] rowAlpha = {1f, 0f, 0f};
+    private final float[] scroll = new float[LINES];
     private boolean ticking;
     private long lastNanos;
     private boolean introDone;
@@ -137,11 +143,11 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         }
 
 
-        homeTitle = text(34, 0xFFFFFFFF, "sans-serif-medium", 0);
-        homeTitle.setText(L.t("Accueil", "Home"));
-        place(homeTitle, ANCHOR, 62, 400, 48);
+        tabs = new LineTabs(this);
+        root.addView(tabs);
+        place(tabs, ANCHOR - 22, 44, 1300, 72);
         nowLine = text(26, 0xFFF2C66A, "sans-serif", 0);
-        place(nowLine, ANCHOR + 260, 70, 900, 40);
+        place(nowLine, ANCHOR, 150, 1200, 40);
         status = new StatusView(this);
         root.addView(status);
         place(status, W - 120 - 900, 44, 900, 90);
@@ -154,12 +160,6 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         root.addView(actionBtn);
         place(actionBtn, ANCHOR, HERO_Y + 160, 900, 76);
 
-        appsLabel = text(28, 0xCCF4F6FA, "sans-serif-medium", 0);
-        appsLabel.setText(L.t("Récents", "Recent"));
-        place(appsLabel, ANCHOR, APPS_Y - 48, 900, 40);
-        sysLabel = text(28, 0xCCF4F6FA, "sans-serif-medium", 0);
-        sysLabel.setText(L.t("Entrées et fonctions", "Inputs and features"));
-        place(sysLabel, ANCHOR, SYS_Y - 48, 900, 40);
 
         hints = new HintView(this);
         root.addView(hints);
@@ -167,9 +167,13 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
         buildSystemRow();
         setContentView(root);
-        for (View v : new View[]{homeTitle, nowLine, status, heroTitle, heroSub, actionBtn, appsLabel, sysLabel, hints}) {
+        // start-up: the stage lights first, then the text, then the tiles cascade in
+        stage.intro();
+        for (View v : new View[]{tabs, nowLine, status, heroTitle, heroSub, actionBtn, hints}) {
             v.setAlpha(0f);
-            v.animate().alpha(1f).setStartDelay(150).setDuration(900).start();
+            v.setTranslationY(14);
+            v.animate().alpha(1f).translationY(0).setStartDelay(900).setDuration(800)
+                    .setInterpolator(new DecelerateInterpolator(2f)).start();
         }
 
         sfx.init(this);
@@ -267,10 +271,13 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        // HOME pressed while already home: glide back to the first app.
-        if (zone != 0 || sel[0] != 0) {
-            zone = 0;
-            sel[0] = 0;
+        // HOME pressed while already home: back to the first recent app
+        if (line != RECENT || sel[RECENT] != 0 || onPanel) {
+            onPanel = false;
+            sel[RECENT] = 0;
+            line = RECENT;
+            stage.setPalette(RECENT);
+            heroTile = null;
             focusChanged(false);
         }
     }
@@ -315,11 +322,11 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         root.addView(t, new FrameLayout.LayoutParams(t.fw, t.fh, Gravity.TOP | Gravity.START));
         t.setTranslationY(y);
         t.setAlpha(0f);
-        t.setTag(SystemClock.uptimeMillis() + 260 + index * 45L);   // appear time: cascade
+        t.setTag(SystemClock.uptimeMillis() + 1150 + index * 55L);   // appear time: after the light, a cascade
     }
 
     private Tile feature(String title, String sub, int glyph, int tint, String kind) {
-        Tile t = Tile.system(this, SYS_FW, SYS_FH, title, sub, glyph, tint);
+        Tile t = Tile.system(this, TILE_FW, TILE_FH, title, sub, glyph, tint);
         t.kind = kind;
         t.verb = L.t("Ouvrir", "Open");
         sys.add(t);
@@ -362,7 +369,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 Glyphs.GEAR, 0xFF5D6B82, L.t("Paramètres du téléviseur", "TV settings"));
         set.action = () -> start("com.cvte.settings", "com.cvte.settings.Settings", "android.settings.SETTINGS");
         for (int i = 0; i < sys.size(); i++) {
-            addTile(sys.get(i), i, SYS_Y);
+            addTile(sys.get(i), i, ROW_Y);
         }
     }
 
@@ -374,6 +381,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
     private static final class AppInfo {
         String label, pkg, category, version, updated;
+        long lastUsed;
         Bitmap art, hero;
         int tint;
     }
@@ -414,13 +422,13 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             }
             Bitmap src;
             if (ban != null) {
-                src = render(ban, APP_FW, APP_FH);   // the tile's focused size: sampled 1:1
+                src = render(ban, TILE_FW, TILE_FH);   // the tile's focused size: sampled 1:1
                 a.tint = dominant(src);
                 a.art = src;
             } else {
                 Bitmap icon = render(ri.loadIcon(pm), 192, 192);
                 a.tint = dominant(icon);
-                a.art = composeIconWide(icon, a.tint, APP_FW, APP_FH);
+                a.art = composeIconWide(icon, a.tint, TILE_FW, TILE_FH);
                 src = a.art;
             }
             a.hero = blur(src);
@@ -441,6 +449,10 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         }
         final List<String> fav = Arrays.asList(FAVOURITES);
         final Map<String, Long> used = Usage.lastUsed(this);
+        for (AppInfo a : out) {
+            Long u = used.get(a.pkg);
+            a.lastUsed = u == null ? 0 : u;
+        }
         Collections.sort(out, new Comparator<AppInfo>() {
             @Override
             public int compare(AppInfo x, AppInfo y) {
@@ -460,32 +472,69 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         return out;
     }
 
+    private Tile appTile(AppInfo a) {
+        Tile t = Tile.app(this, TILE_FW, TILE_FH, a.label, a.pkg, a.art, a.hero, a.tint);
+        t.kind = a.category;
+        t.verb = L.t("Ouvrir", "Open");
+        t.info = new String[]{"VERSION", a.version, "MISE À JOUR", a.updated};
+        final String pkg = a.pkg;
+        t.action = () -> launch(pkg);
+        return t;
+    }
+
+    private static String pkgAt(List<Tile> row, int i) {
+        return i >= 0 && i < row.size() ? row.get(i).pkg : null;
+    }
+
+    private static int indexOf(List<Tile> row, String pkg) {
+        for (int i = 0; i < row.size(); i++) {
+            if (row.get(i).pkg != null && row.get(i).pkg.equals(pkg)) {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    /** list: last used first, then favourites, then A to Z (see queryApps). */
     private void showApps(List<AppInfo> list) {
-        String keep = sel[0] < apps.size() ? apps.get(sel[0]).pkg : null;
+        String keepR = pkgAt(recents, sel[RECENT]), keepA = pkgAt(apps, sel[ALL]);
         boolean first = apps.isEmpty();
+        for (Tile t : recents) {
+            root.removeView(t);
+        }
         for (Tile t : apps) {
             root.removeView(t);
         }
+        recents.clear();
         apps.clear();
-        int index = 0;
+        // Récents: what was used, most recent first (at most 12), topped up with favourites to 6
         for (AppInfo a : list) {
-            Tile t = Tile.app(this, APP_FW, APP_FH, a.label, a.pkg, a.art, a.hero, a.tint);
-            t.kind = a.category;
-            t.verb = L.t("Ouvrir", "Open");
-            t.info = new String[]{"VERSION", a.version, "MISE À JOUR", a.updated};
-            final String pkg = a.pkg;
-            t.action = () -> launch(pkg);
-            addTile(t, first ? index : 0, APPS_Y);
-            if (pkg.equals(keep)) {
-                sel[0] = index;
+            if (recents.size() >= 12) {
+                break;
             }
-            apps.add(t);
-            index++;
+            if (a.lastUsed > 0 || recents.size() < 6) {
+                recents.add(appTile(a));
+            }
         }
-        sel[0] = Math.min(sel[0], Math.max(0, apps.size() - 1));
+        // Applications: everything, A to Z
+        List<AppInfo> az = new ArrayList<>(list);
+        Collections.sort(az, (x, y) -> x.label.compareToIgnoreCase(y.label));
+        for (AppInfo a : az) {
+            apps.add(appTile(a));
+        }
+        for (int i = 0; i < recents.size(); i++) {
+            addTile(recents.get(i), first ? i : 0, ROW_Y);
+        }
+        for (int i = 0; i < apps.size(); i++) {
+            addTile(apps.get(i), first ? i : 0, ROW_Y);
+        }
+        sel[RECENT] = keepR == null ? 0 : indexOf(recents, keepR);
+        sel[ALL] = keepA == null ? 0 : indexOf(apps, keepA);
         heroTile = null;
         if (first) {
-            scroll[0] = target(0);
+            for (int l = 0; l < LINES; l++) {
+                scroll[l] = target(l);
+            }
             focusChanged(false);
             sfx.play(Sfx.INTRO);
         } else {
@@ -665,44 +714,59 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     }
 
     private void onKey(int k, int repeat) {
-        List<Tile> row = zone == 0 ? apps : sys;
+        List<Tile> row = lines[line];
         switch (k) {
             case KeyEvent.KEYCODE_DPAD_LEFT:
             case KeyEvent.KEYCODE_DPAD_RIGHT: {
                 int d = k == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1;
-                int n = sel[zone] + d;
+                if (onPanel) {   // the top panel: change line
+                    int n = line + d;
+                    if (n < 0 || n >= LINES) {
+                        if (repeat == 0) {
+                            sfx.play(Sfx.BUMP);
+                        }
+                        return;
+                    }
+                    switchLine(n, d);
+                    return;
+                }
+                int n = sel[line] + d;
                 if (n < 0 || n >= row.size()) {
                     if (repeat == 0) {
                         sfx.play(Sfx.BUMP);
                     }
                     return;
                 }
-                sel[zone] = n;
+                sel[line] = n;
                 stage.nudge(d);
                 sfx.play(Sfx.MOVE);
                 focusChanged(true);
                 return;
             }
             case KeyEvent.KEYCODE_DPAD_UP:
-            case KeyEvent.KEYCODE_DPAD_DOWN: {
-                int z = k == KeyEvent.KEYCODE_DPAD_UP ? 0 : 1;
-                if (z == zone || (z == 0 && apps.isEmpty())) {
-                    if (repeat == 0) {
-                        sfx.play(Sfx.BUMP);
-                    }
-                    return;
+                if (!onPanel) {
+                    onPanel = true;
+                    sfx.play(Sfx.ROW);
+                    focusChanged(true);
+                } else if (repeat == 0) {
+                    sfx.play(Sfx.BUMP);
                 }
-                zone = z;
-                sfx.play(Sfx.ROW);
-                focusChanged(true);
                 return;
-            }
+            case KeyEvent.KEYCODE_DPAD_DOWN:
+                if (onPanel) {
+                    onPanel = false;
+                    sfx.play(Sfx.ROW);
+                    focusChanged(true);
+                } else if (repeat == 0) {
+                    sfx.play(Sfx.BUMP);
+                }
+                return;
             case KeyEvent.KEYCODE_MENU:
-            case KeyEvent.KEYCODE_INFO:
-                if (zone == 0 && !apps.isEmpty() && repeat == 0) {
+            case KeyEvent.KEYCODE_INFO: {
+                Tile t = current();
+                if (!onPanel && t != null && t.pkg != null && repeat == 0) {
                     sfx.play(Sfx.SELECT);
-                    Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                            Uri.parse("package:" + apps.get(sel[0]).pkg));
+                    Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + t.pkg));
                     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     try {
                         startActivity(i);
@@ -710,19 +774,37 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                     }
                 }
                 return;
+            }
             case KeyEvent.KEYCODE_BACK:
-                if (repeat == 0 && (zone != 0 || sel[0] != 0)) {
-                    zone = 0;
-                    sel[0] = 0;
+                if (repeat != 0) {
+                    return;
+                }
+                if (onPanel) {
+                    onPanel = false;
                     sfx.play(Sfx.BACK);
                     focusChanged(true);
+                } else if (sel[line] != 0) {
+                    sel[line] = 0;
+                    sfx.play(Sfx.BACK);
+                    focusChanged(true);
+                } else if (line != RECENT) {
+                    switchLine(RECENT, -1);
                 }
                 return;
             default:   // OK
-                if (repeat != 0 || row.isEmpty()) {
+                if (repeat != 0) {
                     return;
                 }
-                final Tile t = row.get(sel[zone]);
+                if (onPanel) {   // OK on a line card: go down into its row
+                    onPanel = false;
+                    sfx.play(Sfx.ROW);
+                    focusChanged(true);
+                    return;
+                }
+                if (row.isEmpty()) {
+                    return;
+                }
+                final Tile t = row.get(sel[line]);
                 t.press();
                 actionBtn.press();
                 sfx.play(Sfx.SELECT);
@@ -735,11 +817,19 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         }
     }
 
+    /** Shows another line: the old row sinks away, the new one rises, and the light changes colour. */
+    private void switchLine(int n, int d) {
+        line = n;
+        stage.setPalette(n);
+        stage.nudge(d);
+        sfx.play(Sfx.MOVE);
+        heroTile = null;
+        focusChanged(true);
+    }
+
     private Tile current() {
-        if (zone == 0) {
-            return apps.isEmpty() ? null : apps.get(sel[0]);
-        }
-        return sys.get(sel[1]);
+        List<Tile> row = lines[line];
+        return row.isEmpty() ? null : row.get(Math.min(sel[line], row.size() - 1));
     }
 
     private void focusChanged(boolean animate) {
@@ -747,14 +837,15 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         if (cur == null) {
             return;
         }
-        if (animate) {
+        if (animate && !onPanel) {
             cur.shine();
         }
         if (cur != heroTile) {
             heroTile = cur;
             swapHero(cur, animate);
         }
-        hints.setZone(zone);
+        hints.setZone(onPanel ? 1 : 0);
+        tabs.setFocused(onPanel);
         kick();
     }
 
@@ -808,7 +899,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     // ---------------------------------------------------------------- motion
 
     private float target(int r) {
-        return sel[r] * (float) ((r == 0 ? APP_IW : SYS_IW) + GAP);
+        return sel[r] * (float) (TILE_IW + GAP);
     }
 
     private void kick() {
@@ -828,8 +919,8 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         boolean moving = false;
         long now = SystemClock.uptimeMillis();
 
-        for (int r = 0; r < 2; r++) {
-            float ta = zone == r ? 1f : .62f;   // both rows stay on screen; the other one rests dimmed
+        for (int r = 0; r < LINES; r++) {
+            float ta = line == r ? 1f : 0f;   // one row on screen; the top panel picks which
             float d = ta - rowAlpha[r];
             rowAlpha[r] = Math.abs(d) < .002f ? ta : rowAlpha[r] + d * ks;
             moving |= rowAlpha[r] != ta;
@@ -839,15 +930,18 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         }
 
         boolean appearing = false;
-        for (int r = 0; r < 2; r++) {
-            List<Tile> row = r == 0 ? apps : sys;
+        tabs.setWeights(rowAlpha);
+        for (int r = 0; r < LINES; r++) {
+            List<Tile> row = lines[r];
             float x = ANCHOR - scroll[r];
-            float iw = r == 0 ? APP_IW : SYS_IW;
-            int rowY = r == 0 ? APPS_Y : SYS_Y;
+            float iw = TILE_IW;
+            // the row being left sinks and fades; the row being shown rises into place
+            float lift = (1f - rowAlpha[r]) * (r == line ? 44f : -30f);
+            int rowY = ROW_Y;
             for (int i = 0; i < row.size(); i++) {
                 Tile t = row.get(i);
                 float tf = i == sel[r] ? 1f : 0f;
-                float tr = (i == sel[r] && zone == r) ? 1f : 0f;
+                float tr = (i == sel[r] && line == r && !onPanel) ? 1f : 0f;
                 float of = t.f, or = t.ring;
                 t.f = Math.abs(tf - t.f) < .002f ? tf : t.f + (tf - t.f) * kf;
                 t.ring = Math.abs(tr - t.ring) < .004f ? tr : t.ring + (tr - t.ring) * kf;
@@ -864,7 +958,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 if (a < 1f) {
                     appearing = true;
                 }
-                t.setTranslationY(rowY + (1f - e) * 40f);
+                t.setTranslationY(rowY + (1f - e) * 40f + lift);
                 float past = i < sel[r] ? .22f : 1f;   // tiles that scrolled past the anchor
                 float va = e * past * rowAlpha[r];
                 t.setAlpha(va);
@@ -1171,6 +1265,80 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         }
     }
 
+    /**
+     * The top panel: one card per line (Récents, Applications, Entrées et fonctions). A glass pill
+     * slides under the line on screen (its position follows the rows' cross-fade); when the panel
+     * has focus the pill takes the white focus ring.
+     */
+    static final class LineTabs extends View {
+        private final String[] names = {L.t("Récents", "Recent"), L.t("Applications", "Apps"),
+                L.t("Entrées et fonctions", "Inputs and features")};
+        private final TextPaint p = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
+        private final Paint pill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF r = new RectF();
+        private final float[] x = new float[3], w = new float[3], weight = {1f, 0f, 0f};
+        private boolean focused;
+        private float ring;
+
+        LineTabs(Context c) {
+            super(c);
+            p.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            p.setTextSize(30);
+            float cx = 22;
+            for (int i = 0; i < 3; i++) {
+                w[i] = p.measureText(names[i]) + 60;
+                x[i] = cx;
+                cx += w[i] + 12;
+            }
+        }
+
+        void setWeights(float[] a) {
+            System.arraycopy(a, 0, weight, 0, 3);
+            invalidate();
+        }
+
+        void setFocused(boolean f) {
+            focused = f;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(Canvas c) {
+            float sum = weight[0] + weight[1] + weight[2];
+            if (sum < .001f) {
+                sum = 1f;
+            }
+            float px = 0, pw = 0;
+            for (int i = 0; i < 3; i++) {
+                px += x[i] * weight[i] / sum;
+                pw += w[i] * weight[i] / sum;
+            }
+            ring += ((focused ? 1f : 0f) - ring) * .35f;
+            if (Math.abs((focused ? 1f : 0f) - ring) > .01f) {
+                postInvalidateOnAnimation();
+            }
+            r.set(px, 8, px + pw, 64);
+            pill.setStyle(Paint.Style.FILL);
+            pill.setColor(Tile.blend(0x26FFFFFF, 0x40FFFFFF, ring));
+            c.drawRoundRect(r, 28, 28, pill);
+            if (ring > .01f) {
+                pill.setStyle(Paint.Style.STROKE);
+                pill.setStrokeWidth(10f);
+                pill.setColor(((int) (40 * ring) << 24) | 0xFFFFFF);
+                r.inset(-6, -6);
+                c.drawRoundRect(r, 34, 34, pill);
+                pill.setStrokeWidth(3.5f);
+                pill.setColor(((int) (255 * ring) << 24) | 0xFFFFFF);
+                c.drawRoundRect(r, 34, 34, pill);
+            }
+            for (int i = 0; i < 3; i++) {
+                float on = weight[i] / sum;
+                p.setColor(Tile.blend(0x8CF4F6FA, 0xFFFFFFFF, on));
+                c.drawText(names[i], x[i] + 30, 47, p);
+            }
+        }
+    }
+
     /** Bottom hints: painted remote-button glyphs with their action. */
     static final class HintView extends View {
         private final TextPaint p = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
@@ -1194,10 +1362,10 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         protected void onDraw(Canvas c) {
             float x = 0;
             int[] g = zone == 0 ? new int[]{Glyphs.BTN_OK, Glyphs.BTN_MENU, Glyphs.BTN_LR, Glyphs.BTN_UD}
-                    : new int[]{Glyphs.BTN_OK, Glyphs.BTN_LR, Glyphs.BTN_UD, Glyphs.BTN_BACK};
+                    : new int[]{Glyphs.BTN_LR, Glyphs.BTN_OK, Glyphs.BTN_BACK};
             String[] s = zone == 0
-                    ? new String[]{L.t("Ouvrir", "Open"), L.t("Infos de l'appli", "App info"), L.t("Naviguer", "Move"), L.t("Entrées et fonctions", "Inputs and features")}
-                    : new String[]{L.t("Ouvrir", "Open"), L.t("Naviguer", "Move"), L.t("Applications", "Apps"), L.t("Retour", "Back")};
+                    ? new String[]{L.t("Ouvrir", "Open"), L.t("Infos de l'appli", "App info"), L.t("Naviguer", "Move"), L.t("Changer de ligne", "Change line")}
+                    : new String[]{L.t("Changer de ligne", "Change line"), L.t("Afficher la ligne", "Show the line"), L.t("Retour", "Back")};
             for (int i = 0; i < g.length; i++) {
                 Glyphs.draw(c, g[i], x + 15, 22, 28, 0x80F4F6FA);
                 c.drawText(s[i], x + 42, 30, p);

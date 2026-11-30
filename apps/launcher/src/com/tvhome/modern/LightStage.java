@@ -2,86 +2,137 @@ package com.tvhome.modern;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RadialGradient;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.os.SystemClock;
 import android.view.View;
 
+import java.util.Arrays;
 import java.util.Random;
 
 /**
- * The home's background: a dark stage lit from above the top-left corner.
+ * The home's background: a dark stage, light falling from above the top-left corner, cool haze
+ * low on the left, and a deep field of light motes in a band that rises from the lower left to
+ * the right of the screen.
  *
- *   - ground: near-black blue charcoal, a touch lighter low on the left where haze gathers;
- *   - light rays: seven soft warm-peach beams fanning down from above the top-left corner;
- *   - haze: grey mist low on the left;
- *   - bokeh: a band of amber light motes across the middle of the screen, crisp at full
- *     resolution (anti-aliased circles with a soft glow), a few large out-of-focus discs, all
- *     twinkling; on every focus move they are pushed the other way, faster the nearer they are,
- *     and glow a little brighter for a moment.
+ * Palettes: each row of the home has its own light (gold for Récents, violet for Applications,
+ * azure for Entrées et fonctions); {@link #setPalette} cross-fades the whole stage in ~0.9 s.
  *
- * Ground, rays and haze are soft light, so they are baked once into one half-resolution
- * bitmap and drawn as a single full-screen quad (on this GPU every extra full-screen layer cost
- * ~7 fps while navigating). Only the motes move: crisp pin-points in a few batched
- * drawPoints() calls, glow sprites for the mid and near ones.
+ * Start-up: {@link #intro} plays once: the ground lifts from black, the light blooms out of its
+ * source, and the motes stream out of the light and settle into the band.
+ *
+ * Cost: ground, rays and haze are soft light, so each palette is baked once (off the UI thread)
+ * into one half-resolution bitmap and drawn as one full-screen quad; two during a palette change.
+ * Motes: crisp pin-points in batched drawPoints(), glow sprites for the soft and the large
+ * out-of-focus ones. On every focus move they drift against it, nearer ones faster, and glow up.
  */
 public class LightStage extends View {
 
-    // ground
-    private static final int TOP = 0xFF101219, MID = 0xFF0E1016, LOW = 0xFF12141A;
-    // light
-    private static final int RAY = 0xFFE9B9A0, MOTE = 0xFFFFB27A, MOTE_HOT = 0xFFFFD2A8;
+    /** rays, ray core, mote, mote hot core, haze */
+    private static final int[][] PALETTES = {
+            {0xFFE6CFC0, 0xFFF7E6DA, 0xFFE2A85A, 0xFFFFDDA2, 0xFF3C4656},   // gold   - Récents
+            {0xFFDCC8EC, 0xFFF1E6FA, 0xFFB98AF2, 0xFFE6D2FF, 0xFF3D3A58},   // violet - Applications
+            {0xFFC2D6F2, 0xFFE4EEFC, 0xFF6FB2F0, 0xFFCFE7FF, 0xFF2F3E58},   // azure  - Entrées et fonctions
+    };
+    private static final int GROUND_TOP = 0xFF0D0F16, GROUND_MID = 0xFF0B0D13, GROUND_LOW = 0xFF101219;
 
-    private static final int N = 170;
-    private final float[] x = new float[N], y = new float[N], z = new float[N], r = new float[N],
-            ph = new float[N], tw = new float[N], vx = new float[N], vy = new float[N], dx = new float[N];
-    private final Random rnd = new Random(23);
+    private static final int N = 300;
+    private final float[] hx = new float[N], hy = new float[N];      // position in the band (0..1)
+    private final float[] z = new float[N], r = new float[N], ph = new float[N], tw = new float[N];
+    private final float[] vx = new float[N], vy = new float[N];
+    private final float[] drift = new float[N], delay = new float[N];
+    private final Random rnd = new Random(31);
 
-    private final Paint ground = new Paint();
-    private final Paint haze = new Paint();
-    private final Paint rays = new Paint(Paint.FILTER_BITMAP_FLAG);
-    private final Paint core = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Bitmap[] baked = new Bitmap[PALETTES.length];
+    private int palette = 0, prevPalette = 0;
+    private long paletteAt = -1;
+    private final int[] mote = new int[2];
+
+    private final Paint quad = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
     private final Paint glow = new Paint(Paint.FILTER_BITMAP_FLAG);
+    private final Paint pin = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Rect full = new Rect();
     private final RectF dst = new RectF();
-    private final Matrix m = new Matrix();
-    private Bitmap rayBmp, glowBmp, baseBmp;
-    private final Paint base = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
-    private final android.graphics.Rect full = new android.graphics.Rect();
-    // pin-point motes are drawn in batches: 2 sizes x 4 brightness steps, one drawPoints() each
+    private final Bitmap glowBmp, softBmp;
+    private int w, h;
+
     private static final int SIZES = 2, STEPS = 4;
     private final float[][] pts = new float[SIZES * STEPS][N * 2];
     private final int[] cnt = new int[SIZES * STEPS];
-    private final Paint pin = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private int w, h;
 
-    private long last, t0 = SystemClock.uptimeMillis();
-    private boolean running;
-    private boolean motion = true, particles = true;
-    private float excite;   // 0..1, decays: brightness kick after a focus move
+    private long last;
+    private final long t0 = SystemClock.uptimeMillis();
+    private long introAt = -1;
+    private boolean running, motion = true, particles = true;
+    private float excite;
 
     public LightStage(Context c) {
         super(c);
         setWillNotDraw(false);
-        glowBmp = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888);
-        Paint g = new Paint(Paint.ANTI_ALIAS_FLAG);
-        g.setShader(new RadialGradient(32, 32, 32, new int[]{0xFFFFFFFF, 0x66FFFFFF, 0x14FFFFFF, 0x00FFFFFF},
-                new float[]{0f, .22f, .55f, 1f}, Shader.TileMode.CLAMP));
-        new Canvas(glowBmp).drawCircle(32, 32, 32, g);
-        glow.setColorFilter(new android.graphics.PorterDuffColorFilter(MOTE, android.graphics.PorterDuff.Mode.MULTIPLY));
+        glowBmp = sprite(new int[]{0xFFFFFFFF, 0x80FFFFFF, 0x18FFFFFF, 0x00FFFFFF}, new float[]{0f, .2f, .5f, 1f});
+        // out-of-focus disc: a flat bright body with a soft rim, the way a lens renders a point out of focus
+        softBmp = sprite(new int[]{0xA6FFFFFF, 0x9AFFFFFF, 0x55FFFFFF, 0x00FFFFFF}, new float[]{0f, .55f, .78f, 1f});
+        pin.setStrokeCap(Paint.Cap.ROUND);
         for (int i = 0; i < N; i++) {
-            spawn(i, true);
+            place(i);
         }
+        applyMoteColour(1f);
     }
+
+    private static Bitmap sprite(int[] cols, float[] stops) {
+        Bitmap b = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888);
+        Paint g = new Paint(Paint.ANTI_ALIAS_FLAG);
+        g.setShader(new RadialGradient(32, 32, 32, cols, stops, Shader.TileMode.CLAMP));
+        new Canvas(b).drawCircle(32, 32, 32, g);
+        return b;
+    }
+
+    /** A mote's place in the band: rising from the lower left to the right, denser on the right. */
+    private void place(int i) {
+        float x = (float) Math.pow(rnd.nextFloat(), .75);
+        float centre = .80f - .36f * x;
+        float spread = .07f + .07f * x;
+        float y = centre + (float) rnd.nextGaussian() * spread;
+        if (rnd.nextFloat() < .12f) {   // strays near the bottom left
+            x = rnd.nextFloat() * .45f;
+            y = .82f + rnd.nextFloat() * .16f;
+        }
+        hx[i] = x;
+        hy[i] = y;
+        float layer = rnd.nextFloat();
+        z[i] = layer < .50f ? .2f + rnd.nextFloat() * .3f          // far: pin-point, sharp
+                : layer < .84f ? .5f + rnd.nextFloat() * .4f      // mid: small, glowing
+                : .9f + rnd.nextFloat() * .5f;                    // near: large, out of focus
+        r[i] = z[i] < .5f ? 1f + rnd.nextFloat() * 1.1f
+                : z[i] < .9f ? 2.4f + rnd.nextFloat() * 3.2f
+                : 8f + rnd.nextFloat() * 16f;
+        // the large out-of-focus discs gather at the bottom left and on the right, as through a lens
+        if (z[i] >= .9f && rnd.nextFloat() < .6f) {
+            boolean left = rnd.nextBoolean();
+            hx[i] = left ? rnd.nextFloat() * .3f : .7f + rnd.nextFloat() * .3f;
+            hy[i] = left ? .78f + rnd.nextFloat() * .18f : .45f + rnd.nextFloat() * .25f;
+        }
+        drift[i] = (rnd.nextFloat() - .35f) * .005f;
+        ph[i] = rnd.nextFloat() * 6.283f;
+        tw[i] = .4f + rnd.nextFloat() * 1.3f;
+        delay[i] = rnd.nextFloat() * .45f;
+    }
+
+    // ------------------------------------------------------------------ public
 
     public void setMotion(boolean on) {
         motion = on;
-        invalidate();
+        start();
     }
 
     public void setParticles(boolean on) {
@@ -89,13 +140,32 @@ public class LightStage extends View {
         invalidate();
     }
 
+    /** Cross-fades the stage to one of the row palettes (0 gold, 1 violet, 2 azure). */
+    public void setPalette(int p) {
+        p = Math.max(0, Math.min(PALETTES.length - 1, p));
+        if (p == palette) {
+            return;
+        }
+        prevPalette = paletteProgress() < .5f ? prevPalette : palette;
+        palette = p;
+        paletteAt = SystemClock.uptimeMillis();
+        excite = Math.min(1f, excite + .35f);
+        start();
+    }
+
+    /** Plays the start-up animation once. */
+    public void intro() {
+        introAt = SystemClock.uptimeMillis();
+        start();
+    }
+
     /** A focus move: motes drift against it (dir -1 left, +1 right), nearer ones faster, and glow up. */
     public void nudge(int dir) {
         for (int i = 0; i < N; i++) {
-            vx[i] -= dir * (55f + 120f * z[i]) * (.7f + .6f * rnd.nextFloat());
-            vy[i] += (rnd.nextFloat() - .5f) * 26f * z[i];
+            vx[i] -= dir * (45f + 130f * z[i]) * (.7f + .6f * rnd.nextFloat());
+            vy[i] += (rnd.nextFloat() - .5f) * 24f * z[i];
         }
-        excite = Math.min(1f, excite + .55f);
+        excite = Math.min(1f, excite + .5f);
         start();
     }
 
@@ -103,114 +173,126 @@ public class LightStage extends View {
         if (!running) {
             running = true;
             last = 0;
-            postInvalidateOnAnimation();
         }
+        postInvalidateOnAnimation();
     }
 
     public void stop() {
         running = false;
     }
 
-    private void spawn(int i, boolean anywhere) {
-        float layer = rnd.nextFloat();
-        z[i] = layer < .62f ? .2f + rnd.nextFloat() * .35f        // far: tiny, sharp
-                : layer < .93f ? .55f + rnd.nextFloat() * .35f    // mid: small with glow
-                : .95f + rnd.nextFloat() * .3f;                   // near: large out-of-focus disc
-        r[i] = z[i] < .55f ? 1.1f + rnd.nextFloat() * 1.2f
-                : z[i] < .95f ? 2.2f + rnd.nextFloat() * 2.4f
-                : 10f + rnd.nextFloat() * 16f;
-        // the band: most motes between 48 % and 78 % of the height, a few strays lower left
-        // a band through the middle, thicker towards the right like the reference; a few strays lower left
-        float bx = rnd.nextFloat();
-        float band = rnd.nextFloat() < .88f
-                ? .44f + (float) rnd.nextGaussian() * (.045f + .04f * bx) + .06f * bx
-                : .74f + rnd.nextFloat() * .22f;
-        y[i] = band;
-        x[i] = anywhere ? bx : (vx[i] > 0 ? -.02f : 1.02f);
-        dx[i] = (rnd.nextFloat() - .5f) * .006f;   // own slow drift, screen-widths per second
-        ph[i] = rnd.nextFloat() * 6.283f;
-        tw[i] = .4f + rnd.nextFloat() * 1.4f;
-        if (anywhere) {
-            vx[i] = 0;
-            vy[i] = 0;
-        }
-    }
+    // ------------------------------------------------------------------ baking
 
     @Override
     protected void onSizeChanged(int nw, int nh, int ow, int oh) {
         w = nw;
         h = nh;
-        ground.setShader(new LinearGradient(0, 0, 0, h, new int[]{TOP, MID, LOW},
-                new float[]{0f, .55f, 1f}, Shader.TileMode.CLAMP));
-        haze.setShader(new RadialGradient(w * .16f, h * 1.08f, w * .7f,
-                new int[]{0x707C828C, 0x305E636C, 0x00000000}, new float[]{0f, .42f, 1f}, Shader.TileMode.CLAMP));
-        rayBmp = renderRays(w / 2, h / 2);
-        baseBmp = Bitmap.createBitmap(w / 2, h / 2, Bitmap.Config.ARGB_8888);
-        Canvas bc = new Canvas(baseBmp);
-        bc.scale(.5f, .5f);
-        bc.drawRect(0, 0, w, h, ground);
-        bc.scale(2f, 2f);
-        bc.drawBitmap(rayBmp, 0, -PAD, rays);   // the rays are baked in: one full-screen quad per frame
-        bc.scale(.5f, .5f);
-        bc.drawRect(0, 0, w, h, haze);
         full.set(0, 0, w, h);
-        pin.setStrokeCap(Paint.Cap.ROUND);
-        pin.setColor(MOTE_HOT);
+        final int bw = Math.max(1, w / 2), bh = Math.max(1, h / 2);
+        // the current palette at once (it is the start-up look), the others off the UI thread
+        baked[palette] = bake(palette, bw, bh);
+        new Thread(() -> {
+            for (int p = 0; p < PALETTES.length; p++) {
+                boolean need;
+                synchronized (baked) {
+                    need = baked[p] == null;
+                }
+                if (need) {
+                    Bitmap b = bake(p, bw, bh);
+                    synchronized (baked) {
+                        baked[p] = b;
+                    }
+                }
+            }
+        }, "stage-bake").start();
     }
 
-    /**
-     * Five beams from a point just above the top-left corner, drawn at half resolution (they
-     * are soft light, so the 2x stretch adds no visible blur) with each beam fading along its
-     * length and across its width.
-     */
-    /** Half-resolution ray layer; PAD rows of overscan above the top edge so the sway never uncovers it. */
-    private static final int PAD = 40;
-
-    private static Bitmap renderRays(int bw, int bh) {
-        Bitmap b = Bitmap.createBitmap(bw, bh + PAD, Bitmap.Config.ARGB_8888);
+    /** Ground, light and haze of one palette at half resolution: all soft, so nothing is lost. */
+    private static Bitmap bake(int p, int bw, int bh) {
+        int[] pal = PALETTES[p];
+        Bitmap b = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(b);
-        c.translate(0, PAD);
-        float ox = bw * .18f, oy = -bh * .14f;   // the source: just above the top edge, a fifth of the way across
-        // angle from vertical (degrees, + = right), half-width at the far end (of bw), strength, length (of bh)
-        float[][] beams = {
-                {-4f, .030f, .48f, .80f}, {3f, .020f, .60f, .92f}, {9f, .042f, .52f, .95f}, {15f, .018f, .66f, .88f},
-                {21f, .035f, .45f, .82f}, {28f, .022f, .36f, .74f}, {36f, .045f, .24f, .66f}};
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setMaskFilter(new android.graphics.BlurMaskFilter(bw * .011f, android.graphics.BlurMaskFilter.Blur.NORMAL));
+        Paint q = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
+
+        q.setShader(new LinearGradient(0, 0, 0, bh, new int[]{GROUND_TOP, GROUND_MID, GROUND_LOW},
+                new float[]{0f, .55f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, bw, bh, q);
+
+        // the air the light falls through: a broad, very soft glow over the left
+        q.setShader(new RadialGradient(bw * .2f, bh * .05f, bw * .55f,
+                new int[]{withA(pal[0], 0x36), withA(pal[0], 0x14), 0}, new float[]{0f, .45f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, bw, bh, q);
+
+        // the beams: from a source just above the top edge, ~17 % across, fanning down and right
+        float sx = bw * .17f, sy = -bh * .12f;
+        float[][] beams = {   // angle from vertical (+ = right), half-width at the end (of bw), strength, length (of bh)
+                {-6f, .040f, .30f, .62f}, {1f, .022f, .46f, .70f}, {6f, .050f, .40f, .74f}, {12f, .018f, .52f, .70f},
+                {17f, .036f, .36f, .64f}, {24f, .026f, .30f, .58f}, {31f, .050f, .20f, .52f}};
+        q.setMaskFilter(new BlurMaskFilter(bw * .012f, BlurMaskFilter.Blur.NORMAL));
         for (float[] be : beams) {
             double a = Math.toRadians(be[0]);
             float len = bh * be[3];
-            float ex = ox + (float) Math.sin(a) * len, ey = oy + (float) Math.cos(a) * len;
+            float ex = sx + (float) Math.sin(a) * len, ey = sy + (float) Math.cos(a) * len;
             float half = bw * be[1];
             float nx = (float) Math.cos(a) * half, ny = -(float) Math.sin(a) * half;
             Path path = new Path();
-            path.moveTo(ox - nx * .15f, oy - ny * .15f);
-            path.lineTo(ox + nx * .15f, oy + ny * .15f);
+            path.moveTo(sx - nx * .2f, sy - ny * .2f);
+            path.lineTo(sx + nx * .2f, sy + ny * .2f);
             path.lineTo(ex + nx, ey + ny);
             path.lineTo(ex - nx, ey - ny);
             path.close();
             int a0 = (int) (255 * be[2]);
-            p.setShader(new LinearGradient(ox, oy, ex, ey,
-                    new int[]{(RAY & 0xFFFFFF) | (a0 << 24), (RAY & 0xFFFFFF) | ((a0 * 2 / 5) << 24), RAY & 0xFFFFFF},
-                    new float[]{0f, .4f, 1f}, Shader.TileMode.CLAMP));
-            c.drawPath(path, p);
+            q.setShader(new LinearGradient(sx, sy, ex, ey,
+                    new int[]{withA(pal[1], a0), withA(pal[0], a0 * 2 / 5), withA(pal[0], 0)},
+                    new float[]{0f, .38f, 1f}, Shader.TileMode.CLAMP));
+            c.drawPath(path, q);
         }
-        // a wide, faint wash under the beams so they sit in lit air, not on black; heavily blurred so
-        // the cone never shows an edge, and gone by two thirds of the height
-        p.setMaskFilter(new android.graphics.BlurMaskFilter(bw * .06f, android.graphics.BlurMaskFilter.Blur.NORMAL));
-        Path wash = new Path();
-        wash.moveTo(ox - bw * .02f, oy);
-        wash.lineTo(ox + bw * .36f, bh * .7f);
-        wash.lineTo(ox - bw * .16f, bh * .7f);
-        wash.close();
-        p.setShader(new LinearGradient(ox, oy, ox + bw * .08f, bh * .7f, 0x30E9B9A0, 0x00E9B9A0, Shader.TileMode.CLAMP));
-        c.drawPath(wash, p);
-        p.setMaskFilter(null);
-        // the hot spot where the light enters
-        p.setShader(new RadialGradient(ox, 0, bw * .22f,
-                new int[]{0xA0F6D6C2, 0x30E9B9A0, 0x00E9B9A0}, new float[]{0f, .35f, 1f}, Shader.TileMode.CLAMP));
-        c.drawRect(0, -PAD, bw, bh, p);
+        q.setMaskFilter(null);
+        // where the light enters: a bright, soft source at the top edge
+        q.setShader(new RadialGradient(sx + bw * .02f, 0, bw * .16f,
+                new int[]{withA(pal[1], 0xB0), withA(pal[0], 0x40), 0}, new float[]{0f, .35f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, bw, bh, q);
+
+        // cool haze low on the left, lying flat on the floor of the stage
+        RadialGradient haze = new RadialGradient(bw * .2f, bh * .86f, bw * .5f,
+                new int[]{withA(pal[4], 0xC8), withA(pal[4], 0x58), 0}, new float[]{0f, .45f, 1f}, Shader.TileMode.CLAMP);
+        Matrix flat = new Matrix();
+        flat.setScale(1f, .38f, bw * .2f, bh * .86f);
+        haze.setLocalMatrix(flat);
+        q.setShader(haze);
+        c.drawRect(0, 0, bw, bh, q);
+
+        // vignette: the corners fall away
+        q.setShader(new RadialGradient(bw * .45f, bh * .45f, bw * .8f,
+                new int[]{0, 0, 0x8C000000}, new float[]{0f, .6f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, bw, bh, q);
         return b;
+    }
+
+    private static int withA(int c, int a) {
+        return (Math.max(0, Math.min(255, a)) << 24) | (c & 0xFFFFFF);
+    }
+
+    // ------------------------------------------------------------------ drawing
+
+    private float paletteProgress() {
+        if (paletteAt < 0) {
+            return 1f;
+        }
+        float p = Math.min(1f, (SystemClock.uptimeMillis() - paletteAt) / 900f);
+        return p * p * (3f - 2f * p);
+    }
+
+    private void applyMoteColour(float p) {
+        int[] a = PALETTES[prevPalette], b = PALETTES[palette];
+        mote[0] = Tile.blend(a[2], b[2], p);
+        mote[1] = Tile.blend(a[3], b[3], p);
+        glow.setColorFilter(new PorterDuffColorFilter(mote[0], PorterDuff.Mode.MULTIPLY));
+    }
+
+    private static float ease(float x) {
+        x = Math.max(0f, Math.min(1f, x));
+        return 1f - (1f - x) * (1f - x) * (1f - x);
     }
 
     @Override
@@ -219,62 +301,102 @@ public class LightStage extends View {
         float dt = last == 0 ? 0f : Math.min(.05f, (now - last) / 1000f);
         last = now;
         float t = (now - t0) / 1000f;
-        if (!motion) {
+        float it = introAt < 0 ? 99f : (now - introAt) / 1000f;   // seconds into the start-up
+        boolean introOn = it < 2.6f;
+        if (!motion && !introOn) {
             dt = 0f;
         }
-        excite *= (float) Math.exp(-dt / .9f);
+        excite *= (float) Math.exp(-Math.max(dt, .016f) / .9f);
 
-        if (baseBmp != null) {
-            c.drawBitmap(baseBmp, null, full, base);   // ground + haze, one quad
+        // --- stage: the ground lifts from black, the light blooms out of its source
+        float ground = introOn ? ease(it / .9f) : 1f;
+        float bloom = introOn ? ease((it - .25f) / 1.3f) : 1f;
+        float pp = paletteProgress();
+        Bitmap cur, prev;
+        synchronized (baked) {
+            cur = baked[palette];
+            prev = baked[prevPalette];
+        }
+        c.save();
+        if (bloom < 1f) {
+            float s = 1.1f - .1f * bloom;
+            c.scale(s, s, w * .17f, -h * .12f);
+        }
+        if (pp < 1f && prev != null && prev != cur) {
+            quad.setAlpha((int) (255 * ground));
+            c.drawBitmap(prev, null, full, quad);
+            if (cur != null) {
+                quad.setAlpha((int) (255 * ground * pp));
+                c.drawBitmap(cur, null, full, quad);
+            }
+        } else if (cur != null) {
+            quad.setAlpha((int) (255 * Math.min(ground, .25f + .75f * bloom)));
+            c.drawBitmap(cur, null, full, quad);
+        }
+        c.restore();
+        if (pp < 1f) {
+            applyMoteColour(pp);
+        } else if (mote[0] != PALETTES[palette][2]) {
+            prevPalette = palette;
+            applyMoteColour(1f);
         }
 
-
+        // --- motes
         if (particles) {
-            java.util.Arrays.fill(cnt, 0);
+            Arrays.fill(cnt, 0);
             float relax = 1f - (float) Math.exp(-dt / .8f);
+            float lift = 1f + excite * .7f;
+            float srcX = w * .17f;
             for (int i = 0; i < N; i++) {
-                // own drift + the push from focus moves, which relaxes back to rest
-                x[i] += (dx[i] + vx[i] / w) * dt;
-                y[i] += vy[i] / h * dt;
+                hx[i] += drift[i] * dt + vx[i] / w * dt;
+                hy[i] += vy[i] / h * dt;
                 vx[i] -= vx[i] * relax;
                 vy[i] -= vy[i] * relax;
-                if (x[i] < -.03f || x[i] > 1.03f) {
-                    spawn(i, false);
-                    x[i] = x[i] < 0 ? 1.02f : -.02f;
+                if (hx[i] > 1.04f) {
+                    hx[i] -= 1.08f;
+                } else if (hx[i] < -.04f) {
+                    hx[i] += 1.08f;
                 }
-                float px = x[i] * w, py = y[i] * h + 6f * (float) Math.sin(t * .3f * tw[i] + ph[i]);
-                float twk = .5f + .5f * (float) Math.sin(t * 1.7f * tw[i] + ph[i]);
-                float lift = 1f + excite * .8f;
-                if (z[i] < .55f) {                 // far: crisp pin-point, batched
-                    float a = Math.min(1f, (.35f + .55f * twk) * lift);
-                    int b = (r[i] < 1.7f ? 0 : 1) * STEPS + Math.min(STEPS - 1, (int) (a * STEPS));
+                float px = hx[i] * w, py = hy[i] * h + 5f * (float) Math.sin(t * .28f * tw[i] + ph[i]);
+                float a = 1f;
+                if (introOn) {   // streaming out of the light into the band
+                    float k = ease((it - .35f - delay[i]) / 1.6f);
+                    if (k <= 0f) {
+                        continue;
+                    }
+                    px = srcX + (px - srcX) * k;
+                    py = py * k;
+                    a = k;
+                }
+                float twk = .5f + .5f * (float) Math.sin(t * 1.6f * tw[i] + ph[i]);
+                if (z[i] < .5f) {
+                    float al = Math.min(1f, (.3f + .6f * twk) * lift * a);
+                    int b = (r[i] < 1.6f ? 0 : 1) * STEPS + Math.min(STEPS - 1, (int) (al * STEPS));
                     pts[b][cnt[b]++] = px;
                     pts[b][cnt[b]++] = py;
-                } else if (z[i] < .95f) {          // mid: glow sprite + a crisp core (batched)
-                    float s = r[i] * 4.5f;
+                } else if (z[i] < .9f) {
+                    float s = r[i] * 4f;
                     dst.set(px - s, py - s, px + s, py + s);
-                    glow.setAlpha((int) Math.min(255, 255 * (.25f + .35f * twk) * lift));
+                    glow.setAlpha((int) (255 * Math.min(1f, (.45f + .45f * twk) * lift * a)));
                     c.drawBitmap(glowBmp, null, dst, glow);
-                    int b = STEPS + STEPS - 1;   // large, brightest
-                    pts[b][cnt[b]++] = px;
-                    pts[b][cnt[b]++] = py;
-                } else {                           // near: soft bokeh disc
+                } else {
                     float s = r[i];
                     dst.set(px - s, py - s, px + s, py + s);
-                    glow.setAlpha((int) Math.min(255, 255 * (.10f + .08f * twk) * lift));
-                    c.drawBitmap(glowBmp, null, dst, glow);
+                    glow.setAlpha((int) (255 * Math.min(1f, (.24f + .12f * twk) * lift * a)));
+                    c.drawBitmap(softBmp, null, dst, glow);
                 }
             }
+            pin.setColor(mote[1]);
             for (int b = 0; b < SIZES * STEPS; b++) {
                 if (cnt[b] == 0) {
                     continue;
                 }
-                pin.setStrokeWidth(b < STEPS ? 2.4f : 4.2f);
-                pin.setAlpha((int) (255 * ((b % STEPS) + .75f) / STEPS));
+                pin.setStrokeWidth(b < STEPS ? 2.2f : 3.6f);
+                pin.setAlpha((int) (255 * ((b % STEPS) + .8f) / STEPS));
                 c.drawPoints(pts[b], 0, cnt[b], pin);
             }
         }
-        if (running && (motion || excite > .01f)) {
+        if (running && (motion || introOn || pp < 1f || excite > .01f)) {
             postInvalidateOnAnimation();
         }
     }

@@ -90,10 +90,11 @@ nothing moves faster than the eye can follow. The layout is the category standar
 played straight at the craft of a console home: one clear focus, one primary action, real artwork and real
 state. It refuses ad banners, endless rows, small type, and any colour that is not doing a job.
 
-The home itself is three bands on a 1920x1080 panel: a top bar (title, now playing, network, clock), a
-featured area about whatever has focus, and two rows that are always on screen: **Récents** (apps, last used
-first) and **Entrées et fonctions** (HDMI inputs with live signal, screen sharing, network, Réglages, language,
-TV settings). The idle screen (ClockDream) is a separate world and is not governed by this file.
+The home itself is three bands on a 1920x1080 panel: a top panel of line cards (**Récents** - apps last used
+first; **Applications** - every app A to Z; **Entrées et fonctions** - HDMI inputs with live signal, screen
+sharing, network, Réglages, language, TV settings) beside the network and clock, a featured area about whatever
+has focus, and the one row of the chosen line. UP reaches the panel, LEFT/RIGHT there changes line (and the
+light), DOWN or OK returns to the row. The idle screen (ClockDream) is a separate world and is not governed by this file.
 
 ## Colors
 
@@ -109,12 +110,13 @@ The ground is dark slate; colour comes from the apps' own banners and from four 
   If nothing is live, there is no amber on screen.
 
 ### Neutral
-- **Stage** (`LightStage`): a near-black blue-charcoal ground (#101219 -> #0E1016), seven soft warm-peach light
-  rays (#E9B9A0) entering from just above the top-left corner, grey haze low on the left, and a band of amber
-  bokeh (#FFB27A, hot cores #FFD2A8) through the middle of the screen. The motes are crisp at full resolution;
-  on every focus move they drift against it (nearer ones faster) and glow up for a moment. Ground, rays and
-  haze are one baked layer (a second full-screen layer cost ~7 fps on this GPU).
-- **Secondary Ink** (#F4F6FA at 70 %): meta lines, row headings, hints.
+- **Stage** (`LightStage`): near-black blue-charcoal ground (#0D0F16 -> #0B0D13 -> #101219), soft rays entering
+  from just above the top-left corner, cool haze lying low on the left, a vignette, and a deep field of light
+  motes (300: sharp pin-points, glowing mid motes, large out-of-focus discs at the bottom left and on the
+  right) in a band rising from the lower left to the right. Each line has its own light, cross-faded in 0.9 s:
+  **gold** for Récents (rays #E6CFC0, motes #E2A85A), **violet** for Applications (#DCC8EC, #B98AF2), **azure**
+  for Entrées et fonctions (#C2D6F2, #6FB2F0). Start-up: the ground lifts from black, the light blooms out of its
+  source, the motes stream out of the light into the band, then the text and the tiles arrive.
 
 ### Feature tints
 - HDMI indigo (#4B5BD6 / #6A4BD6 / #8A4BC8), share teal (#2E9C9A), network blue (#2F7FD0), settings blue
@@ -172,11 +174,11 @@ this hardware).
 
 ## Do's and Don'ts
 
-- Do keep both rows on screen and every TV feature in the second row; add a feature there, not in a new row.
+- Do keep one row on screen; add a new kind of content as a line card in the top panel, never as a second row.
 - Do reserve amber for live state and pure white for focus.
 - Do measure delivered frame rate on the TV after visual changes (58-59 fps target while navigating); keep the
   background to one full-screen layer.
-- Don't add a third row, ad or "featured content" banners, or small text below 22 px.
+- Don't add a second row, ad or "featured content" banners, or small text below 22 px.
 - Don't add eyebrow labels above headings, gradient text, glass as decoration, or emoji/Unicode icons.
 - Don't show a state you cannot name ("En cours" without the app stays hidden).
 - Don't add colour that has no job; the apps' banners carry the colour.

@@ -1925,3 +1925,17 @@ into `drawPoints` 52 fps; ground + rays + haze baked into one half-resolution la
 4K: not possible for the interface. `dumpsys display` lists only 1280x720 and 1920x1080 modes (20/30/60/120 Hz);
 the active mode is already 1920x1080 @ 120 (panel `T550QVN10`). The SoC outputs its UI plane at 1080p; 4K
 applies to decoded video only.
+
+### Home: one row with a top panel of lines, per-line light, start-up animation (2026-11-30)
+
+- Layout: a top panel of line cards - Récents (last used first, up to 12), Applications (all apps A to Z),
+  Entrées et fonctions - and one row on screen for the chosen line. UP reaches the panel, LEFT/RIGHT changes the
+  line (old row sinks, new row rises), DOWN/OK goes back to the row, BACK returns to the first recent app.
+- `LightStage` rewritten from the user's second reference (a console start-up screen; its logo and text are
+  not copied): rose-gold rays from above the top-left, cool haze low left, vignette, 300 motes in a band rising
+  from the lower left to the right with real depth (pin-points, glowing motes, large out-of-focus discs).
+  Each line has its own light (gold / violet / azure), cross-faded in 0.9 s; the three palettes are baked off
+  the UI thread into half-resolution layers.
+- Start-up animation: ground lifts from black, the light blooms out of its source, motes stream out of the light
+  into the band; text at 0.9 s, tiles cascade from 1.15 s.
+- Delivered while navigating (119 frames, two runs): 56 fps (3 gaps > 25 ms) and 60 fps (0 gaps).
