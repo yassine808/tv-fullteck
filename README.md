@@ -1797,3 +1797,27 @@ committed `.env`. Current history (25 commits): clean. Negative test in a scratc
 Still personal or third-party before going public: one Google account e-mail (54 times) in
 `evidence\audit-20261128\hunt\content_observers.txt`, `hunt\jobs.txt`, `raw\jobs_full.txt`; per-unit data in
 `images\securestore.img` (9788 non-zero bytes) and `images\factorydata.img` (1528); 45 third-party or patched APKs.
+
+### Idle screen 1.3: the serif-clock design back, now from source and following Settings (2026-11-30)
+
+Request: the idle screen should be the design installed as 1.1 (serif rolling clock, Arabic date, prayer
+timeline with bead, hills under a living sky), not 1.2's soft sky. 1.1's source was never committed, so it was
+recovered from `apks\original\com.local.tvsources-1.1-vc3-installed.apk` with jadx 1.5.1 (already on this PC,
+`%TEMP%\opencode\build\jadx`): `BackdropView`, `StageView`, `Ease` and its fonts (Fraunces, Amiri + OFL texts)
+are now in `apps\tv-sources-app`. Decompiler placeholders fixed by hand, checked against
+`preview\screensaver.template.html`: the `?? r3` local in `StageView.setTime`, `r5` = low colour byte in
+`mix`/`blend`, `r6` = the 480 s mist phase, `r0`/`r5` in the hour angle = `(double) j` / `sun[1]`; the two
+bead-progress divisions are now floating-point (the decompiled form divided longs).
+
+New in 1.3 (versionCode 5) over 1.1: Settings from the console home - 12/24 h (`hh:mm`, the roller has five
+slots), prayer timeline on/off, Hijri date on/off, brightness veil 0/25/50 %, still sky when "Ciel animé" is off.
+`SkyView` (1.2) removed.
+
+Verified on the TV: screenshot matches 1.1's layout with the current settings (12 h, very soft); frames while
+dreaming 50th 17 ms / GPU 11 ms; no crash from `com.local.tvsources` (the only crash in the buffer is Spotify's
+boot receiver, `ForegroundServiceDidNotStartInTimeException`, unrelated). Other components re-checked by hash:
+home 3.0, homebridge 1.4 (`641977bc...`), `tv_idle.sh` (`a66c65e7...`), `projectivy_guard.sh` (`83f1061f...`).
+
+### Revert
+
+    adb install -r -d apks\original\com.local.tvsources-1.1-vc3-installed.apk
