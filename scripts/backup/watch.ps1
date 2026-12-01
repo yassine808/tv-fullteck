@@ -28,6 +28,24 @@ function Format-Eta {
     return ('{0:00}:{1:00}' -f $t.Minutes, $t.Seconds)
 }
 
+# A Ctrl+C'd or killed backup.ps1 leaves progress.json at its last state for
+# ever, so without this the bar and the ETA keep looking live. 300 s is more
+# than twice the longest gap between saves measured in logs\ (126 s, a stall
+# plus retry on the system phase).
+function Get-StaleNote {
+    param($Updated, [string]$State)
+    if (-not $Updated -or $State -eq 'complete' -or $State -eq 'error') { return '' }
+    $t = $Updated
+    if ($t -isnot [datetime]) {
+        try { $t = [datetime]::Parse([string]$Updated, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind) }
+        catch { return '' }
+    }
+    $age = ((Get-Date) - $t).TotalSeconds
+    if ($age -le 300) { return '' }
+    if ($age -ge 3600) { return ('   stale {0:N1} h' -f ($age / 3600)) }
+    return ('   stale {0:N0} min' -f [math]::Floor($age / 60))
+}
+
 function Fit {
     param([string]$Text, [int]$Width)
     if ($Text.Length -ge $Width) { return $Text.Substring(0, $Width) }
@@ -43,9 +61,15 @@ try {
             continue
         }
 
+        # ConvertFrom-Json turns an empty string into $null without throwing, so a
+        # torn (0-byte) write used to be drawn as a valid "0 %" state. Treat a
+        # valueless read like a locked one and keep the last good frame.
+        $d = $null
         try {
-            $d = [System.IO.File]::ReadAllText($progFile) | ConvertFrom-Json
-        } catch {
+            $txt = [System.IO.File]::ReadAllText($progFile)
+            if ($txt.Trim()) { $d = $txt | ConvertFrom-Json }
+        } catch { }
+        if ($null -eq $d) {
             Start-Sleep -Milliseconds 400
             continue
         }
@@ -57,8 +81,13 @@ try {
         if ($frac -gt 1) { $frac = 1.0 }
         $pct = $frac * 100
 
-        $w     = [Math]::Max(40, $Host.UI.RawUI.WindowSize.Width - 8)
-        $barW  = [Math]::Max(20, [Math]::Min(90, $w - 16))
+        # Never wider than the real console: a line as wide as the buffer wraps
+        # and the in-place redraw lands on the wrong row. Same for the height:
+        # 9 fixed lines plus the row slots must fit the window, or the console
+        # scrolls the frame and the header goes out of view on every refresh.
+        $w     = [Math]::Max(18, [Math]::Min($Host.UI.RawUI.BufferSize.Width, $Host.UI.RawUI.WindowSize.Width) - 8)
+        $barW  = [Math]::Max(4, [Math]::Min(90, $w - 16))
+        $slots = [Math]::Min(6, [Math]::Max(0, $Host.UI.RawUI.WindowSize.Height - 10))
         $fill  = [int][Math]::Round($frac * $barW)
         $bar   = ('#' * $fill) + ('.' * ($barW - $fill))
 
@@ -74,9 +103,12 @@ try {
             default     { 'Cyan' }
         }
 
+        $note  = Get-StaleNote $d.updated $d.state
+        $hdrCol = if ($note) { 'Yellow' } else { 'DarkGray' }
+
         [Console]::SetCursorPosition(0, 0)
 
-        Write-Host (Fit ("  TV BACKUP   {0}   partition {1}/{2}   {3}" -f $d.phase, $d.index, $d.count, $d.state) $w) -ForegroundColor DarkGray
+        Write-Host (Fit ("  TV BACKUP   {0}{1}   partition {2}/{3}   {4}" -f $d.phase, $note, $d.index, $d.count, $d.state) $w) -ForegroundColor $hdrCol
         Write-Host ''
         Write-Host (Fit ("  [{0}] {1,5:N1}%" -f $bar, $pct) $w) -ForegroundColor $color
         Write-Host ''
@@ -87,8 +119,16 @@ try {
         Write-Host (Fit ("  sha256 verified vs device: {0}    local hash: {1}    mismatches: {2}" -f $done, $local, $bad) $w) -ForegroundColor DarkGray
         Write-Host ''
 
-        $shown = @($d.completed) | Select-Object -Last 6
-        foreach ($c in $shown) {
+        # One line per slot, always: a row or a blank. The frame is 9 lines plus
+        # the slots, so it never grows past the window and nothing scrolls.
+        $shown = @(@($d.completed) | Select-Object -Last ([Math]::Max(1, $slots)))
+        for ($i = 0; $i -lt $slots; $i++) {
+            if ($i -ge $shown.Count) {
+                $msg = if ($i -eq 0) { '  no partitions finished yet' } else { '' }
+                Write-Host (Fit $msg $w) -ForegroundColor DarkGray
+                continue
+            }
+            $c   = $shown[$i]
             $tag = switch ($c.verify) {
                 'device'   { 'verified vs device' }
                 'local'    { 'local hash, size exact' }
@@ -100,11 +140,6 @@ try {
             $col  = if ($c.verify -eq 'mismatch') { 'Red' } else { 'Green' }
             Write-Host (Fit $line $w) -ForegroundColor $col
         }
-        if ($shown.Count -eq 0) {
-            Write-Host (Fit '  no partitions finished yet' $w) -ForegroundColor DarkGray
-        }
-
-        for ($i = 0; $i -lt 6; $i++) { Write-Host (' ' * $w) }
 
         Start-Sleep -Milliseconds 500
     }

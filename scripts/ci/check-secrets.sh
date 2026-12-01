@@ -24,7 +24,9 @@ OpenAI/Anthropic key|sk-(ant-|proj-)?[A-Za-z0-9_-]{32,}
 Wi-Fi key|(psk|PreSharedKey|wpa_passphrase)[" ]*[=:>][" ]*"?[^"<*$ ]{8,}'
 
 echo "== .env files in history"
-if git log --all --format='%h' --name-only --diff-filter=A | grep -E '(^|/)\.env(\..+)?$' | grep -vE '\.example$' >/tmp/env.txt; then
+# -m: a .env first seen while resolving a conflict is added by the merge commit.
+# --no-renames: a file renamed to .env is an add, not an invisible R entry.
+if git log --all -m --no-renames --format='%h' --name-only --diff-filter=A | grep -E '(^|/)\.env(\..+)?$' | grep -vE '\.example$' >/tmp/env.txt; then
   while read -r f; do echo "FAIL a commit added $f (secrets belong in an untracked .env)"; done </tmp/env.txt
   fail=1
 fi
@@ -33,7 +35,9 @@ echo "== credential shapes in every added line of every commit"
 commits=$(git rev-list --all | wc -l)
 alt=$(printf '%s\n' "$RULES" | cut -d'|' -f2- | paste -sd'|' -)
 # -U0: only the changed lines; binary files (APKs, images, dex) are skipped by git as "Binary files differ"
-git log --all -p -U0 --no-color --format='@@COMMIT %h' >/tmp/hist.txt 2>/dev/null
+# -m: without it `git log -p` prints no diff at all for a merge commit, so a secret
+#     typed into a conflict resolution would never be scanned.
+git log --all -m -p -U0 --no-color --format='@@COMMIT %h' >/tmp/hist.txt 2>/dev/null
 awk '/^@@COMMIT /{c=$2; next} /^\+\+\+ b\//{f=substr($0,7); next} /^\+/{print c "\t" f "\t" substr($0,2)}' /tmp/hist.txt \
   | grep -aE -- "$alt" >/tmp/hits.txt || true
 if [ -s /tmp/hits.txt ]; then

@@ -1971,3 +1971,168 @@ OK opens a drawer from the left (`apps/launcher/src/com/tvhome/modern/NetPanel.j
 Verified on the TV: drawer opens, lists "TP-Link_Extender" (connected, 192.168.1.45) and "Home 2.4", cable
 "Not plugged in"; password step opens and BACK cancels; no crash in logcat. App-only change.
 Revert: `git revert` this commit, rebuild, `adb install -r apps/launcher/tvhome.apk`.
+
+### Bug pass on branch `bugs`: backup, restore, dashboards, device scripts, launcher, CI (2026-12-01)
+
+A read-only bug hunt across the repo. No device write was made and no command was run on the
+TV: `adb devices` was empty and both leases (192.168.1.45:5555, 192.168.42.2:5555) timed out.
+Every fix below is verified offline: stub-adb harnesses for the backup scripts, a JVM harness
+for the Java logic, `check-powershell.ps1`, `check-device-scripts.sh`, `check-secrets.sh`,
+`check-hygiene.sh`, and a full `scripts/ci/build-apps.sh` build. Branch `bugs` only; `main`
+stays at `940aa1f`.
+
+**backup.ps1**
+
+- `Log` used `Write-Output` inside `Dump-Partition`, so its log line joined the function's
+  return value and the partition row became an array. Now `Write-Host`; `Dump-Partition`
+  returns only its row.
+- `$manifest = @()` collided with the `$Manifest` parameter (PowerShell variable names are
+  case-insensitive). The `[string]` constraint flattened the array, so `Export-Csv` wrote a
+  `Length` column instead of the rows. Renamed to `$rows`.
+- An unreadable `/sys/class/block/<node>/size` became `0`, and a 0-byte expectation made an
+  empty image look complete. `ExpectedBytes -le 0` now errors and saves progress instead of
+  accepting the image.
+
+Verified with a stub-adb harness (17 checks pass). Revert: `git checkout main -- scripts/backup/backup.ps1`.
+
+**verify.ps1 / restore.ps1**
+
+- A missing or header-only manifest yielded zero rows and the old loop counted nothing:
+  `verified: 0` exited 0. An empty manifest is now an `EMPTY` failure.
+- The Class B guard (`system`, `vendor`, `product`, `odm`, `cdata`, `userdata`) was gated on
+  `sys.boot_completed=1`. That property is empty during boot, exactly when a live `dd` does
+  the most damage, so the guard failed open. It now refuses Class B unconditionally.
+- `dd` writing into a dead pipe raised a raw `IOException` past the exit-code check, leaving a
+  half-written partition with no warning. The write error is captured, the partition is
+  reported as possibly partial with a re-run instruction, and a non-zero `dd` exit is checked.
+- `restore.ps1` now also refuses on a size mismatch before writing, as documented.
+
+Verified with a stub-adb harness (dead-pipe and exit-code cases). Revert:
+`git checkout main -- scripts/backup/verify.ps1 scripts/backup/restore.ps1`.
+
+**watch.ps1 / progress.ps1**
+
+- Neither viewer read `updated`, so a killed `backup.ps1` left `progress.json` at
+  `state:"dumping"` and both drew a live bar and countdown forever. A `stale N min/h` note now
+  turns the TUI header yellow and the GUI sub-line amber after 300 s (twice the 126 s longest
+  measured save gap).
+- The TUI frame could be 21 lines in a 20-row window and 40 chars wide in a 30-column buffer,
+  scrolling or wrapping the header every refresh. Width and row slots are now clamped to the
+  real buffer, frame is at most `Height-1`.
+- `ConvertFrom-Json` maps an empty string to `$null` without throwing, so a 0-byte file was
+  accepted as a valid state (`partition /0`, phantom completed row). Empty text and `$null`
+  parses are now rejected and the last good frame is kept.
+
+Verified against the pre-fix scripts with a temp tree (line counts 17/21 -> 15/13, PNG hash
+differs for stale runs, empty file rejected). Revert:
+`git checkout main -- scripts/backup/watch.ps1 scripts/backup/progress.ps1`.
+
+**home-projectivy.ps1 / cleanup-pass2.ps1**
+
+- `-Status` ran `adb root`, which restarts adbd on the TV; the read-only mode now only waits
+  for the device and never escalates.
+- A bare `adb wait-for-device` blocks forever on a stale DHCP lease; both scripts wait at most
+  20 s and exit with the observed state.
+- `cleanup-pass2.ps1` treated an unreadable `dumpsys` answer as `installed=false` and reported
+  a pass. Unknown states are collected and make `-VerifyOnly` exit 2 (and the apply mode exit 3)
+  without removing anything.
+
+Verified with a stub-adb harness. Revert:
+`git checkout main -- scripts/device/home-projectivy.ps1 scripts/device/cleanup-pass2.ps1`.
+
+**yt-adblock.ps1 / yt_adblock.sh**
+
+- `stop` only wrote the disabled flag, which a dead supervisor never reads, so the per-uid
+  redirect could keep sending YouTube to a dead proxy. `stop` now also runs the new
+  `yt_adblock.sh off` (rules_off, stop_proxy, apk_off) directly.
+- The base APK path was resolved once; an update or reinstall moves `base.apk`, and the old
+  path then fails silently. It is re-resolved every pass.
+- A second supervisor could fight the first over the same rules and pidfile. A cmdline scan
+  (`yt_adblock.sh` with no argument) makes a second start exit.
+
+Verified with `sh -n` and a stub harness. Revert:
+`git checkout main -- scripts/device/yt-adblock.ps1 yt-inspect/device/yt_adblock.sh`, then
+`adb push yt-inspect/device/yt_adblock.sh /data/local/yt-adblock/` if the deployed copy matters.
+
+**bootloop.ps1 / measure-launcher.ps1**
+
+- `bootloop.ps1` read `launcher_ms` from `HomeActivity,(\d+)`, which no longer matches the
+  events format `[display,pkg/activity,thisTime,totalTime]`; the console home
+  `com.tvhome.modern` also was not selected. The launcher package is now a `-Launcher`
+  parameter (default `com.tvhome.modern`) and the first trailing number is parsed.
+- Empty timeline fields are warned per run and zero captured runs exit 3 instead of writing a
+  row of blanks.
+- `measure-launcher.ps1` still pointed at `192.168.1.22` and the dead
+  `D:\projects\tools\platform-tools` path. It takes `-Serial`, resolves adb from `$PSScriptRoot`,
+  connects, and no longer reuses `$total` for cold then warm (which printed the wrong value).
+
+Verified with a synthetic events line (`launcher_ms=812`) and parse checks. Revert:
+`git checkout main -- scripts/measure/bootloop.ps1 apps/launcher/measure-launcher.ps1`.
+
+**homebridge**
+
+- A HOME press inside the debounce window scheduled a second forward; one press delivers
+  `onNewIntent` then `onResume`, and the first call already started the launcher. The retry
+  runnable was removed; a failed forward still re-arms the poll. Build and signature verified.
+
+Revert: `git checkout main -- apps/homebridge`, rebuild, reinstall the APK as root.
+
+**tv-sources-app**
+
+- Prayer times added `h*60` minutes to the epoch of local midnight, which is one hour off on a
+  DST switch day. The wall clock is now resolved through `Calendar` in the target zone.
+- `BackdropView` started each minute's star fade from `this.night`, the first sky's value, so
+  the stars jumped back every minute. It now starts from `nightNow()`.
+
+Verified with a JVM harness (DST day) and a signed build. Revert:
+`git checkout main -- apps/tv-sources-app`, rebuild.
+
+**launcher**
+
+- `TvApi.connect()` queued `onReady` and then returned when `connecting || bound`. With the
+  vendor binder bound but the input sub-API null, nothing ever flushed: the queue grew on every
+  `onResume` and `refreshInputs()` never ran again. Duplicates are now rejected and a bound but
+  unconnected state flushes the waiters.
+- `NetPanel.activate()` announced the Wi-Fi state from the cached `wifiOn` field instead of the
+  state it requested, so a stale field printed the opposite message. The target is computed
+  once and used for both the call and the message.
+- `join()`, `submitPassword()` and the network row called `wm.disconnect/enableNetwork/
+  reconnect/addNetwork` with no null check although `WifiManager` is treated as nullable
+  elsewhere in the file; a no-Wi-Fi build crashed the launcher from a remote key. All three
+  entry points now report "Wi-Fi unavailable" and return.
+
+Verified with a JVM harness for the pending queue and a signed build containing the new
+strings. Revert: `git checkout main -- apps/launcher`, rebuild, reinstall.
+
+**CI**
+
+- `check-hygiene.sh` matched removed README lines with `^-[^-]|^-$`, which misses the removal
+  of any line whose text starts with `-` (every `- bullet` rule). It now reads every `-` line
+  after the first hunk header.
+- The seal check read `meta/SHA256SUMS.txt` with a `$` anchor; a CRLF checkout left a trailing
+  CR and reported all images unsealed. CR is stripped before matching; 51 tracked images
+  verify.
+- `check-secrets.sh` scanned `git log -p` without `-m`, so a merge commit printed no diff and a
+  secret typed into a conflict resolution was invisible; `.env` detection also used rename
+  detection, which hides a rename to `.env`. Both run with `-m`, and `.env` detection uses
+  `--no-renames`.
+
+Verified: `all hygiene checks passed`, `no secrets found in history`, and the removed-bullet
+case detected in a throwaway repo. Revert:
+`git checkout main -- scripts/ci/check-hygiene.sh scripts/ci/check-secrets.sh`.
+
+**Build headers**
+
+- `apps/homebridge/build.ps1` and `apps/tv-hdmi-tiles/build.ps1` still printed the pre-move
+  paths (`homebridge\build.ps1`, `tv-hdmi-tiles\build.ps1`). Comments only.
+
+**Not changed / still open**
+
+- `verify.ps1` exits 2 with 51 images verified and 5 Class B images missing; those five are
+  gitignored by design, so this is the baseline, not a regression.
+- `watch.ps1` under redirected stdout still exits 0 with an "invalid handle" message; rendering
+  to stdout vs refusing with exit 1 needs a decision.
+- `Invoke-GptBackup` sets neither `partTotal` nor `phaseTotal`, so the `gpt` phase shows 0 % in
+  both viewers.
+- The TV was unreachable for the whole pass: no fix here is device-verified until it is
+  installed and measured.

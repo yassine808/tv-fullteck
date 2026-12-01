@@ -1,6 +1,6 @@
 ﻿# Builds the one-tap Projectivy tiles: HDMI 1/2/3, TV, Paramètres (one small app each).
-# Usage: powershell -File tv-hdmi-tiles\build.ps1
-# Writes tv-hdmi-tiles\*.apk; does not touch the TV.
+# Usage: powershell -File apps\tv-hdmi-tiles\build.ps1
+# Writes apps\tv-hdmi-tiles\*.apk; does not touch the TV.
 $ErrorActionPreference = 'Stop'
 $jdkHome = $env:JAVA_HOME
 if (-not $jdkHome) { $jdkHome = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot' }

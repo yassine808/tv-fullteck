@@ -1,13 +1,18 @@
 # Measures the custom launcher's cold start and frame health.
-# Usage: powershell -File measure-launcher.ps1 [-Runs 5]
-param([int]$Runs = 5)
+# Usage: powershell -File measure-launcher.ps1 [-Runs 5] [-Serial 192.168.1.45:5555]
+param(
+    [int]$Runs = 5,
+    [string]$Serial = "192.168.1.45:5555"   # DHCP lease, check adb devices
+)
 
 $ErrorActionPreference = "Continue"
-$adb = "D:\projects\tools\platform-tools\adb.exe"
-$s   = "192.168.1.22:5555"
+$adb = Join-Path $PSScriptRoot '..\..\..\tools\platform-tools\adb.exe'
+if (-not (Test-Path $adb)) { Write-Host "adb not found at $adb"; exit 1 }
+$s   = $Serial
 $pkg = "com.tvhome.modern"
 $act = "$pkg/.HomeActivity"
 
+& $adb connect $s 2>$null | Out-Null
 & $adb -s $s root 2>$null | Out-Null
 Start-Sleep -Seconds 2
 & $adb -s $s wait-for-device
@@ -19,19 +24,22 @@ for ($i = 1; $i -le $Runs; $i++) {
     & $adb -s $s shell "am force-stop $pkg" 2>$null | Out-Null
     Start-Sleep -Milliseconds 600
     $out = & $adb -s $s shell "am start -W -n $act" 2>$null
-    $total = ($out | Select-String -Pattern "TotalTime:\s*(\d+)").Matches.Groups[1].Value
-    if ($total) { $cold += [int]$total }
+    $coldMs = ($out | Select-String -Pattern "TotalTime:\s*(\d+)").Matches.Groups[1].Value
+    if ($coldMs) { $cold += [int]$coldMs }
 
-    # Warm: press HOME while another app holds the foreground.
+    # Warm: press HOME, then re-enter. The first start is a no-op (singleTask home
+    # is already on top) and the second one is the measured one.
     & $adb -s $s shell "input keyevent KEYCODE_HOME" 2>$null | Out-Null
     Start-Sleep -Milliseconds 900
     & $adb -s $s shell "am start -W -n $act" 2>$null | Out-Null
     Start-Sleep -Milliseconds 400
     $out = & $adb -s $s shell "am start -W -n $act" 2>$null
-    $total = ($out | Select-String -Pattern "TotalTime:\s*(\d+)").Matches.Groups[1].Value
-    if ($total) { $warm += [int]$total }
+    $warmMs = ($out | Select-String -Pattern "TotalTime:\s*(\d+)").Matches.Groups[1].Value
+    if ($warmMs) { $warm += [int]$warmMs }
 
-    Write-Host "run $i  cold=$total"
+    if (-not $coldMs) { $coldMs = 'n/a' }
+    if (-not $warmMs) { $warmMs = 'n/a' }
+    Write-Host "run $i  cold=$coldMs  warm=$warmMs"
 }
 
 # Frame health: reset stats, scroll the focus ring across every tile, read back.
@@ -55,6 +63,11 @@ function Median($a) {
     $m = [int][math]::Floor($s.Count / 2)
     if ($s.Count % 2) { return $s[$m] }
     return [int](($s[$m - 1] + $s[$m]) / 2)
+}
+
+if ($cold.Count -eq 0 -and $warm.Count -eq 0) {
+    Write-Host "ERROR: no launch time parsed (device offline or adb failed)"
+    exit 2
 }
 
 Write-Host ""

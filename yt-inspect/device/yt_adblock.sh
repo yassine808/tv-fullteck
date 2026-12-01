@@ -108,8 +108,9 @@ rules_on() {
 BASE=""
 # 0 = patched apk is live, 1 = not possible (unknown version / missing files)
 apk_ready() {
-  [ -n "$BASE" ] && [ -f "$BASE" ] || BASE=$(base_apk)
-  [ -z "$BASE" ] && return 1
+  cur=$(base_apk)        # re-resolve every pass: an update/reinstall moves base.apk
+  [ -n "$cur" ] && [ -f "$cur" ] || return 1
+  BASE=$cur
   [ -z "$PATCHED_SIZE" ] && return 1
   sz=$(stat -c %s "$BASE" 2>/dev/null)
   [ "$sz" = "$PATCHED_SIZE" ] && return 0
@@ -145,6 +146,23 @@ if [ "$1" = "status" ]; then
   echo "quic reject   : $(iptables -S OUTPUT | grep -c "realm 0x0*$REALM")"
   exit 0
 fi
+
+# off: remove everything without starting the supervisor. yt-adblock.ps1 stop
+# uses it because the disabled flag is only read by a live supervisor.
+if [ "$1" = "off" ]; then
+  rules_off; stop_proxy; apk_off; exit 0
+fi
+if [ -n "$1" ]; then
+  echo "usage: $0 [status|off]" >&2
+  exit 2
+fi
+
+# one supervisor only: a second one fights over the same rules and pidfile.
+# A supervisor's cmdline ends at the script path; status/off carry an argument.
+for p in $(pidof sh 2>/dev/null); do
+  [ "$p" = "$$" ] && continue
+  tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | grep -q 'yt_adblock\.sh $' && { say "already running (pid $p) - exit"; exit 0; }
+done
 
 say "service start"
 echo $$ > $D/service.pid

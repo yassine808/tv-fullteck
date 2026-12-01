@@ -61,11 +61,12 @@ $namePat = '/dev/block/by-name/' + [regex]::Escape($Partition) + '(\s|$)'
 $isMounted = $mounts | Where-Object { $_ -match $nodePat -or $_ -match $namePat }
 
 # Class B partitions are mounted through device-mapper while Android runs, so
-# their mmcblk node may not appear in /proc/mounts at all. Refuse them outright.
+# their mmcblk node may not appear in /proc/mounts at all. Refuse them outright:
+# gating this on sys.boot_completed failed open, because that property is empty
+# during boot - exactly when a write does the most damage.
 $classB = @('system','vendor','product','odm','cdata','userdata')
-$booted = ((& $adb -s $serial shell getprop sys.boot_completed) -join '').Trim()
-if ($booted -eq '1' -and $classB -contains $Partition) {
-    Fail "$Partition is a Class B partition; restore it from recovery, never on a booted system"
+if ($classB -contains $Partition) {
+    Fail "$Partition is a Class B partition; restore it from recovery, never with dd on a live system"
 }
 
 if ($isMounted) {
@@ -103,18 +104,26 @@ $p = [System.Diagnostics.Process]::Start($psi)
 $outTask = $p.StandardOutput.ReadToEndAsync()
 $errTask = $p.StandardError.ReadToEndAsync()
 $fs = [System.IO.File]::OpenRead((Resolve-Path $Image))
+$pipeErr = $null
 try {
     $fs.CopyTo($p.StandardInput.BaseStream)
+} catch {
+    # dd can exit before reading the whole image (bad node, write error). The
+    # raw IOException used to escape past the exit-code check below, so the
+    # only output was a .NET trace and the partition was left half-written
+    # with no warning.
+    $pipeErr = $_
 } finally {
     $fs.Close()
-    $p.StandardInput.Close()
+    try { $p.StandardInput.Close() } catch { }
 }
 $p.WaitForExit()
 $sw.Stop()
 
 $ddErr = $errTask.Result
-if ($p.ExitCode -ne 0) {
+if ($p.ExitCode -ne 0 -or $pipeErr) {
     Write-Host ("dd failed (exit {0}): {1}" -f $p.ExitCode, $ddErr.Trim()) -ForegroundColor Red
+    Write-Host "the partition may now be partially written; re-run this restore" -ForegroundColor Red
     exit 2
 }
 

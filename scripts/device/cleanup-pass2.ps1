@@ -30,7 +30,12 @@ function Installed([string]$pkg) {
 
 Write-Host "=== connect ==="
 & $adb connect $Serial | Out-Null
-& $adb -s $Serial wait-for-device
+# `adb wait-for-device` blocks forever on a stale DHCP lease, which would keep
+# the sys.boot_completed guard below from ever running. Wait at most 20 s.
+$deadline = (Get-Date).AddSeconds(20)
+while ((((& $adb -s $Serial get-state 2>$null) -join '').Trim() -ne 'device') -and ((Get-Date) -lt $deadline)) {
+    Start-Sleep -Milliseconds 500
+}
 Write-Host ("uptime: " + ((Dev "cat /proc/uptime") -join ''))
 $boot = ((Dev "getprop sys.boot_completed") -join '').Trim()
 Write-Host ("boot_completed: $boot")
@@ -58,16 +63,23 @@ $targets = @(
 Write-Host ""
 Write-Host "=== preflight ==="
 $go = @()
+$unknown = @()
 foreach ($p in $targets) {
     $state = Installed $p
     $rss = ((Dev "ps -A -o RSS,NAME | grep -w $p") -join ' ').Trim()
     Write-Host ("{0,-40} installed={1}  rss=[{2}]" -f $p, $state, $rss)
     if ($state -eq "true") { $go += $p }
+    if ($state -eq "unknown") { $unknown += $p }
 }
 
 if ($VerifyOnly) {
     Write-Host ""
     if ($go.Count -eq 0) {
+        if ($unknown.Count -gt 0) {
+            # a failed adb/dumpsys read is not the same result as installed=false
+            Write-Host "RESULT (verify only): state unreadable for $($unknown -join ', '); not a pass"
+            exit 2
+        }
         Write-Host "RESULT (verify only): all targets installed=false"
         exit 0
     }
@@ -76,6 +88,10 @@ if ($VerifyOnly) {
 }
 
 if ($go.Count -eq 0) {
+    if ($unknown.Count -gt 0) {
+        Write-Host "RESULT: state unreadable for $($unknown -join ', '); nothing removed"
+        exit 3
+    }
     Write-Host "nothing to remove; already gone."
     exit 0
 }

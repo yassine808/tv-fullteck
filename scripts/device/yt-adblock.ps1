@@ -123,6 +123,9 @@ function Do-Stop {
     Connect-Device
     Sh "touch $Remote/disabled" | Out-Null
     Start-Sleep -Seconds 7
+    # the flag is only read by a live supervisor: clean up directly too, or the
+    # redirect keeps sending YouTube to a dead proxy when the supervisor is gone
+    Sh "sh $Remote/yt_adblock.sh off" | Out-Null
     Write-Host 'blocker off - YouTube runs stock'
     Do-Status
 }
