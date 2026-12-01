@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CI check 1: build every app with the same chain as its build.ps1 (aapt2 -> javac -> d8 ->
+# CI check 1 (apps): build every app with the same chain as its build.ps1 (aapt2 -> javac -> d8 ->
 # zipalign -> apksigner), then prove each manifest component exists in the compiled code.
 # Signs with a throwaway CI key; nothing here touches the TV or the lab keys.
 # Usage: ANDROID_HOME=/path/to/sdk scripts/ci/build-apps.sh        (Linux or Git Bash)

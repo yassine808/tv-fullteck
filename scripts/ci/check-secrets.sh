@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CI check 5: secrets leak scan over the WHOLE history, not just the current tree:
+# CI check 6 (secrets): secrets leak scan over the WHOLE history, not just the current tree:
 # a secret deleted in a later commit is still published by every clone.
 # Scans every line ever added, on every branch, for credential shapes, and refuses
 # any commit that ever tracked a .env file. Prints file and commit, never the value.

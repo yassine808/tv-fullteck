@@ -1,5 +1,10 @@
 ﻿# Fulltech TV-E6W — our own TV software
 
+[![CI](https://github.com/yassine808/tv-fullteck/actions/workflows/ci.yml/badge.svg)](https://github.com/yassine808/tv-fullteck/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Android 15](https://img.shields.io/badge/Android-15%20(API%2035)-3ddc84.svg)](#what-you-need)
+[![Launcher release](https://img.shields.io/github/v/release/yassine808/tv-fullteck?label=launcher)](https://github.com/yassine808/tv-fullteck/releases)
+
 A Fulltech TV-E6W (`SMART_TV`, HiSilicon Hi3751V570, Android 15) running a console-style
 home, an OLED-style idle screen, and no ads. This repository holds every file needed to
 put that software on a TV, plus a byte-for-byte backup of the whole eMMC and the scripts
@@ -10,7 +15,8 @@ that restore it.
 **Jump to:** [What you get](#what-you-get) · [Screenshots](#screenshots) ·
 [Put this on a new TV](#put-this-on-a-new-tv) · [Mirror on your PC](#mirror-the-tv-on-your-pc) ·
 [Every day](#every-day) · [Updating and restoring](#updating-and-restoring) ·
-[Troubleshooting](#troubleshooting) · [Repository map](#repository-map)
+[Troubleshooting](#troubleshooting) · [Links](#links) · [License](#license) ·
+[Repository map](#repository-map)
 
 ---
 
@@ -250,6 +256,20 @@ Exits 0 only when every tracked image still matches `meta\SHA256SUMS.txt`.
 
 ---
 
+## Links
+
+| | |
+|---|---|
+| **Source** | [github.com/yassine808/tv-fullteck](https://github.com/yassine808/tv-fullteck) |
+| **Releases** | [github.com/yassine808/tv-fullteck/releases](https://github.com/yassine808/tv-fullteck/releases) — the feed the TV's updater reads |
+| **Issues** | [github.com/yassine808/tv-fullteck/issues](https://github.com/yassine808/tv-fullteck/issues) |
+| **CI** | [six checks on every push](https://github.com/yassine808/tv-fullteck/actions/workflows/ci.yml) |
+| **Engineering log** | [README at 5849890](https://github.com/yassine808/tv-fullteck/blob/5849890/README.md) — every experiment and its revert block |
+| **Audits** | [`docs/`](docs/) — firmware, boot, deep and package audits |
+| **Device** | Fulltech TV-E6W, HiSilicon Hi3751V570, Android 15 (API 35) |
+
+---
+
 ## Repository map
 
 | Path | What it holds |
@@ -265,13 +285,15 @@ Exits 0 only when every tracked image still matches `meta\SHA256SUMS.txt`.
 | `scripts/device/` | `adblock.ps1` (system hosts block), `make-blocklist.ps1`, `yt-adblock.ps1`, `cleanup-pass2.ps1` |
 | `scripts/measure/` | `bootloop.ps1`, the boot-time harness |
 | `scripts/release.ps1` | Publish a launcher release for the in-app updater |
-| `scripts/ci/` | The five checks every push runs |
+| `scripts/ci/` | The six checks every push runs |
 | `images/` | Partition images — **the restore point**, sealed in `meta/SHA256SUMS.txt` |
 | `meta/`, `logs/`, `bench/` | Manifests, partition table, backup logs, measured results |
 | `vendor-rc/` | Copies of every `/system/etc/init` and shell file pushed to the TV, `.orig` for the originals |
 | `yt-inspect/` | On-TV YouTube ad blocker (supervisor + `Mitm.java`) and raw traffic captures |
 | `docs/` | Firmware, boot, deep and package audits, plans, the project story |
 | `evidence/` | Raw read-only captures from the firmware and HOME audits |
+| `LICENSE` | MIT; the exclusions are listed under [License](#license) |
+| `todo.md`, `fixed.md` | Open work and the completed items moved out of it |
 
 Partitions have no GPT: the layout is a HiSilicon `blkdevparts` line, kept verbatim in
 `meta/cmdline.txt` and `meta/partition_table.csv`. 23 images are all zeros because those
@@ -287,3 +309,17 @@ revert, every rejected idea with its numbers. It is preserved in git, not delete
 - [README.md as of `5849890`](https://github.com/yassine808/tv-fullteck/blob/5849890/README.md)
 - the audits stay in `docs/` (`FIRMWARE-AUDIT.md`, `BOOT-AUDIT.md`, `DEEP-AUDIT.md`,
   `PACKAGE-AUDIT.md`, the ad-blocker write-up, the project story)
+
+---
+
+## License
+
+MIT — see [`LICENSE`](LICENSE). That covers the scripts, the app sources and this guide.
+It does not cover:
+
+- `images/` — a dump of this TV's own eMMC, kept so the device can be restored;
+- `apks/` — third-party APKs kept so they can be reinstalled;
+- `apps/*/assets/fonts/` — Manrope, Inter, Amiri, Fraunces and Noto Kufi Arabic, under
+  the SIL Open Font License 1.1 (the `OFL-*.txt` files sit next to them);
+- `apps/launcher/assets/sfx/` — Kenney's Interface Sounds, CC0;
+- `.claude/skills/` — vendored design skills, each under its upstream licence.

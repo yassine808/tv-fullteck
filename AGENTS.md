@@ -6,8 +6,9 @@ no test suite, and no server. The "product" is the TV at `192.168.1.45:5555`
 (DHCP; was `.22` earlier) and the evidence in this folder that it can always be
 put back.
 
-Read this before touching anything. `README.md` is the master log; it is long and
-authoritative, and this file only summarises the rules that keep it true.
+Read this before touching anything. `README.md` is the user guide (install, update,
+restore, troubleshooting); the 1,970-line engineering log it replaced is preserved
+in git at commit `5849890` and the guide must keep linking it.
 
 ---
 
@@ -139,10 +140,11 @@ live system.
 | `wallpapers\` | wallpapers; `device-orig\` holds the TV's original wallpaper files |
 | `evidence\audit-20261128\`, `evidence\audit-home\` | raw read-only captures from the firmware and HOME audits |
 | `docs\` | `FIRMWARE-AUDIT.md`, `BOOT-AUDIT.md`, `DEEP-AUDIT.md`, `PACKAGE-AUDIT.md`, plans, progress, project story, ad-blocker write-up |
-| `scripts\ci\`, `.github\workflows\ci.yml` | the five CI checks every push must pass (section 9) |
+| `scripts\ci\`, `.github\workflows\ci.yml` | the six CI checks every push must pass (section 9) |
 | `apps\bootvideo\` | start-up animation generator (`BootAnim.java`, `make.ps1`) |
-| `README.md` | master log: what was done, why, and how to revert |
-| `todo.md` | open work; tick items as they are pushed |
+| `README.md` | user guide: install, update, restore, troubleshooting; links the archived engineering log |
+| `LICENSE` | MIT; the exclusions are listed in the README's License section |
+| `todo.md`, `fixed.md` | open work and the completed items moved out of it |
 
 **Moved on 2026-11-30.** Older README entries and audits name the old
 locations (`backup.ps1` at the root, `launcher\`, `homebridge\`,
@@ -208,9 +210,10 @@ passwords; do not reuse them for anything real.
 
 **Markdown**
 
-- `README.md` is an append-only project log. Add a dated `###` section for each
-  change; do not rewrite or "tidy" earlier entries. Some blocks repeat because
-  sessions were appended — that is history, not a bug.
+- `README.md` is the user guide. It was converted from the 1,970-line lab log on
+  2026-12-01; that log is preserved in git at `5849890`, and CI job 5 checks that the
+  guide still links it. The guide itself may be edited — it is no longer append-only.
+  New engineering findings go in `docs/`, with the numbers and the revert path.
 - Structure a change note as: what was wrong → evidence (command output, table) →
   what was changed → verification → **Revert**.
 - Audit docs stay domain-scoped (`FIRMWARE-AUDIT.md` = security/vendor,
@@ -297,17 +300,19 @@ numbers and say so — do not quietly leave the old conclusion in place.
 
 ## 9. CI
 
-`.github/workflows/ci.yml` runs five jobs on every push and pull request. Run them
-locally before pushing; each is a plain script:
+`.github/workflows/ci.yml` runs six jobs on every push and pull request. The job
+names are the plain words below; run the same script locally before pushing:
 
 | # | Job | Local command | Fails when |
 |---|---|---|---|
-| 1 | Apps build | `ANDROID_HOME=D:/Projects/tools/android-sdk bash scripts/ci/build-apps.sh` | launcher, homebridge or the screensaver no longer compiles/links/signs, or a manifest names an activity/service/provider/receiver class that was not compiled (an install that would crash on launch) |
-| 2 | PowerShell | `powershell -File scripts\ci\check-powershell.ps1` | a `.ps1` does not parse; has non-ASCII without a UTF-8 BOM; a script under `scripts\` or `apps\` lacks its header comment or uses the dead `C:\Tools\android-re` path |
-| 3 | Device scripts | `bash scripts/ci/check-device-scripts.sh` | a device `.sh`/`.rc` has CRLF; a `vendor-rc` script lacks `#!/system/bin/sh` or fails `sh -n` / shellcheck errors; an init service runs a script with no copy in the repo |
-| 4 | Hygiene | `BASE=<old commit> bash scripts/ci/check-hygiene.sh` | a tracked file is over 95 MB; a private key or a held-back credential dump is tracked; README.md lost or changed a line; a tracked `images\` file no longer matches `meta\SHA256SUMS.txt` |
-| 5 | Secrets | `bash scripts/ci/check-secrets.sh` | any line ever added, on any branch, matches a private key, Google OAuth token or session cookie, GitHub/AWS/Slack/Stripe/OpenAI-style key or Wi-Fi key; or any commit ever added a `.env` |
+| 1 | `apps` | `ANDROID_HOME=D:/Projects/tools/android-sdk bash scripts/ci/build-apps.sh` | launcher, homebridge or the screensaver no longer compiles/links/signs, or a manifest names an activity/service/provider/receiver class that was not compiled (an install that would crash on launch) |
+| 2 | `updater` | `python scripts\ci\check-updater.py` | the launcher self-update stops working: `Updater.java` and `release.ps1` disagree on the repo slug, tag prefix, asset names or `update.json` keys; `tvhome.apk` is not signed by `debug.keystore` (the update would fail `INSTALL_FAILED_UPDATE_INCOMPATIBLE`); the committed APK is not the version `build.ps1` links; the APK is over `MAX_APK`; the receiver, its action or `REQUEST_INSTALL_PACKAGES` is gone; `vendor-rc/hosts.blocklist` blocks a GitHub host |
+| 3 | `powershell` | `powershell -File scripts\ci\check-powershell.ps1` | a `.ps1` does not parse; has non-ASCII without a UTF-8 BOM; a script under `scripts\` or `apps\` lacks its header comment or uses the dead `C:\Tools\android-re` path |
+| 4 | `device` | `bash scripts/ci/check-device-scripts.sh` | a device `.sh`/`.rc` has CRLF; a `vendor-rc` script lacks `#!/system/bin/sh` or fails `sh -n` / shellcheck errors; an init service runs a script with no copy in the repo |
+| 5 | `hygiene` | `BASE=<old commit> bash scripts/ci/check-hygiene.sh` | a tracked file is over 95 MB; a private key or a held-back credential dump is tracked; README.md no longer links the archived engineering log; a tracked `images\` file no longer matches `meta\SHA256SUMS.txt` |
+| 6 | `secrets` | `bash scripts/ci/check-secrets.sh` | any line ever added, on any branch, matches a private key, Google OAuth token or session cookie, GitHub/AWS/Slack/Stripe/OpenAI-style key or Wi-Fi key; or any commit ever added a `.env` |
 
 The builds in CI are signed with a throwaway key generated per run; the lab
-keys in the repo are never used there. Job 4 takes about 3 minutes locally
-(it hashes the 51 tracked images, ~780 MB).
+keys in the repo are never used there (`updater` reads them, it never signs
+with them). Job 5 takes about 3 minutes locally (it hashes the 51 tracked
+images, ~780 MB).

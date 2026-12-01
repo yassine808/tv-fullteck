@@ -1,7 +1,8 @@
 name: CI
 
-# Four checks that keep the TV apps buildable and the lab rules (AGENTS.md) enforced.
-# Each job is independent; a red job names the rule it broke.
+# Six checks that keep the TV apps buildable, the launcher updater working, and the
+# lab rules (AGENTS.md) enforced. Each job is independent; a red job names the rule
+# it broke.
 on:
   push:
   pull_request:
@@ -12,7 +13,7 @@ permissions:
 
 jobs:
   apps:
-    name: 1 · Apps build and their manifests resolve
+    name: apps
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,8 +37,24 @@ jobs:
           path: ci-out/*/*.apk
           retention-days: 7
 
+  updater:
+    name: updater
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apps/launcher
+            scripts
+            vendor-rc
+      - name: Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;35.0.0" >/dev/null
+      - name: Contract, APK artifact, signature, release JSON, client replay, feed
+        run: python3 scripts/ci/check-updater.py
+
   powershell:
-    name: 2 · PowerShell scripts parse and follow the conventions
+    name: powershell
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -50,8 +67,8 @@ jobs:
         shell: pwsh
         run: ./scripts/ci/check-powershell.ps1
 
-  device-scripts:
-    name: 3 · Device shell and init scripts are safe to push
+  device:
+    name: device
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -64,19 +81,19 @@ jobs:
         run: bash scripts/ci/check-device-scripts.sh
 
   hygiene:
-    name: 4 · Repo hygiene and restore-point seals
+    name: hygiene
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Sizes, secrets, README append-only, image hashes
+      - name: Sizes, secrets, README archive link, image hashes
         env:
           BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: bash scripts/ci/check-hygiene.sh
 
   secrets:
-    name: 5 · Secrets leak scan (whole history, every branch)
+    name: secrets
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CI check 3: the shell and init files pushed to the TV are safe to push.
+# CI check 4 (device): the shell and init files pushed to the TV are safe to push.
 #  - LF only: /system/bin/sh reads a CR as part of the command
 #  - vendor-rc/*.sh start with #!/system/bin/sh and pass a POSIX syntax check (sh -n)
 #  - every init service that runs /system/bin/<x>.sh has vendor-rc/<x>.sh in the repo

@@ -1,4 +1,4 @@
-# CI check 2: every tracked PowerShell script parses, is ASCII (or UTF-8 with BOM), and follows AGENTS.md section 6.
+# CI check 3 (powershell): every tracked PowerShell script parses, is ASCII (or UTF-8 with BOM), and follows AGENTS.md section 6.
 # Usage: pwsh -File scripts/ci/check-powershell.ps1        (also runs on Windows PowerShell 5.1)
 # Read-only: never runs the scripts it checks.
 $ErrorActionPreference = 'Stop'
