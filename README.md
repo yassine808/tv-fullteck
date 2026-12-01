@@ -1961,3 +1961,13 @@ faint streaks inside it, light carried towards the middle top, navy lightening t
 haze band brighter and lower, bokeh band on the measured curve (y .80 at the left, .64 at 30 %, .52 at 60 %,
 .50 at the right) with the large discs lower on the right. Full home afterwards: 60 fps, 0 gaps > 25 ms.
 Flag reset to 0.
+
+### Network drawer from the home's network button (2026-12-01)
+
+The network status at the top right is now a button: on the top panel, RIGHT past the last line card focuses it,
+OK opens a drawer from the left (`apps/launcher/src/com/tvhome/modern/NetPanel.java`). It shows the Ethernet cable
+(eth0 carrier: plugged in or not, and whether it carries the connection), a Wi-Fi switch, networks in range
+(signal, lock, connected/saved) with connect and password entry, and a link to the TV's network settings.
+Verified on the TV: drawer opens, lists "TP-Link_Extender" (connected, 192.168.1.45) and "Home 2.4", cable
+"Not plugged in"; password step opens and BACK cancels; no crash in logcat. App-only change.
+Revert: `git revert` this commit, rebuild, `adb install -r apps/launcher/tvhome.apk`.

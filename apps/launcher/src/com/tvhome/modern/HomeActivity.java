@@ -119,6 +119,8 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     private final int[] sel = new int[LINES];
     private int line = RECENT;
     private boolean onPanel;   // focus on the top panel instead of the row
+    private boolean netFocus;  // on the top panel: the network button (top right) has focus
+    private NetPanel netPanel;
     private final float[] rowAlpha = {1f, 0f, 0f};
     private final float[] scroll = new float[LINES];
     private boolean ticking;
@@ -167,6 +169,23 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         place(hints, ANCHOR, 1028, 1700, 40);
 
         buildSystemRow();
+        netPanel = new NetPanel(this, new NetPanel.Host() {
+            @Override
+            public void playSound(int which) {
+                sfx.play(which);
+            }
+
+            @Override
+            public void openNetworkSettings() {
+                start("com.cvte.settings", "com.cvte.settings.Settings$NetworkSettings", "android.settings.NETWORK_SETTINGS");
+            }
+
+            @Override
+            public void onPanelClosed() {
+                focusChanged(false);
+            }
+        });
+        root.addView(netPanel, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
         if ((DBG & 16) != 0) {
             root.post(() -> {
@@ -221,6 +240,9 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     protected void onPause() {
         super.onPause();
         stage.stop();
+        if (netPanel.isOpen()) {
+            netPanel.hide();
+        }
         stopNetwork();
         handler.removeCallbacks(clockTick);
         handler.removeCallbacks(nowPlayingTick);
@@ -709,6 +731,12 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
+        if (netPanel != null && netPanel.isOpen()) {
+            if (netPanel.onKey(e)) {
+                return true;
+            }
+            return super.dispatchKeyEvent(e);   // typing a password: the field and its keyboard get the keys
+        }
         int k = e.getKeyCode();
         boolean nav = k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT
                 || k == KeyEvent.KEYCODE_DPAD_UP || k == KeyEvent.KEYCODE_DPAD_DOWN
@@ -730,9 +758,25 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             case KeyEvent.KEYCODE_DPAD_LEFT:
             case KeyEvent.KEYCODE_DPAD_RIGHT: {
                 int d = k == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1;
-                if (onPanel) {   // the top panel: change line
+                if (onPanel) {   // the top panel: change line, or reach the network button
+                    if (netFocus) {
+                        if (d < 0) {
+                            netFocus = false;
+                            sfx.play(Sfx.MOVE);
+                            focusChanged(false);
+                        } else if (repeat == 0) {
+                            sfx.play(Sfx.BUMP);
+                        }
+                        return;
+                    }
                     int n = line + d;
-                    if (n < 0 || n >= LINES) {
+                    if (n >= LINES) {
+                        netFocus = true;
+                        sfx.play(Sfx.MOVE);
+                        focusChanged(false);
+                        return;
+                    }
+                    if (n < 0) {
                         if (repeat == 0) {
                             sfx.play(Sfx.BUMP);
                         }
@@ -766,6 +810,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             case KeyEvent.KEYCODE_DPAD_DOWN:
                 if (onPanel) {
                     onPanel = false;
+                    netFocus = false;
                     sfx.play(Sfx.ROW);
                     focusChanged(true);
                 } else if (repeat == 0) {
@@ -792,6 +837,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 }
                 if (onPanel) {
                     onPanel = false;
+                    netFocus = false;
                     sfx.play(Sfx.BACK);
                     focusChanged(true);
                 } else if (sel[line] != 0) {
@@ -804,6 +850,11 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 return;
             default:   // OK
                 if (repeat != 0) {
+                    return;
+                }
+                if (onPanel && netFocus) {   // OK on the network button: open the drawer
+                    sfx.play(Sfx.SELECT);
+                    netPanel.show();
                     return;
                 }
                 if (onPanel) {   // OK on a line card: go down into its row
@@ -856,7 +907,8 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             swapHero(cur, animate);
         }
         hints.setZone(onPanel ? 1 : 0);
-        tabs.setFocused(onPanel);
+        tabs.setFocused(onPanel && !netFocus);
+        status.setFocused(onPanel && netFocus);
         kick();
     }
 
@@ -1197,6 +1249,17 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             invalidate();
         }
 
+        private boolean focused;
+        private final Paint ringP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF ringR = new RectF();
+
+        void setFocused(boolean f) {
+            if (f != focused) {
+                focused = f;
+                invalidate();
+            }
+        }
+
         void setNet(int s, String n) {
             state = s;
             net = n;
@@ -1218,6 +1281,17 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             float nw = small.measureText(net);
             c.drawText(net, x - nw, base - 8, small);
             Glyphs.drawNet(c, state, x - nw - 28, base - 16, 32, 0xFFF4F6FA, 0x40F4F6FA);
+            // the network part is a button (opens the network drawer): glass pill, white ring when focused
+            ringR.set(x - nw - 58, base - 46, x + 16, base + 12);
+            ringP.setStyle(Paint.Style.FILL);
+            ringP.setColor(focused ? 0x40FFFFFF : 0x14FFFFFF);
+            c.drawRoundRect(ringR, 29, 29, ringP);
+            if (focused) {
+                ringP.setStyle(Paint.Style.STROKE);
+                ringP.setStrokeWidth(3.5f);
+                ringP.setColor(0xFFFFFFFF);
+                c.drawRoundRect(ringR, 29, 29, ringP);
+            }
         }
     }
 
