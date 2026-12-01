@@ -40,6 +40,9 @@ public class Tile extends View {
     public String kind = "Application";
     public String[] info = new String[0];   // label, value, label, value, ...
     public float labelW;               // width of the name shown beside the focused tile
+    public int group;                  // Applications grid: section, most useful first (HomeActivity.GROUPS)
+    public float gx, gy;               // Applications grid: top-left of the resting tile
+    public float caption;              // Applications grid: name under the tile (0 hidden .. 1 shown)
 
     /** Animated by the activity: 0 idle → 1 focused; ring = focus ring visibility. */
     public float f, ring;
@@ -230,6 +233,16 @@ public class Tile extends View {
                 fx.setShader(null);
                 postInvalidateOnAnimation();
             }
+        }
+
+        // name under the tile (Applications grid; the parent does not clip children)
+        if (caption > .01f) {
+            NAME.setTextSize(34);
+            NAME.setTextAlign(Paint.Align.CENTER);
+            NAME.setColor(Color.argb((int) (caption * (150 + 105 * f)), 244, 246, 250));
+            c.drawText(TextUtils.ellipsize(title, NAME, w - 10, TextUtils.TruncateAt.END).toString(), w / 2f, h + 50, NAME);
+            NAME.setTextAlign(Paint.Align.LEFT);
+            NAME.setTextSize(30);
         }
 
         // focus ring, drawn just outside the tile (parent does not clip children)

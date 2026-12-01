@@ -2386,3 +2386,62 @@ shows `ad request answered locally: 204`, `initplayback: ad hints removed`, `UMP
     adb shell rm /system/etc/init/keep_music.rc /system/etc/performance_config.xml
     adb reboot
     # YouTube blocker at boot: adb shell rm /system/etc/init/yt_adblock.rc
+
+### Launcher 3.3: Réglages with the TV settings merged in, apps grid, now-playing island, new idle screen, power button, start-up film (2026-12-01)
+
+**Home.** A settings button sits right of the network button (top panel: tabs → island → network → settings).
+While a media session plays or is paused, a now-playing island sits at the top centre: cover, title, artist and
+app, live progress bar, previous / play-pause / next (OK on the focused control; MediaController transport
+controls through the existing notification listener). The network button shrinks to its icon while the island
+is shown; the line tabs are shorter (Récents / Applis / Entrées) to make room. The "Téléviseur" tile is gone:
+its pages live in Réglages now. Vendor apps no longer fill Récents.
+
+**Applications** is a full-screen grid (5 columns, names under the tiles, vertical scroll) in sections, most
+useful first: Vidéo et streaming, Musique, Jeux, Outils, Système (package hints + ApplicationInfo.category +
+system flag, `HomeActivity.group`). Inside a section: last used, favourites, A to Z.
+
+**Réglages** has a sidebar in three groups and a header per section. Everything the vendor's "Paramètres système"
+offered is reachable (Réseau, Temps, Paramètres communs, Bluetooth, Comptes, Infos système), plus the picture /
+sound / aspect / source menus (`com.cvte.intent.action.TV_MENU`, `ASPECT_RATIO`, `SHOW_INPUT`) and the full vendor
+menu as a last row. Bluetooth (switch, connected and paired devices), date and time, and network show live state
+natively. New section Alimentation (below).
+
+**Network drawer** restyled: floating glass sheet, a connection card (network, IP, band, link speed, signal meter,
+cable state), rows with signal bars, a lock and a "connected" badge, remote-button hints.
+
+**Idle screen.** `com.tvhome.modern/.IdleDream` replaces `com.local.tvsources/.ClockDream`
+(`settings put secure screensaver_components` and `screensaver_default_component`; the old value is kept in
+`/data/local/tmp/apply-prev/settings.txt`): the home's light and motes, a large clock, the date and Hijri date,
+the five Rabat-Salé prayer times with the next one lit and a countdown, and the island (LEFT/RIGHT/OK control the
+music without waking the TV). Burn-in drift of up to 26 px over ten minutes.
+
+**Power button** (Réglages > Alimentation; `vendor-rc\power_key.sh` + `.rc`, root service, `u:r:su:s0`):
+one press = standby (default) or power off; long press = power off (default), power menu or nothing; an optional
+goodbye animation (`ByeActivity`: the screen dims, the light gathers, folds into a line and goes out, "Bonne nuit"
+/ "À bientôt"). PhoneWindowManager cannot shut down on a short press or play anything first, so while either is
+wanted the service sets `power_button_short_press=0` and `power_button_long_press=0|1` and watches `KEY_POWER` with
+`getevent`; the press that wakes the TV (`mLastWakeTime` < 2.5 s) is ignored. "Standby now", "Restart" and
+"Power off" in Réglages go through the same animation and a request file (`files/power_req`) the service polls.
+Verified: `power_key.sh status` → `mShortPressOnPowerBehavior=SHORT_PRESS_POWER_NOTHING`,
+`mLongPressOnPowerBehavior=LONG_PRESS_POWER_NOTHING`; a 1.47 s press injected with `sendevent` on
+`/dev/input/event6` logged `KEY_POWER 1470ms` → `long press 1470ms: power off` and the TV shut down through the
+animation (the test meant to use "nothing"; the prefs file already held `power_long=0`).
+
+**Start-up film** (`apps\bootvideo\BootAnim.java`, 8 s): the copper light opens from the top, motes rise into a
+turning ring that collapses into a flash with a long streak, "Bienvenue" (Manrope) opens out of it, then the
+light slides to the upper left and the motes settle into the home's band, so the last frame matches the home.
+`/data/local/bootvideo.mp4` (pushed by `apply-tv.ps1`). The static vendor logo shown before it comes from the
+bootloader and is not touched.
+
+`apply-tv.ps1` now also installs keep_music, power_key, yt_adblock.rc, the film, and the idle-screen / listener /
+app-op settings; it finds the TV on the LAN when its lease moved (it is at `.81` now).
+
+### Revert
+
+    adb root; adb remount
+    adb shell "stop power_key; rm /system/bin/power_key.sh /system/etc/init/power_key.rc"
+    adb shell "settings delete global power_button_short_press; settings delete global power_button_long_press"
+    adb shell "settings put secure screensaver_components com.local.tvsources/.ClockDream"
+    adb shell "settings put secure screensaver_default_component com.local.tvsources/.ClockDream"
+    adb shell cp /data/local/tmp/apply-prev/bootvideo.mp4 /data/local/bootvideo.mp4
+    adb shell cp /data/local/tmp/apply-prev/com.tvhome.modern.apk /data/local/tmp/l.apk && adb shell pm install -r -d /data/local/tmp/l.apk

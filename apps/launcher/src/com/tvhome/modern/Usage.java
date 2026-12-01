@@ -52,28 +52,55 @@ final class Usage {
         return out;
     }
 
-    /** What is playing, or null. */
+    /** What is playing (or paused, but still resumable), or null. */
     static final class Playing {
         String pkg, title, artist;
+        android.graphics.Bitmap art;
+        MediaController controller;   // null when only "audio is active" is known
+        boolean playing;
+        long duration;                // ms, 0 when unknown
+        long position, positionAt;    // position at uptime positionAt
+        float speed;
+
+        /** Current position, extrapolated while playing. */
+        long now() {
+            if (!playing) {
+                return position;
+            }
+            long p = position + (long) ((android.os.SystemClock.elapsedRealtime() - positionAt) * (speed == 0 ? 1 : speed));
+            return duration > 0 ? Math.min(p, duration) : p;
+        }
+
+        String key() {
+            return pkg + "|" + title + "|" + artist + "|" + playing;
+        }
     }
 
     static Playing nowPlaying(Context c) {
         try {
             MediaSessionManager msm = (MediaSessionManager) c.getSystemService(Context.MEDIA_SESSION_SERVICE);
             List<MediaController> cs = msm.getActiveSessions(new ComponentName(c, MediaListener.class));
-            for (MediaController mc : cs) {
+            MediaController pick = null;
+            for (MediaController mc : cs) {   // the system lists the most recent session first
                 PlaybackState st = mc.getPlaybackState();
-                if (st == null || st.getState() != PlaybackState.STATE_PLAYING) {
-                    continue;
+                if (st != null && st.getState() == PlaybackState.STATE_PLAYING) {
+                    pick = mc;
+                    break;
                 }
-                Playing p = new Playing();
-                p.pkg = mc.getPackageName();
-                MediaMetadata md = mc.getMetadata();
-                if (md != null) {
-                    p.title = md.getString(MediaMetadata.METADATA_KEY_TITLE);
-                    p.artist = md.getString(MediaMetadata.METADATA_KEY_ARTIST);
+            }
+            if (pick == null) {
+                for (MediaController mc : cs) {
+                    PlaybackState st = mc.getPlaybackState();
+                    MediaMetadata md = mc.getMetadata();
+                    if (st != null && (st.getState() == PlaybackState.STATE_PAUSED || st.getState() == PlaybackState.STATE_BUFFERING)
+                            && md != null && md.getString(MediaMetadata.METADATA_KEY_TITLE) != null) {
+                        pick = mc;
+                        break;
+                    }
                 }
-                return p;
+            }
+            if (pick != null) {
+                return from(pick);
             }
         } catch (SecurityException e) {
             // listener not enabled: fall through to the audio check
@@ -81,8 +108,46 @@ final class Usage {
         }
         AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
         if (am != null && am.isMusicActive()) {
-            return new Playing();   // something plays; we cannot say what
+            Playing p = new Playing();   // something plays; we cannot say what
+            p.playing = true;
+            return p;
         }
         return null;
+    }
+
+    static Playing from(MediaController mc) {
+        Playing p = new Playing();
+        p.controller = mc;
+        p.pkg = mc.getPackageName();
+        PlaybackState st = mc.getPlaybackState();
+        if (st != null) {
+            p.playing = st.getState() == PlaybackState.STATE_PLAYING;
+            p.position = Math.max(0, st.getPosition());
+            p.positionAt = st.getLastPositionUpdateTime();
+            p.speed = st.getPlaybackSpeed();
+        }
+        MediaMetadata md = mc.getMetadata();
+        if (md != null) {
+            p.title = md.getString(MediaMetadata.METADATA_KEY_TITLE);
+            if (p.title == null) {
+                p.title = md.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
+            }
+            p.artist = md.getString(MediaMetadata.METADATA_KEY_ARTIST);
+            if (p.artist == null) {
+                p.artist = md.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST);
+            }
+            if (p.artist == null) {
+                p.artist = md.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE);
+            }
+            p.duration = Math.max(0, md.getLong(MediaMetadata.METADATA_KEY_DURATION));
+            p.art = md.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
+            if (p.art == null) {
+                p.art = md.getBitmap(MediaMetadata.METADATA_KEY_ART);
+            }
+            if (p.art == null) {
+                p.art = md.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
+            }
+        }
+        return p;
     }
 }

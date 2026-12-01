@@ -1,4 +1,4 @@
-# Builds the start-up animation apps\bootvideo\bootvideo.mp4 (1920x1080, 30 fps, 7 s, no audio).
+# Builds the start-up animation apps\bootvideo\bootvideo.mp4 (1920x1080, 30 fps, 8 s, no audio).
 # Usage:
 #   powershell -File apps\bootvideo\make.ps1 -Ffmpeg C:\path\to\ffmpeg.exe
 # Renders frames with BootAnim.java (JDK 21, single-file launch) into a temp folder,
@@ -18,7 +18,7 @@ if (-not (Test-Path $Ffmpeg)) { throw "ffmpeg not found: $Ffmpeg" }
 Remove-Item $Work -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Work | Out-Null
 
-& $java (Join-Path $PSScriptRoot 'BootAnim.java') $Work
+& $java (Join-Path $PSScriptRoot 'BootAnim.java') $Work (Join-Path $PSScriptRoot '..' | Join-Path -ChildPath 'launcher/assets/fonts/Manrope.ttf')
 if ($LASTEXITCODE -ne 0) { throw "frame render failed" }
 
 # lanczos upscale to the panel size; gradfun dithers the dark gradients so they do not band;

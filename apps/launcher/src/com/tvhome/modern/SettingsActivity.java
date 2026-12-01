@@ -2,15 +2,14 @@ package com.tvhome.modern;
 
 import android.app.Activity;
 import android.app.ActivityManager;
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothDevice;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.Typeface;
 import android.net.ConnectivityManager;
 import android.net.LinkAddress;
 import android.net.LinkProperties;
@@ -32,14 +31,25 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
+import java.util.TimeZone;
 
 /**
- * Settings for the console home, its idle screen and the TV basics, drawn in the home's
- * visual language: categories on the left, options on the right, one glass highlight that
- * glides to the focused line. LEFT/RIGHT change a value, OK toggles or runs, BACK steps out.
+ * Réglages: every setting of the TV in one place, drawn in the home's visual language.
+ *
+ * The left sidebar holds the sections in three groups (the home, the TV, the system); the right side
+ * shows the focused section under a large header, its options on one smoked-glass card. The vendor's
+ * own pages (Bluetooth pairing, accounts, date and time, common settings, picture and sound menu) are
+ * reached from here, so nothing the old "Paramètres du téléviseur" offered is lost; Bluetooth, date and
+ * time, network and power also show their live state natively.
+ *
+ * Keys: UP/DOWN move, RIGHT or OK enter a section, LEFT/RIGHT change a value, OK toggles or runs,
+ * BACK steps out.
  */
 public class SettingsActivity extends Activity implements Choreographer.FrameCallback {
 
@@ -67,13 +77,17 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
     }
 
     static final class Cat {
-        final int glyph;
-        final String title;
+        final int glyph, tint;
+        final String title, sub, id;
+        String group;
         final List<Opt> opts = new ArrayList<>();
 
-        Cat(int glyph, String title) {
+        Cat(String id, int glyph, int tint, String title, String sub) {
+            this.id = id;
             this.glyph = glyph;
+            this.tint = tint;
             this.title = title;
+            this.sub = sub;
         }
     }
 
@@ -84,7 +98,8 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
     private Panel panel;
     private int col = 0, cat = 0, row = 0;
     private float hlCat, hlRow, colMix;   // animated highlight positions
-    private float scroll;                 // pixels the option list is scrolled up
+    private float scroll, catScroll;      // pixels the option list / the sidebar is scrolled up
+    private float swap = 1f;              // 0 -> 1 while a new section's header settles in
     private boolean ticking;
     private long lastNanos;
     private String toast;
@@ -102,11 +117,16 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         setContentView(root);
         L.load(this);
         build();
-        if ("lang".equals(getIntent().getStringExtra("section"))) {
-            cat = cats.size() - 1;
-            col = 1;
-            hlCat = cat;
-            colMix = 1f;
+        String section = getIntent().getStringExtra("section");
+        if (section != null) {
+            for (int i = 0; i < cats.size(); i++) {
+                if (section.equals(cats.get(i).id)) {
+                    cat = i;
+                    col = 1;
+                    hlCat = cat;
+                    colMix = 1f;
+                }
+            }
         }
         sfx.init(this);
         applySound();
@@ -143,7 +163,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         sfx.configure(Prefs.on(this, Prefs.SFX), Prefs.get(this, Prefs.SFX_LEVEL), false);
     }
 
-    /** Live values (Wi-Fi, IP, uptime) repaint every 2 s while the screen is open. */
+    /** Live values (Wi-Fi, IP, Bluetooth, clock) repaint every 2 s while the screen is open. */
     private final Runnable refresh = new Runnable() {
         @Override
         public void run() {
@@ -177,79 +197,155 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         return o;
     }
 
+    private Cat add(String group, Cat c) {
+        c.group = group;
+        cats.add(c);
+        return c;
+    }
+
+    private static final String CVTE = "com.cvte.settings", CVS = "com.cvte.settings.Settings";
+
     private void build() {
-        Cat idle = new Cat(Glyphs.MOON, L.t("Écran de veille", "Screensaver"));
+        String gHome = L.t("Accueil", "Home"), gTv = L.t("Téléviseur", "TV"), gSys = L.t("Système", "System");
+
+        // ---- home
+        Cat idle = add(gHome, new Cat("idle", Glyphs.MOON, 0xFF5B5FD8, L.t("Écran de veille", "Screensaver"),
+                L.t("Ce qui s'affiche quand personne ne regarde", "What shows when nobody is watching")));
         idle.opts.add(choice(Prefs.DREAM_MIN, L.t("Démarrer après", "Start after"), L.t("Sans activité sur l'accueil ou une appli, et quand rien ne joue.", "With no activity on the home or in an app, and nothing playing."),
                 new int[]{1, 2, 3, 5, 10, 15, 30, 0},
                 new String[]{"1 min", "2 min", "3 min", "5 min", "10 min", "15 min", "30 min", L.t("Jamais", "Never")}));
         idle.opts.add(choice(Prefs.SLEEP_MIN, L.t("Mise en veille du téléviseur", "TV standby"), L.t("Éteint l'écran après cette durée sans activité.", "Turns the screen off after this long without activity."),
                 new int[]{30, 60, 120, 240, 0}, new String[]{"30 min", "1 h", "2 h", "4 h", L.t("Jamais", "Never")}));
-        idle.opts.add(toggle(Prefs.DREAM_ANIM, L.t("Ciel animé", "Animated sky"), L.t("Un ciel qui suit l'heure du jour et dérive lentement derrière l'horloge.", "A sky that follows the time of day and drifts slowly behind the clock.")));
-        idle.opts.add(toggle(Prefs.DREAM_PRAYERS, L.t("Heures de prière", "Prayer times"), L.t("Les cinq prières de Rabat-Salé sous la date.", "The five Rabat-Salé prayer times under the date.")));
+        idle.opts.add(toggle(Prefs.DREAM_ANIM, L.t("Lumière animée", "Animated light"), L.t("La lumière et les particules de l'accueil dérivent lentement derrière l'horloge.", "The home's light and particles drift slowly behind the clock.")));
+        idle.opts.add(toggle(Prefs.DREAM_PRAYERS, L.t("Heures de prière", "Prayer times"), L.t("Les cinq prières de Rabat-Salé, la prochaine mise en avant.", "The five Rabat-Salé prayer times, the next one highlighted.")));
         idle.opts.add(toggle(Prefs.DREAM_HIJRI, L.t("Date hégirienne", "Hijri date"), L.t("La date du calendrier hégirien sous la date du jour.", "The Hijri calendar date under today's date.")));
         idle.opts.add(choice(Prefs.DREAM_DIM, L.t("Luminosité", "Brightness"), L.t("Plus doux la nuit, et protège la dalle des marques.", "Softer at night, and protects the panel from burn-in."),
                 new int[]{0, 1, 2}, new String[]{L.t("Normale", "Normal"), L.t("Douce", "Soft"), L.t("Très douce", "Very soft")}));
         idle.opts.add(action(L.t("Aperçu", "Preview"), L.t("Lance l'écran de veille maintenant. Une touche le ferme.", "Starts the screensaver now. Any key closes it."), this::previewDream));
-        cats.add(idle);
 
-        Cat sound = new Cat(Glyphs.SOUND, L.t("Sons", "Sounds"));
+        Cat disp = add(gHome, new Cat("display", Glyphs.DISPLAY, 0xFF3D7BD9, L.t("Affichage", "Display"),
+                L.t("L'horloge, le fond et les lumières de l'accueil", "The home's clock, background and lights")));
+        disp.opts.add(choice(Prefs.CLOCK24, L.t("Format de l'heure", "Time format"), L.t("Pour l'accueil et l'écran de veille.", "For the home and the screensaver."),
+                new int[]{1, 0}, new String[]{"24 h · 18:30", "12 h · 6:30 PM"}));
+        disp.opts.add(toggle(Prefs.SHOW_DATE, L.t("Date sous l'heure", "Date under the time"), L.t("Affiche le jour et la date en haut à droite.", "Shows the day and date at the top right.")));
+        disp.opts.add(toggle(Prefs.MOTION, L.t("Fond animé", "Animated background"), L.t("La lumière bouge lentement. Désactivé : fond fixe.", "The light moves slowly. Off: a still background.")));
+        disp.opts.add(toggle(Prefs.PARTICLES, L.t("Particules", "Particles"), L.t("Poussière de lumière qui flotte devant le fond.", "Specks of light floating in front of the background.")));
+        disp.opts.add(action(L.t("Fond d'écran du système", "System wallpaper"), L.t("Le fond des menus du téléviseur.", "The background of the TV's own menus."),
+                () -> start(CVTE, "com.cvte.settings.wallpaper.statical.activity.StaticalWpActivity", null)));
+
+        Cat sound = add(gHome, new Cat("sound", Glyphs.SOUND, 0xFFB0569E, L.t("Sons", "Sounds"),
+                L.t("Les effets sonores de l'accueil", "The home's sound effects")));
         sound.opts.add(toggle(Prefs.SFX, L.t("Effets sonores", "Sound effects"), L.t("Les sons doux quand on navigue et qu'on ouvre une appli.", "The soft sounds when you move and open an app.")));
         sound.opts.add(choice(Prefs.SFX_LEVEL, L.t("Volume des effets", "Effects volume"), L.t("Indépendant du volume du téléviseur.", "Separate from the TV volume."),
                 new int[]{1, 2, 3}, new String[]{L.t("Doux", "Soft"), L.t("Moyen", "Medium"), L.t("Fort", "Loud")}));
         sound.opts.add(toggle(Prefs.SFX_INTRO, L.t("Son d'accueil", "Welcome sound"), L.t("Un accord lent quand l'accueil s'affiche après le démarrage.", "A slow chord when the home appears after start-up.")));
-        cats.add(sound);
 
-        Cat disp = new Cat(Glyphs.DISPLAY, L.t("Affichage", "Display"));
-        disp.opts.add(choice(Prefs.CLOCK24, L.t("Format de l'heure", "Time format"), L.t("Pour l'accueil et l'écran de veille.", "For the home and the screensaver."),
-                new int[]{1, 0}, new String[]{"24 h · 18:30", "12 h · 6:30 PM"}));
-        disp.opts.add(toggle(Prefs.SHOW_DATE, L.t("Date sous l'heure", "Date under the time"), L.t("Affiche le jour et la date en haut à droite.", "Shows the day and date at the top right.")));
-        disp.opts.add(toggle(Prefs.MOTION, L.t("Fond animé", "Animated background"), L.t("Lumières et vagues qui bougent lentement. Désactivé : fond fixe.", "Lights and waves that move slowly. Off: a still background.")));
-        disp.opts.add(toggle(Prefs.PARTICLES, L.t("Particules", "Particles"), L.t("Poussière de lumière qui flotte devant le fond.", "Specks of light floating in front of the background.")));
-        cats.add(disp);
+        Cat lang = add(gHome, new Cat("lang", Glyphs.LANG, 0xFF4E8FA8, L.t("Langue et saisie", "Language and input"),
+                L.t("La langue des menus et le clavier", "The menu language and the keyboard")));
+        lang.opts.add(choice(Prefs.LANG, L.t("Langue de l'accueil", "Home language"),
+                L.t("Pour l'accueil et ses réglages.", "For the home and its settings."), new int[]{0, 1}, L.NAMES));
+        lang.opts.add(action(L.t("Langue du téléviseur", "TV language"), L.t("La langue des menus du téléviseur et des applis.", "The language of the TV menus and the apps."),
+                () -> start(CVTE, CVS + "$LocaleSettings", Settings.ACTION_LOCALE_SETTINGS)));
+        lang.opts.add(action(L.t("Clavier", "Keyboard"), L.t("La méthode de saisie et ses langues.", "The input method and its languages."),
+                () -> start(CVTE, "com.cvte.settings.InputMethodLanguageActivity", Settings.ACTION_INPUT_METHOD_SETTINGS)));
 
-        Cat net = new Cat(Glyphs.WIFI, L.t("Réseau", "Network"));
-        Opt wifi = new Opt(TOGGLE, "#wifi", "Wi-Fi", L.t("Active ou coupe le Wi-Fi du téléviseur.", "Turns the TV's Wi-Fi on or off."));
-        net.opts.add(wifi);
+        // ---- TV
+        Cat pic = add(gTv, new Cat("picture", Glyphs.PICTURE, 0xFFD08A3C, L.t("Image et son", "Picture and sound"),
+                L.t("Modes d'image, son, format et source", "Picture modes, sound, format and source")));
+        pic.opts.add(action(L.t("Image", "Picture"), L.t("Mode d'image, rétroéclairage, contraste, couleurs. S'ouvre par-dessus l'écran.", "Picture mode, backlight, contrast, colours. Opens over the screen."),
+                () -> tvMenu("com.cvte.intent.action.TV_MENU")));
+        pic.opts.add(action(L.t("Son", "Sound"), L.t("Mode audio, égaliseur, sortie audio. Dans le même menu, onglet Son.", "Sound mode, equaliser, audio output. Same menu, Sound tab."),
+                () -> tvMenu("com.cvte.intent.action.TV_MENU")));
+        pic.opts.add(action(L.t("Format de l'image", "Aspect ratio"), L.t("16:9, 4:3, zoom, automatique.", "16:9, 4:3, zoom, automatic."),
+                () -> tvMenu("com.cvte.intent.action.ASPECT_RATIO")));
+        pic.opts.add(action(L.t("Source d'entrée", "Input source"), L.t("HDMI 1 à 3, TV, AV.", "HDMI 1 to 3, TV, AV."),
+                () -> tvMenu("com.cvte.intent.SHOW_INPUT")));
+        pic.opts.add(action(L.t("Réglages avancés de l'image", "Advanced TV settings"), L.t("Le menu complet du téléviseur.", "The TV's full menu."),
+                () -> start("com.cvte.tv.setting", "com.cvte.tv.setting.TvSettingActivity", null)));
+
+        Cat power = add(gTv, new Cat("power", Glyphs.POWER, 0xFFD0524B, L.t("Alimentation", "Power"),
+                L.t("Ce que fait le bouton marche de la télécommande", "What the remote's power button does")));
+        power.opts.add(choice(Prefs.POWER_SHORT, L.t("Un appui", "One press"),
+                L.t("Veille : rallumage instantané. Éteindre : arrêt complet, démarrage plus long.", "Standby: wakes instantly. Power off: full shutdown, slower start."),
+                new int[]{0, 1}, new String[]{L.t("Veille", "Standby"), L.t("Éteindre", "Power off")}));
+        power.opts.add(choice(Prefs.POWER_LONG, L.t("Appui long", "Long press"),
+                L.t("Maintenir le bouton une seconde.", "Hold the button for a second."),
+                new int[]{0, 1, 2}, new String[]{L.t("Éteindre", "Power off"), L.t("Menu d'arrêt", "Power menu"), L.t("Rien", "Nothing")}));
+        power.opts.add(toggle(Prefs.POWER_ANIM, L.t("Animation d'au revoir", "Goodbye animation"),
+                L.t("Une courte animation avant la veille ou l'arrêt.", "A short animation before standby or shutdown.")));
+        power.opts.add(action(L.t("Mettre en veille maintenant", "Standby now"), null, () -> Bye.start(this, Bye.SLEEP)));
+        power.opts.add(action(L.t("Redémarrer", "Restart"), L.t("Redémarre le téléviseur.", "Restarts the TV."), () -> Bye.start(this, Bye.REBOOT)));
+        power.opts.add(action(L.t("Éteindre", "Power off"), L.t("Arrêt complet. Le bouton marche le rallume.", "Full shutdown. The power button turns it back on."), () -> Bye.start(this, Bye.OFF)));
+
+        Cat bt = add(gTv, new Cat("bt", Glyphs.BT, 0xFF3E8BD9, "Bluetooth",
+                L.t("Casques, enceintes, manettes et télécommandes", "Headphones, speakers, gamepads and remotes")));
+        bt.opts.add(new Opt(TOGGLE, "#bt", "Bluetooth", L.t("Active ou coupe le Bluetooth.", "Turns Bluetooth on or off.")));
+        bt.opts.add(info(L.t("Connecté", "Connected"), () -> btList(true)));
+        bt.opts.add(info(L.t("Appareils associés", "Paired devices"), () -> btList(false)));
+        bt.opts.add(action(L.t("Associer un appareil", "Pair a device"), L.t("Recherche, association et retrait des appareils.", "Search, pair and remove devices."),
+                () -> start(CVTE, CVS + "$BluetoothSettings", Settings.ACTION_BLUETOOTH_SETTINGS)));
+
+        Cat net = add(gTv, new Cat("net", Glyphs.WIFI, 0xFF2F9C8F, L.t("Réseau", "Network"),
+                L.t("Wi-Fi, câble Ethernet et adresse", "Wi-Fi, Ethernet cable and address")));
+        net.opts.add(new Opt(TOGGLE, "#wifi", "Wi-Fi", L.t("Active ou coupe le Wi-Fi du téléviseur.", "Turns the TV's Wi-Fi on or off.")));
         net.opts.add(info(L.t("Connexion", "Connection"), this::netName));
         net.opts.add(info(L.t("Adresse IP", "IP address"), this::ip));
         net.opts.add(info("Signal", this::signal));
-        net.opts.add(action(L.t("Paramètres réseau", "Network settings"), L.t("Réseaux, mots de passe, Ethernet, proxy.", "Networks, passwords, Ethernet, proxy."), () -> start(
-                "com.cvte.settings", "com.cvte.settings.Settings$NetworkSettings", Settings.ACTION_WIFI_SETTINGS)));
-        cats.add(net);
+        net.opts.add(action(L.t("Réseaux Wi-Fi", "Wi-Fi networks"), L.t("Choisir un réseau, mot de passe, oublier.", "Choose a network, password, forget."),
+                () -> start(CVTE, CVS + "$WifiSettings", Settings.ACTION_WIFI_SETTINGS)));
+        net.opts.add(action(L.t("Paramètres réseau avancés", "Advanced network settings"), L.t("Ethernet, adresse IP fixe, proxy.", "Ethernet, static IP, proxy."),
+                () -> start(CVTE, CVS + "$NetworkSettings", Settings.ACTION_WIRELESS_SETTINGS)));
 
-        Cat priv = new Cat(Glyphs.SHIELD, L.t("Confidentialité", "Privacy"));
+        // ---- system
+        Cat time = add(gSys, new Cat("time", Glyphs.CLOCK, 0xFF7A63D1, L.t("Date et heure", "Date and time"),
+                L.t("L'heure du téléviseur et son fuseau", "The TV's time and time zone")));
+        time.opts.add(info(L.t("Heure", "Time"), () -> Prefs.clock(this, java.util.Calendar.getInstance())));
+        time.opts.add(info("Date", () -> cap(new SimpleDateFormat("EEEE d MMMM yyyy", L.locale()).format(new Date()))));
+        time.opts.add(info(L.t("Fuseau horaire", "Time zone"), this::zone));
+        time.opts.add(info(L.t("Réglage", "Set"), () -> autoTime() ? L.t("Automatique, par le réseau", "Automatic, from the network") : L.t("Manuel", "Manual")));
+        time.opts.add(choice(Prefs.CLOCK24, L.t("Format de l'heure", "Time format"), L.t("Pour l'accueil, l'écran de veille et le téléviseur.", "For the home, the screensaver and the TV."),
+                new int[]{1, 0}, new String[]{"24 h · 18:30", "12 h · 6:30 PM"}));
+        time.opts.add(action(L.t("Régler la date et l'heure", "Set date and time"), L.t("Automatique ou manuel, fuseau, minuterie.", "Automatic or manual, zone, timers."),
+                () -> start(CVTE, CVS + "$DateSettings", Settings.ACTION_DATE_SETTINGS)));
+
+        Cat acc = add(gSys, new Cat("accounts", Glyphs.USER, 0xFF3F9E5B, L.t("Comptes", "Accounts"),
+                L.t("Compte Google et comptes des applis", "Google account and app accounts")));
+        acc.opts.add(action(L.t("Comptes et connexion", "Accounts and sign-in"), L.t("Voir, synchroniser ou retirer un compte.", "See, sync or remove an account."),
+                () -> start(CVTE, CVS + "$AccountSettings", Settings.ACTION_SYNC_SETTINGS)));
+        acc.opts.add(action(L.t("Ajouter un compte", "Add an account"), null, () -> start(null, null, Settings.ACTION_ADD_ACCOUNT)));
+
+        Cat priv = add(gSys, new Cat("privacy", Glyphs.SHIELD, 0xFF2E9C9A, L.t("Confidentialité", "Privacy"),
+                L.t("Publicités et traqueurs", "Ads and trackers")));
         priv.opts.add(toggle(Prefs.ADBLOCK, L.t("Bloquer les publicités", "Block ads"),
                 L.t("Coupe les régies publicitaires et les traqueurs de toutes les applis. YouTube garde son propre blocage.",
                         "Blocks ad networks and trackers in every app. YouTube keeps its own blocker.")));
-        cats.add(priv);
 
-        Cat sys = new Cat(Glyphs.INFO, L.t("Système", "System"));
+        Cat gen = add(gSys, new Cat("general", Glyphs.GEAR, 0xFF6B7890, L.t("Paramètres communs", "General"),
+                L.t("Nom de l'appareil, accessibilité, réinitialisation", "Device name, accessibility, reset")));
+        gen.opts.add(action(L.t("Paramètres communs", "General settings"), L.t("Nom de l'appareil, fond d'écran, rétablissement du système, licences.", "Device name, wallpaper, system reset, licences."),
+                () -> start(CVTE, CVS + "$GeneralSettings", Settings.ACTION_SETTINGS)));
+        gen.opts.add(action(L.t("Accessibilité", "Accessibility"), L.t("Sous-titres, texte, contraste.", "Captions, text, contrast."),
+                () -> start(CVTE, CVS + "$AccessibilitySettings", Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+        gen.opts.add(action(L.t("Toutes les applications", "All apps"), L.t("Forcer l'arrêt, vider le cache, désinstaller.", "Force stop, clear cache, uninstall."),
+                () -> start(null, null, Settings.ACTION_APPLICATION_SETTINGS)));
+        gen.opts.add(action(L.t("Tous les paramètres du téléviseur", "All TV settings"), L.t("Le menu d'origine du téléviseur, au complet.", "The TV's original menu, in full."),
+                () -> start(CVTE, CVS, Settings.ACTION_SETTINGS)));
+
+        Cat sys = add(gSys, new Cat("about", Glyphs.INFO, 0xFF5D6B82, L.t("À propos", "About"),
+                L.t("Le téléviseur, sa mémoire et les mises à jour", "The TV, its memory and updates")));
         sys.opts.add(info(L.t("Modèle", "Model"), () -> Build.MANUFACTURER + " " + Build.MODEL));
         sys.opts.add(info("Android", () -> Build.VERSION.RELEASE + " · API " + Build.VERSION.SDK_INT));
         sys.opts.add(info(L.t("Stockage libre", "Free storage"), this::storage));
         sys.opts.add(info(L.t("Mémoire libre", "Free memory"), this::memory));
         sys.opts.add(info(L.t("Allumé depuis", "Up for"), this::uptime));
-        sys.opts.add(info(L.t("Version", "Version"), () -> Updater.installedVersion(this)));
+        sys.opts.add(info(L.t("Accueil", "Home"), () -> Updater.installedVersion(this)));
         sys.opts.add(info(L.t("Mise à jour", "Update"), Updater::status));
         sys.opts.add(action(L.t("Vérifier les mises à jour", "Check for updates"),
                 L.t("Cherche la dernière version sur GitHub. Si elle est prête, OK l'installe.",
                         "Looks for the newest release on GitHub. If one is ready, OK installs it."),
                 this::updateAction));
-        sys.opts.add(action(L.t("Paramètres du téléviseur", "TV settings"), L.t("Image, son, sources, langue, date et heure.", "Picture, sound, sources, language, date and time."),
-                () -> start("com.cvte.settings", "com.cvte.settings.Settings", Settings.ACTION_SETTINGS)));
-        sys.opts.add(action(L.t("Toutes les applications", "All apps"), L.t("Forcer l'arrêt, vider le cache, désinstaller.", "Force stop, clear cache, uninstall."),
-                () -> start(null, null, Settings.ACTION_APPLICATION_SETTINGS)));
-        cats.add(sys);
-
-        Cat lang = new Cat(Glyphs.LANG, L.t("Langue", "Language"));
-        lang.opts.add(choice(Prefs.LANG, L.t("Langue de l'accueil", "Home language"),
-                L.t("Pour l'accueil et ses réglages. L'arabe viendra avec une mise en page de droite à gauche.",
-                        "For the home and its settings. Arabic will come with a right-to-left layout."),
-                new int[]{0, 1}, L.NAMES));
-        lang.opts.add(action(L.t("Langue du téléviseur", "TV language"),
-                L.t("La langue des menus du téléviseur et des applis.", "The language of the TV menus and the apps."),
-                () -> start(null, null, Settings.ACTION_LOCALE_SETTINGS)));
-        cats.add(lang);
+        sys.opts.add(action(L.t("Infos système", "System info"), L.t("Version du logiciel, numéro de série, mentions légales.", "Software version, serial number, legal."),
+                () -> start(CVTE, CVS + "$DeviceInfoSettings", Settings.ACTION_DEVICE_INFO_SETTINGS)));
     }
 
     // ------------------------------------------------------------------ values
@@ -264,10 +360,15 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         return 0;
     }
 
+    @SuppressWarnings("deprecation")
     private boolean isOn(Opt o) {
         if ("#wifi".equals(o.key)) {
             WifiManager wm = (WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
             return wm != null && wm.isWifiEnabled();
+        }
+        if ("#bt".equals(o.key)) {
+            BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
+            return a != null && a.isEnabled();
         }
         return Prefs.on(this, o.key);
     }
@@ -278,7 +379,8 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                 return o.names[index(o)];
             case INFO:
                 try {
-                    return o.info.get();
+                    String v = o.info.get();
+                    return v == null || v.isEmpty() ? "—" : v;
                 } catch (Exception e) {
                     return "—";
                 }
@@ -304,6 +406,8 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
             }
             if ("#wifi".equals(o.key)) {
                 setWifi(target);
+            } else if ("#bt".equals(o.key)) {
+                setBt(target);
             } else {
                 Prefs.put(this, o.key, target ? 1 : 0);
                 if (Prefs.ADBLOCK.equals(o.key)) {
@@ -341,6 +445,73 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         handler.postDelayed(panel::invalidate, 1500);
     }
 
+    @SuppressWarnings({"deprecation", "MissingPermission"})
+    private void setBt(boolean on) {
+        BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
+        boolean ok = false;
+        try {
+            ok = a != null && (on ? a.enable() : a.disable());
+        } catch (Exception ignored) {
+        }
+        say(ok ? (on ? L.t("Bluetooth activé", "Bluetooth on") : L.t("Bluetooth coupé", "Bluetooth off"))
+                : L.t("Le système a refusé : ouvrez Associer un appareil", "The system refused: open Pair a device"));
+        handler.postDelayed(panel::invalidate, 1500);
+    }
+
+    @SuppressWarnings("MissingPermission")
+    private String btList(boolean connectedOnly) {
+        BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
+        if (a == null) {
+            return L.t("Pas de Bluetooth", "No Bluetooth");
+        }
+        if (!a.isEnabled()) {
+            return L.t("Bluetooth coupé", "Bluetooth off");
+        }
+        Set<BluetoothDevice> set = a.getBondedDevices();
+        StringBuilder b = new StringBuilder();
+        int n = 0;
+        if (set != null) {
+            for (BluetoothDevice d : set) {
+                boolean conn = false;
+                try {
+                    conn = (Boolean) d.getClass().getMethod("isConnected").invoke(d);
+                } catch (Exception ignored) {
+                }
+                if (connectedOnly && !conn) {
+                    continue;
+                }
+                if (b.length() > 0) {
+                    b.append(", ");
+                }
+                b.append(d.getName() == null ? d.getAddress() : d.getName());
+                n++;
+            }
+        }
+        if (n == 0) {
+            return connectedOnly ? L.t("Aucun appareil", "No device") : L.t("Aucun", "None");
+        }
+        return b.toString();
+    }
+
+    private boolean autoTime() {
+        try {
+            return Settings.Global.getInt(getContentResolver(), Settings.Global.AUTO_TIME, 1) != 0;
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
+    private String zone() {
+        TimeZone tz = TimeZone.getDefault();
+        int off = tz.getOffset(System.currentTimeMillis()) / 60000;
+        return tz.getID().replace('_', ' ') + String.format(Locale.US, "  ·  UTC%s%d", off >= 0 ? "+" : "−", Math.abs(off) / 60)
+                + (off % 60 != 0 ? String.format(Locale.US, ":%02d", Math.abs(off) % 60) : "");
+    }
+
+    private static String cap(String s) {
+        return s.isEmpty() ? s : s.substring(0, 1).toUpperCase(L.locale()) + s.substring(1);
+    }
+
     private void say(String s) {
         toast = s;
         toastAt = SystemClock.uptimeMillis();
@@ -352,6 +523,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         return cm.getNetworkCapabilities(cm.getActiveNetwork());
     }
 
+    @SuppressWarnings("deprecation")
     private String netName() {
         NetworkCapabilities c = caps();
         if (c == null) {
@@ -434,6 +606,17 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         }
     }
 
+    /** The TV's own overlay menus (picture, sound, aspect, source) live in com.cvte.tv.setting. */
+    private void tvMenu(String action) {
+        try {
+            Intent i = new Intent(action);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+        } catch (Throwable t) {
+            start("com.cvte.tv.setting", "com.cvte.tv.setting.TvSettingActivity", null);
+        }
+    }
+
     private boolean start(String pkg, String cls, String action) {
         try {
             Intent i = new Intent();
@@ -450,6 +633,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
             if (pkg != null && action != null) {
                 return start(null, null, action);
             }
+            say(L.t("Indisponible sur ce téléviseur", "Not available on this TV"));
             return false;
         }
     }
@@ -487,6 +671,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                     cat = n;
                     row = 0;
                     hlRow = 0;
+                    swap = 0f;
                 } else {
                     int n = row + d;
                     if (n < 0 || n >= opts.size()) {
@@ -572,14 +757,22 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         float dt = lastNanos == 0 ? 1 / 60f : Math.min(.05f, (nanos - lastNanos) / 1e9f);
         lastNanos = nanos;
         float k = 1f - (float) Math.exp(-dt / .07f);
-        boolean moving = false;
         float tc = cat, tr = row, tm = col;
         hlCat = Math.abs(tc - hlCat) < .002f ? tc : hlCat + (tc - hlCat) * k;
         hlRow = Math.abs(tr - hlRow) < .002f ? tr : hlRow + (tr - hlRow) * k;
         colMix = Math.abs(tm - colMix) < .002f ? tm : colMix + (tm - colMix) * k;
+        swap = Math.min(1f, swap + dt / .32f);
+        // option list: keep the focused row inside the card
         float ft = LIST_Y + hlRow * OPT_H;
-        scroll = ft + OPT_H > 960 ? ft + OPT_H - 960 : (ft < LIST_Y ? ft - LIST_Y : 0f);
-        moving = hlCat != tc || hlRow != tr || colMix != tm
+        scroll = ft + OPT_H > LIST_BOTTOM ? ft + OPT_H - LIST_BOTTOM : 0f;
+        // sidebar: keep the focused section inside the panel
+        float cy = catY(hlCat);
+        float want = cy + CAT_H + 24 > SIDE_BOTTOM ? cy + CAT_H + 24 - SIDE_BOTTOM : 0f;
+        catScroll += (want - catScroll) * k;
+        if (Math.abs(want - catScroll) < .3f) {
+            catScroll = want;
+        }
+        boolean moving = hlCat != tc || hlRow != tr || colMix != tm || swap < 1f || catScroll != want
                 || (toast != null && SystemClock.uptimeMillis() - toastAt < 2600);
         panel.invalidate();
         if (moving) {
@@ -591,11 +784,36 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
 
     // ------------------------------------------------------------------ drawing
 
-    private static final int LEFT_X = 120, LIST_Y = 250, CAT_H = 84, CAT_W = 470;
-    private static final int OPT_X = 680, OPT_W = 1120, OPT_H = 92;
+    private static final int SIDE_X = 72, SIDE_W = 520, SIDE_TOP = 56, SIDE_BOTTOM = 1024;
+    private static final int CAT_X = 104, CAT_W = SIDE_W - 64, CAT_H = 62, GROUP_H = 54, CAT_Y0 = 214;
+    private static final int OPT_X = 700, OPT_W = 1100, OPT_H = 88, LIST_Y = 268, LIST_BOTTOM = 940;
+
+    /** Top of section i in the sidebar (before scrolling), group headers included. */
+    private float catYi(int i) {
+        float y = CAT_Y0;
+        String g = null;
+        for (int j = 0; j <= i && j < cats.size(); j++) {
+            if (!cats.get(j).group.equals(g)) {
+                g = cats.get(j).group;
+                y += GROUP_H;
+            }
+            if (j < i) {
+                y += CAT_H;
+            }
+        }
+        return y;
+    }
+
+    private float catY(float f) {
+        int i = (int) Math.floor(f);
+        float t = f - i;
+        float a = catYi(i);
+        return t <= 0 ? a : a + (catYi(Math.min(i + 1, cats.size() - 1)) - a) * t;
+    }
 
     final class Panel extends View {
         private final TextPaint title = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        private final TextPaint big = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint label = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint value = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint small = new TextPaint(Paint.ANTI_ALIAS_FLAG);
@@ -607,57 +825,100 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         Panel(Context c) {
             super(c);
             title.setTypeface(Fonts.get("sans-serif-light"));
-            title.setTextSize(64);
+            title.setTextSize(52);
             title.setLetterSpacing(-.01f);
             title.setColor(0xFFFFFFFF);
+            big.setTypeface(Fonts.get("sans-serif-light"));
+            big.setTextSize(58);
+            big.setLetterSpacing(-.015f);
+            big.setColor(0xFFFFFFFF);
             label.setTypeface(Fonts.get("sans-serif-medium"));
-            label.setTextSize(29);
+            label.setTextSize(28);
             value.setTypeface(Fonts.get("sans-serif"));
-            value.setTextSize(28);
+            value.setTextSize(27);
             small.setTypeface(Fonts.get("sans-serif"));
             small.setTextSize(24);
-            head.setTypeface(Fonts.get("sans-serif-medium"));
-            head.setTextSize(20);
-            head.setLetterSpacing(.14f);
-            head.setColor(0x80F4F6FA);
+            head.setTypeface(Fonts.get("semibold"));
+            head.setTextSize(17);
+            head.setLetterSpacing(.18f);
+            head.setColor(0x73F4F6FA);
             line.setStyle(Paint.Style.STROKE);
             line.setStrokeWidth(1.5f);
         }
 
+        private void tile(Canvas c, float x, float y, float s, int tint, int glyph, float glow, int ink) {
+            r.set(x, y, x + s, y + s);
+            fill.setColor(0xFFFFFFFF);   // the paint's alpha multiplies the shader
+            fill.setShader(new android.graphics.LinearGradient(x, y, x + s, y + s,
+                    Tile.blend(tint & 0x00FFFFFF, tint, .55f + .45f * glow) | 0, (tint & 0x00FFFFFF) | ((int) (0x99 + 0x44 * glow) << 24),
+                    android.graphics.Shader.TileMode.CLAMP));
+            c.drawRoundRect(r, s * .28f, s * .28f, fill);
+            fill.setShader(null);
+            Glyphs.draw(c, glyph, x + s / 2f, y + s / 2f, s * .56f, ink);
+        }
+
         @Override
         protected void onDraw(Canvas c) {
-            c.drawText(L.t("Réglages", "Settings"), LEFT_X, 150, title);
-            small.setColor(0x8CF4F6FA);
-            c.drawText(L.t("Accueil · écran de veille · téléviseur", "Home · screensaver · TV"), LEFT_X + 2, 192, small);
+            // ---------- sidebar
+            r.set(SIDE_X, SIDE_TOP, SIDE_X + SIDE_W, SIDE_BOTTOM);
+            Glass.card(c, r, 36);
+            c.drawText(L.t("Réglages", "Settings"), CAT_X, 138, title);
+            small.setColor(0x80F4F6FA);
+            c.drawText(L.t("Accueil · téléviseur · système", "Home · TV · system"), CAT_X + 2, 176, small);
 
-            // left: categories
-            float hy = LIST_Y + hlCat * CAT_H;
-            r.set(LEFT_X - 18, hy, LEFT_X - 18 + CAT_W, hy + CAT_H - 12);
-            Glass.selected(c, r, (CAT_H - 12) / 2f, 1f);
-            Glass.focus(c, r, (CAT_H - 12) / 2f, 1f - colMix);
+            c.save();
+            c.clipRect(SIDE_X, 196, SIDE_X + SIDE_W, SIDE_BOTTOM - 14);
+            c.translate(0, -catScroll);
+            float hy = catY(hlCat);
+            r.set(CAT_X - 14, hy + 2, CAT_X - 14 + CAT_W, hy + CAT_H - 4);
+            Glass.selected(c, r, (CAT_H - 6) / 2f, 1f);
+            Glass.focus(c, r, (CAT_H - 6) / 2f, 1f - colMix);
+            String g = null;
+            float y = CAT_Y0;
             for (int i = 0; i < cats.size(); i++) {
                 Cat ct = cats.get(i);
-                float y = LIST_Y + i * CAT_H;
+                if (!ct.group.equals(g)) {
+                    g = ct.group;
+                    c.drawText(g.toUpperCase(L.locale()), CAT_X + 4, y + 36, head);
+                    y += GROUP_H;
+                }
                 boolean on = i == cat;
-                int ink = on ? 0xFFFFFFFF : 0x99F4F6FA;
-                Glyphs.draw(c, ct.glyph, LEFT_X + 24, y + (CAT_H - 12) / 2f, 34, ink);
+                int ink = on ? 0xFFFFFFFF : 0xA6F4F6FA;
+                tile(c, CAT_X + 6, y + 13, 36, ct.tint, ct.glyph, on ? 1f : 0f, 0xFFFFFFFF);
                 label.setColor(ink);
-                c.drawText(ct.title, LEFT_X + 70, y + (CAT_H - 12) / 2f + 10, label);
+                label.setTextSize(26);
+                c.drawText(ct.title, CAT_X + 62, y + CAT_H / 2f + 9, label);
+                y += CAT_H;
             }
+            c.restore();
+            label.setTextSize(28);
 
-            // right: options of the current category, on one smoked-glass card
-            List<Opt> opts = cats.get(cat).opts;
+            // ---------- header of the focused section
+            Cat cur = cats.get(cat);
+            float e = 1f - (1f - swap) * (1f - swap) * (1f - swap);
+            float sx = (1f - e) * 26f;
+            int a = (int) (255 * e);
+            c.save();
+            c.translate(sx, 0);
+            tile(c, OPT_X - 40, 96, 92, cur.tint, cur.glyph, 1f, (a << 24) | 0xFFFFFF);
+            big.setAlpha(a);
+            c.drawText(cur.title, OPT_X + 82, 158, big);
+            small.setColor(((int) (0x99 * e) << 24) | 0xF4F6FA);
+            c.drawText(cur.sub, OPT_X + 86, 200, small);
+            c.restore();
+
+            // ---------- options card
+            List<Opt> opts = cur.opts;
             float alpha = .55f + .45f * colMix;
-            c.drawText(cats.get(cat).title.toUpperCase(), OPT_X - 4, LIST_Y - 34, head);
-            // the card stays put; a long list scrolls inside it
-            float cardBottom = Math.min(LIST_Y + opts.size() * OPT_H + 2, 962);
-            r.set(OPT_X - 40, LIST_Y - 12, OPT_X - 40 + OPT_W + 32, cardBottom);
+            float cardBottom = Math.min(LIST_Y + opts.size() * OPT_H + 2, LIST_BOTTOM + 14);
+            r.set(OPT_X - 40, LIST_Y - 14, OPT_X - 40 + OPT_W + 32, cardBottom);
             Glass.card(c, r, 30);
             float top = LIST_Y - scroll;
             c.save();
-            c.clipRect(OPT_X - 60, LIST_Y - 14, 1920, 970);
+            c.clipRect(OPT_X - 60, LIST_Y - 16, 1920, cardBottom + 10);
+            c.translate(sx * .5f, 0);
             fill.setShader(null);
-            fill.setColor(0x14FFFFFF);
+            fill.setColor(0x12FFFFFF);
             for (int i = 1; i < opts.size(); i++) {
                 float yy = top + i * OPT_H - 7;
                 c.drawRect(OPT_X - 4, yy, OPT_X - 24 + OPT_W - 24, yy + 1.5f, fill);
@@ -669,11 +930,14 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
             }
             for (int i = 0; i < opts.size(); i++) {
                 Opt o = opts.get(i);
-                float y = top + i * OPT_H;
-                float mid = y + (OPT_H - 12) / 2f;
+                float yy = top + i * OPT_H;
+                if (yy > cardBottom + 10 || yy + OPT_H < LIST_Y - 20) {
+                    continue;
+                }
+                float mid = yy + (OPT_H - 12) / 2f;
                 boolean foc = col == 1 && i == row;
-                int ink = foc ? 0xFFFFFFFF : (int) (0xD0 * alpha) << 24 | 0xF4F6FA;
-                label.setColor(o.type == INFO ? (foc ? 0xFFFFFFFF : (int) (0x99 * alpha) << 24 | 0xF4F6FA) : ink);
+                int ink = foc ? 0xFFFFFFFF : (int) (0xD8 * alpha * e) << 24 | 0xF4F6FA;
+                label.setColor(o.type == INFO ? (foc ? 0xFFFFFFFF : (int) (0x99 * alpha * e) << 24 | 0xF4F6FA) : ink);
                 c.drawText(o.label, OPT_X, mid + 10, label);
                 float right = OPT_X - 24 + OPT_W - 32;
                 if (o.type == TOGGLE) {
@@ -687,9 +951,11 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                         int idx = index(o);
                         chevron(c, right - 46 - vw - 26, mid, -1, idx > 0);
                         chevron(c, right - 12, mid, 1, idx < o.values.length - 1);
+                    } else {
+                        dots(c, right - 34 - vw - 22, mid, o.values.length, index(o));
                     }
                 } else if (o.type == INFO) {
-                    String v = TextUtils.ellipsize(valueText(o), value, 560, TextUtils.TruncateAt.END).toString();
+                    String v = TextUtils.ellipsize(valueText(o), value, 600, TextUtils.TruncateAt.END).toString();
                     value.setColor(foc ? 0xFFFFFFFF : 0xD9F4F6FA);
                     c.drawText(v, right - value.measureText(v), mid + 10, value);
                 } else {
@@ -697,41 +963,54 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                 }
             }
             c.restore();
-
-            // description of the focused option
-            if (col == 1) {
-                Opt o = opts.get(row);
-                if (o.desc != null) {
-                    small.setColor(0xB3F4F6FA);
-                    c.drawText(o.desc, OPT_X, 1000, small);
-                }
-            } else {
-                small.setColor(0x80F4F6FA);
-                c.drawText(L.t("OK ou Droite pour entrer  ·  Retour pour revenir à l'accueil", "OK or Right to enter  ·  Back to return home"), OPT_X, 1000, small);
+            // fade the clipped edge when the list scrolls
+            if (scroll > 1) {
+                fill.setShader(new android.graphics.LinearGradient(0, LIST_Y - 14, 0, LIST_Y + 30, 0x55080A10, 0, android.graphics.Shader.TileMode.CLAMP));
+                c.drawRect(OPT_X - 38, LIST_Y - 13, OPT_X - 42 + OPT_W + 32, LIST_Y + 30, fill);
+                fill.setShader(null);
             }
 
-            // transient message
+            // ---------- footer: what the focused option does
+            String foot;
+            if (col == 1) {
+                Opt o = opts.get(row);
+                foot = o.desc;
+            } else {
+                foot = L.t("OK ou Droite pour entrer  ·  Retour pour revenir à l'accueil", "OK or Right to enter  ·  Back to return home");
+            }
+            if (foot != null) {
+                Glyphs.draw(c, Glyphs.INFO, OPT_X - 22, 990, 26, 0x80F4F6FA);
+                small.setColor(col == 1 ? 0xB3F4F6FA : 0x80F4F6FA);
+                c.drawText(TextUtils.ellipsize(foot, small, OPT_W - 40, TextUtils.TruncateAt.END).toString(), OPT_X + 4, 999, small);
+            }
+
+            // ---------- transient message
             if (toast != null) {
                 float age = (SystemClock.uptimeMillis() - toastAt) / 2600f;
                 if (age < 1f) {
-                    float a = Math.min(1f, Math.min(age * 6f, (1f - age) * 5f));
+                    float ta = Math.min(1f, Math.min(age * 6f, (1f - age) * 5f));
                     float tw = value.measureText(toast) + 64;
-                    r.set(1800 - tw, 72, 1800, 136);
-                    Glass.pill(c, r, a);
-                    value.setColor(((int) (255 * a) << 24) | 0xFFFFFF);
-                    c.drawText(toast, 1800 - tw + 32, 114, value);
+                    r.set(1840 - tw, 60, 1840, 124);
+                    Glass.pill(c, r, ta);
+                    value.setColor(((int) (255 * ta) << 24) | 0xFFFFFF);
+                    c.drawText(toast, 1840 - tw + 32, 102, value);
                 } else {
                     toast = null;
                 }
             }
         }
 
-        private void drawSwitch(Canvas c, float x, float y, boolean on, boolean foc) {
-            r.set(x, y, x + 76, y + 40);
-            fill.setColor(on ? 0xFFF4F6FA : 0x33FFFFFF);
-            c.drawRoundRect(r, 20, 20, fill);
-            fill.setColor(on ? 0xFF1A2030 : (foc ? 0xFFFFFFFF : 0xB3FFFFFF));
-            c.drawCircle(on ? x + 56 : x + 20, y + 20, 14, fill);
+        /** A choice at rest shows where it sits among its values: one dot per value. */
+        private void dots(Canvas c, float right, float cy, int n, int sel) {
+            if (n > 8) {
+                return;
+            }
+            fill.setShader(null);
+            for (int i = 0; i < n; i++) {
+                float x = right - (n - 1 - i) * 12;
+                fill.setColor(i == sel ? 0xCCFFFFFF : 0x33FFFFFF);
+                c.drawCircle(x, cy, i == sel ? 3.6f : 2.6f, fill);
+            }
         }
 
         private void chevron(Canvas c, float cx, float cy, int dir, boolean enabled) {

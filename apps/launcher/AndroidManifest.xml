@@ -10,6 +10,9 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- Réglages > Bluetooth: state, switch and paired devices (normal permissions at target 28) -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
     <!-- hour format mirrored into Settings.System; needs `appops set ... WRITE_SETTINGS allow` -->
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <!-- last-used order of the apps row; needs `appops set ... GET_USAGE_STATS allow` -->
@@ -45,6 +48,29 @@
             android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode|density"
             android:theme="@style/AppTheme" />
+
+        <!-- goodbye animation before standby / power-off; started by power_key.sh (root) or Réglages.
+             Not exported: no other app may ask the TV to shut down. -->
+        <activity
+            android:name=".ByeActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:screenOrientation="landscape"
+            android:theme="@style/OverlayTheme" />
+
+        <!-- the idle screen (replaces com.local.tvsources/.ClockDream): clock, prayers, now-playing island -->
+        <service
+            android:name=".IdleDream"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
 
         <!-- read-only display options for the ClockDream screensaver (com.local.tvsources) -->
         <provider

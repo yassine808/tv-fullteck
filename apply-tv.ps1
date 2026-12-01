@@ -7,7 +7,11 @@
 #   3. homebridge apps\homebridge\homebridge.apk  -> /system/priv-app/HomeBridge (takes effect at reboot)
 #   4. YouTube ad blocker script yt-inspect\device\yt_adblock.sh -> /system/bin and
 #      /data/local/yt-adblock, supervisor restarted
-#   5. system ad blocker: scripts\device\adblock.ps1 deploy (hosts bind-mount + Settings switch)
+#   5. boot services: keep_music (Spotify keeps playing on HOME), power_key (Reglages >
+#      Alimentation), yt_adblock.rc; then the TV settings the home relies on: idle screen
+#      com.tvhome.modern/.IdleDream, media-session listener, usage stats
+#      and the start-up film appsootvideoootvideo.mp4 -> /data/local/bootvideo.mp4
+#   6. system ad blocker: scripts\device\adblock.ps1 deploy (hosts bind-mount + Settings switch)
 # Every replaced file is first copied to /data/local/tmp/apply-prev/ on the TV.
 #
 # Usage:
@@ -19,7 +23,7 @@
 # Revert: README.md, entry "apply-tv.ps1" (2026-12-01): each step's previous file is in
 # /data/local/tmp/apply-prev/, and scripts\device\adblock.ps1 revert removes the hosts block.
 param(
-    [string]$Serial = '192.168.1.45:5555',   # DHCP lease, check adb devices
+    [string]$Serial = '192.168.1.81:5555',   # DHCP lease, moves; the script searches the LAN if it does not answer
     [switch]$NoBuild,
     [switch]$Reboot
 )
@@ -163,6 +167,48 @@ if ($ytNew) {
 }
 Write-Host (Sh 'sh /system/bin/yt_adblock.sh status')
 
+# ---------------------------------------------------------------- boot services
+Step 'boot services'
+$rc = Join-Path $root 'vendor-rc'
+foreach ($f in @(
+        @('keep_music.rc', '/system/etc/init/keep_music.rc', '644', 'root:root'),
+        @('performance_config.xml', '/system/etc/performance_config.xml', '644', 'root:root'))) {
+    if (Push-System (Join-Path $rc $f[0]) $f[1] $f[2] $f[3]) { $needReboot = $true }
+}
+Push-System (Join-Path $root 'yt-inspect\device\yt_adblock.rc') '/system/etc/init/yt_adblock.rc' '644' 'root:root' | Out-Null
+$pk = (Push-System (Join-Path $rc 'power_key.sh') '/system/bin/power_key.sh' '755' 'root:shell')
+$pk = (Push-System (Join-Path $rc 'power_key.rc') '/system/etc/init/power_key.rc' '644' 'root:root') -or $pk
+$running = Sh "for p in `$(pidof sh); do tr '\0' ' ' < /proc/`$p/cmdline 2>/dev/null | grep -q '/power_key\.sh `$' && echo `$p; done"
+if ($pk -or -not $running) {
+    # stop the old copy (init's or a manual one), then start: init knows the service only after a boot
+    Sh "stop power_key 2>/dev/null; for p in `$(pidof sh); do tr '\0' ' ' < /proc/`$p/cmdline 2>/dev/null | grep -q '/power_key\.sh `$' && kill `$p; done" | Out-Null
+    Start-Sleep -Seconds 1
+    if (Sh 'getprop init.svc.power_key') { Sh 'start power_key' | Out-Null }
+    else { Sh 'nohup setsid /system/bin/sh /system/bin/power_key.sh >/dev/null 2>&1 < /dev/null &' | Out-Null }
+    Start-Sleep -Seconds 3
+}
+Write-Host (Sh 'sh /system/bin/power_key.sh status')
+
+Step 'start-up film'
+$bv = Join-Path $root 'apps\bootvideo\bootvideo.mp4'
+if ((DevHash '/data/local/bootvideo.mp4') -ne (LocalHash $bv)) {
+    Sh "[ -f /data/local/bootvideo.mp4 ] && cp -f /data/local/bootvideo.mp4 $prevDir/bootvideo.mp4" | Out-Null
+    Adb push $bv '/data/local/bootvideo.mp4' | Out-Null
+    Sh 'chmod 644 /data/local/bootvideo.mp4' | Out-Null
+    if ((DevHash '/data/local/bootvideo.mp4') -ne (LocalHash $bv)) { throw 'bootvideo.mp4 does not match after the push' }
+    Write-Host '/data/local/bootvideo.mp4 updated (plays at the next cold start)'
+} else { Write-Host '/data/local/bootvideo.mp4 already up to date' }
+
+Step 'settings'
+$old = Sh 'settings get secure screensaver_components'
+if ($old -ne 'com.tvhome.modern/.IdleDream') {
+    Sh "echo 'screensaver_components=$old' >> $prevDir/settings.txt" | Out-Null
+    Sh 'settings put secure screensaver_components com.tvhome.modern/.IdleDream; settings put secure screensaver_default_component com.tvhome.modern/.IdleDream' | Out-Null
+    Write-Host "idle screen: $old -> com.tvhome.modern/.IdleDream"
+} else { Write-Host 'idle screen already com.tvhome.modern/.IdleDream' }
+Sh 'cmd notification allow_listener com.tvhome.modern/com.tvhome.modern.MediaListener; appops set com.tvhome.modern GET_USAGE_STATS allow; appops set com.tvhome.modern WRITE_SETTINGS allow' | Out-Null
+Write-Host 'media listener, usage stats and write-settings granted to com.tvhome.modern'
+
 # ---------------------------------------------------------------- system ad blocker
 Step 'system ad blocker'
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'scripts\device\adblock.ps1') deploy -Serial $Serial
@@ -188,6 +234,9 @@ Write-Host ('top activity   : ' + (Sh "dumpsys activity activities | grep -m1 to
 Write-Host ('launcher       : ' + ((Sh "dumpsys package com.tvhome.modern | grep -m1 versionName").Trim()))
 Write-Host ('ad blocker     : ' + ((Sh 'sh /system/bin/adblock.sh status') -replace "`n", ' | '))
 Write-Host ('yt blocker     : ' + ((Sh 'getprop init.svc.yt_adblock')))
+Write-Host ('power button   : ' + ((Sh "sh /system/bin/power_key.sh status | grep -E 'handling|service pid'") -replace "`n", ' | '))
+Write-Host ('music on HOME  : ' + ((Sh 'grep -c spotify /cdata/project_id/1/menu_config_xml/performance_config.xml') + ' spotify entries in the vod kill list (0 = kept alive)'))
+Write-Host ('idle screen    : ' + (Sh 'settings get secure screensaver_components'))
 Write-Host ('doubleclick.net: ' + (Sh 'ping -c1 -W1 doubleclick.net 2>&1 | head -1'))
 if ($needReboot) { Write-Host ''; Write-Host 'homebridge changed: reboot the TV (or re-run with -Reboot) for it to load.' -ForegroundColor Yellow }
 Write-Host ''

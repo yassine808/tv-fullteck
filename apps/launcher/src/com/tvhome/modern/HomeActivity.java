@@ -92,6 +92,17 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     private static final int RECENT = 0, ALL = 1, INPUTS = 2, LINES = 3;
     private static final int[] HDMI_IDS = {9, 10, 11};   // CVTE ids for HDMI 1..3 (see TvApi)
 
+    /** Applications grid: sections, most useful first. */
+    static final int G_VIDEO = 0, G_MUSIC = 1, G_GAMES = 2, G_TOOLS = 3, G_SYSTEM = 4;
+    private static final int GRID_COLS = 5, GRID_W = 300, GRID_GAP = 36, GRID_ROW = 169 + 64, GRID_HEAD = 64, GRID_Y = 168;
+    private static final String[] VIDEO_HINTS = {"youtube.tv", "smarttube", "videomanager", "stremio", "netflix", "amazonvideo",
+            "disney", "shahid", "iptv", "tivimate", "kodi", "vlc", "plex", "mxtech", "bein", "osn", "starz", "twitch",
+            "dailymotion", "molotov", "canal", "primevideo", "hbo", "max.", "crunchyroll", "tv.media", "jellyfin"};
+    private static final String[] MUSIC_HINTS = {"spotify", "deezer", "anghami", "soundcloud", "youtube.music", "apps.youtube.music",
+            "tidal", "audible", "tunein", "radio", "podcast", "music"};
+    private static final String[] TOOL_HINTS = {"vending", "browser", "chrome", "firefox", "file", "vpn", "speedtest", "downloader",
+            "screenshare", "miracast", "x-plore", "stark", "aptoide", "send", "cast"};
+
     private static final String[] FAVOURITES = {
             "com.google.android.youtube.tv", "com.teamsmart.videomanager.tv", "com.liskovsoft.smarttubetv.beta",
             "org.smarttube.stable", "com.stremio.one", "com.spotify.tv.android", "com.android.vending"};
@@ -119,7 +130,13 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     private final int[] sel = new int[LINES];
     private int line = RECENT;
     private boolean onPanel;   // focus on the top panel instead of the row
-    private boolean netFocus;  // on the top panel: the network button (top right) has focus
+    /** On the top panel: 0 the line tabs, 1 the now-playing island, 2 the network button, 3 the settings button. */
+    private int topSel;
+    private int islandSel = Island.PLAY;
+    private Island island;
+    private boolean islandShown;
+    private final List<TextView> heads = new ArrayList<>();   // Applications grid: section titles
+    private final List<Float> headY = new ArrayList<>();
     private NetPanel netPanel;
     private final float[] rowAlpha = {1f, 0f, 0f};
     private final float[] scroll = new float[LINES];
@@ -152,6 +169,12 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         place(tabs, ANCHOR - 22, 44, 1300, 72);
         nowLine = text(26, 0xFFF2C66A, "sans-serif", 0);
         place(nowLine, ANCHOR, 150, 1200, 40);
+        nowLine.setVisibility(View.GONE);   // replaced by the island; kept for the intro list
+        island = new Island(this, 1f, false);
+        root.addView(island);
+        place(island, (W - Island.width(1f)) / 2, 30, Island.width(1f), Island.height(1f));
+        island.setAlpha(0f);
+        island.setVisibility(View.INVISIBLE);
         status = new StatusView(this);
         root.addView(status);
         place(status, W - 120 - 900, 44, 900, 90);
@@ -255,15 +278,13 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         public void run() {
             Usage.Playing np = Usage.nowPlaying(HomeActivity.this);
             boolean changed = (np == null) != (playing == null)
-                    || (np != null && !(String.valueOf(np.pkg) + np.title).equals(String.valueOf(playing.pkg) + playing.title));
+                    || (np != null && !np.key().equals(playing.key()));
             playing = np;
-            if (changed) {
-                showNowPlaying();
-                if (heroTile != null) {
-                    applyHero(heroTile);
-                }
+            showNowPlaying();
+            if (changed && heroTile != null) {
+                applyHero(heroTile);
             }
-            handler.postDelayed(this, 4000);
+            handler.postDelayed(this, 1000);
         }
     };
 
@@ -276,23 +297,54 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         return null;
     }
 
+    /** The island shows whatever has a media session (playing, or paused and resumable). */
     private void showNowPlaying() {
-        String app = playing != null && playing.pkg != null ? appLabel(playing.pkg) : null;
-        if (app == null) {
-            nowLine.setText("");   // "something plays" with no name helps nobody: say nothing
+        boolean show = playing != null && playing.controller != null
+                && playing.title != null && !playing.title.isEmpty() && (DBG & 16) == 0;
+        if (show) {
+            island.set(playing, appLabel(playing.pkg));
+        }
+        if (show != islandShown) {
+            islandShown = show;
+            island.animate().cancel();
+            if (show) {
+                island.setVisibility(View.VISIBLE);
+                island.setScaleX(.86f);
+                island.setScaleY(.86f);
+                island.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(420)
+                        .setInterpolator(new android.view.animation.OvershootInterpolator(1.1f)).start();
+            } else {
+                island.animate().alpha(0f).scaleX(.9f).scaleY(.9f).setDuration(260)
+                        .withEndAction(() -> island.setVisibility(View.INVISIBLE)).start();
+                if (topSel == 1) {
+                    topSel = 2;
+                    focusChanged(false);
+                }
+            }
+            status.setCompact(show);
+        }
+    }
+
+    private void islandAction() {
+        if (playing == null || playing.controller == null) {
             return;
         }
-        StringBuilder b = new StringBuilder(L.t("En cours", "Now playing"));
-        if (app != null) {
-            b.append("  ·  ").append(app);
-        }
-        if (playing.title != null && !playing.title.isEmpty()) {
-            b.append("  ·  ").append(playing.title);
-            if (playing.artist != null && !playing.artist.isEmpty()) {
-                b.append(" - ").append(playing.artist);
+        android.media.session.MediaController.TransportControls tc = playing.controller.getTransportControls();
+        island.press(islandSel);
+        try {
+            if (islandSel == Island.PREV) {
+                tc.skipToPrevious();
+            } else if (islandSel == Island.NEXT) {
+                tc.skipToNext();
+            } else if (playing.playing) {
+                tc.pause();
+            } else {
+                tc.play();
             }
+        } catch (Exception ignored) {
         }
-        nowLine.setText(b.toString());
+        handler.removeCallbacks(nowPlayingTick);
+        handler.postDelayed(nowPlayingTick, 350);
     }
 
     /** Re-reads Settings: they may have changed while the settings screen was open. */
@@ -393,15 +445,12 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         netTile = feature(L.t("Réseau", "Network"), "…", Glyphs.GLOBE, 0xFF2F7FD0, L.t("Connexion", "Connection"));
         netTile.action = () -> start("com.cvte.settings", "com.cvte.settings.Settings$NetworkSettings",
                 "android.settings.NETWORK_SETTINGS");
-        Tile prefs = feature(L.t("Réglages", "Settings"), L.t("Accueil, veille, sons", "Home, idle, sounds"),
-                Glyphs.SLIDERS, 0xFF3A6FD8, L.t("Réglages de l'accueil", "Home settings"));
+        Tile prefs = feature(L.t("Réglages", "Settings"), L.t("Image, son, Bluetooth, veille", "Picture, sound, Bluetooth, idle"),
+                Glyphs.SLIDERS, 0xFF3A6FD8, L.t("Réglages du téléviseur", "TV settings"));
         prefs.action = () -> openSettings(null);
         Tile lang = feature(L.t("Langue", "Language"), L.NAMES[L.en() ? 1 : 0], Glyphs.LANG, 0xFF4E7FA8,
                 L.t("Langue de l'accueil", "Home language"));
         lang.action = () -> openSettings("lang");
-        Tile set = feature(L.t("Téléviseur", "TV settings"), L.t("Image, son, sources", "Picture, sound, sources"),
-                Glyphs.GEAR, 0xFF5D6B82, L.t("Paramètres du téléviseur", "TV settings"));
-        set.action = () -> start("com.cvte.settings", "com.cvte.settings.Settings", "android.settings.SETTINGS");
         for (int i = 0; i < sys.size(); i++) {
             addTile(sys.get(i), i, ROW_Y);
         }
@@ -416,6 +465,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     private static final class AppInfo {
         String label, pkg, category, version, updated;
         long lastUsed;
+        int group;
         Bitmap art, hero;
         int tint;
     }
@@ -467,6 +517,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             }
             a.hero = blur(src);
             a.category = category(ri.activityInfo.applicationInfo);
+            a.group = group(a.pkg, ri.activityInfo.applicationInfo);
             try {
                 PackageInfo pi = pm.getPackageInfo(a.pkg, 0);
                 String v = pi.versionName == null ? "—" : pi.versionName.trim();
@@ -511,6 +562,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         t.kind = a.category;
         t.verb = L.t("Ouvrir", "Open");
         t.info = new String[]{"VERSION", a.version, "MISE À JOUR", a.updated};
+        t.group = a.group;
         final String pkg = a.pkg;
         t.action = () -> launch(pkg);
         return t;
@@ -546,16 +598,21 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             if (recents.size() >= 12) {
                 break;
             }
+            if (a.group == G_SYSTEM) {
+                continue;   // vendor screens are reachable from Applications and Réglages
+            }
             if (a.lastUsed > 0 || recents.size() < 6) {
                 recents.add(appTile(a));
             }
         }
-        // Applications: everything, A to Z
-        List<AppInfo> az = new ArrayList<>(list);
-        Collections.sort(az, (x, y) -> x.label.compareToIgnoreCase(y.label));
-        for (AppInfo a : az) {
+        // Applications: everything, by section (most useful first); inside a section the order of
+        // queryApps (last used, favourites, A to Z)
+        List<AppInfo> byGroup = new ArrayList<>(list);
+        Collections.sort(byGroup, (x, y) -> x.group - y.group);   // stable: keeps the usage order
+        for (AppInfo a : byGroup) {
             apps.add(appTile(a));
         }
+        layoutGrid();
         for (int i = 0; i < recents.size(); i++) {
             addTile(recents.get(i), first ? i : 0, ROW_Y);
         }
@@ -574,6 +631,68 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         } else {
             focusChanged(false);
         }
+    }
+
+    /** Places every Applications tile and section title on the grid (resting positions). */
+    private void layoutGrid() {
+        for (TextView h : heads) {
+            root.removeView(h);
+        }
+        heads.clear();
+        headY.clear();
+        float y = GRID_Y;
+        int g = -1, col = 0;
+        for (Tile t : apps) {
+            if (t.group != g) {
+                if (g >= 0) {
+                    y += GRID_ROW;   // close the previous section's last row
+                }
+                g = t.group;
+                col = 0;
+                TextView h = text(22, 0x99F4F6FA, "semibold", .16f);
+                h.setText(groupName(g).toUpperCase(L.locale()));
+                h.setShadowLayer(0, 0, 0, 0);
+                place(h, ANCHOR + 2, 0, 900, 34);
+                h.setAlpha(0f);
+                heads.add(h);
+                headY.add(y);
+                y += GRID_HEAD;
+            } else if (col == GRID_COLS) {
+                col = 0;
+                y += GRID_ROW;
+            }
+            t.gx = ANCHOR + col * (GRID_W + GRID_GAP);
+            t.gy = y;
+            col++;
+        }
+    }
+
+    /** Moves the grid focus to the nearest tile one visual row up (-1) or down (+1); false at the edge. */
+    private boolean gridVertical(int d) {
+        if (apps.isEmpty()) {
+            return false;
+        }
+        Tile cur = apps.get(sel[ALL]);
+        int best = -1;
+        float bestRow = 0, bestDx = 0;
+        for (int i = 0; i < apps.size(); i++) {
+            Tile t = apps.get(i);
+            float dy = t.gy - cur.gy;
+            if (d < 0 ? dy >= -1 : dy <= 1) {
+                continue;
+            }
+            float row = Math.abs(dy), dx = Math.abs(t.gx - cur.gx);
+            if (best < 0 || row < bestRow - 1 || (Math.abs(row - bestRow) <= 1 && dx < bestDx)) {
+                best = i;
+                bestRow = row;
+                bestDx = dx;
+            }
+        }
+        if (best < 0) {
+            return false;
+        }
+        sel[ALL] = best;
+        return true;
     }
 
     private static Bitmap render(Drawable d, int w, int h) {
@@ -705,6 +824,48 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         return Color.HSVToColor(hsv);
     }
 
+    private static boolean hasAny(String pkg, String[] hints) {
+        for (String h : hints) {
+            if (pkg.contains(h)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Which section of the Applications grid an app belongs to (useful first). */
+    private static int group(String pkg, ApplicationInfo ai) {
+        String p = pkg.toLowerCase(Locale.ROOT);
+        int cat = Build.VERSION.SDK_INT >= 26 && ai != null ? ai.category : -1;
+        if (hasAny(p, MUSIC_HINTS) || cat == ApplicationInfo.CATEGORY_AUDIO) {
+            return G_MUSIC;
+        }
+        if (hasAny(p, VIDEO_HINTS) || cat == ApplicationInfo.CATEGORY_VIDEO) {
+            return G_VIDEO;
+        }
+        if (cat == ApplicationInfo.CATEGORY_GAME || p.contains("game")) {
+            return G_GAMES;
+        }
+        if (hasAny(p, TOOL_HINTS) || cat == ApplicationInfo.CATEGORY_PRODUCTIVITY || cat == ApplicationInfo.CATEGORY_SOCIAL
+                || cat == ApplicationInfo.CATEGORY_NEWS || cat == ApplicationInfo.CATEGORY_IMAGE) {
+            return G_TOOLS;
+        }
+        boolean system = ai != null && (ai.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
+        boolean vendor = p.startsWith("com.cvte.") || p.startsWith("com.local.") || p.startsWith("com.huanglong.")
+                || p.startsWith("com.android.") || p.startsWith("com.google.android.tv");
+        return system || vendor ? G_SYSTEM : G_TOOLS;
+    }
+
+    private static String groupName(int g) {
+        switch (g) {
+            case G_VIDEO: return L.t("Vidéo et streaming", "Video and streaming");
+            case G_MUSIC: return L.t("Musique", "Music");
+            case G_GAMES: return L.t("Jeux", "Games");
+            case G_TOOLS: return L.t("Outils", "Tools");
+            default: return L.t("Système", "System");
+        }
+    }
+
     private static String category(ApplicationInfo ai) {
         if (Build.VERSION.SDK_INT < 26 || ai == null) {
             return L.t("Application", "App");
@@ -759,20 +920,40 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             case KeyEvent.KEYCODE_DPAD_LEFT:
             case KeyEvent.KEYCODE_DPAD_RIGHT: {
                 int d = k == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1;
-                if (onPanel) {   // the top panel: change line, or reach the network button
-                    if (netFocus) {
-                        if (d < 0) {
-                            netFocus = false;
-                            sfx.play(Sfx.MOVE);
-                            focusChanged(false);
-                        } else if (repeat == 0) {
-                            sfx.play(Sfx.BUMP);
+                if (onPanel) {   // the top panel: tabs | island | network | settings
+                    if (topSel != 0) {
+                        int to = topSel;
+                        if (topSel == 1) {
+                            int n = islandSel + d;
+                            if (n < Island.PREV) {
+                                to = 0;
+                            } else if (n > Island.NEXT) {
+                                to = 2;
+                            } else {
+                                islandSel = n;
+                            }
+                        } else if (topSel == 2) {
+                            to = d < 0 ? (islandShown ? 1 : 0) : 3;
+                            if (to == 1) {
+                                islandSel = Island.NEXT;
+                            }
+                        } else if (d < 0) {
+                            to = 2;
+                        } else {
+                            if (repeat == 0) {
+                                sfx.play(Sfx.BUMP);
+                            }
+                            return;
                         }
+                        topSel = to;
+                        sfx.play(Sfx.MOVE);
+                        focusChanged(false);
                         return;
                     }
                     int n = line + d;
                     if (n >= LINES) {
-                        netFocus = true;
+                        topSel = islandShown ? 1 : 2;
+                        islandSel = Island.PREV;
                         sfx.play(Sfx.MOVE);
                         focusChanged(false);
                         return;
@@ -800,7 +981,10 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 return;
             }
             case KeyEvent.KEYCODE_DPAD_UP:
-                if (!onPanel) {
+                if (!onPanel && line == ALL && gridVertical(-1)) {
+                    sfx.play(Sfx.MOVE);
+                    focusChanged(true);
+                } else if (!onPanel) {
                     onPanel = true;
                     sfx.play(Sfx.ROW);
                     focusChanged(true);
@@ -809,9 +993,16 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 }
                 return;
             case KeyEvent.KEYCODE_DPAD_DOWN:
-                if (onPanel) {
+                if (!onPanel && line == ALL) {
+                    if (gridVertical(1)) {
+                        sfx.play(Sfx.MOVE);
+                        focusChanged(true);
+                    } else if (repeat == 0) {
+                        sfx.play(Sfx.BUMP);
+                    }
+                } else if (onPanel) {
                     onPanel = false;
-                    netFocus = false;
+                    topSel = 0;
                     sfx.play(Sfx.ROW);
                     focusChanged(true);
                 } else if (repeat == 0) {
@@ -838,7 +1029,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 }
                 if (onPanel) {
                     onPanel = false;
-                    netFocus = false;
+                    topSel = 0;
                     sfx.play(Sfx.BACK);
                     focusChanged(true);
                 } else if (sel[line] != 0) {
@@ -853,9 +1044,19 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 if (repeat != 0) {
                     return;
                 }
-                if (onPanel && netFocus) {   // OK on the network button: open the drawer
+                if (onPanel && topSel == 1) {   // OK on the island: previous / play-pause / next
+                    sfx.play(Sfx.SELECT);
+                    islandAction();
+                    return;
+                }
+                if (onPanel && topSel == 2) {   // OK on the network button: open the drawer
                     sfx.play(Sfx.SELECT);
                     netPanel.show();
+                    return;
+                }
+                if (onPanel && topSel == 3) {   // OK on the settings button
+                    sfx.play(Sfx.SELECT);
+                    openSettings(null);
                     return;
                 }
                 if (onPanel) {   // OK on a line card: go down into its row
@@ -908,8 +1109,9 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             swapHero(cur, animate);
         }
         hints.setZone(onPanel ? 1 : 0);
-        tabs.setFocused(onPanel && !netFocus);
-        status.setFocused(onPanel && netFocus);
+        tabs.setFocused(onPanel && topSel == 0);
+        status.setFocus(!onPanel ? 0 : topSel == 2 ? 1 : topSel == 3 ? 2 : 0);
+        island.setFocus(onPanel && topSel == 1 ? islandSel : -1);
         kick();
     }
 
@@ -918,7 +1120,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         boolean isPlaying = playing != null && t.pkg != null && t.pkg.equals(playing.pkg);
         String sub;
         if (isPlaying) {
-            sub = L.t("En cours", "Playing");
+            sub = playing.playing ? L.t("En cours", "Playing") : L.t("En pause", "Paused");
             if (playing.title != null && !playing.title.isEmpty()) {
                 sub += "   ·   " + playing.title;
             }
@@ -963,6 +1165,21 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     // ---------------------------------------------------------------- motion
 
     private float target(int r) {
+        if (r == ALL) {   // the grid scrolls vertically: keep the focused row (and its title) on screen
+            if (apps.isEmpty()) {
+                return 0;
+            }
+            Tile t = apps.get(Math.min(sel[ALL], apps.size() - 1));
+            float top = t.gy - GRID_HEAD - 20, bottom = t.gy + 169 + 90;
+            float cur = scroll[ALL];
+            if (top - cur < GRID_Y) {
+                cur = top - GRID_Y + (t.gy - GRID_HEAD - 20 <= GRID_Y ? 0 : 0);
+            }
+            if (bottom - cur > 1010) {
+                cur = bottom - 1010;
+            }
+            return Math.max(0, cur);
+        }
         return sel[r] * (float) (TILE_IW + GAP);
     }
 
@@ -995,8 +1212,61 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
         boolean appearing = false;
         tabs.setWeights(rowAlpha);
+        // the hero belongs to the rows; the Applications grid takes the whole screen
+        float heroA = 1f - rowAlpha[ALL];
+        heroTitle.setAlpha(heroA);
+        heroSub.setAlpha(heroA);
+        actionBtn.setAlpha(heroA);
+        for (int i = 0; i < heads.size(); i++) {
+            TextView h = heads.get(i);
+            float hy = headY.get(i) - scroll[ALL] + 14 + (1f - rowAlpha[ALL]) * 30f;
+            h.setTranslationY(hy);
+            float edge = Math.max(0f, Math.min(1f, (hy - (GRID_Y - 60)) / 50f))
+                    * Math.max(0f, Math.min(1f, (990f - hy) / 60f));
+            h.setAlpha(rowAlpha[ALL] * edge);
+        }
         for (int r = 0; r < LINES; r++) {
             List<Tile> row = lines[r];
+            if (r == ALL) {
+                for (int i = 0; i < row.size(); i++) {
+                    Tile t = row.get(i);
+                    float tf = i == sel[r] ? 1f : 0f;
+                    float tr = (i == sel[r] && line == r && !onPanel) ? 1f : 0f;
+                    float of = t.f, or = t.ring;
+                    t.f = Math.abs(tf - t.f) < .002f ? tf : t.f + (tf - t.f) * kf;
+                    t.ring = Math.abs(tr - t.ring) < .004f ? tr : t.ring + (tr - t.ring) * kf;
+                    moving |= t.f != tf || t.ring != tr || t.animating();
+                    float w = GRID_W + 34f * t.f;
+                    float s = (w / t.fw) * t.pressScale();
+                    float hgt = t.fh * s;
+                    t.setScaleX(s);
+                    t.setScaleY(s);
+                    t.setTranslationX(t.gx - (w * t.pressScale() - GRID_W) / 2f);
+                    float y = t.gy - scroll[r] - (hgt - 169) / 2f + (1f - rowAlpha[r]) * 40f;
+                    t.setTranslationY(y);
+                    long at = t.getTag() instanceof Long ? (Long) t.getTag() : 0L;
+                    float a = Math.max(0f, Math.min(1f, (now - at) / 480f));
+                    if (a < 1f) {
+                        appearing = true;
+                    }
+                    float edge = Math.max(0f, Math.min(1f, (y - (GRID_Y - 90)) / 70f))
+                            * Math.max(0f, Math.min(1f, (1040f - (y + hgt + 40)) / 90f));   // above the hints
+                    float va = a * rowAlpha[r] * edge;
+                    float cap = rowAlpha[r];
+                    if (Math.abs(cap - t.caption) > .004f) {
+                        t.caption = cap;
+                        t.invalidate();
+                    }
+                    t.setAlpha(va);
+                    t.setVisibility(va < .004f || y > 1090 || (DBG & 16) != 0 ? View.INVISIBLE : View.VISIBLE);
+                    if (of != t.f || or != t.ring) {
+                        if ((DBG & 4) == 0) {
+                            t.invalidate();
+                        }
+                    }
+                }
+                continue;
+            }
             float x = ANCHOR - scroll[r];
             float iw = TILE_IW;
             // the row being left sinks and fades; the row being shown rises into place
@@ -1226,12 +1496,20 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
     // ---------------------------------------------------------------- small painted views
 
-    /** Top-right: network icon + name, a hairline, then the clock with the date under it. */
+    /**
+     * Top-right: the network button (icon + name, or icon only while the island is shown), the
+     * settings button, then the clock with the date under it. focus: 0 none, 1 network, 2 settings.
+     */
     static final class StatusView extends View {
         private final TextPaint clock = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
         private final TextPaint small = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
         private String time = "", date = "", net = "";
         private int state = Glyphs.NET_OFFLINE;
+        private int focus;
+        private boolean compact;
+        private final float[] ring = new float[3];
+        private final Paint ringP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF ringR = new RectF();
 
         StatusView(Context c) {
             super(c);
@@ -1250,13 +1528,16 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             invalidate();
         }
 
-        private boolean focused;
-        private final Paint ringP = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final RectF ringR = new RectF();
+        void setFocus(int f) {
+            if (f != focus) {
+                focus = f;
+                invalidate();
+            }
+        }
 
-        void setFocused(boolean f) {
-            if (f != focused) {
-                focused = f;
+        void setCompact(boolean c) {
+            if (c != compact) {
+                compact = c;
                 invalidate();
             }
         }
@@ -1267,8 +1548,30 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             invalidate();
         }
 
+        private void button(Canvas c, RectF r, float on) {
+            ringP.setStyle(Paint.Style.FILL);
+            ringP.setColor(Tile.blend(0x14FFFFFF, 0x40FFFFFF, on));
+            c.drawRoundRect(r, r.height() / 2, r.height() / 2, ringP);
+            if (on > .01f) {
+                ringP.setStyle(Paint.Style.STROKE);
+                ringP.setStrokeWidth(3.5f);
+                ringP.setColor(((int) (255 * on) << 24) | 0xFFFFFF);
+                c.drawRoundRect(r, r.height() / 2, r.height() / 2, ringP);
+            }
+        }
+
         @Override
         protected void onDraw(Canvas c) {
+            boolean anim = false;
+            for (int i = 1; i < 3; i++) {
+                float t = focus == i ? 1f : 0f;
+                ring[i] += (t - ring[i]) * .35f;
+                if (Math.abs(t - ring[i]) > .01f) {
+                    anim = true;
+                } else {
+                    ring[i] = t;
+                }
+            }
             float right = getWidth();
             boolean hasDate = !date.isEmpty();
             float base = hasDate ? 48 : 58;
@@ -1279,19 +1582,23 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 c.drawText(date, right - dw, 82, small);
             }
             float x = right - Math.max(tw, dw) - 30;
-            float nw = small.measureText(net);
-            c.drawText(net, x - nw, base - 8, small);
-            Glyphs.drawNet(c, state, x - nw - 28, base - 16, 32, 0xFFF4F6FA, 0x40F4F6FA);
-            // the network part is a button (opens the network drawer): glass pill, white ring when focused
-            ringR.set(x - nw - 58, base - 46, x + 16, base + 12);
-            ringP.setStyle(Paint.Style.FILL);
-            ringP.setColor(focused ? 0x40FFFFFF : 0x14FFFFFF);
-            c.drawRoundRect(ringR, 29, 29, ringP);
-            if (focused) {
-                ringP.setStyle(Paint.Style.STROKE);
-                ringP.setStrokeWidth(3.5f);
-                ringP.setColor(0xFFFFFFFF);
-                c.drawRoundRect(ringR, 29, 29, ringP);
+            // settings button
+            ringR.set(x - 58, base - 46, x, base + 12);
+            button(c, ringR, ring[2]);
+            Glyphs.draw(c, Glyphs.GEAR, x - 29, base - 17, 32, 0xFFF4F6FA);
+            x -= 58 + 14;
+            // network button
+            String name = compact ? "" : TextUtils.ellipsize(net, small, 260, TextUtils.TruncateAt.END).toString();
+            float nw = name.isEmpty() ? 0 : small.measureText(name) + 12;
+            float pw = 58 + nw + (name.isEmpty() ? 0 : 14);
+            ringR.set(x - pw, base - 46, x, base + 12);
+            button(c, ringR, ring[1]);
+            Glyphs.drawNet(c, state, x - pw + 29, base - 16, 32, 0xFFF4F6FA, 0x40F4F6FA);
+            if (!name.isEmpty()) {
+                c.drawText(name, x - pw + 54, base - 8, small);
+            }
+            if (anim) {
+                postInvalidateOnAnimation();
             }
         }
     }
@@ -1357,8 +1664,8 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
      * has focus the pill takes the white focus ring.
      */
     static final class LineTabs extends View {
-        private final String[] names = {L.t("Récents", "Recent"), L.t("Applications", "Apps"),
-                L.t("Entrées et fonctions", "Inputs and features")};
+        private final String[] names = {L.t("Récents", "Recent"), L.t("Applis", "Apps"),
+                L.t("Entrées", "Inputs")};
         private final TextPaint p = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
         private final Paint pill = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF r = new RectF();

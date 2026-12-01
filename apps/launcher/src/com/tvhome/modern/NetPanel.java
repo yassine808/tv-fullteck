@@ -56,7 +56,7 @@ import java.util.Map;
  */
 public class NetPanel extends FrameLayout {
 
-    public static final int W = 720;
+    public static final int W = 780;
     private static final int TOGGLE = 1, NET = 2, ADVANCED = 3;
 
     /** One line of the list. */
@@ -94,6 +94,8 @@ public class NetPanel extends FrameLayout {
     // cable / current state, refreshed on every update
     private boolean cablePlugged, cableActive, wifiOn;
     private String currentSsid, ip;
+    private boolean online;
+    private int curRssi, curMhz, curMbps;
 
     public NetPanel(Context c, Host host) {
         super(c);
@@ -103,7 +105,8 @@ public class NetPanel extends FrameLayout {
         setVisibility(GONE);
 
         scrim = new View(c);
-        scrim.setBackgroundColor(0x99000000);
+        scrim.setBackground(new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, new int[]{0xD9000000, 0x99000000, 0x66000000}));
         addView(scrim, new LayoutParams(-1, -1));
 
         sheet = new FrameLayout(c) {
@@ -113,19 +116,29 @@ public class NetPanel extends FrameLayout {
                 setWillNotDraw(false);
             }
 
+            private final RectF rr = new RectF();
+
             @Override
             protected void onDraw(Canvas cv) {
-                // smoked glass in the home's palette: deep navy, warmer where the stage light enters
-                p.setShader(new LinearGradient(0, 0, 0, getHeight(), 0xFF17161B, 0xFF0D0F16, Shader.TileMode.CLAMP));
-                cv.drawRect(0, 0, getWidth(), getHeight(), p);
-                p.setShader(new android.graphics.RadialGradient(getWidth() * .3f, -40, getWidth() * .9f,
-                        new int[]{0x2EF2BCA6, 0x0CF2BCA6, 0}, new float[]{0f, .45f, 1f}, Shader.TileMode.CLAMP));
-                cv.drawRect(0, 0, getWidth(), getHeight(), p);
-                p.setShader(new LinearGradient(getWidth() - 60, 0, getWidth(), 0, 0x00000000, 0x22000000, Shader.TileMode.CLAMP));
-                cv.drawRect(0, 0, getWidth(), getHeight(), p);
+                // a floating sheet of dark glass: deep navy, warm where the stage light enters, hairline rim
+                float w = getWidth(), h = getHeight();
+                rr.set(28, 28, w - 8, h - 28);
+                p.setAntiAlias(true);
                 p.setShader(null);
-                p.setColor(0x24FFFFFF);
-                cv.drawRect(getWidth() - 1.5f, 0, getWidth(), getHeight(), p);
+                p.setColor(0x66000000);
+                cv.drawRoundRect(rr.left + 6, rr.top + 10, rr.right + 14, rr.bottom + 14, 44, 44, p);
+                p.setColor(0xFFFFFFFF);   // the paint's alpha would multiply the gradients
+                p.setShader(new LinearGradient(0, rr.top, 0, rr.bottom, 0xFF19181E, 0xFF0C0E15, Shader.TileMode.CLAMP));
+                cv.drawRoundRect(rr, 40, 40, p);
+                p.setShader(new android.graphics.RadialGradient(w * .25f, rr.top - 60, w * 1.0f,
+                        new int[]{0x33F2BCA6, 0x0EF2BCA6, 0}, new float[]{0f, .45f, 1f}, Shader.TileMode.CLAMP));
+                cv.drawRoundRect(rr, 40, 40, p);
+                p.setShader(null);
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(1.5f);
+                p.setColor(0x2BFFFFFF);
+                cv.drawRoundRect(rr, 40, 40, p);
+                p.setStyle(Paint.Style.FILL);
             }
         };
         addView(sheet, new LayoutParams(W, -1, Gravity.START));
@@ -149,9 +162,9 @@ public class NetPanel extends FrameLayout {
             }
             return false;
         });
-        LayoutParams pl = new LayoutParams(W - 120, 80);
-        pl.leftMargin = 60;
-        pl.topMargin = 250;
+        LayoutParams pl = new LayoutParams(W - 170, 84);
+        pl.leftMargin = 84;
+        pl.topMargin = 360;
         sheet.addView(password, pl);
     }
 
@@ -267,7 +280,11 @@ public class NetPanel extends FrameLayout {
         WifiInfo wi = wm == null ? null : wm.getConnectionInfo();
         if (wi != null && wi.getNetworkId() != -1 && wi.getSSID() != null && !wi.getSSID().contains("unknown ssid")) {
             currentSsid = wi.getSSID().replace("\"", "");
+            curRssi = wi.getRssi();
+            curMhz = wi.getFrequency();
+            curMbps = wi.getLinkSpeed();
         }
+        online = nc != null && nc.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
 
         Map<String, Integer> saved = new HashMap<>();
         try {
@@ -545,101 +562,174 @@ public class NetPanel extends FrameLayout {
         private final TextPaint head = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF r = new RectF();
-        private static final int X = 60, ROW_H = 86;
+        private static final int X = 60, ROW_H = 92;
 
         ListView(Context c) {
             super(c);
             title.setTypeface(Fonts.get("sans-serif-light"));
-            title.setTextSize(64);
+            title.setTextSize(58);
             title.setLetterSpacing(-.01f);
             title.setColor(0xFFFFFFFF);
             label.setTypeface(Fonts.get("sans-serif-medium"));
             label.setTextSize(29);
             small.setTypeface(Fonts.get("sans-serif"));
             small.setTextSize(23);
-            head.setTypeface(Fonts.get("sans-serif-medium"));
-            head.setTextSize(21);
-            head.setLetterSpacing(.12f);
+            head.setTypeface(Fonts.get("semibold"));
+            head.setTextSize(18);
+            head.setLetterSpacing(.16f);
             head.setColor(0x8CF4F6FA);
+        }
+
+        private void hint(Canvas c, float x, float y, int glyph, String t) {
+            Glyphs.draw(c, glyph, x + 14, y - 8, 28, 0x99F4F6FA);
+            small.setColor(0x8CF4F6FA);
+            c.drawText(t, x + 40, y, small);
+        }
+
+        private float hintW(String t) {
+            return 40 + small.measureText(t) + 34;
+        }
+
+        /** Four signal segments, filled up to `bars`. */
+        private void meter(Canvas c, float x, float y, int bars, int on) {
+            for (int i = 0; i < 4; i++) {
+                fill.setColor(i < bars ? on : 0x26FFFFFF);
+                c.drawRoundRect(x + i * 30, y, x + i * 30 + 24, y + 6, 3, 3, fill);
+            }
         }
 
         @Override
         protected void onDraw(Canvas c) {
-            float w = getWidth();
-            c.drawText(L.t("Réseau", "Network"), X, 128, title);
+            float w = getWidth() - 36;   // inside the floating sheet
+            float L0 = X + 24, R0 = w - 34;
+            c.drawText(L.t("Réseau", "Network"), L0, 132, title);
+            small.setColor(0x8CF4F6FA);
+            String state = cableActive ? L.t("Connecté par câble", "Connected by cable")
+                    : currentSsid != null ? (online ? L.t("Connecté à Internet", "Connected to the Internet") : L.t("Connecté, sans Internet", "Connected, no Internet"))
+                    : wifiOn ? L.t("Non connecté", "Not connected") : L.t("Wi-Fi coupé", "Wi-Fi off");
+            c.drawText(state, L0 + 2, 172, small);
 
-            // cable card
-            float y = 160;
-            r.set(X - 20, y, w - 40, y + 118);
-            Glass.card(c, r, 26);
-            Glyphs.drawNet(c, Glyphs.NET_ETHERNET, X + 22, y + 59, 44,
-                    cablePlugged ? 0xFFFFFFFF : 0x80F4F6FA, 0x40F4F6FA);
+            // ---- the connection card: what the TV is on now, and the cable underneath
+            float y = 204;
+            r.set(L0 - 22, y, R0 + 6, y + 190);
+            Glass.card(c, r, 30);
+            boolean onCable = cableActive;
+            boolean on = onCable || currentSsid != null;
+            int tint = onCable ? 0xFFD08A3C : 0xFF2F9C8F;
+            float cx = L0 + 38, cy = y + 66;
+            fill.setShader(new android.graphics.RadialGradient(cx, cy, 44,
+                    on ? ((tint & 0x00FFFFFF) | 0xCC000000) : 0x33FFFFFF, on ? ((tint & 0x00FFFFFF) | 0x55000000) : 0x14FFFFFF, Shader.TileMode.CLAMP));
+            c.drawCircle(cx, cy, 40, fill);
+            fill.setShader(null);
+            int bars = curRssi > -58 ? 4 : curRssi > -67 ? 3 : curRssi > -76 ? 2 : 1;
+            Glyphs.drawNet(c, onCable ? Glyphs.NET_ETHERNET : on ? bars : Glyphs.NET_OFFLINE, cx, cy - 2, 42, 0xFFFFFFFF, 0x55FFFFFF);
             label.setColor(0xFFFFFFFF);
-            c.drawText(L.t("Câble Ethernet", "Ethernet cable"), X + 70, y + 50, label);
-            String cs = !cablePlugged ? L.t("Non branché", "Not plugged in")
-                    : cableActive ? L.t("Branché · connecté", "Plugged in · connected") + (ip != null ? "  ·  " + ip : "")
-                    : L.t("Branché · pas de connexion", "Plugged in · no connection");
-            small.setColor(cablePlugged ? (cableActive ? 0xFFF2C66A : 0xFFF4F6FA) : 0x99F4F6FA);
-            if (cablePlugged && cableActive) {
-                fill.setColor(0xFFF2B233);
-                c.drawCircle(X + 76, y + 83, 6, fill);
+            label.setTextSize(31);
+            String name = onCable ? L.t("Câble Ethernet", "Ethernet cable") : currentSsid != null ? currentSsid : L.t("Aucune connexion", "No connection");
+            c.drawText(TextUtils.ellipsize(name, label, R0 - L0 - 120, TextUtils.TruncateAt.END).toString(), L0 + 100, y + 58, label);
+            label.setTextSize(29);
+            small.setColor(on ? (online ? 0xFFF2C66A : 0xFFF4F6FA) : 0x99F4F6FA);
+            String sub = on ? (ip != null ? ip : "—") : (wifiOn ? L.t("Choisissez un réseau ci-dessous", "Choose a network below") : L.t("Activez le Wi-Fi ou branchez le câble", "Turn Wi-Fi on or plug the cable in"));
+            if (on && !onCable && curMhz > 0) {
+                sub += "  ·  " + (curMhz > 4900 ? "5 GHz" : "2,4 GHz") + (curMbps > 0 ? "  ·  " + curMbps + " Mb/s" : "");
             }
-            c.drawText(cs, X + 70 + (cablePlugged && cableActive ? 18 : 0), y + 91, small);
+            c.drawText(sub, L0 + 100, y + 94, small);
+            if (on && !onCable) {
+                meter(c, L0 + 100, y + 112, bars, 0xFFF2C66A);
+            }
+            // cable line at the bottom of the card
+            fill.setColor(0x14FFFFFF);
+            c.drawRect(L0 - 2, y + 142, R0 - 14, y + 143.5f, fill);
+            Glyphs.drawNet(c, Glyphs.NET_ETHERNET, L0 + 14, y + 166, 26, cablePlugged ? 0xFFFFFFFF : 0x80F4F6FA, 0x40F4F6FA);
+            small.setColor(cablePlugged ? 0xFFF4F6FA : 0x80F4F6FA);
+            String cs = !cablePlugged ? L.t("Câble : non branché", "Cable: not plugged in")
+                    : cableActive ? L.t("Câble : branché, utilisé", "Cable: plugged in, in use")
+                    : L.t("Câble : branché, pas de connexion", "Cable: plugged in, no connection");
+            c.drawText(cs, L0 + 44, y + 174, small);
+            if (cablePlugged) {
+                fill.setColor(cableActive ? 0xFFF2B233 : 0xFFE0675C);
+                c.drawCircle(R0 - 24, y + 166, 6, fill);
+            }
 
             if (editing && pending != null) {
-                c.drawText(L.t("Mot de passe pour ", "Password for ") + pending.ssid, X, 236, small);
+                label.setColor(0xFFFFFFFF);
+                c.drawText(L.t("Mot de passe pour ", "Password for ") + pending.ssid, L0, 340, label);
                 small.setColor(0x99F4F6FA);
-                c.drawText(L.t("OK pour se connecter · RETOUR pour annuler", "OK to connect · BACK to cancel"), X, 370, small);
+                c.drawText(L.t("Au moins 8 caractères. OK pour se connecter, RETOUR pour annuler.", "At least 8 characters. OK to connect, BACK to cancel."), L0, 486, small);
                 drawMessage(c, w);
                 return;
             }
 
-            // rows (scroll so the focused one stays visible)
-            float top = 310, bottom = getHeight() - 120;
-            int visible = (int) ((bottom - top) / ROW_H);
+            // ---- rows (scroll so the focused one stays visible)
+            float top = 420, bottom = getHeight() - 132;
+            int visible = (int) ((bottom - top - 50) / ROW_H);
             int first = Math.max(0, Math.min(focus - visible + 2, rows.size() - visible));
             first = Math.max(0, first);
             boolean headed = false;
             float ry = top;
+            int nNets = 0;
+            for (Row row : rows) {
+                if (row.type == NET) {
+                    nNets++;
+                }
+            }
             for (int i = first; i < rows.size() && ry + ROW_H <= bottom + 4; i++) {
                 Row row = rows.get(i);
                 if (row.type == NET && !headed) {
-                    c.drawText(L.t("RÉSEAUX DISPONIBLES", "AVAILABLE NETWORKS"), X, ry + 30, head);
-                    ry += 46;
+                    c.drawText(L.t("RÉSEAUX DISPONIBLES", "AVAILABLE NETWORKS") + "  ·  " + nNets, L0, ry + 30, head);
+                    ry += 50;
+                    headed = true;
+                } else if (row.type == ADVANCED && !headed) {
+                    ry += 12;
                     headed = true;
                 }
                 boolean f = i == focus;
-                r.set(X - 20, ry, w - 40, ry + ROW_H - 10);
+                r.set(L0 - 22, ry, R0 + 6, ry + ROW_H - 12);
                 if (f) {
-                    Glass.focus(c, r, 22, 1f);
+                    Glass.focus(c, r, 24, 1f);
+                } else if (row.type == TOGGLE) {
+                    Glass.card(c, r, 24);
                 }
-                float mid = ry + (ROW_H - 10) / 2f;
-                label.setColor(f ? 0xFFFFFFFF : 0xD9F4F6FA);
+                float mid = ry + (ROW_H - 12) / 2f;
+                label.setColor(f ? 0xFFFFFFFF : 0xE0F4F6FA);
                 if (row.type == TOGGLE) {
-                    Glyphs.draw(c, Glyphs.WIFI, X + 22, mid, 40, 0xFFF4F6FA);
-                    c.drawText("Wi-Fi", X + 70, mid + 10, label);
-                    Glass.toggle(c, w - 40 - 32 - 76, mid - 20, wifiOn, f);
+                    Glyphs.draw(c, Glyphs.WIFI, L0 + 18, mid, 38, 0xFFF4F6FA);
+                    c.drawText("Wi-Fi", L0 + 64, mid + 10, label);
+                    Glass.toggle(c, R0 - 86, mid - 20, wifiOn, f);
                 } else if (row.type == NET) {
-                    Glyphs.drawNet(c, row.bars, X + 22, mid - 2, 40, 0xFFF4F6FA, 0x40F4F6FA);
-                    String name = TextUtils.ellipsize(row.ssid, label, w - 300, TextUtils.TruncateAt.END).toString();
-                    c.drawText(name, X + 70, mid - 4, label);
+                    Glyphs.drawNet(c, row.bars, L0 + 18, mid - 2, 38, 0xFFF4F6FA, 0x40F4F6FA);
+                    String nm = TextUtils.ellipsize(row.ssid, label, R0 - L0 - 190, TextUtils.TruncateAt.END).toString();
+                    c.drawText(nm, L0 + 64, mid - 3, label);
                     small.setColor(row.current ? 0xFFF2C66A : 0x99F4F6FA);
-                    c.drawText(row.sub, X + 70, mid + 28, small);
+                    c.drawText(row.sub, L0 + 64, mid + 28, small);
+                    float rx = R0 - 30;
+                    if (row.current) {
+                        fill.setColor(0xFFF2C66A);
+                        c.drawCircle(rx, mid, 17, fill);
+                        Glyphs.draw(c, Glyphs.CHECK, rx, mid, 24, 0xFF1A1508);
+                        rx -= 50;
+                    }
                     if (row.lock) {
-                        drawLock(c, w - 40 - 52, mid, f ? 0xFFFFFFFF : 0x99F4F6FA);
+                        drawLock(c, rx, mid, f ? 0xFFFFFFFF : 0x99F4F6FA);
                     }
                 } else {
-                    Glyphs.draw(c, Glyphs.GEAR, X + 22, mid, 40, 0xFFF4F6FA);
-                    c.drawText(L.t("Paramètres réseau avancés", "Advanced network settings"), X + 70, mid + 10, label);
+                    Glyphs.draw(c, Glyphs.GEAR, L0 + 18, mid, 36, 0xCCF4F6FA);
+                    c.drawText(L.t("Paramètres réseau avancés", "Advanced network settings"), L0 + 64, mid + 10, label);
                 }
                 ry += ROW_H;
             }
             if (!wifiOn) {
                 small.setColor(0x99F4F6FA);
-                c.drawText(L.t("Activez le Wi-Fi pour voir les réseaux.", "Turn Wi-Fi on to see networks."), X, top + ROW_H + 40, small);
+                c.drawText(L.t("Activez le Wi-Fi pour voir les réseaux.", "Turn Wi-Fi on to see networks."), L0, top + ROW_H + 40, small);
             }
-            small.setColor(0x80F4F6FA);
-            c.drawText(L.t("OK : choisir  ·  MENU : oublier  ·  RETOUR : fermer", "OK: choose  ·  MENU: forget  ·  BACK: close"), X, getHeight() - 60, small);
+            // ---- hints
+            float hx = L0 - 6, hy = getHeight() - 74;
+            String a1 = L.t("Choisir", "Choose"), a2 = L.t("Oublier", "Forget"), a3 = L.t("Fermer", "Close");
+            hint(c, hx, hy, Glyphs.BTN_OK, a1);
+            hx += hintW(a1);
+            hint(c, hx, hy, Glyphs.BTN_MENU, a2);
+            hx += hintW(a2);
+            hint(c, hx, hy, Glyphs.BTN_BACK, a3);
             drawMessage(c, w);
         }
 
@@ -653,11 +743,11 @@ public class NetPanel extends FrameLayout {
                 return;
             }
             float a = Math.min(1f, Math.min(age * 8f, (1f - age) * 5f));
-            r.set(X - 20, getHeight() - 200, w - 40, getHeight() - 130);
+            r.set(X + 2, getHeight() - 210, w - 34, getHeight() - 140);
             Glass.pill(c, r, a);
             label.setColor(((int) (255 * a) << 24) | 0xFFFFFF);
-            c.drawText(TextUtils.ellipsize(message, label, w - 140, TextUtils.TruncateAt.END).toString(),
-                    X, getHeight() - 154, label);
+            c.drawText(TextUtils.ellipsize(message, label, w - 180, TextUtils.TruncateAt.END).toString(),
+                    X + 34, getHeight() - 164, label);
             postInvalidateOnAnimation();
         }
 

@@ -15,7 +15,8 @@ public final class Glyphs {
     public static final int HDMI = 1, SHARE = 2, GLOBE = 3, GEAR = 4, GRID = 5,
             BTN_OK = 6, BTN_MENU = 7, BTN_LR = 8, BTN_BACK = 9, BTN_UD = 10, DOTS = 11,
             SLIDERS = 12, MOON = 13, SOUND = 14, DISPLAY = 15, WIFI = 16, INFO = 17, LANG = 18,
-            SHIELD = 19;
+            SHIELD = 19, POWER = 20, BT = 21, CLOCK = 22, USER = 23, PICTURE = 24, PLAY = 25, PAUSE = 26,
+            NEXT = 27, PREV = 28, APPS = 29, CHECK = 30, KEYBOARD = 31, MUSIC = 32;
 
     /** Network status icons (Windows-tray style). */
     public static final int NET_OFFLINE = -1, NET_ETHERNET = 100;   // 0..4 = Wi-Fi bars
@@ -234,6 +235,104 @@ public final class Glyphs {
                 c.drawPath(PATH, P);
                 c.drawLine(8.5f, 12, 11, 14.5f, P);
                 c.drawLine(11, 14.5f, 15.8f, 9.5f, P);
+                break;
+            case POWER:
+                R.set(4.6f, 5.2f, 19.4f, 20f);
+                c.drawArc(R, -55, 290, false, P);
+                c.drawLine(12, 3.2f, 12, 11.6f, P);
+                break;
+            case BT:
+                PATH.reset();
+                PATH.moveTo(7, 7.6f);
+                PATH.lineTo(16.6f, 16.2f);
+                PATH.lineTo(12, 20.4f);
+                PATH.lineTo(12, 3.6f);
+                PATH.lineTo(16.6f, 7.8f);
+                PATH.lineTo(7, 16.4f);
+                c.drawPath(PATH, P);
+                break;
+            case CLOCK:
+                c.drawCircle(12, 12, 9, P);
+                c.drawLine(12, 7, 12, 12, P);
+                c.drawLine(12, 12, 15.4f, 14, P);
+                break;
+            case USER:
+                c.drawCircle(12, 8.6f, 3.8f, P);
+                PATH.reset();
+                PATH.moveTo(4.6f, 20);
+                PATH.cubicTo(5.4f, 15.6f, 8.4f, 13.8f, 12, 13.8f);
+                PATH.cubicTo(15.6f, 13.8f, 18.6f, 15.6f, 19.4f, 20);
+                c.drawPath(PATH, P);
+                break;
+            case PICTURE:
+                R.set(3, 5, 21, 19);
+                c.drawRoundRect(R, 2.2f, 2.2f, P);
+                PATH.reset();
+                PATH.moveTo(3.6f, 17.4f);
+                PATH.lineTo(9, 11.6f);
+                PATH.lineTo(13, 15.4f);
+                PATH.lineTo(15.6f, 12.8f);
+                PATH.lineTo(20.4f, 17.4f);
+                c.drawPath(PATH, P);
+                c.drawCircle(16, 8.8f, 1.5f, P);
+                break;
+            case PLAY:
+                P.setStyle(Paint.Style.FILL);
+                PATH.reset();
+                PATH.moveTo(8, 5.2f);
+                PATH.lineTo(19, 12);
+                PATH.lineTo(8, 18.8f);
+                PATH.close();
+                c.drawPath(PATH, P);
+                break;
+            case PAUSE:
+                P.setStyle(Paint.Style.FILL);
+                R.set(6.5f, 5.2f, 10, 18.8f);
+                c.drawRoundRect(R, 1, 1, P);
+                R.set(14, 5.2f, 17.5f, 18.8f);
+                c.drawRoundRect(R, 1, 1, P);
+                break;
+            case NEXT:
+            case PREV:
+                if (type == PREV) {
+                    c.scale(-1, 1, 12, 12);
+                }
+                P.setStyle(Paint.Style.FILL);
+                PATH.reset();
+                PATH.moveTo(5.5f, 6);
+                PATH.lineTo(15, 12);
+                PATH.lineTo(5.5f, 18);
+                PATH.close();
+                c.drawPath(PATH, P);
+                R.set(15.6f, 6, 18.4f, 18);
+                c.drawRoundRect(R, 1, 1, P);
+                break;
+            case APPS:
+                for (int i = 0; i < 3; i++) {
+                    for (int j = 0; j < 3; j++) {
+                        R.set(4 + i * 6.2f, 4 + j * 6.2f, 7.8f + i * 6.2f, 7.8f + j * 6.2f);
+                        c.drawRoundRect(R, 1.2f, 1.2f, P);
+                    }
+                }
+                break;
+            case CHECK:
+                c.drawLine(5.4f, 12.6f, 9.8f, 17, P);
+                c.drawLine(9.8f, 17, 18.8f, 7.4f, P);
+                break;
+            case KEYBOARD:
+                R.set(2.8f, 6.4f, 21.2f, 17.6f);
+                c.drawRoundRect(R, 2, 2, P);
+                for (int i = 0; i < 5; i++) {
+                    c.drawPoint(6.4f + i * 2.8f, 10, P);
+                }
+                c.drawLine(8.4f, 14, 15.6f, 14, P);
+                break;
+            case MUSIC:
+                c.drawLine(9.4f, 17, 9.4f, 5.6f, P);
+                c.drawLine(9.4f, 5.6f, 19, 4, P);
+                c.drawLine(19, 4, 19, 15.4f, P);
+                c.drawCircle(7.2f, 17, 2.4f, P);
+                c.drawCircle(16.8f, 15.4f, 2.4f, P);
                 break;
             case INFO:
                 c.drawCircle(12, 12, 9, P);

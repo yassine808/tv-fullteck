@@ -37,9 +37,14 @@ public final class Prefs {
     public static final String LANG = "lang";                   // 0 French, 1 English (L.NAMES)
     // privacy
     public static final String ADBLOCK = "adblock";             // 1 = system-wide hosts ad block on
+    // power button (read by /system/bin/power_key.sh)
+    public static final String POWER_SHORT = "power_short";     // one press: 0 standby, 1 power off
+    public static final String POWER_LONG = "power_long";       // long press: 0 power off, 1 power menu, 2 nothing
+    public static final String POWER_ANIM = "power_anim";       // 1 = play the goodbye animation first
 
     public static final String[] KEYS = {DREAM_MIN, SLEEP_MIN, DREAM_ANIM, DREAM_PRAYERS, DREAM_HIJRI, DREAM_DIM,
-            SFX, SFX_LEVEL, SFX_INTRO, CLOCK24, PARTICLES, MOTION, ART, SHOW_DATE, LANG, ADBLOCK};
+            SFX, SFX_LEVEL, SFX_INTRO, CLOCK24, PARTICLES, MOTION, ART, SHOW_DATE, LANG, ADBLOCK,
+            POWER_SHORT, POWER_LONG, POWER_ANIM};
 
     private Prefs() {
     }
@@ -52,6 +57,8 @@ public final class Prefs {
             case SFX_LEVEL: return 2;
             case LANG: return 0;
             case ADBLOCK: return 1;
+            case POWER_SHORT: return 0;
+            case POWER_LONG: return 0;
             default: return 1;
         }
     }
