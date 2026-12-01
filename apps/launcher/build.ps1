@@ -68,6 +68,18 @@ try {
     Pop-Location
 }
 
+# assets (the Manrope font) go in stored with jar: aapt2 mangles asset paths on Windows
+if (Test-Path "$root\assets") {
+    Write-Host "=== add assets ==="
+    Push-Location $root
+    try {
+        & "$jdk\jar.exe" uf0 "$out\unsigned.apk" assets
+        if ($LASTEXITCODE -ne 0) { throw "jar assets failed" }
+    } finally {
+        Pop-Location
+    }
+}
+
 Write-Host "=== zipalign ==="
 & "$bt\zipalign.exe" -f -p 4 "$out\unsigned.apk" "$out\aligned.apk"
 if ($LASTEXITCODE -ne 0) { throw "zipalign failed" }

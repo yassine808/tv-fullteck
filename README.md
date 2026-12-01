@@ -1989,3 +1989,13 @@ Reference vs capture after 9 rounds: band median y .57-.67 vs .58-.65, contrast 
 Changes: 150 motes (was 300) in five measured clumps, drawn as warm copper soft discs; light from just above
 the top edge at 17 % across as seven broad beams fanning both ways; neutral grey haze low on the left; lighter
 navy ground. App-only change. Revert: `git revert` this commit, rebuild, reinstall `apps/launcher/tvhome.apk`.
+
+### Manrope type, and Réglages + network drawer restyled on the home's glass (2026-12-01)
+
+The launcher now carries its own type: Manrope, variable, SIL Open Font License (`apps/launcher/assets/fonts/`,
+licence alongside, 165 kB, added stored by `build.ps1` with `jar uf0` as the CI build already did for assets).
+`Fonts.java` cuts it at 300/400/600/700 and falls back to the system face if loading fails. New `Glass.java`
+holds the home's surfaces (smoked-glass card, focus ring 7 px off the surface, pill, toggle); Réglages puts each
+category's options on one glass card with hairlines and the home's focus ring, and the network drawer uses the
+same card, ring, toggle and toast on an opaque warm-navy sheet. Verified on the TV: home 60 fps, 0 gaps > 25 ms;
+Réglages and the drawer open, no crash in logcat. Revert: `git revert` this commit, rebuild, reinstall.

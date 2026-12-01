@@ -115,10 +115,16 @@ public class NetPanel extends FrameLayout {
 
             @Override
             protected void onDraw(Canvas cv) {
-                p.setShader(new LinearGradient(0, 0, getWidth(), 0, 0xFF141821, 0xFF101420, Shader.TileMode.CLAMP));
+                // smoked glass in the home's palette: deep navy, warmer where the stage light enters
+                p.setShader(new LinearGradient(0, 0, 0, getHeight(), 0xFF17161B, 0xFF0D0F16, Shader.TileMode.CLAMP));
+                cv.drawRect(0, 0, getWidth(), getHeight(), p);
+                p.setShader(new android.graphics.RadialGradient(getWidth() * .3f, -40, getWidth() * .9f,
+                        new int[]{0x2EF2BCA6, 0x0CF2BCA6, 0}, new float[]{0f, .45f, 1f}, Shader.TileMode.CLAMP));
+                cv.drawRect(0, 0, getWidth(), getHeight(), p);
+                p.setShader(new LinearGradient(getWidth() - 60, 0, getWidth(), 0, 0x00000000, 0x22000000, Shader.TileMode.CLAMP));
                 cv.drawRect(0, 0, getWidth(), getHeight(), p);
                 p.setShader(null);
-                p.setColor(0x26FFFFFF);
+                p.setColor(0x24FFFFFF);
                 cv.drawRect(getWidth() - 1.5f, 0, getWidth(), getHeight(), p);
             }
         };
@@ -530,14 +536,15 @@ public class NetPanel extends FrameLayout {
 
         ListView(Context c) {
             super(c);
-            title.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
-            title.setTextSize(52);
+            title.setTypeface(Fonts.get("sans-serif-light"));
+            title.setTextSize(64);
+            title.setLetterSpacing(-.01f);
             title.setColor(0xFFFFFFFF);
-            label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            label.setTypeface(Fonts.get("sans-serif-medium"));
             label.setTextSize(29);
-            small.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+            small.setTypeface(Fonts.get("sans-serif"));
             small.setTextSize(23);
-            head.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            head.setTypeface(Fonts.get("sans-serif-medium"));
             head.setTextSize(21);
             head.setLetterSpacing(.12f);
             head.setColor(0x8CF4F6FA);
@@ -546,13 +553,12 @@ public class NetPanel extends FrameLayout {
         @Override
         protected void onDraw(Canvas c) {
             float w = getWidth();
-            c.drawText(L.t("Réseau", "Network"), X, 120, title);
+            c.drawText(L.t("Réseau", "Network"), X, 128, title);
 
             // cable card
             float y = 160;
             r.set(X - 20, y, w - 40, y + 118);
-            fill.setColor(0x14FFFFFF);
-            c.drawRoundRect(r, 20, 20, fill);
+            Glass.card(c, r, 26);
             Glyphs.drawNet(c, Glyphs.NET_ETHERNET, X + 22, y + 59, 44,
                     cablePlugged ? 0xFFFFFFFF : 0x80F4F6FA, 0x40F4F6FA);
             label.setColor(0xFFFFFFFF);
@@ -592,25 +598,14 @@ public class NetPanel extends FrameLayout {
                 boolean f = i == focus;
                 r.set(X - 20, ry, w - 40, ry + ROW_H - 10);
                 if (f) {
-                    fill.setColor(0x2EFFFFFF);
-                    c.drawRoundRect(r, 18, 18, fill);
-                    fill.setStyle(Paint.Style.STROKE);
-                    fill.setStrokeWidth(3f);
-                    fill.setColor(0xFFFFFFFF);
-                    c.drawRoundRect(r, 18, 18, fill);
-                    fill.setStyle(Paint.Style.FILL);
+                    Glass.focus(c, r, 22, 1f);
                 }
                 float mid = ry + (ROW_H - 10) / 2f;
                 label.setColor(f ? 0xFFFFFFFF : 0xD9F4F6FA);
                 if (row.type == TOGGLE) {
                     Glyphs.draw(c, Glyphs.WIFI, X + 22, mid, 40, 0xFFF4F6FA);
                     c.drawText("Wi-Fi", X + 70, mid + 10, label);
-                    float sx = w - 40 - 32 - 76;
-                    r.set(sx, mid - 20, sx + 76, mid + 20);
-                    fill.setColor(wifiOn ? 0xFFF4F6FA : 0x33FFFFFF);
-                    c.drawRoundRect(r, 20, 20, fill);
-                    fill.setColor(wifiOn ? 0xFF1A2030 : 0xB3FFFFFF);
-                    c.drawCircle(wifiOn ? sx + 56 : sx + 20, mid, 14, fill);
+                    Glass.toggle(c, w - 40 - 32 - 76, mid - 20, wifiOn, f);
                 } else if (row.type == NET) {
                     Glyphs.drawNet(c, row.bars, X + 22, mid - 2, 40, 0xFFF4F6FA, 0x40F4F6FA);
                     String name = TextUtils.ellipsize(row.ssid, label, w - 300, TextUtils.TruncateAt.END).toString();
@@ -646,8 +641,7 @@ public class NetPanel extends FrameLayout {
             }
             float a = Math.min(1f, Math.min(age * 8f, (1f - age) * 5f));
             r.set(X - 20, getHeight() - 200, w - 40, getHeight() - 130);
-            fill.setColor(((int) (0xE6 * a) << 24) | 0x222A3A);
-            c.drawRoundRect(r, 18, 18, fill);
+            Glass.pill(c, r, a);
             label.setColor(((int) (255 * a) << 24) | 0xFFFFFF);
             c.drawText(TextUtils.ellipsize(message, label, w - 140, TextUtils.TruncateAt.END).toString(),
                     X, getHeight() - 154, label);

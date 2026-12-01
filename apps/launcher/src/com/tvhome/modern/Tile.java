@@ -64,7 +64,7 @@ public class Tile extends View {
     static final TextPaint NAME = new TextPaint(Paint.ANTI_ALIAS_FLAG);
 
     static {
-        NAME.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        NAME.setTypeface(Fonts.get("sans-serif-medium"));
         NAME.setTextSize(30);
     }
 
@@ -83,6 +83,7 @@ public class Tile extends View {
         this.tint = tint;
         this.glyph = glyph;
         this.sub = sub;
+        NAME.setTypeface(Fonts.get("sans-serif-medium"));   // the static block may have run before Fonts.init
         this.labelW = Math.min(420f, NAME.measureText(title)) + 34f;
         setWillNotDraw(false);
         setPivotX(0);
@@ -94,9 +95,9 @@ public class Tile extends View {
             }
         });
         stroke.setStyle(Paint.Style.STROKE);
-        titleP.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        titleP.setTypeface(Fonts.get("sans-serif-medium"));
         titleP.setColor(0xFFF4F6FA);
-        subP.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+        subP.setTypeface(Fonts.get("sans-serif"));
     }
 
     public static Tile app(Context ctx, int w, int h, String title, String pkg, Bitmap art, Bitmap hero, int tint) {

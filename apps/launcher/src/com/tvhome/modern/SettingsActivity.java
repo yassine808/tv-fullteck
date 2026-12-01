@@ -92,6 +92,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Fonts.init(this);
         FrameLayout root = new FrameLayout(this);
         stage = new LightStage(this);
         root.addView(stage, new FrameLayout.LayoutParams(-1, -1));
@@ -579,21 +580,27 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         private final TextPaint label = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint value = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint small = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        private final TextPaint head = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF r = new RectF();
 
         Panel(Context c) {
             super(c);
-            title.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
-            title.setTextSize(60);
+            title.setTypeface(Fonts.get("sans-serif-light"));
+            title.setTextSize(64);
+            title.setLetterSpacing(-.01f);
             title.setColor(0xFFFFFFFF);
-            label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            label.setTypeface(Fonts.get("sans-serif-medium"));
             label.setTextSize(29);
-            value.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+            value.setTypeface(Fonts.get("sans-serif"));
             value.setTextSize(28);
-            small.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+            small.setTypeface(Fonts.get("sans-serif"));
             small.setTextSize(24);
+            head.setTypeface(Fonts.get("sans-serif-medium"));
+            head.setTextSize(20);
+            head.setLetterSpacing(.14f);
+            head.setColor(0x80F4F6FA);
             line.setStyle(Paint.Style.STROKE);
             line.setStrokeWidth(1.5f);
         }
@@ -606,36 +613,35 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
 
             // left: categories
             float hy = LIST_Y + hlCat * CAT_H;
-            r.set(LEFT_X - 18, hy, LEFT_X - 18 + CAT_W, hy + CAT_H - 10);
-            fill.setShader(null);
-            fill.setColor(col == 0 ? 0x30FFFFFF : 0x16FFFFFF);
-            c.drawRoundRect(r, 22, 22, fill);
-            line.setColor(Tile.blend(0x66FFFFFF, 0x1FFFFFFF, colMix));
-            c.drawRoundRect(r, 22, 22, line);
+            r.set(LEFT_X - 18, hy, LEFT_X - 18 + CAT_W, hy + CAT_H - 12);
+            Glass.selected(c, r, (CAT_H - 12) / 2f, 1f);
+            Glass.focus(c, r, (CAT_H - 12) / 2f, 1f - colMix);
             for (int i = 0; i < cats.size(); i++) {
                 Cat ct = cats.get(i);
                 float y = LIST_Y + i * CAT_H;
                 boolean on = i == cat;
                 int ink = on ? 0xFFFFFFFF : 0x99F4F6FA;
-                Glyphs.draw(c, ct.glyph, LEFT_X + 22, y + CAT_H / 2f - 5, 34, ink);
+                Glyphs.draw(c, ct.glyph, LEFT_X + 24, y + (CAT_H - 12) / 2f, 34, ink);
                 label.setColor(ink);
-                c.drawText(ct.title, LEFT_X + 66, y + CAT_H / 2f + 5, label);
+                c.drawText(ct.title, LEFT_X + 70, y + (CAT_H - 12) / 2f + 10, label);
             }
 
-            // divider
-            fill.setColor(0x1FFFFFFF);
-            c.drawRect(OPT_X - 60, LIST_Y - 10, OPT_X - 58.5f, 960, fill);
-
-            // right: options of the current category
+            // right: options of the current category, on one smoked-glass card
             List<Opt> opts = cats.get(cat).opts;
             float alpha = .55f + .45f * colMix;
+            c.drawText(cats.get(cat).title.toUpperCase(), OPT_X - 4, LIST_Y - 34, head);
+            r.set(OPT_X - 40, LIST_Y - 12, OPT_X - 40 + OPT_W + 32, LIST_Y + opts.size() * OPT_H + 2);
+            Glass.card(c, r, 30);
+            fill.setShader(null);
+            fill.setColor(0x14FFFFFF);
+            for (int i = 1; i < opts.size(); i++) {
+                float yy = LIST_Y + i * OPT_H - 7;
+                c.drawRect(OPT_X - 4, yy, OPT_X - 24 + OPT_W - 24, yy + 1.5f, fill);
+            }
             if (col == 1 || colMix > .01f) {
                 float ry = LIST_Y + hlRow * OPT_H;
-                r.set(OPT_X - 24, ry, OPT_X - 24 + OPT_W, ry + OPT_H - 12);
-                fill.setColor(((int) (0x2A * colMix) << 24) | 0xFFFFFF);
-                c.drawRoundRect(r, 22, 22, fill);
-                line.setColor(((int) (120 * colMix) << 24) | 0xFFFFFF);
-                c.drawRoundRect(r, 22, 22, line);
+                r.set(OPT_X - 28, ry - 2, OPT_X - 28 + OPT_W + 8, ry + OPT_H - 12);
+                Glass.focus(c, r, 20, colMix);
             }
             for (int i = 0; i < opts.size(); i++) {
                 Opt o = opts.get(i);
@@ -647,7 +653,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                 c.drawText(o.label, OPT_X, mid + 10, label);
                 float right = OPT_X - 24 + OPT_W - 32;
                 if (o.type == TOGGLE) {
-                    drawSwitch(c, right - 76, mid - 20, isOn(o), foc);
+                    Glass.toggle(c, right - 76, mid - 20, isOn(o), foc);
                 } else if (o.type == CHOICE) {
                     String v = valueText(o);
                     value.setColor(foc ? 0xFFFFFFFF : 0xB3F4F6FA);
@@ -686,8 +692,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                     float a = Math.min(1f, Math.min(age * 6f, (1f - age) * 5f));
                     float tw = value.measureText(toast) + 64;
                     r.set(1800 - tw, 72, 1800, 136);
-                    fill.setColor(((int) (0xE6 * a) << 24) | 0x1A2030);
-                    c.drawRoundRect(r, 32, 32, fill);
+                    Glass.pill(c, r, a);
                     value.setColor(((int) (255 * a) << 24) | 0xFFFFFF);
                     c.drawText(toast, 1800 - tw + 32, 114, value);
                 } else {

@@ -125,8 +125,10 @@ The ground is dark slate; colour comes from the apps' own banners and from four 
 
 ## Typography
 
-One family, the system Roboto, in light weights for size and medium for labels; numbers that update use tabular
-figures so they never shift.
+One family, Manrope (variable, SIL OFL; `apps/launcher/assets/fonts/`), cut at 300 for display and clock,
+400 for body and values, 600 for labels and tile titles (one step heavier than on a light ground, as light
+text on a dark stage needs), 700 for emphasis. `Fonts.get()` maps the old system names onto these cuts and falls
+back to Roboto if the asset cannot load. Screen titles (Réglages, Réseau) are 64 px Light at -0.01 em.
 
 - **Display** (76 px, Light, -0.02 em): the focused item's name in the featured area.
 - **Headline** (34 px, Medium): the screen title "Accueil".
@@ -174,6 +176,12 @@ this hardware).
   home (300 ms in, 240 ms out): Ethernet card (plugged in / connected + address), Wi-Fi switch, "Réseaux
   disponibles" strongest first (bars, lock, amber "Connecté"), advanced settings; OK connects, MENU forgets,
   BACK or RIGHT closes. Messages appear as a toast above the hint line for 3.2 s.
+- **Glass** (`Glass.java`, shared by the home, Réglages and the network drawer): *card* = smoked glass
+  (A6 navy base so motes never cross text, 7 % white body, top sheen, 15 % hairline rim, 26-30 px radius);
+  *focus* = surface brightens to 18 % white and a 3.5 px white ring stands 7 px off it, as on the home tiles;
+  *selected* = quiet 11 % fill, no ring; *pill* = toast capsule; *toggle* = white capsule with a dark knob.
+- **Réglages**: categories as pills on the left (selected fill, ring when focused); the options of the category
+  on one glass card under a tracked upper-case heading, hairlines between rows, the focused row ringed.
 - **Hints**: drawn remote-button glyphs with their action, 22 px at 45 % ink.
 - **Motion**: exponential smoothing (focus 85 ms, scroll 130 ms); hero text slides 16 px out, 22 px in over
   380 ms; tiles cascade in on first show; the bokeh answers every move (push against it, relax over ~0.8 s).

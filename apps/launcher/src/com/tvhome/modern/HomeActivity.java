@@ -135,6 +135,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Fonts.init(this);
         L.load(this);
         langLoaded = Prefs.get(this, Prefs.LANG);
         root = new FrameLayout(this);
@@ -333,7 +334,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         TextView t = new TextView(this);
         t.setTextSize(TypedValue.COMPLEX_UNIT_PX, px);
         t.setTextColor(color);
-        t.setTypeface(Typeface.create(face, Typeface.NORMAL));
+        t.setTypeface(Fonts.get(face));
         t.setIncludeFontPadding(false);
         t.setSingleLine(true);
         t.setEllipsize(TextUtils.TruncateAt.END);
@@ -1234,11 +1235,11 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
         StatusView(Context c) {
             super(c);
-            clock.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
+            clock.setTypeface(Fonts.get("sans-serif-light"));
             clock.setTextSize(52);
             clock.setColor(0xFFF4F6FA);
             clock.setShadowLayer(16, 0, 2, 0x55000000);
-            small.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+            small.setTypeface(Fonts.get("sans-serif"));
             small.setTextSize(23);
             small.setColor(0xA6F4F6FA);
         }
@@ -1305,7 +1306,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
         ActionView(Context c) {
             super(c);
-            p.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            p.setTypeface(Fonts.get("sans-serif-medium"));
             p.setTextSize(28);
             setPivotX(0);
             setPivotY(38);
@@ -1367,7 +1368,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
         LineTabs(Context c) {
             super(c);
-            p.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            p.setTypeface(Fonts.get("sans-serif-medium"));
             p.setTextSize(30);
             float cx = 22;
             for (int i = 0; i < 3; i++) {
@@ -1431,7 +1432,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
         HintView(Context c) {
             super(c);
-            p.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+            p.setTypeface(Fonts.get("sans-serif"));
             p.setTextSize(22);
             p.setColor(0x73F4F6FA);
         }
