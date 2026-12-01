@@ -2,7 +2,7 @@
 
 - [x] keep some background apps running (Spotify + Stremio unrestricted, survives reboot)
 - [ ] bug sound when tv turned off
-- [ ] auto-updater
+- [x] auto-updater: GitHub Releases feed, Settings version + update row, one-tap install (launcher 3.2, 2026-12-01)
 
 ## 2026-11-30 batch
 
@@ -25,8 +25,9 @@
 - [x] impeccable finish: review (in-thread) + DESIGN.md + .impeccable/design.json
 - [x] language choice in Réglages: Français / English (Arabic needs RTL - later)
 - [ ] sound bug at power-off: no app audio at standby in the log; need a description of the sound
-- [ ] auto-updater: clarify what it means
+- [x] auto-updater: the launcher updates itself from GitHub Releases; Settings shows the version, `À jour` / `x.y disponible`, and OK installs it (3.2)
 - [ ] block all ads in the TV, not only just youtube, but ALL ads ,everything, just like brave. then add in settings a option to turn them on/off
   - [x] implementation on branch `bugs`: 9,850-domain hosts list, root service, Réglages > Confidentialité toggle; build and CI pass (2026-12-01)
   - [ ] deploy and verify on the TV (offline on 2026-12-01)
+  - [ ] install launcher 3.2 on the TV (first install by cable; later updates come from the feed)
 

@@ -2211,3 +2211,82 @@ service, unmounts the blocklist and deletes `/system/bin/adblock.sh`,
 switch stays in the APK until the previous APK is reinstalled:
 `git checkout main -- apps/launcher/src apps/launcher/build.ps1`, rebuild,
 `adb install -r apps\launcher\tvhome.apk`.
+
+### 2026-12-01 — Launcher 3.2: self-update from GitHub Releases
+
+**What was wrong.** Every launcher change needed a cable and `adb install -r`.
+Settings showed the version but never whether a newer one existed.
+
+**What changed.**
+
+- `apps/launcher/src/com/tvhome/modern/Updater.java` — reads
+  `api.github.com/repos/yassine808/tv-fullteck/releases`, keeps the newest
+  published release whose tag starts with `launcher-v`, reads its `update.json`
+  (`versionCode`, `versionName`, `sha256`), compares `versionCode` with the
+  installed one, downloads `tvhome.apk` into `cache/update/`, checks the SHA-256
+  and hands the file to `PackageInstaller` (`MODE_FULL_INSTALL`, own package).
+- `InstallReceiver.java` — answers the installer callback: starts the system
+  confirmation on `STATUS_PENDING_USER_ACTION`, toasts the result otherwise.
+- `AndroidManifest.xml` — `REQUEST_INSTALL_PACKAGES`; receiver `.InstallReceiver`
+  (`exported=false`, action `com.tvhome.modern.INSTALL_COMMIT`).
+- `SettingsActivity` — `Système` shows `Version` (`3.2 (5)`), a live
+  `Mise à jour` row (`Vérification…`, `À jour`, `3.3 disponible`,
+  `Téléchargement 42 %`, `Installation…`, or the error) and
+  `Vérifier les mises à jour`. A check runs when Settings opens, at most every
+  10 minutes; a failed check retries on the next open.
+- The option list now scrolls: `Système` grew to nine rows and the last one ran
+  under the description line. The list is clipped to the panel and follows the
+  highlight.
+- `scripts/release.ps1` — builds with the lab key, writes `update.json`, refuses
+  a dirty tree, an unpushed HEAD or an existing tag, then runs
+  `gh release create launcher-v<version> tvhome.apk update.json` and verifies
+  both assets came back.
+
+**Evidence (emulator `ytv32`, Android 10 / API 29 x86; the TV is still offline).**
+
+- `aapt2 dump badging apps\launcher\tvhome.apk` reads `versionCode='5'
+  versionName='3.2'`, and the manifest carries `REQUEST_INSTALL_PACKAGES`;
+  after `adb install -r`, `dumpsys package com.tvhome.modern` agrees.
+- Settings on the emulator: `Version 3.2 (5)`, `Mise à jour → À jour` against the
+  published `launcher-v3.2`, and the `Vérifier les mises à jour` row present.
+- Update run: a temporary `launcher-v3.3` (versionCode 6, sha256
+  `0cebf2bf…`) turned the row into `3.3 disponible`; OK downloaded it, showed
+  `Installation…`, and the system dialog "Do you want to install an update to
+  this existing application?" appeared. INSTALL replaced the app; `dumpsys
+  package` then read `versionCode=6 versionName=3.3`. The temporary release and
+  tag were deleted; `gh release list` shows only `launcher-v3.2` (`tvhome.apk`
+  90,590 bytes, `update.json` 133 bytes, sha256 `8137f4ca…`).
+- Two release-script bugs were caught by running it, not by reading it: the
+  metadata asset was uploaded as `tvhome-update-5.json` (the temp file name)
+  instead of `update.json`, and `gh release view` on a missing tag aborted the
+  script under `$ErrorActionPreference = 'Stop'`. Both fixed in `82b8249` and
+  `71504bc`.
+- CI: all five checks pass locally — `build-apps.sh` (launcher, homebridge,
+  tvsources, manifest components), 39 PowerShell files, 11 shell + 17 init
+  files, hygiene over 51 images, secrets over the full history.
+
+**Install on the TV.**
+
+```powershell
+adb install -r apps\launcher\tvhome.apk
+```
+
+The TV runs 3.1 today, which has no updater, so this first install is still by
+cable. After it, `Réglages > Système > Vérifier les mises à jour` is enough. The
+first in-app update needs *Paramètres du téléviseur > Sécurité > Sources
+inconnues > Accueil* once; the row opens that screen when it is missing. The
+release key is `apps/launcher/debug.keystore` (alias `tvhome`, password
+`android`) — CI's throwaway key cannot replace an installed app.
+
+**Limits.** GitHub serves 60 unauthenticated API calls per hour per IP; one TV
+checking every 10 minutes is far below that. The updater trusts HTTPS and the
+SHA-256 in `update.json`, which comes from the same release: it detects a
+truncated or swapped download, not a compromised GitHub account. A release
+without `update.json` is reported as an error rather than skipped.
+
+**Revert.** `git checkout ec66d73 -- apps/launcher`, rebuild
+(`powershell -File apps\launcher\build.ps1`), then
+`adb install -r apps\launcher\tvhome.apk`; or delete the feed with
+`gh release delete launcher-v3.2 --yes --cleanup-tag`. With no release the row
+shows `Aucune release launcher` and nothing else changes.
+
