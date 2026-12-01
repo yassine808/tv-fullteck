@@ -1978,3 +1978,14 @@ MENU on a saved network in the drawer forgets it (`WifiManager.removeNetwork`; o
 networks the launcher did not add, which the drawer then says). Forgetting the network in use is refused while no
 cable carries the connection ("Connect to another network first"): checked on the TV, TP-Link_Extender stayed
 connected. Revert: `git revert` this commit, rebuild, reinstall `apps/launcher/tvhome.apk`.
+
+### Home particles and light matched to the second PS5-style reference (2026-12-01)
+
+New tool `scripts/design/ParticleStats.java` finds every mote (connected pixels brighter than their blurred
+surroundings) and reports count, size histogram, colour, contrast and the band's median y per eighth of the width.
+Reference vs capture after 9 rounds: band median y .57-.67 vs .58-.65, contrast 35.5 vs 38-50, sizes mostly
+8-18 px in both. Background grid (`CompareBackground.java`): mean |dL| 7.93 -> 3.31; colour per third
+66/61/64, 36/37/44, 19/21/32 (reference) vs 69/62/63, 38/35/40, 20/21/30.
+Changes: 150 motes (was 300) in five measured clumps, drawn as warm copper soft discs; light from just above
+the top edge at 17 % across as seven broad beams fanning both ways; neutral grey haze low on the left; lighter
+navy ground. App-only change. Revert: `git revert` this commit, rebuild, reinstall `apps/launcher/tvhome.apk`.
