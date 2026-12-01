@@ -1,0 +1,3 @@
+dm=com.huanglong.android.tvapi.impl.MwDisplayManagerImpl
+getVirtualScreenSize(0) = 1920x1080
+getVirtScreenSize(0)    = Rect(0, 0 - 1920, 1080)

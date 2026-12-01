@@ -1,0 +1,129 @@
+================================================disp0===================================================
+------------------------------------------------state---------------------------------------------------
+state       :open        |licensed    :enable      |format                   :customertiming           |
+dispmode    :2d          |pix_clk     :594000      |debug_bit_width          :max                      |
+debug_pixel_format       :null                     |                         |                         |
+----------------------------------------custom_timing_para_list-----------------------------------------
+hact        :3840        |vact        :2160        |vfreq       :60000       |                         |
+hbb         :320         |hfb         :200         |hpw         :40          |                         |
+vbb         :50          |vfb         :30          |vpw         :10          |                         |
+idv         :0           |ihs         :0           |ivs         :0           |                         |
+---------------------------------------disp_channel_setting[0]------------------------------------------
+righteyefirst            :disable                  |virtualscreen            :1920*1080                |
+offset(l/t/r/b)          :0*0*0*0                  |useraspectratiomode      :16to9                    |
+background_bitwidth      :8bit                     |background(r/g/b)        :0*0*0                    |
+background_pre_bitwidth  :8bit                     |background_pre(r/g/b)    :0*0*0                    |
+actual_disptype          :sdr                      |actual_colorspace        :bt709                    |
+actual_colortype         :rgb                      |attach_disp              :invalid  display         |
+aspectratio              :0*0                      |attach_role              :single                   |
+match_mode  :none        |disp_type   :sdr         |color_space :bt709       |                         |
+flip_h      :0           |flip_v      :0           |x_offset    :0           |y_offset    :0           |
+alpha       :255         |sink_delay  :0           |                         |                         |
+cvbs_bootclose           :disable                  |ypbpr_bootclose          :disable                  |
+open_cnt_user            :0                        |open_cnt_kernel          :0                        |
+checking_status          :off                      |graphic_display_value    :0                        |
+init_count  :0           |sr_pos      :GP          |s2p_en      :disable     |                         |
+vmin        :0           |temperature :0           |ui_alpha                 :0                        |
+panel_3d_en :disable     |act_stereo  :NONE        |is_right_eye             :true                     |
+------------------------------------------disp_interface_status[0]--------------------------------------
+enable      :yes         |matched     :no          |bitwidth    :8bit        |pixelfmt    :444         |
+attach_intf :panel0      |                         |                         |                         |
+-----------------------------------------disp_vdp2hdmi_info[0]------------------------------------------
+in_color_bitw            :default                  |out_color_bitw           :default                  |
+in_color_space           :yuv                      |out_color_space          :yuv                      |
+in_pix_fmt               :rgb444                   |out_pix_fmt              :rgb444                   |
+in_colorimetry           :bt709                    |out_colorimetry          :bt709                    |
+in_color_range           :limited                  |out_color_range          :limited                  |
+-----------------------------------------disp_hdr_status[0]---------------------------------------------
+support_bt601            :1                        |support_bt709            :1                        |
+support_bt2020           :0                        |support_sdr              :1                        |
+support_hdr10            :0                        |support_hlg              :0                        |
+support_cuva_rx          :0                        |support_cuvamonitor      :0                        |
+support_dolby_vision     :0                        |support_dolby_low_latency:0                        |
+auto_max_luminance       :0                        |auto_min_luminance       :0                        |
+custom_max_luminance     :0                        |custom_min_luminance     :0                        |
+-------------------------------------------match_output_process-----------------------------------------
+match_processed          :0                        |match_out_hdr_type       :sdr                      |
+disp_output_csc_type     :bt709                    |                         |                         |
+----------------------------------------------output_info-----------------------------------------------
+output_hdr_type          :sdr                      |disp_output_csc_type     :bt709                    |
+---------------------------------------------frame_lock-------------------------------------------------
+out_rate    :60000       |src_rate    :60000       |pix_clk     :594000      |lock_time_us:2000        |
+htt         :4400        |vtt         :2250        |lock_range  :0           |lock_per    :12          |
+state       :nosig       |clock_mode  :=target     |clk_set_cnt :0           |                         |
+lock_en     :0           |now_vi_clock:0           |target_clk  :594000      |set_clk     :594000      |
+vi_cnt      :0           |vdp_cnt     :5416661     |vi_vdp_cnt  :0           |                         |
+vi_min_cnt  :5389000     |vi_max_cnt  :5443000     |b_out_range :yes         |                         |
+int_cnt     :0           |cnt_clk     :325000000   |run_clk     :594000      |                         |
+fine        :52          |coarse      :104         |                         |                         |
+target      :270         |dist        :0           |status      :un_lock     |                         |
+---------------------------------------------disp_crg_info----------------------------------------------
+disp_fmt                 :192                      |pll_clk                  :891000000                |
+pixel_clk                :594000                   |adjust_pixel_clk         :594000                   |
+multi_ppc                :2                        |disp_mode                :0                        |
+--------------------------------------------disp_memc_info[0]-------------------------------------------
+enable      :false       |level       :0           |demo_enable :false       |demo_mode   :0           |
+demo_line_alpha          :3                        |demo_line_width          :4                        |
+demo_line_color_r        :255                      |demo_line_color_g        :255                      |
+demo_line_color_b        :255                      |demo_line_pos            :5000                     |
+demo_line_move_mode      :0                        |demo_line_move_step      :100                      |
+judder_free_enable       :false                    |                         |                         |
+----------------------------------------------disp_vrr[0]-----------------------------------------------
+vrr_en      :false       |vrr_min     :0           |vrr_max     :0           |                         |
+qms_en      :false       |dst_rate    :0           |mdelta      :0           |                         |
+qft_factor  :0           |allm        :off         |cnmvrr      :0           |cinema_vrr  :0           |
+real_refresh_rate        :60000                    |htotal      :4400        |vtotal      :2250        |
+vbb         :50          |vact        :2160        |vfb         :30          |vpw         :10          |
+----------------------------------------------disp_vrr_reg[0]-------------------------------------------
+follow_video             :false                    |follow_gfx               :false                    |
+vrr_mode                 :off                      |m_vrr                    :0                        |
+m_qms                    :0                        |vfb_read                 :29                       |
+vfb_timout               :0                        |                         |                         |
+------------------------------------------disp_debug_info[0]--------------------------------------------
+frame_rate_use           :false                    |hal_refresh_rate_use     :false                    |
+frame_rate_min           :0                        |hal_refresh_rate_min     :0                        |
+frame_rate_max           :0                        |hal_refresh_rate_max     :0                        |
+frame_rate_add           :0                        |hal_refresh_rate_add     :0                        |
+frame_rate_last          :0                        |hal_refresh_rate_last    :0                        |
+framelock_time_use       :false                    |framelock_time           :0                        |
+3d_sync_enable           :0                        |3d_sync_disable          :0                        |
+---------------------------------------disp_smmu_isr_info[0]--------------------------------------------
+lowbandcount             :0                        |smmucount                :0                        |
+smmu_err_status          :0x0                      |reg_addr                 :0x0                      |
+decomperr                :0                        |buserr                   :0                        |
+------------------------------------------disp_isr_debug_info[0]------------------------------------------
+isr_type                     |0_percent         |90_percent        |100_percent       |                  |
+isr_cnt                      |60419             |60010             |60418             |                  |
+isr_cross_cnt                |1                 |2                 |0                 |                  |
+isr_lost_cnt                 |0                 |0                 |0                 |                  |
+isr_interval_jitter_cnt      |0                 |0                 |0                 |                  |
+isr_cost_over_thd_cnt        |2                 |0                 |0                 |                  |
+isr_multi_entry_cnt          |0                 |0                 |0                 |                  |
+isr_cur_cost                 |588               |164               |250               |                  |
+isr_max_cost_between_proc    |705               |212               |363               |                  |
+isr_max_cost                 |4143              |2500              |1779              |                  |
+isr_cur_interval             |16670             |16665             |16670             |                  |
+isr_max_interval_between_proc|16696             |16689             |16701             |                  |
+isr_max_interval             |17700             |17381             |17412             |                  |
+isr_over_thd_cost            |3458              |0                 |0                 |                  |
+isr_cur_start_vline          |1092              |1962              |308               |                  |
+isr_cur_end_vline            |1171              |1984              |342               |                  |
+------------------------------------------disp_isr_bypass_info[0]-----------------------------------------
+isr_bypass_enable            |0                 |0                 |0                 |                  |
+min_vline_ratio              |0                 |0                 |0                 |                  |
+max_vline_ratio              |0                 |0                 |0                 |                  |
+isr_bypass_cnt               |0                 |0                 |0                 |                  |
+isr_execute_cnt              |0                 |0                 |0                 |                  |
+--------------------------------------------disp_isr_cross_info[0]------------------------------------------
+isr_type                           |0_percent        |90_percent       |100_percent      |                 |
+start_vline,end_vline,time_cost[0] |2166,319 ,2981   |2059,2230,1267   |0   ,0   ,0      |                 |
+start_vline,end_vline,time_cost[1] |0   ,0   ,0      |1979,66  ,2500   |0   ,0   ,0      |                 |
+start_vline,end_vline,time_cost[2] |0   ,0   ,0      |0   ,0   ,0      |0   ,0   ,0      |                 |
+start_vline,end_vline,time_cost[3] |0   ,0   ,0      |0   ,0   ,0      |0   ,0   ,0      |                 |
+start_vline,end_vline,time_cost[4] |0   ,0   ,0      |0   ,0   ,0      |0   ,0   ,0      |                 |
+start_vline,end_vline,time_cost[5] |0   ,0   ,0      |0   ,0   ,0      |0   ,0   ,0      |                 |
+start_vline,end_vline,time_cost[6] |0   ,0   ,0      |0   ,0   ,0      |0   ,0   ,0      |                 |
+start_vline,end_vline,time_cost[7] |0   ,0   ,0      |0   ,0   ,0      |0   ,0   ,0      |                 |
+start_vline,end_vline,time_cost[8] |0   ,0   ,0      |0   ,0   ,0      |0   ,0   ,0      |                 |
+start_vline,end_vline,time_cost[9] |0   ,0   ,0      |0   ,0   ,0      |0   ,0   ,0      |                 |
+============================================================================================================

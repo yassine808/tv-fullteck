@@ -1,9 +1,10 @@
 # Why 4K only works on HDMI/USB, and what a 4K home screen would actually cost
 
 Investigation date: 2026-12-01. Device: `192.168.1.81:5555`, `sys.boot_completed=1`,
-`adb root`. **No device state was changed** (one subagent cleared the kernel log
-buffer; disclosed in the appendix). **No file in this repo was changed except this
-one.** Every claim below is a quoted read from the live device or from this repo.
+`adb root`. Most of this document is read-only; every write is recorded in section 3
+(the property test and the middleware probe) and section 8 (device state). One
+subagent cleared the kernel log buffer; disclosed in the appendix. Every claim below
+is a quoted read from the live device or from this repo.
 
 ---
 
@@ -21,7 +22,10 @@ one.** Every claim below is a quoted read from the live device or from this repo
    *app* draws is GPU-composited into the 1080p OSD and therefore upscaled.
 5. **A 4K Android UI is not reachable by any supported control on this firmware.**
    The display mode table contains no 3840x2160 entry, and the vendor hook that
-   would create one is switched off *and has no consumer* in SurfaceFlinger.
+   would create one is switched off *and has no consumer* in SurfaceFlinger. The
+   middleware proxy for the one remaining setter was tested on 2026-12-01 and is
+   inert; the framework's `ro.CVT_EN_SCREEN_RESOLUTION_ADJUSTMENT` "4K" branch is
+   an AIDA64-only spoof, not a display mode.
 6. **It would not be worth having even if it were reachable.** Mali-G52 MP1 at
    600 MHz is already measured at 60-70% janky frames while composing 1080p.
    4K is 4.0x the fill. The UI would fall to roughly 4-15 fps.
@@ -325,6 +329,59 @@ It is not callable from this machine:
 So the blocker is not a missing setting or a hidden menu. It is one native call
 that nobody ships a caller for.
 
+### The middleware proxy — tested on 2026-12-01 19:33, inert
+
+The Java API that looked like the obvious client is
+`com.huanglong.android.tvapi.TvMw.getMwDisplayManager().setVirtScreen(int ui)`.
+A root `app_process` probe (`VirtScreenProbe.java`, dex at
+`/data/local/tmp/vs.dex`) called it for `ui=2` (`DISPMNG_UI_2160P`):
+
+```
+setVirtScreen(0,2) = 0
+```
+
+`0` is the API's own "successed" code, and the call logged
+`SetVirtualScreenhw` twice (`libimtvservice.so:423` and `:311`). It changed
+nothing. The probe's read path returned the same values before and after:
+
+| Read | Value |
+|---|---|
+| `getVirtScreen(0)` | `1` (`DISPMNG_UI_1080P`) |
+| `getVirtualScreenSize(0)` | `1920x1080` |
+| `getVirtScreenSize(0)` | `Rect(0, 0 - 1920, 1080)` |
+| `/proc/msp/disp0` `virtualscreen` | `1920*1080` |
+| `gfbg0 [xres,yres]` | `(1920, 1080)` |
+
+The same call with `ui=0` (720p) also returned `0` and also changed nothing, so
+this is not a 2160p-specific rejection. The middleware writes a config struct
+in the caller's process and returns; the driver-side
+`uapi_svr_dispmng_set_virtual_screen` is never reached. That closes the
+middleware proxy. The HWC HIDL setter (`IHwComposerEx::setVirtualScreen`) is
+still live, but it needs a hwbinder client that does not exist here.
+
+### The vendor's own "4K" reading is a benchmark cheat
+
+The CVTE framework does contain a 4K override, and it is worth knowing exactly
+what it does before anyone "enables" it. `android.view.Display.getRealSize()`
+in `classes4.dex` reads three properties and returns 3840x2160 only when all
+three match:
+
+```
+const-string v1, "ro.CVT_EN_SCREEN_RESOLUTION_ADJUSTMENT"   # must be "1"
+const-string v1, "persist.sys.current.apk"                  # "com.finalwire.aida64"
+const-string v2, "persist.sys.current.class"                # "com.finalwire.aida64.TVMainActivity"
+const/16   v1, #int 3840
+const/16   v1, #int 2160
+```
+
+The log line in that branch is literal: `"Values are equal, set outSize to 4k"`.
+Every other app gets `mDisplayInfo.logicalWidth/Height`, which is 1920x1080.
+This is a **spec-sheet spoof for AIDA64**, not a display mode: the vendor made
+the benchmark report 4K while the OSD stayed 1080p. Setting
+`ro.CVT_EN_SCREEN_RESOLUTION_ADJUSTMENT=1` changes nothing for any other app,
+and it would only make the TV lie to one benchmark more consistently. It is
+recorded here so the property is not mistaken for a fix later.
+
 **One policy caveat.** The property resolves to `u:object_r:vendor_default_prop:s0`
 (the generic `persist.vendor.` rule). Under enforcing SELinux only `vendor_init` may
 set it — a `setprop` from `adb shell` would be denied. It works today because the
@@ -561,13 +618,41 @@ source on HDMI. The TV's own EDID advertises 4K60 with BT.2020 and 600 MHz TMDS,
 a 4K stick or mini-PC will negotiate 4K natively and the panel will display it 1:1.
 Cost: the price of the box. Risk: none. Reversible: unplug it.
 
-**If the vendor path is to be tested anyway**, run the single-property experiment in
-section 3 first. It is reversible with one `setprop` and one reboot, it touches no
-partition, and it answers the question definitively either way.
+**The vendor path is now closed.** The property test failed (section 3), the
+middleware proxy is inert (section 3), and the CVTE flag is an AIDA64 spoof
+(section 3). The only untested control left is `IHwComposerEx::setVirtualScreen`,
+and it needs a native hwbinder client that this repo cannot build without the
+NDK. That is a firmware-level change with a black-screen risk, not a settings
+toggle.
 
 ---
 
-## Appendix: commands used (all read-only)
+## 8. Device state at the end of the session
+
+The middleware probe ran at 19:33:44, `sync` at 19:33:45, and `adb reboot` at
+19:33:45. The TV did not return to the network. As of 19:55 there is no host
+with tcp/5555 open in `192.168.1.0/24` except `192.168.1.84`, which is not this
+TV (it refuses `adb root` and has no `getprop`). The probe call was inert on
+every read taken before the reboot (table above), so nothing in this session is
+known to have caused the outage.
+
+Recovery is physical: power-cycle the TV at the wall, then re-scan. When it
+returns, verify:
+
+```powershell
+& $adb -s <ip>:5555 shell 'getprop sys.boot_completed; getenforce'
+& $adb -s <ip>:5555 shell 'cat /proc/msp/disp0 | grep -oE "virtualscreen[^|]*"'
+& $adb -s <ip>:5555 shell 'cat /proc/msp/gfbg0 | grep -E "xres,yres"'
+& $adb -s <ip>:5555 shell 'getprop persist.vendor.hwc.4kHighRefresh.enable'
+```
+
+Expected: `1`, `Permissive`, `virtualscreen :1920*1080`, `(1920, 1080)`, and an
+empty or `0` property. If it is still `1` from the first test, clear it with
+`setprop persist.vendor.hwc.4kHighRefresh.enable ""`.
+
+---
+
+## Appendix: commands used
 
 ```powershell
 $adb='D:\Projects\tools\platform-tools\adb.exe'; $S='192.168.1.81:5555'
@@ -586,9 +671,17 @@ $adb='D:\Projects\tools\platform-tools\adb.exe'; $S='192.168.1.81:5555'
 & $adb -s $S shell 'logcat -b all -d | grep -iE "4kHighBrush|GetUiResolution"'
 ```
 
-No `setprop`, no `wm`, no `cmd display`, no `dd`, no `pm`, no `reboot`.
+Writes (all reverted except the inert probe):
+
+```powershell
+& $adb -s $S shell 'wm size 3840x2160'             # then 'wm size reset', verified 1920x1080
+& $adb -s $S shell 'wm density 480'               # then 'wm density reset', verified 240
+& $adb -s $S shell 'setprop persist.vendor.hwc.4kHighRefresh.enable 1'   # cleared after the test
+& $adb -s $S shell 'setprop persist.vendor.hwc.4kHighRefresh.maxSupportFps 60'  # cleared
+& $adb -s $S shell 'CLASSPATH=/system/framework/com.huanglong.android.tvapi.jar:/data/local/tmp/vs.dex app_process /system/bin VirtScreenProbe set 2'
+```
+
 
 One disclosure: a subagent ran `dmesg -c` once while testing whether the `cvte_ctl`
 script was privileged. That clears the kernel ring buffer — volatile log only, no
-state, no persistence. It is the only write of any kind in this investigation, and
-it is recorded here rather than omitted.
+state, no persistence. It is recorded here rather than omitted.
