@@ -7,6 +7,11 @@ that restore it.
 
 ![The home screen](docs/screenshots/home-recent.jpg)
 
+**Jump to:** [What you get](#what-you-get) · [Screenshots](#screenshots) ·
+[Put this on a new TV](#put-this-on-a-new-tv) · [Mirror on your PC](#mirror-the-tv-on-your-pc) ·
+[Every day](#every-day) · [Updating and restoring](#updating-and-restoring) ·
+[Troubleshooting](#troubleshooting) · [Repository map](#repository-map)
+
 ---
 
 ## What you get
@@ -25,36 +30,125 @@ that restore it.
 
 ## Screenshots
 
-### Home
+Nineteen screens, captured from the TV itself: every page of the home, the network drawer, the
+idle screen and all fourteen settings sections, full size.
 
-| Recent | Apps | Inputs |
-|---|---|---|
-| ![Recent](docs/screenshots/home-recent.jpg) | ![Apps](docs/screenshots/home-apps.jpg) | ![Inputs](docs/screenshots/home-inputs.jpg) |
+### Home — Recent
 
-### Idle screen and network drawer
+The line of apps you used last, the highlighted app above it, the now-playing island in the middle.
 
-| Idle screen | Network |
-|---|---|
-| ![Idle screen](docs/screenshots/idle-screen.jpg) | ![Network drawer](docs/screenshots/network-drawer.jpg) |
+![Home, Recent tab](docs/screenshots/home-recent.jpg)
 
-### Settings
+### Home — Apps
 
-Settings is one page with 14 sections in three groups: the home, the TV, the system.
+Every app on the TV, grouped (video and streaming, music, tools), and the remote pointer works
+on the tiles.
 
-<details>
-<summary><b>All 14 settings pages</b> (click to open)</summary>
+![Home, Apps tab](docs/screenshots/home-apps.jpg)
 
-| | |
-|---|---|
-| **Screensaver** — timeout, standby, prayer times<br>![Screensaver](docs/screenshots/settings-screensaver.jpg) | **Display** — time format, animated background, resolution<br>![Display](docs/screenshots/settings-display.jpg) |
-| **Sounds** — volume, key clicks, start-up sound<br>![Sounds](docs/screenshots/settings-sounds.jpg) | **Music** — cover colour, beat particles, stop on app launch<br>![Music](docs/screenshots/settings-music.jpg) |
-| **Language and input** — English / Français, keyboard<br>![Language](docs/screenshots/settings-language.jpg) | **Picture and sound** — picture mode, equaliser, audio output<br>![Picture and sound](docs/screenshots/settings-picture-sound.jpg) |
-| **Power** — what the power button does<br>![Power](docs/screenshots/settings-power.jpg) | **Bluetooth** — pair a remote, soundbar or gamepad<br>![Bluetooth](docs/screenshots/settings-bluetooth.jpg) |
-| **Network** — Wi-Fi, saved networks, cable state<br>![Network](docs/screenshots/settings-network.jpg) | **Date and time** — 12/24 h, time zone, automatic time<br>![Date and time](docs/screenshots/settings-date-time.jpg) |
-| **Accounts** — Google and app accounts<br>![Accounts](docs/screenshots/settings-accounts.jpg) | **Privacy** — the ad-blocker switch, usage stats<br>![Privacy](docs/screenshots/settings-privacy.jpg) |
-| **General** — vendor settings the home depends on<br>![General](docs/screenshots/settings-general.jpg) | **About** — version, update, model and storage<br>![About](docs/screenshots/settings-about.jpg) |
+### Home — Inputs
 
-</details>
+The three HDMI ports, screen sharing and the network, with the live state of each one.
+
+![Home, Inputs tab](docs/screenshots/home-inputs.jpg)
+
+### Network drawer
+
+Signal, address and link speed, the saved networks, and a shortcut to the system network settings.
+
+![Network drawer](docs/screenshots/network-drawer.jpg)
+
+### Idle screen
+
+True-black clock, the date in both calendars, the prayer times with the next one in copper.
+
+![Idle screen](docs/screenshots/idle-screen.jpg)
+
+### Settings — Screensaver
+
+How long the home waits before the idle screen, what the power button does, and the prayer times.
+
+![Settings, Screensaver](docs/screenshots/settings-screensaver.jpg)
+
+### Settings — Display
+
+Clock format, date under the clock, animated background, particles, resolution and refresh rate,
+the 4K-video switch.
+
+![Settings, Display](docs/screenshots/settings-display.jpg)
+
+### Settings — Sounds
+
+Volume, key clicks, the start-up sound, and the equaliser entry point.
+
+![Settings, Sounds](docs/screenshots/settings-sounds.jpg)
+
+### Settings — Music
+
+The colour the home takes from the cover, how hard the particles move with the beat, whether an app
+launch stops the music.
+
+![Settings, Music](docs/screenshots/settings-music.jpg)
+
+### Settings — Language and input
+
+English or French for the whole interface, and the keyboard.
+
+![Settings, Language and input](docs/screenshots/settings-language.jpg)
+
+### Settings — Picture and sound
+
+Picture mode, the panel's own settings, sound mode, equaliser and audio output.
+
+![Settings, Picture and sound](docs/screenshots/settings-picture-sound.jpg)
+
+### Settings — Power
+
+What the power button does (standby, power menu, nothing) and what a long press does.
+
+![Settings, Power](docs/screenshots/settings-power.jpg)
+
+### Settings — Bluetooth
+
+Pair a remote, a soundbar or a gamepad.
+
+![Settings, Bluetooth](docs/screenshots/settings-bluetooth.jpg)
+
+### Settings — Network
+
+Wi-Fi, the saved networks, the cable state, and the system network page.
+
+![Settings, Network](docs/screenshots/settings-network.jpg)
+
+### Settings — Date and time
+
+12/24-hour clock, the time zone, automatic time from the network.
+
+![Settings, Date and time](docs/screenshots/settings-date-time.jpg)
+
+### Settings — Accounts
+
+The Google account and the app accounts, with sign-in and removal.
+
+![Settings, Accounts](docs/screenshots/settings-accounts.jpg)
+
+### Settings — Privacy
+
+The system ad-blocker switch, usage access, and the other permissions the home relies on.
+
+![Settings, Privacy](docs/screenshots/settings-privacy.jpg)
+
+### Settings — General
+
+The vendor settings the home depends on, in one place.
+
+![Settings, General](docs/screenshots/settings-general.jpg)
+
+### Settings — About
+
+The installed launcher version, the update check, the model, the storage.
+
+![Settings, About](docs/screenshots/settings-about.jpg)
 
 ---
 
