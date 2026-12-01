@@ -159,7 +159,9 @@ public class BackdropView extends View {
     }
 
     private void apply(SkyInfo skyInfo, boolean z) {
-        this.nightFrom = this.night;
+        // Start from the value currently on screen. this.night holds the first sky's
+        // value only, so reusing it makes the stars jump back every minute.
+        this.nightFrom = nightNow();
         this.nightTo = (float) skyInfo.night;
         this.infoAt = SystemClock.uptimeMillis();
         if (z) {

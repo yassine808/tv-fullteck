@@ -9,3 +9,5 @@
 *.jks binary
 *.keystore binary
 *.sh.orig text eol=lf
+# Hosts entries are read by the TV's resolver: a CR would corrupt the name.
+vendor-rc/hosts.blocklist text eol=lf

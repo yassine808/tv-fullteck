@@ -42,7 +42,10 @@ if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; t
   base=$(git rev-parse -q --verify HEAD~1 || true)
 fi
 if [ -n "$base" ] && git cat-file -e "$base" 2>/dev/null; then
-  removed=$(git diff --unified=0 "$base" HEAD -- README.md | grep -E '^-[^-]|^-$' | grep -v '^---' || true)
+  # Every '-' line after the first hunk header is a removed line. Matching '^-[^-]|^-$'
+  # instead would miss the removal of any line whose own text starts with '-': every
+  # "- bullet" rule in this log is such a line.
+  removed=$(git diff --unified=0 "$base" HEAD -- README.md | sed -n '/^@@/,$p' | grep '^-' || true)
   if [ -n "$removed" ]; then
     bad "README.md lost or changed lines since $base (it is an append-only log):"
     echo "$removed" | head -10
@@ -55,7 +58,8 @@ echo "== restore point seals"
 n=0
 while IFS= read -r f; do
   name=${f#images/}
-  want=$(grep -E "  \*?${name//./\\.}\$" meta/SHA256SUMS.txt | head -1 | cut -d' ' -f1)
+  # Strip CR: a Windows checkout can hand us CRLF while the seal file is LF in git.
+  want=$(tr -d '\r' < meta/SHA256SUMS.txt | grep -E "  \*?${name//./\\.}\$" | head -1 | cut -d' ' -f1)
   if [ -z "$want" ]; then bad "$f has no entry in meta/SHA256SUMS.txt"; continue; fi
   got=$(sha256sum "$f" | cut -d' ' -f1)
   [ "$got" = "$want" ] || bad "$f does not match its seal (images/ must never change)"

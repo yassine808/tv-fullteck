@@ -47,7 +47,7 @@ $script:S = @{
     ok = $false; phase = ''; state = ''; current = ''; plan = @()
     index = 0; count = 0; partDone = 0; partTotal = 0
     phaseDone = 0; phaseTotal = 0; rate = 0; etaSec = 0
-    completed = @(); message = ''
+    completed = @(); message = ''; updated = ''
 }
 $script:shimmer  = 0
 $script:hoverX   = $false
@@ -56,9 +56,15 @@ $script:dragPt   = New-Object System.Drawing.Point(0, 0)
 
 function Read-State {
     if (-not (Test-Path $progFile)) { $script:S.ok = $false; return }
+    # ConvertFrom-Json turns an empty string into $null without throwing, so a
+    # torn (0-byte) write used to be accepted as a valid all-zero state and
+    # wiped the dashboard. Treat a valueless read like a locked one.
     try {
-        $d = [System.IO.File]::ReadAllText($progFile) | ConvertFrom-Json
+        $txt = [System.IO.File]::ReadAllText($progFile)
+        if (-not $txt.Trim()) { return }
+        $d = $txt | ConvertFrom-Json
     } catch { return }
+    if ($null -eq $d) { return }
     $script:S.ok         = $true
     $script:S.phase      = $d.phase
     $script:S.state      = $d.state
@@ -74,6 +80,7 @@ function Read-State {
     $script:S.etaSec     = [double]$d.etaSec
     $script:S.completed  = @($d.completed)
     $script:S.message    = [string]$d.message
+    $script:S.updated    = $d.updated
 }
 
 function Format-Eta {
@@ -82,6 +89,24 @@ function Format-Eta {
     $t = [TimeSpan]::FromSeconds([math]::Round($Seconds))
     if ($t.TotalHours -ge 1) { return ('{0}:{1:00}:{2:00}' -f [int]$t.TotalHours, $t.Minutes, $t.Seconds) }
     return ('{0:00}:{1:00}' -f $t.Minutes, $t.Seconds)
+}
+
+# A Ctrl+C'd or killed backup.ps1 leaves progress.json at its last state for
+# ever, so without this the dashboard keeps showing a live run. 300 s is more
+# than twice the longest gap between saves measured in logs\ (126 s, a stall
+# plus retry on the system phase).
+function Get-StaleNote {
+    param($Updated, [string]$State)
+    if (-not $Updated -or $State -eq 'complete' -or $State -eq 'error') { return '' }
+    $t = $Updated
+    if ($t -isnot [datetime]) {
+        try { $t = [datetime]::Parse([string]$Updated, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind) }
+        catch { return '' }
+    }
+    $age = ((Get-Date) - $t).TotalSeconds
+    if ($age -le 300) { return '' }
+    if ($age -ge 3600) { return ('   stale {0:N1} h' -f ($age / 3600)) }
+    return ('   stale {0:N0} min' -f [math]::Floor($age / 60))
 }
 
 function Round-Path {
@@ -212,7 +237,10 @@ $form.Add_Paint({
     } else {
         $script:S.state
     }
-    Draw-Text $g $sub $fSub $cDim 30 128
+    $note = Get-StaleNote $script:S.updated $script:S.state
+    if ($note) { $sub = "$sub$note" }
+    $subCol = if ($note) { $cAmber } else { $cDim }
+    Draw-Text $g $sub $fSub $subCol 30 128
 
     # main bar
     $barR = [System.Drawing.RectangleF]::new([float]28, [float]160, [float]664, [float]24)

@@ -82,9 +82,17 @@ public final class TvApi {
                 onReady.run();
                 return;
             }
-            PENDING.add(onReady);
+            if (!PENDING.contains(onReady)) {
+                PENDING.add(onReady);
+            }
         }
-        if (connecting || bound) {
+        if (connecting) {
+            return;
+        }
+        if (bound) {
+            if (!connected) {
+                flush(); // bound but input sub-API unavailable: unblock waiters, don't accumulate
+            }
             return;
         }
         connecting = true;

@@ -84,6 +84,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
     private Panel panel;
     private int col = 0, cat = 0, row = 0;
     private float hlCat, hlRow, colMix;   // animated highlight positions
+    private float scroll;                 // pixels the option list is scrolled up
     private boolean ticking;
     private long lastNanos;
     private String toast;
@@ -122,6 +123,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         stage.setParticles(Prefs.on(this, Prefs.PARTICLES));
         stage.start();
         handler.post(refresh);
+        Updater.checkIfStale(this, panel::invalidate);
     }
 
     @Override
@@ -215,13 +217,24 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                 "com.cvte.settings", "com.cvte.settings.Settings$NetworkSettings", Settings.ACTION_WIFI_SETTINGS)));
         cats.add(net);
 
+        Cat priv = new Cat(Glyphs.SHIELD, L.t("Confidentialité", "Privacy"));
+        priv.opts.add(toggle(Prefs.ADBLOCK, L.t("Bloquer les publicités", "Block ads"),
+                L.t("Coupe les régies publicitaires et les traqueurs de toutes les applis. YouTube garde son propre blocage.",
+                        "Blocks ad networks and trackers in every app. YouTube keeps its own blocker.")));
+        cats.add(priv);
+
         Cat sys = new Cat(Glyphs.INFO, L.t("Système", "System"));
         sys.opts.add(info(L.t("Modèle", "Model"), () -> Build.MANUFACTURER + " " + Build.MODEL));
         sys.opts.add(info("Android", () -> Build.VERSION.RELEASE + " · API " + Build.VERSION.SDK_INT));
         sys.opts.add(info(L.t("Stockage libre", "Free storage"), this::storage));
         sys.opts.add(info(L.t("Mémoire libre", "Free memory"), this::memory));
         sys.opts.add(info(L.t("Allumé depuis", "Up for"), this::uptime));
-        sys.opts.add(info(L.t("Accueil", "Home"), () -> L.t("version ", "version ") + version()));
+        sys.opts.add(info(L.t("Version", "Version"), () -> Updater.installedVersion(this)));
+        sys.opts.add(info(L.t("Mise à jour", "Update"), Updater::status));
+        sys.opts.add(action(L.t("Vérifier les mises à jour", "Check for updates"),
+                L.t("Cherche la dernière version sur GitHub. Si elle est prête, OK l'installe.",
+                        "Looks for the newest release on GitHub. If one is ready, OK installs it."),
+                this::updateAction));
         sys.opts.add(action(L.t("Paramètres du téléviseur", "TV settings"), L.t("Image, son, sources, langue, date et heure.", "Picture, sound, sources, language, date and time."),
                 () -> start("com.cvte.settings", "com.cvte.settings.Settings", Settings.ACTION_SETTINGS)));
         sys.opts.add(action(L.t("Toutes les applications", "All apps"), L.t("Forcer l'arrêt, vider le cache, désinstaller.", "Force stop, clear cache, uninstall."),
@@ -293,6 +306,9 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                 setWifi(target);
             } else {
                 Prefs.put(this, o.key, target ? 1 : 0);
+                if (Prefs.ADBLOCK.equals(o.key)) {
+                    say(target ? L.t("Publicités bloquées", "Ads blocked") : L.t("Publicités autorisées", "Ads allowed"));
+                }
             }
             if (Prefs.SFX.equals(o.key) || Prefs.SFX_LEVEL.equals(o.key)) {
                 applySound();
@@ -402,12 +418,13 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         return m < 60 ? m + " min" : (m / 60) + " h " + String.format(Locale.FRANCE, "%02d", m % 60);
     }
 
-    private String version() {
-        try {
-            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-        } catch (Exception e) {
-            return "?";
+    private void updateAction() {
+        if (Updater.state == Updater.READY && !Updater.canInstall(this)) {
+            say(L.t("Autorisez l'installation pour l'accueil", "Allow installs for Home"));
+            Updater.openUnknownSources(this);
+            return;
         }
+        Updater.action(this, panel::invalidate);
     }
 
     private void previewDream() {
@@ -560,6 +577,8 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         hlCat = Math.abs(tc - hlCat) < .002f ? tc : hlCat + (tc - hlCat) * k;
         hlRow = Math.abs(tr - hlRow) < .002f ? tr : hlRow + (tr - hlRow) * k;
         colMix = Math.abs(tm - colMix) < .002f ? tm : colMix + (tm - colMix) * k;
+        float ft = LIST_Y + hlRow * OPT_H;
+        scroll = ft + OPT_H > 960 ? ft + OPT_H - 960 : (ft < LIST_Y ? ft - LIST_Y : 0f);
         moving = hlCat != tc || hlRow != tr || colMix != tm
                 || (toast != null && SystemClock.uptimeMillis() - toastAt < 2600);
         panel.invalidate();
@@ -630,22 +649,27 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
             List<Opt> opts = cats.get(cat).opts;
             float alpha = .55f + .45f * colMix;
             c.drawText(cats.get(cat).title.toUpperCase(), OPT_X - 4, LIST_Y - 34, head);
-            r.set(OPT_X - 40, LIST_Y - 12, OPT_X - 40 + OPT_W + 32, LIST_Y + opts.size() * OPT_H + 2);
+            // the card stays put; a long list scrolls inside it
+            float cardBottom = Math.min(LIST_Y + opts.size() * OPT_H + 2, 962);
+            r.set(OPT_X - 40, LIST_Y - 12, OPT_X - 40 + OPT_W + 32, cardBottom);
             Glass.card(c, r, 30);
+            float top = LIST_Y - scroll;
+            c.save();
+            c.clipRect(OPT_X - 60, LIST_Y - 14, 1920, 970);
             fill.setShader(null);
             fill.setColor(0x14FFFFFF);
             for (int i = 1; i < opts.size(); i++) {
-                float yy = LIST_Y + i * OPT_H - 7;
+                float yy = top + i * OPT_H - 7;
                 c.drawRect(OPT_X - 4, yy, OPT_X - 24 + OPT_W - 24, yy + 1.5f, fill);
             }
             if (col == 1 || colMix > .01f) {
-                float ry = LIST_Y + hlRow * OPT_H;
+                float ry = top + hlRow * OPT_H;
                 r.set(OPT_X - 28, ry - 2, OPT_X - 28 + OPT_W + 8, ry + OPT_H - 12);
                 Glass.focus(c, r, 20, colMix);
             }
             for (int i = 0; i < opts.size(); i++) {
                 Opt o = opts.get(i);
-                float y = LIST_Y + i * OPT_H;
+                float y = top + i * OPT_H;
                 float mid = y + (OPT_H - 12) / 2f;
                 boolean foc = col == 1 && i == row;
                 int ink = foc ? 0xFFFFFFFF : (int) (0xD0 * alpha) << 24 | 0xF4F6FA;
@@ -672,6 +696,7 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                     chevron(c, right - 8, mid, 1, foc);
                 }
             }
+            c.restore();
 
             // description of the focused option
             if (col == 1) {

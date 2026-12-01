@@ -68,12 +68,26 @@ if (-not $Serial) {
 function Sh($cmd) { (& $adb -s $Serial shell $cmd) -join "`n" }
 
 & $adb -s $Serial connect $Serial | Out-Null
-& $adb -s $Serial root | Out-Null
-Start-Sleep -Seconds 2
-& $adb -s $Serial wait-for-device
+# A bare `adb wait-for-device` blocks forever on a stale DHCP lease, so the
+# read-only mode below would hang instead of reporting. Bound the wait.
+$deadline = (Get-Date).AddSeconds(20)
+do {
+    $devState = ((& $adb -s $Serial get-state 2>$null) -join '').Trim()
+    if ($devState -eq 'device') { break }
+    Start-Sleep -Milliseconds 500
+} while ((Get-Date) -lt $deadline)
+if ($devState -ne 'device') { Write-Host "no adb device at $Serial (state '$devState')" -ForegroundColor Red; exit 1 }
 
-$who = Sh 'id'
-if ($who -notmatch 'uid=0') { Write-Host "REFUSED: adb is not root" -ForegroundColor Red; exit 1 }
+# -Status is read-only: `adb root` restarts adbd on the TV, so only the modes
+# that write to the device ask for it or refuse to run without it.
+if (-not $Status) {
+    & $adb -s $Serial root | Out-Null
+    Start-Sleep -Seconds 2
+    & $adb -s $Serial wait-for-device
+
+    $who = Sh 'id'
+    if ($who -notmatch 'uid=0') { Write-Host "REFUSED: adb is not root" -ForegroundColor Red; exit 1 }
+}
 
 function Get-BridgeState {
     $path = (Sh "pm path $bridgePkg").Trim()

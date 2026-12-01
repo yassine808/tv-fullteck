@@ -350,8 +350,9 @@ public class NetPanel extends FrameLayout {
     @SuppressWarnings("deprecation")
     private void activate(Row r) {
         if (r.type == TOGGLE) {
-            boolean ok = wm != null && wm.setWifiEnabled(!wm.isWifiEnabled());
-            say(ok ? (!wifiOn ? L.t("Wi-Fi activé", "Wi-Fi on") : L.t("Wi-Fi coupé", "Wi-Fi off"))
+            boolean targetOn = wm == null ? !wifiOn : !wm.isWifiEnabled();
+            boolean ok = wm != null && wm.setWifiEnabled(targetOn);
+            say(ok ? (targetOn ? L.t("Wi-Fi activé", "Wi-Fi on") : L.t("Wi-Fi coupé", "Wi-Fi off"))
                     : L.t("Le système a refusé", "The system refused"));
             handler.postDelayed(this::refresh, 1200);
             return;
@@ -369,6 +370,10 @@ public class NetPanel extends FrameLayout {
             return;
         }
         if (!r.lock) {
+            if (wm == null) {
+                say(L.t("Wi-Fi indisponible", "Wi-Fi unavailable"));
+                return;
+            }
             WifiConfiguration wc = new WifiConfiguration();
             wc.SSID = "\"" + r.ssid + "\"";
             wc.allowedKeyManagement.set(WifiConfiguration.KeyMgmt.NONE);
@@ -382,6 +387,10 @@ public class NetPanel extends FrameLayout {
     private void join(int id, String ssid) {
         if (id == -1) {
             say(L.t("Impossible d'ajouter ce réseau", "This network could not be added"));
+            return;
+        }
+        if (wm == null) {
+            say(L.t("Wi-Fi indisponible", "Wi-Fi unavailable"));
             return;
         }
         wm.disconnect();
@@ -448,6 +457,10 @@ public class NetPanel extends FrameLayout {
         }
         if (pass.length() < 8) {
             say(L.t("Mot de passe trop court (8 caractères minimum)", "Password too short (8 characters minimum)"));
+            return;
+        }
+        if (wm == null) {
+            say(L.t("Wi-Fi indisponible", "Wi-Fi unavailable"));
             return;
         }
         WifiConfiguration wc = new WifiConfiguration();

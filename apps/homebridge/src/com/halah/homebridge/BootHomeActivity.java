@@ -64,14 +64,6 @@ public class BootHomeActivity extends Activity {
         }
     };
 
-    /** Same instance every time so a pending retry can be cancelled reliably. */
-    private final Runnable forwardRunnable = new Runnable() {
-        @Override
-        public void run() {
-            forward();
-        }
-    };
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -126,10 +118,10 @@ public class BootHomeActivity extends Activity {
         long now = SystemClock.uptimeMillis();
         long since = now - lastForwardAt;
         if (since < FORWARD_DEBOUNCE_MS) {
-            // A HOME press arrived inside the debounce window. Do not drop it:
-            // retry once the window closes so the launcher still comes forward.
-            handler.removeCallbacks(forwardRunnable);
-            handler.postDelayed(forwardRunnable, FORWARD_DEBOUNCE_MS - since + 20);
+            // One HOME press delivers onNewIntent and then onResume; the first call
+            // already started the launcher, so a retry here would start it twice.
+            // A forward that did fail has already re-armed the poll below.
+            Log.i(TAG, "forward skipped, forwarded " + since + " ms ago");
             return;
         }
         lastForwardAt = now;

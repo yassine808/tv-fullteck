@@ -125,7 +125,7 @@ live system.
 | `meta\` | manifests, `SHA256SUMS.txt`, `partition_table.csv`, `cmdline.txt`, system dumps, `progress.json` |
 | `logs\` | one log per backup run |
 | `scripts\backup\` | backup pipeline: `backup.ps1`, `restore.ps1`, `verify.ps1`, `watch.ps1`, `progress.ps1` |
-| `scripts\device\` | device-state scripts: `home-projectivy.ps1`, `yt-adblock.ps1`, `cleanup-pass2.ps1` |
+| `scripts\device\` | device-state scripts: `home-projectivy.ps1`, `yt-adblock.ps1`, `adblock.ps1` (system hosts block), `make-blocklist.ps1` (regenerates `vendor-rc\hosts.blocklist`), `cleanup-pass2.ps1` |
 | `scripts\measure\` | `bootloop.ps1`, the boot-time harness |
 | `bench\` | measured results: `boot-runs.csv` (bootloop), `results.csv` |
 | `apps\launcher\` | console home `com.tvhome.modern` (the HOME screen since 2026-11-30) |

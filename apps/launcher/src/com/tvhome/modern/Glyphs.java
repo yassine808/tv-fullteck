@@ -14,7 +14,8 @@ public final class Glyphs {
 
     public static final int HDMI = 1, SHARE = 2, GLOBE = 3, GEAR = 4, GRID = 5,
             BTN_OK = 6, BTN_MENU = 7, BTN_LR = 8, BTN_BACK = 9, BTN_UD = 10, DOTS = 11,
-            SLIDERS = 12, MOON = 13, SOUND = 14, DISPLAY = 15, WIFI = 16, INFO = 17, LANG = 18;
+            SLIDERS = 12, MOON = 13, SOUND = 14, DISPLAY = 15, WIFI = 16, INFO = 17, LANG = 18,
+            SHIELD = 19;
 
     /** Network status icons (Windows-tray style). */
     public static final int NET_OFFLINE = -1, NET_ETHERNET = 100;   // 0..4 = Wi-Fi bars
@@ -220,6 +221,19 @@ public final class Glyphs {
                 c.drawPath(PATH, P);
                 c.drawLine(8, 9, 16, 9, P);
                 c.drawLine(8, 12.5f, 13.5f, 12.5f, P);
+                break;
+            case SHIELD:   // a shield with a check: privacy / ad blocking
+                PATH.reset();
+                PATH.moveTo(12, 3.2f);
+                PATH.lineTo(20, 6.2f);
+                PATH.lineTo(20, 12.2f);
+                PATH.cubicTo(20, 16.6f, 16.4f, 19.6f, 12, 20.8f);
+                PATH.cubicTo(7.6f, 19.6f, 4, 16.6f, 4, 12.2f);
+                PATH.lineTo(4, 6.2f);
+                PATH.close();
+                c.drawPath(PATH, P);
+                c.drawLine(8.5f, 12, 11, 14.5f, P);
+                c.drawLine(11, 14.5f, 15.8f, 9.5f, P);
                 break;
             case INFO:
                 c.drawCircle(12, 12, 9, P);

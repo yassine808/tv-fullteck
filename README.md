@@ -1999,3 +1999,355 @@ holds the home's surfaces (smoked-glass card, focus ring 7 px off the surface, p
 category's options on one glass card with hairlines and the home's focus ring, and the network drawer uses the
 same card, ring, toggle and toast on an opaque warm-navy sheet. Verified on the TV: home 60 fps, 0 gaps > 25 ms;
 Réglages and the drawer open, no crash in logcat. Revert: `git revert` this commit, rebuild, reinstall.
+
+### Bug pass on branch `bugs`: backup, restore, dashboards, device scripts, launcher, CI (2026-12-01)
+
+A read-only bug hunt across the repo. No device write was made and no command was run on the
+TV: `adb devices` was empty and both leases (192.168.1.45:5555, 192.168.42.2:5555) timed out.
+Every fix below is verified offline: stub-adb harnesses for the backup scripts, a JVM harness
+for the Java logic, `check-powershell.ps1`, `check-device-scripts.sh`, `check-secrets.sh`,
+`check-hygiene.sh`, and a full `scripts/ci/build-apps.sh` build. Branch `bugs` only; `main`
+stays at `940aa1f`.
+
+**backup.ps1**
+
+- `Log` used `Write-Output` inside `Dump-Partition`, so its log line joined the function's
+  return value and the partition row became an array. Now `Write-Host`; `Dump-Partition`
+  returns only its row.
+- `$manifest = @()` collided with the `$Manifest` parameter (PowerShell variable names are
+  case-insensitive). The `[string]` constraint flattened the array, so `Export-Csv` wrote a
+  `Length` column instead of the rows. Renamed to `$rows`.
+- An unreadable `/sys/class/block/<node>/size` became `0`, and a 0-byte expectation made an
+  empty image look complete. `ExpectedBytes -le 0` now errors and saves progress instead of
+  accepting the image.
+
+Verified with a stub-adb harness (17 checks pass). Revert: `git checkout main -- scripts/backup/backup.ps1`.
+
+**verify.ps1 / restore.ps1**
+
+- A missing or header-only manifest yielded zero rows and the old loop counted nothing:
+  `verified: 0` exited 0. An empty manifest is now an `EMPTY` failure.
+- The Class B guard (`system`, `vendor`, `product`, `odm`, `cdata`, `userdata`) was gated on
+  `sys.boot_completed=1`. That property is empty during boot, exactly when a live `dd` does
+  the most damage, so the guard failed open. It now refuses Class B unconditionally.
+- `dd` writing into a dead pipe raised a raw `IOException` past the exit-code check, leaving a
+  half-written partition with no warning. The write error is captured, the partition is
+  reported as possibly partial with a re-run instruction, and a non-zero `dd` exit is checked.
+- `restore.ps1` now also refuses on a size mismatch before writing, as documented.
+
+Verified with a stub-adb harness (dead-pipe and exit-code cases). Revert:
+`git checkout main -- scripts/backup/verify.ps1 scripts/backup/restore.ps1`.
+
+**watch.ps1 / progress.ps1**
+
+- Neither viewer read `updated`, so a killed `backup.ps1` left `progress.json` at
+  `state:"dumping"` and both drew a live bar and countdown forever. A `stale N min/h` note now
+  turns the TUI header yellow and the GUI sub-line amber after 300 s (twice the 126 s longest
+  measured save gap).
+- The TUI frame could be 21 lines in a 20-row window and 40 chars wide in a 30-column buffer,
+  scrolling or wrapping the header every refresh. Width and row slots are now clamped to the
+  real buffer, frame is at most `Height-1`.
+- `ConvertFrom-Json` maps an empty string to `$null` without throwing, so a 0-byte file was
+  accepted as a valid state (`partition /0`, phantom completed row). Empty text and `$null`
+  parses are now rejected and the last good frame is kept.
+
+Verified against the pre-fix scripts with a temp tree (line counts 17/21 -> 15/13, PNG hash
+differs for stale runs, empty file rejected). Revert:
+`git checkout main -- scripts/backup/watch.ps1 scripts/backup/progress.ps1`.
+
+**home-projectivy.ps1 / cleanup-pass2.ps1**
+
+- `-Status` ran `adb root`, which restarts adbd on the TV; the read-only mode now only waits
+  for the device and never escalates.
+- A bare `adb wait-for-device` blocks forever on a stale DHCP lease; both scripts wait at most
+  20 s and exit with the observed state.
+- `cleanup-pass2.ps1` treated an unreadable `dumpsys` answer as `installed=false` and reported
+  a pass. Unknown states are collected and make `-VerifyOnly` exit 2 (and the apply mode exit 3)
+  without removing anything.
+
+Verified with a stub-adb harness. Revert:
+`git checkout main -- scripts/device/home-projectivy.ps1 scripts/device/cleanup-pass2.ps1`.
+
+**yt-adblock.ps1 / yt_adblock.sh**
+
+- `stop` only wrote the disabled flag, which a dead supervisor never reads, so the per-uid
+  redirect could keep sending YouTube to a dead proxy. `stop` now also runs the new
+  `yt_adblock.sh off` (rules_off, stop_proxy, apk_off) directly.
+- The base APK path was resolved once; an update or reinstall moves `base.apk`, and the old
+  path then fails silently. It is re-resolved every pass.
+- A second supervisor could fight the first over the same rules and pidfile. A cmdline scan
+  (`yt_adblock.sh` with no argument) makes a second start exit.
+
+Verified with `sh -n` and a stub harness. Revert:
+`git checkout main -- scripts/device/yt-adblock.ps1 yt-inspect/device/yt_adblock.sh`, then
+`adb push yt-inspect/device/yt_adblock.sh /data/local/yt-adblock/` if the deployed copy matters.
+
+**bootloop.ps1 / measure-launcher.ps1**
+
+- `bootloop.ps1` read `launcher_ms` from `HomeActivity,(\d+)`, which no longer matches the
+  events format `[display,pkg/activity,thisTime,totalTime]`; the console home
+  `com.tvhome.modern` also was not selected. The launcher package is now a `-Launcher`
+  parameter (default `com.tvhome.modern`) and the first trailing number is parsed.
+- Empty timeline fields are warned per run and zero captured runs exit 3 instead of writing a
+  row of blanks.
+- `measure-launcher.ps1` still pointed at `192.168.1.22` and the dead
+  `D:\projects\tools\platform-tools` path. It takes `-Serial`, resolves adb from `$PSScriptRoot`,
+  connects, and no longer reuses `$total` for cold then warm (which printed the wrong value).
+
+Verified with a synthetic events line (`launcher_ms=812`) and parse checks. Revert:
+`git checkout main -- scripts/measure/bootloop.ps1 apps/launcher/measure-launcher.ps1`.
+
+**homebridge**
+
+- A HOME press inside the debounce window scheduled a second forward; one press delivers
+  `onNewIntent` then `onResume`, and the first call already started the launcher. The retry
+  runnable was removed; a failed forward still re-arms the poll. Build and signature verified.
+
+Revert: `git checkout main -- apps/homebridge`, rebuild, reinstall the APK as root.
+
+**tv-sources-app**
+
+- Prayer times added `h*60` minutes to the epoch of local midnight, which is one hour off on a
+  DST switch day. The wall clock is now resolved through `Calendar` in the target zone.
+- `BackdropView` started each minute's star fade from `this.night`, the first sky's value, so
+  the stars jumped back every minute. It now starts from `nightNow()`.
+
+Verified with a JVM harness (DST day) and a signed build. Revert:
+`git checkout main -- apps/tv-sources-app`, rebuild.
+
+**launcher**
+
+- `TvApi.connect()` queued `onReady` and then returned when `connecting || bound`. With the
+  vendor binder bound but the input sub-API null, nothing ever flushed: the queue grew on every
+  `onResume` and `refreshInputs()` never ran again. Duplicates are now rejected and a bound but
+  unconnected state flushes the waiters.
+- `NetPanel.activate()` announced the Wi-Fi state from the cached `wifiOn` field instead of the
+  state it requested, so a stale field printed the opposite message. The target is computed
+  once and used for both the call and the message.
+- `join()`, `submitPassword()` and the network row called `wm.disconnect/enableNetwork/
+  reconnect/addNetwork` with no null check although `WifiManager` is treated as nullable
+  elsewhere in the file; a no-Wi-Fi build crashed the launcher from a remote key. All three
+  entry points now report "Wi-Fi unavailable" and return.
+
+Verified with a JVM harness for the pending queue and a signed build containing the new
+strings. Revert: `git checkout main -- apps/launcher`, rebuild, reinstall.
+
+**CI**
+
+- `check-hygiene.sh` matched removed README lines with `^-[^-]|^-$`, which misses the removal
+  of any line whose text starts with `-` (every `- bullet` rule). It now reads every `-` line
+  after the first hunk header.
+- The seal check read `meta/SHA256SUMS.txt` with a `$` anchor; a CRLF checkout left a trailing
+  CR and reported all images unsealed. CR is stripped before matching; 51 tracked images
+  verify.
+- `check-secrets.sh` scanned `git log -p` without `-m`, so a merge commit printed no diff and a
+  secret typed into a conflict resolution was invisible; `.env` detection also used rename
+  detection, which hides a rename to `.env`. Both run with `-m`, and `.env` detection uses
+  `--no-renames`.
+
+Verified: `all hygiene checks passed`, `no secrets found in history`, and the removed-bullet
+case detected in a throwaway repo. Revert:
+`git checkout main -- scripts/ci/check-hygiene.sh scripts/ci/check-secrets.sh`.
+
+**Build headers**
+
+- `apps/homebridge/build.ps1` and `apps/tv-hdmi-tiles/build.ps1` still printed the pre-move
+  paths (`homebridge\build.ps1`, `tv-hdmi-tiles\build.ps1`). Comments only.
+
+**Not changed / still open**
+
+- `verify.ps1` exits 2 with 51 images verified and 5 Class B images missing; those five are
+  gitignored by design, so this is the baseline, not a regression.
+- `watch.ps1` under redirected stdout still exits 0 with an "invalid handle" message; rendering
+  to stdout vs refusing with exit 1 needs a decision.
+- `Invoke-GptBackup` sets neither `partTotal` nor `phaseTotal`, so the `gpt` phase shows 0 % in
+  both viewers.
+- The TV was unreachable for the whole pass: no fix here is device-verified until it is
+  installed and measured.
+
+### System-wide ad blocking and the Settings switch (2026-12-01)
+
+**What was wrong.** Only YouTube ads were blocked (the on-TV MITM proxy), and the
+screensaver's 23 vendor ad hosts were in `/system/etc/hosts`. Every other app's ad
+SDK (Google IMA, AdMob, Google ad tags, the long tail of SSPs) still resolved and
+delivered. There was no user switch.
+
+**What was built (branch `bugs`, not merged).**
+
+- `vendor-rc/hosts.blocklist` - 9,850 names, every one mapped to `127.0.0.1`.
+  Sources: the AdAway default list (CC BY 3.0) and Peter Lowe's list, plus a
+  small curated set of TV ad-SDK hosts the lists miss (`imasdk.googleapis.com`,
+  `www.googletagservices.com`, ...). Generated by
+  `scripts/device/make-blocklist.ps1`; exact core-service names (accounts, Play,
+  updates, YouTube/Netflix/Spotify/Prime playback, the weather host) are
+  allow-listed so the blocklist cannot take them out.
+- `vendor-rc/adblock.sh` + `vendor-rc/adblock.rc` - a root service started on
+  `sys.boot_completed=1`. It bind-mounts `/system/etc/hosts.adblock` (the stock
+  hosts file + the blocklist) over `/system/etc/hosts` while the launcher pref
+  `adblock=1`, and unmounts it when `adblock=0`. The stock file is never edited;
+  "off" is an unmount. It polls `shared_prefs/settings.xml` every 2 s, defaults
+  to on when the pref is missing, and re-applies if the mount disappears.
+- `scripts/device/adblock.ps1` - `deploy` captures `/system/etc/hosts` as
+  `/system/etc/hosts.base`, builds `/system/etc/hosts.adblock`, installs the
+  service and starts it; `status` shows the pref, mount state, active name count
+  and pid; `revert` stops, unmounts and deletes the four files.
+- Launcher 3.1 (versionCode 4) - new `Confidentialité` category with
+  `Bloquer les publicités` (French/English), backed by `Prefs.ADBLOCK` and a
+  shield glyph. The switch writes the pref the root service reads.
+
+**Evidence (repo only; the TV was offline).**
+
+- Blocklist: 9,850 entries, 0 malformed lines, 0 duplicates, 0 allowlist
+  conflicts; `googleads.g.doubleclick.net`, `pubads.g.doubleclick.net`,
+  `imasdk.googleapis.com`, `app-measurement.com` and the rest are present;
+  `localhost` is not blocked.
+- Merged with the 57-line hosts copy in `evidence/audit-20261128/hunt/hosts.txt`:
+  9,912 lines / 9,890 `127.0.0.1` names.
+- `sh -n vendor-rc/adblock.sh` passes; the pref parser returns 1/0 for the two
+  XML states and 1 when the pref is missing or malformed.
+- `scripts/ci/check-powershell.ps1` and `check-device-scripts.sh` pass; launcher
+  `build.ps1` builds and signs `apps/launcher/tvhome.apk`; `aapt2 dump badging`
+  shows versionCode 4 / 3.1 and the APK contains `Bloquer les publicités`,
+  `Block ads` and `adblock`. `scripts/ci/build-apps.sh` builds launcher,
+  homebridge and tvsources and finds every manifest component.
+- `.gitattributes` pins `vendor-rc/hosts.blocklist` to LF so a Windows checkout
+  cannot put a CR into a hosts entry.
+- `adb devices` is empty and `192.168.1.45:5555` does not answer, so nothing
+  below has been run on the TV yet.
+
+**Deploy (when the TV is back).**
+
+```powershell
+powershell -File scripts\device\adblock.ps1 deploy
+adb install -r apps\launcher\tvhome.apk
+powershell -File scripts\device\adblock.ps1 status
+```
+
+Then check on the TV: Réglages > Confidentialité, toggle off, `status` shows
+`mounted: no`; toggle on, `mounted: yes`. The first deploy needs `adb remount`
+(the script does it) and leaves `/system` read-only again.
+
+**Limits.** A hosts file blocks names, not first-party ad slots served from a
+content domain; YouTube's own ads are still the MITM blocker's job. Apps that use
+DoH or hard-coded IPs bypass it. 9.9k names adds a linear scan to DNS lookups
+(AdAway-scale; the cost is a few ms, not yet measured on this TV).
+
+**Revert.** `powershell -File scripts\device\adblock.ps1 revert` stops the
+service, unmounts the blocklist and deletes `/system/bin/adblock.sh`,
+`/system/etc/init/adblock.rc`, `/system/etc/hosts.adblock` and
+`/system/etc/hosts.base`; `/system/etc/hosts` was never modified. The launcher
+switch stays in the APK until the previous APK is reinstalled:
+`git checkout main -- apps/launcher/src apps/launcher/build.ps1`, rebuild,
+`adb install -r apps\launcher\tvhome.apk`.
+
+### 2026-12-01 — Launcher 3.2: self-update from GitHub Releases
+
+**What was wrong.** Every launcher change needed a cable and `adb install -r`.
+Settings showed the version but never whether a newer one existed.
+
+**What changed.**
+
+- `apps/launcher/src/com/tvhome/modern/Updater.java` — reads
+  `api.github.com/repos/yassine808/tv-fullteck/releases`, keeps the newest
+  published release whose tag starts with `launcher-v`, reads its `update.json`
+  (`versionCode`, `versionName`, `sha256`), compares `versionCode` with the
+  installed one, downloads `tvhome.apk` into `cache/update/`, checks the SHA-256
+  and hands the file to `PackageInstaller` (`MODE_FULL_INSTALL`, own package).
+- `InstallReceiver.java` — answers the installer callback: starts the system
+  confirmation on `STATUS_PENDING_USER_ACTION`, toasts the result otherwise.
+- `AndroidManifest.xml` — `REQUEST_INSTALL_PACKAGES`; receiver `.InstallReceiver`
+  (`exported=false`, action `com.tvhome.modern.INSTALL_COMMIT`).
+- `SettingsActivity` — `Système` shows `Version` (`3.2 (5)`), a live
+  `Mise à jour` row (`Vérification…`, `À jour`, `3.3 disponible`,
+  `Téléchargement 42 %`, `Installation…`, or the error) and
+  `Vérifier les mises à jour`. A check runs when Settings opens, at most every
+  10 minutes; a failed check retries on the next open.
+- The option list now scrolls: `Système` grew to nine rows and the last one ran
+  under the description line. The list is clipped to the panel and follows the
+  highlight.
+- `scripts/release.ps1` — builds with the lab key, writes `update.json`, refuses
+  a dirty tree, an unpushed HEAD or an existing tag, then runs
+  `gh release create launcher-v<version> tvhome.apk update.json` and verifies
+  both assets came back.
+
+**Evidence (emulator `ytv32`, Android 10 / API 29 x86; the TV is still offline).**
+
+- `aapt2 dump badging apps\launcher\tvhome.apk` reads `versionCode='5'
+  versionName='3.2'`, and the manifest carries `REQUEST_INSTALL_PACKAGES`;
+  after `adb install -r`, `dumpsys package com.tvhome.modern` agrees.
+- Settings on the emulator: `Version 3.2 (5)`, `Mise à jour → À jour` against the
+  published `launcher-v3.2`, and the `Vérifier les mises à jour` row present.
+- Update run: a temporary `launcher-v3.3` (versionCode 6, sha256
+  `0cebf2bf…`) turned the row into `3.3 disponible`; OK downloaded it, showed
+  `Installation…`, and the system dialog "Do you want to install an update to
+  this existing application?" appeared. INSTALL replaced the app; `dumpsys
+  package` then read `versionCode=6 versionName=3.3`. The temporary release and
+  tag were deleted; `gh release list` shows only `launcher-v3.2` (`tvhome.apk`
+  90,590 bytes, `update.json` 133 bytes, sha256 `8137f4ca…`).
+- Two release-script bugs were caught by running it, not by reading it: the
+  metadata asset was uploaded as `tvhome-update-5.json` (the temp file name)
+  instead of `update.json`, and `gh release view` on a missing tag aborted the
+  script under `$ErrorActionPreference = 'Stop'`. Both fixed in `82b8249` and
+  `71504bc`.
+- CI: all five checks pass locally — `build-apps.sh` (launcher, homebridge,
+  tvsources, manifest components), 39 PowerShell files, 11 shell + 17 init
+  files, hygiene over 51 images, secrets over the full history.
+
+**Install on the TV.**
+
+```powershell
+adb install -r apps\launcher\tvhome.apk
+```
+
+The TV runs 3.1 today, which has no updater, so this first install is still by
+cable. After it, `Réglages > Système > Vérifier les mises à jour` is enough. The
+first in-app update needs *Paramètres du téléviseur > Sécurité > Sources
+inconnues > Accueil* once; the row opens that screen when it is missing. The
+release key is `apps/launcher/debug.keystore` (alias `tvhome`, password
+`android`) — CI's throwaway key cannot replace an installed app.
+
+**Limits.** GitHub serves 60 unauthenticated API calls per hour per IP; one TV
+checking every 10 minutes is far below that. The updater trusts HTTPS and the
+SHA-256 in `update.json`, which comes from the same release: it detects a
+truncated or swapped download, not a compromised GitHub account. A release
+without `update.json` is reported as an error rather than skipped.
+
+**Update feed and the ad blocker.** `vendor-rc/hosts.blocklist` holds no GitHub
+name (0 matches for `github`), so the check and the download keep working with
+the ad blocker on. If a future list adds one, the row will show an error instead
+of a version.
+
+**Revert.** `git checkout ec66d73 -- apps/launcher`, rebuild
+(`powershell -File apps\launcher\build.ps1`), then
+`adb install -r apps\launcher\tvhome.apk`; or delete the feed with
+`gh release delete launcher-v3.2 --yes --cleanup-tag`. With no release the row
+shows `Aucune release launcher` and nothing else changes.
+
+
+### Review and merge of branch `bugs`; `apply-tv.ps1` puts the repo on the TV (2026-12-01)
+
+Branch `bugs` (bug pass, system ad blocker, launcher self-update) was reviewed line by line and
+merged into `screensaver`/`main` with the Manrope/glass launcher work. Found and fixed in review:
+
+| Where | Problem | Fix |
+|---|---|---|
+| `vendor-rc/adblock.sh` | the single-instance check `grep 'adblock\.sh $'` also matches `/system/bin/yt_adblock.sh`, which runs at every boot: the hosts blocker would see the YouTube supervisor and exit | anchored on `/adblock\.sh $` |
+| `scripts/device/adblock.ps1` | Stop-Service killed every `sh` whose cmdline contains `adblock.sh`, the YouTube supervisor included | anchored on `/adblock\.sh` |
+| `vendor-rc/adblock.rc` | `seclabel u:r:shell:s0`: SELinux turns enforcing 60 s after boot, so a later mount/umount from the switch would be denied | `u:r:su:s0`, as `yt_adblock.rc` |
+| `SettingsActivity` | conflict: the branch's scrolling option list vs. the glass card | the card stays fixed (bottom clamped at 962 px); hairlines, focus ring and rows scroll inside it |
+| launcher version | the merged build would share versionCode 5 with release `launcher-v3.2`, which lacks Manrope/glass | 3.3 (versionCode 6) |
+
+`apply-tv.ps1` (repo root) applies everything: launcher and screensaver by `adb install -r`,
+`HomeBridge.apk` and `yt_adblock.sh` into `/system` (staged in `/data/local/tmp`, hashed, then
+copied), and `scripts\device\adblock.ps1 deploy`. Each step is skipped when the TV already has
+the same bytes, and every replaced file is first copied to `/data/local/tmp/apply-prev/`.
+
+### Revert
+
+    adb root; adb remount
+    powershell -File scripts\device\adblock.ps1 revert
+    adb shell cp /data/local/tmp/apply-prev/system_priv-app_HomeBridge_HomeBridge.apk /system/priv-app/HomeBridge/HomeBridge.apk
+    adb shell cp /data/local/tmp/apply-prev/system_bin_yt_adblock.sh /system/bin/yt_adblock.sh
+    adb shell cp /data/local/tmp/apply-prev/data_yt_adblock.sh /data/local/yt-adblock/yt_adblock.sh
+    adb install -r -d /data/local/tmp/apply-prev/com.tvhome.modern.apk   # pull it first: adb pull ... .
+    adb reboot

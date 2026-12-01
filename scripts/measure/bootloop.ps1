@@ -1,10 +1,11 @@
 # Multi-boot measurement: reboot N times, collect the boot timeline each time.
-# Usage: .\bootloop.ps1 -Count 3 -Tag "aot" [-Serial 192.168.1.45:5555]
+# Usage: .\bootloop.ps1 -Count 3 -Tag "aot" [-Serial 192.168.1.45:5555] [-Launcher com.tvhome.modern]
 # Appends one row per boot to bench\boot-runs.csv.
 param(
     [int]$Count = 3,
     [string]$Tag = "run",
-    [string]$Serial = "192.168.1.45:5555"   # DHCP lease, check adb devices
+    [string]$Serial = "192.168.1.45:5555",  # DHCP lease, check adb devices
+    [string]$Launcher = "com.tvhome.modern" # HOME package: console home, not the vendor launcher
 )
 $ErrorActionPreference = 'Continue'
 $adb = Join-Path $PSScriptRoot '..\..\..\tools\platform-tools\adb.exe'
@@ -18,6 +19,7 @@ if ((-not (Test-Path $out)) -or ((Get-Item $out).Length -eq 0)) {
 
 function Csv([string]$v) { '"' + $v.Replace('"', '""') + '"' }
 
+$good = 0   # runs that returned a wm_boot_animation_done mark
 for ($i = 1; $i -le $Count; $i++) {
     Write-Host "=== $Tag run $i ==="
     & $adb -s $s reboot 2>$null | Out-Null
@@ -36,7 +38,7 @@ for ($i = 1; $i -le $Count; $i++) {
     Start-Sleep -Seconds 5
 
     $raw = (& $adb -s $s shell "logcat -b events -d 2>/dev/null | grep -E 'boot_progress_start|boot_progress_preload_end|boot_progress_pms_ready|boot_progress_ams_ready|boot_progress_enable_screen|wm_boot_animation_done'" 2>$null) -join "`n"
-    $launch = (& $adb -s $s shell "logcat -b events -d 2>/dev/null | grep 'wm_activity_launch_time' | grep launcher | head -1" 2>$null) -join ''
+    $launch = (& $adb -s $s shell "logcat -b events -d 2>/dev/null | grep 'wm_activity_launch_time' | grep '$Launcher' | head -1" 2>$null) -join ''
 
     $vals = @{}
     foreach ($line in ($raw -split "`n")) {
@@ -47,13 +49,21 @@ for ($i = 1; $i -le $Count; $i++) {
         if ($line -match 'boot_progress_enable_screen:\s*(\d+)')  { $vals['screen']     = $Matches[1] }
         if ($line -match 'wm_boot_animation_done:\s*(\d+)')       { $vals['anim']       = $Matches[1] }
     }
+    # Events format: wm_activity_launch_time: [<display>,<pkg>/<activity>,<thisTime>,<totalTime>].
+    # Take the first trailing number, so a renamed activity does not blank the column again.
     $lms = ''
-    if ($launch -match 'HomeActivity,(\d+)') { $lms = $Matches[1] }
+    if ($launch -match ',\s*(\d+)(?:,\s*\d+)?\s*\]') { $lms = $Matches[1] }
 
     # Quote the tag: a comma used to shift every later field by one.
     $row = "$(Csv $Tag),$i,$($vals['start']),$($vals['preload']),$($vals['pms']),$($vals['ams']),$($vals['screen']),$($vals['anim']),$lms"
     Write-Host $row
+    $missing = @()
+    foreach ($k in @('start','preload','pms','ams','screen','anim')) { if (-not $vals[$k]) { $missing += $k } }
+    if (-not $lms) { $missing += 'launcher_ms' }
+    if ($missing.Count -gt 0) { Write-Warning "run ${i}: empty field(s): $($missing -join ', ')" }
+    if ($vals['anim']) { $good++ }
     Add-Content $out $row
 }
 Write-Host "=== results in $out ==="
 Get-Content $out
+if ($good -eq 0) { Write-Host "ERROR: no boot timeline captured in $Count run(s)"; exit 3 }

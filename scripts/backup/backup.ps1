@@ -92,7 +92,9 @@ function Log {
     param([string]$Message)
     $line = "[{0}] {1}" -f (Get-Date -Format 'HH:mm:ss'), $Message
     if ($interactive) { Write-Host "" }
-    Write-Output $line
+    # Write-Host, not Write-Output: uncaptured pipeline output inside a function
+    # becomes its return value, and Dump-Partition must return only its row.
+    Write-Host $line
     Add-Content -Path $log -Value $line
 }
 
@@ -140,6 +142,16 @@ function Dump-Partition {
     $script:P.partTotal = $ExpectedBytes
     $script:P.partDone  = 0
     $script:P.state     = 'dumping'
+
+    if ($ExpectedBytes -le 0) {
+        # An unreadable /sys/class/block/<node>/size used to become 0 bytes, and
+        # a 0-byte expectation makes the empty file look complete and hashable.
+        Log ("BAD   {0}  expected size {1} bytes" -f $Name, $ExpectedBytes)
+        $script:P.state   = 'error'
+        $script:P.message = "bad size for $Name"
+        Save-Progress
+        return $null
+    }
 
     if ((Test-Path $out) -and ((Get-Item $out).Length -eq $ExpectedBytes)) {
         Log ("SKIP  {0} (already complete, {1:N1} MB)" -f $Name, ($ExpectedBytes / 1MB))
@@ -380,13 +392,16 @@ function Invoke-PartitionSet {
     $script:P.state      = 'dumping'
     Save-Progress
 
-    $manifest = @()
+    # Not $manifest: the parameter above is $Manifest and PowerShell variable
+    # names are case-insensitive, so the [string] constraint would flatten this
+    # array into one string and export "Length" instead of the rows.
+    $rows = @()
     foreach ($n in $present) {
         $script:P.index += 1
         $p = $map[$n]
         $row = Dump-Partition -Name $n -ExpectedBytes $p.Bytes
         if ($row) {
-            $manifest += [pscustomobject]@{
+            $rows += [pscustomobject]@{
                 partition = $row.partition
                 node      = $p.Node
                 bytes     = $row.bytes
@@ -402,17 +417,17 @@ function Invoke-PartitionSet {
     # -Phase all runs three sets; without a distinct manifest each run would
     # overwrite the same file and only the last set (userdata) would survive.
     $mf = Join-Path $metaDir "manifest_$Manifest.csv"
-    if ($manifest.Count -eq 0) {
+    if ($rows.Count -eq 0) {
         # Never replace a good manifest with an empty one: an all-failed run
         # used to export zero rows and wipe the hashes verify.ps1 needs.
         Log "WARN  no images captured; $mf left untouched"
     } else {
-        $manifest | Export-Csv -Path $mf -NoTypeInformation -Encoding UTF8
+        $rows | Export-Csv -Path $mf -NoTypeInformation -Encoding UTF8
         Log "manifest written: $mf"
     }
 
     $script:P.state   = 'complete'
-    $script:P.message = "$($manifest.Count) images"
+    $script:P.message = "$($rows.Count) images"
     Save-Progress
 }
 

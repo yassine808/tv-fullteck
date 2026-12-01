@@ -1,6 +1,6 @@
 # Builds com.halah.homebridge (direct-boot HOME bridge) from this folder.
-# Usage: powershell -File homebridge\build.ps1
-# Writes homebridge\homebridge.apk; does not touch the TV.
+# Usage: powershell -File apps\homebridge\build.ps1
+# Writes apps\homebridge\homebridge.apk; does not touch the TV.
 $ErrorActionPreference = "Stop"
 
 $bt   = "D:\Projects\tools\android-sdk\build-tools\35.0.0"

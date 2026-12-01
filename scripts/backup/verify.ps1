@@ -24,6 +24,13 @@ foreach ($mf in $manifests) {
     Write-Host ""
     Write-Host "== $($mf.Name) ==" -ForegroundColor Cyan
     $rows = Import-Csv $mf.FullName
+    if (-not $rows) {
+        # A truncated or header-only manifest returns zero rows, and the old
+        # loop counted nothing: "verified: 0" exited 0. That is the same
+        # silent-green state backup.ps1 refuses to create.
+        Write-Host ("  EMPTY    {0}  manifest has no rows" -f $mf.Name) -ForegroundColor Red
+        $bad++; continue
+    }
     foreach ($r in $rows) {
         $img = Join-Path $imgDir "$($r.partition).img"
         if (-not (Test-Path $img)) {

@@ -39,12 +39,18 @@ final class PrayerTimes {
             angleTime(jd, 0.833, 18 / 24.0, false),
             angleTime(jd, ISHA_ANGLE, 18 / 24.0, false),
         };
-        c.set(y, m - 1, d, 0, 0, 0);
-        long midnight = c.getTimeInMillis();
         long[] out = new long[5];
         for (int i = 0; i < 5; i++) {
             double h = raw[i] + tz - LNG / 15 + ADJ_MIN[i] / 60.0;
-            out[i] = midnight + Math.round(h * 60) * 60_000L;
+            int min = (int) Math.round(h * 60);
+            // Resolve the wall clock through the zone. Adding hours to the epoch of
+            // local midnight is one hour off on DST switch days: the offset at the
+            // prayer then differs from the offset at midnight.
+            c.set(y, m - 1, d, 0, 0, 0);
+            c.add(Calendar.DAY_OF_MONTH, Math.floorDiv(min, 1440));
+            c.set(Calendar.HOUR_OF_DAY, Math.floorMod(min, 1440) / 60);
+            c.set(Calendar.MINUTE, Math.floorMod(min, 60));
+            out[i] = c.getTimeInMillis();
         }
         return out;
     }
