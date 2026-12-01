@@ -70,7 +70,7 @@ Write-Host "apk    : $size bytes"
 Write-Host "sha256 : $sha"
 Write-Host "json   : $json"
 
-& gh release view $tag 2>$null | Out-Null
+& cmd /c "gh release view $tag >nul 2>nul"
 if ($LASTEXITCODE -eq 0) { throw "release $tag already exists; bump the version in apps\launcher\build.ps1" }
 
 $ghArgs = @('release', 'create', $tag, '--target', $branch, '--title', "Accueil $name", '--notes', $Notes)
