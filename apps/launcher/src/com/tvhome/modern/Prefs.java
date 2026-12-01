@@ -35,9 +35,11 @@ public final class Prefs {
     public static final String SHOW_DATE = "show_date";
     // language
     public static final String LANG = "lang";                   // 0 French, 1 English (L.NAMES)
+    // privacy
+    public static final String ADBLOCK = "adblock";             // 1 = system-wide hosts ad block on
 
     public static final String[] KEYS = {DREAM_MIN, SLEEP_MIN, DREAM_ANIM, DREAM_PRAYERS, DREAM_HIJRI, DREAM_DIM,
-            SFX, SFX_LEVEL, SFX_INTRO, CLOCK24, PARTICLES, MOTION, ART, SHOW_DATE, LANG};
+            SFX, SFX_LEVEL, SFX_INTRO, CLOCK24, PARTICLES, MOTION, ART, SHOW_DATE, LANG, ADBLOCK};
 
     private Prefs() {
     }
@@ -49,6 +51,7 @@ public final class Prefs {
             case DREAM_DIM: return 1;
             case SFX_LEVEL: return 2;
             case LANG: return 0;
+            case ADBLOCK: return 1;
             default: return 1;
         }
     }

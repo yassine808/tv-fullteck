@@ -27,4 +27,6 @@
 - [ ] sound bug at power-off: no app audio at standby in the log; need a description of the sound
 - [ ] auto-updater: clarify what it means
 - [ ] block all ads in the TV, not only just youtube, but ALL ads ,everything, just like brave. then add in settings a option to turn them on/off
+  - [x] implementation on branch `bugs`: 9,850-domain hosts list, root service, Réglages > Confidentialité toggle; build and CI pass (2026-12-01)
+  - [ ] deploy and verify on the TV (offline on 2026-12-01)
 

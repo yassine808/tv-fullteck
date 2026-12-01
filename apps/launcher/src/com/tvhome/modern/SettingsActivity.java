@@ -214,6 +214,12 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                 "com.cvte.settings", "com.cvte.settings.Settings$NetworkSettings", Settings.ACTION_WIFI_SETTINGS)));
         cats.add(net);
 
+        Cat priv = new Cat(Glyphs.SHIELD, L.t("Confidentialité", "Privacy"));
+        priv.opts.add(toggle(Prefs.ADBLOCK, L.t("Bloquer les publicités", "Block ads"),
+                L.t("Coupe les régies publicitaires et les traqueurs de toutes les applis. YouTube garde son propre blocage.",
+                        "Blocks ad networks and trackers in every app. YouTube keeps its own blocker.")));
+        cats.add(priv);
+
         Cat sys = new Cat(Glyphs.INFO, L.t("Système", "System"));
         sys.opts.add(info(L.t("Modèle", "Model"), () -> Build.MANUFACTURER + " " + Build.MODEL));
         sys.opts.add(info("Android", () -> Build.VERSION.RELEASE + " · API " + Build.VERSION.SDK_INT));
@@ -292,6 +298,9 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                 setWifi(target);
             } else {
                 Prefs.put(this, o.key, target ? 1 : 0);
+                if (Prefs.ADBLOCK.equals(o.key)) {
+                    say(target ? L.t("Publicités bloquées", "Ads blocked") : L.t("Publicités autorisées", "Ads allowed"));
+                }
             }
             if (Prefs.SFX.equals(o.key) || Prefs.SFX_LEVEL.equals(o.key)) {
                 applySound();
