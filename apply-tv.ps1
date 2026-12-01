@@ -10,7 +10,7 @@
 #   5. boot services: keep_music (Spotify keeps playing on HOME), power_key (Reglages >
 #      Alimentation), yt_adblock.rc; then the TV settings the home relies on: idle screen
 #      com.tvhome.modern/.IdleDream, media-session listener, usage stats
-#      and the start-up film appsootvideoootvideo.mp4 -> /data/local/bootvideo.mp4
+#      no start-up film (bootvideo_on.rc removed); projectivy_guard.sh enables the remote pointer
 #   6. system ad blocker: scripts\device\adblock.ps1 deploy (hosts bind-mount + Settings switch)
 # Every replaced file is first copied to /data/local/tmp/apply-prev/ on the TV.
 #
@@ -189,15 +189,16 @@ if ($pk -or -not $running) {
 }
 Write-Host (Sh 'sh /system/bin/power_key.sh status')
 
-Step 'start-up film'
-$bv = Join-Path $root 'apps\bootvideo\bootvideo.mp4'
-if ((DevHash '/data/local/bootvideo.mp4') -ne (LocalHash $bv)) {
-    Sh "[ -f /data/local/bootvideo.mp4 ] && cp -f /data/local/bootvideo.mp4 $prevDir/bootvideo.mp4" | Out-Null
-    Adb push $bv '/data/local/bootvideo.mp4' | Out-Null
-    Sh 'chmod 644 /data/local/bootvideo.mp4' | Out-Null
-    if ((DevHash '/data/local/bootvideo.mp4') -ne (LocalHash $bv)) { throw 'bootvideo.mp4 does not match after the push' }
-    Write-Host '/data/local/bootvideo.mp4 updated (plays at the next cold start)'
-} else { Write-Host '/data/local/bootvideo.mp4 already up to date' }
+Step 'start-up'
+# no start-up film (faster to the home): without bootvideo_on.rc the vendor player sees
+# service.bootop.type=bootanim and exits at once; nobootanim.rc keeps bootanimation off too
+if (Sh 'ls /system/etc/init/bootvideo_on.rc 2>/dev/null') {
+    Remount
+    Sh "cp -f /system/etc/init/bootvideo_on.rc $prevDir/bootvideo_on.rc; rm -f /system/etc/init/bootvideo_on.rc; sync" | Out-Null
+    $needReboot = $true
+    Write-Host 'start-up film removed (bootvideo_on.rc kept in apply-prev)'
+} else { Write-Host 'no start-up film already' }
+Push-System (Join-Path $rc 'projectivy_guard.sh') '/system/bin/projectivy_guard.sh' '755' 'root:shell' | Out-Null
 
 Step 'settings'
 $old = Sh 'settings get secure screensaver_components'
@@ -207,7 +208,9 @@ if ($old -ne 'com.tvhome.modern/.IdleDream') {
     Write-Host "idle screen: $old -> com.tvhome.modern/.IdleDream"
 } else { Write-Host 'idle screen already com.tvhome.modern/.IdleDream' }
 Sh 'cmd notification allow_listener com.tvhome.modern/com.tvhome.modern.MediaListener; appops set com.tvhome.modern GET_USAGE_STATS allow; appops set com.tvhome.modern WRITE_SETTINGS allow' | Out-Null
-Write-Host 'media listener, usage stats and write-settings granted to com.tvhome.modern'
+Sh 'pm grant com.tvhome.modern android.permission.RECORD_AUDIO' | Out-Null
+Sh 'settings put secure enabled_accessibility_services com.tvhome.modern/com.tvhome.modern.CursorService; settings put secure accessibility_enabled 1' | Out-Null
+Write-Host 'media listener, usage stats, write-settings, record-audio (beat) and the remote pointer granted to com.tvhome.modern'
 
 # ---------------------------------------------------------------- system ad blocker
 Step 'system ad blocker'

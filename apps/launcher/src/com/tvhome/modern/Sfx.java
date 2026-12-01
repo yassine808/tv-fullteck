@@ -10,7 +10,8 @@ import java.io.FileOutputStream;
 import java.util.Random;
 
 /**
- * Calm UI sounds, synthesised once at start-up (no audio assets to license or ship).
+ * Calm UI sounds: the recorded set in assets/sfx (Kenney "Interface Sounds", CC0: glass tick, soft
+ * switch, select, back, muted drop, rising chord), or, if missing, tones synthesised at start-up.
  *
  * Every sound is a few sine partials with a 3-6 ms attack and an exponential decay, run
  * through a gentle one-pole low-pass so nothing is bright or clicky. They are rendered to
@@ -59,6 +60,13 @@ public final class Sfx {
                 for (int i = 0; i < all.length; i++) {
                     File f = new File(dir, i + ".wav");
                     try {
+                        // the recorded set first (assets/sfx, Kenney "Interface Sounds", CC0); the synth as fallback
+                        try {
+                            ids[i] = pool.load(ctx.getAssets().openFd("sfx/" + i + ".wav"), 1);
+                            continue;
+                        } catch (Exception noAsset) {
+                            // fall through
+                        }
                         if (!f.exists()) {
                             writeWav(f, all[i]);
                         }

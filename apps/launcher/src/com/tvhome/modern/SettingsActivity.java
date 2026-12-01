@@ -216,7 +216,6 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
                 new String[]{"1 min", "2 min", "3 min", "5 min", "10 min", "15 min", "30 min", L.t("Jamais", "Never")}));
         idle.opts.add(choice(Prefs.SLEEP_MIN, L.t("Mise en veille du téléviseur", "TV standby"), L.t("Éteint l'écran après cette durée sans activité.", "Turns the screen off after this long without activity."),
                 new int[]{30, 60, 120, 240, 0}, new String[]{"30 min", "1 h", "2 h", "4 h", L.t("Jamais", "Never")}));
-        idle.opts.add(toggle(Prefs.DREAM_ANIM, L.t("Lumière animée", "Animated light"), L.t("La lumière et les particules de l'accueil dérivent lentement derrière l'horloge.", "The home's light and particles drift slowly behind the clock.")));
         idle.opts.add(toggle(Prefs.DREAM_PRAYERS, L.t("Heures de prière", "Prayer times"), L.t("Les cinq prières de Rabat-Salé, la prochaine mise en avant.", "The five Rabat-Salé prayer times, the next one highlighted.")));
         idle.opts.add(toggle(Prefs.DREAM_HIJRI, L.t("Date hégirienne", "Hijri date"), L.t("La date du calendrier hégirien sous la date du jour.", "The Hijri calendar date under today's date.")));
         idle.opts.add(choice(Prefs.DREAM_DIM, L.t("Luminosité", "Brightness"), L.t("Plus doux la nuit, et protège la dalle des marques.", "Softer at night, and protects the panel from burn-in."),
@@ -230,6 +229,13 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         disp.opts.add(toggle(Prefs.SHOW_DATE, L.t("Date sous l'heure", "Date under the time"), L.t("Affiche le jour et la date en haut à droite.", "Shows the day and date at the top right.")));
         disp.opts.add(toggle(Prefs.MOTION, L.t("Fond animé", "Animated background"), L.t("La lumière bouge lentement. Désactivé : fond fixe.", "The light moves slowly. Off: a still background.")));
         disp.opts.add(toggle(Prefs.PARTICLES, L.t("Particules", "Particles"), L.t("Poussière de lumière qui flotte devant le fond.", "Specks of light floating in front of the background.")));
+        disp.opts.add(choice(Prefs.DISP_MODE, L.t("Résolution et fréquence", "Resolution and refresh rate"),
+                L.t("L'image de l'interface. 120 Hz : plus fluide ; 60 Hz : le plus compatible.", "The interface picture. 120 Hz: smoother; 60 Hz: most compatible."),
+                new int[]{1080060, 1080120, 1080030, 720060, 720120},
+                new String[]{"1080p · 60 Hz", "1080p · 120 Hz", "1080p · 30 Hz", "720p · 60 Hz", "720p · 120 Hz"}));
+        disp.opts.add(toggle(Prefs.UHD, L.t("Vidéo 4K", "4K video"),
+                L.t("Indique aux lecteurs (YouTube, Stremio…) que l'écran est 4K, pour qu'ils proposent la 2160p.",
+                        "Tells players (YouTube, Stremio…) the panel is 4K, so they offer 2160p.")));
         disp.opts.add(action(L.t("Fond d'écran du système", "System wallpaper"), L.t("Le fond des menus du téléviseur.", "The background of the TV's own menus."),
                 () -> start(CVTE, "com.cvte.settings.wallpaper.statical.activity.StaticalWpActivity", null)));
 
@@ -239,6 +245,16 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         sound.opts.add(choice(Prefs.SFX_LEVEL, L.t("Volume des effets", "Effects volume"), L.t("Indépendant du volume du téléviseur.", "Separate from the TV volume."),
                 new int[]{1, 2, 3}, new String[]{L.t("Doux", "Soft"), L.t("Moyen", "Medium"), L.t("Fort", "Loud")}));
         sound.opts.add(toggle(Prefs.SFX_INTRO, L.t("Son d'accueil", "Welcome sound"), L.t("Un accord lent quand l'accueil s'affiche après le démarrage.", "A slow chord when the home appears after start-up.")));
+
+        Cat music = add(gHome, new Cat("music", Glyphs.MUSIC, 0xFF1DB954, L.t("Musique", "Music"),
+                L.t("Ce que fait l'accueil quand la musique joue", "What the home does while music plays")));
+        music.opts.add(toggle(Prefs.MUSIC_COLOR, L.t("Couleur de la pochette", "Cover colour"),
+                L.t("La lumière de l'accueil prend la couleur principale de la pochette.", "The home's light takes the main colour of the cover.")));
+        music.opts.add(choice(Prefs.MUSIC_BEAT, L.t("Particules au rythme", "Particles to the beat"),
+                L.t("Les particules battent avec les basses de la musique.", "The particles pulse with the music's bass."),
+                new int[]{0, 1, 2, 3}, new String[]{L.t("Non", "Off"), L.t("Doux", "Soft"), L.t("Vif", "Lively"), L.t("Fort", "Strong")}));
+        music.opts.add(toggle(Prefs.MUSIC_STOP, L.t("Arrêter en ouvrant une appli", "Stop when opening an app"),
+                L.t("Ouvrir une autre appli depuis l'accueil arrête et ferme Spotify ou YouTube Music.", "Opening another app from the home stops and closes Spotify or YouTube Music.")));
 
         Cat lang = add(gHome, new Cat("lang", Glyphs.LANG, 0xFF4E8FA8, L.t("Langue et saisie", "Language and input"),
                 L.t("La langue des menus et le clavier", "The menu language and the keyboard")));
@@ -271,8 +287,6 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         power.opts.add(choice(Prefs.POWER_LONG, L.t("Appui long", "Long press"),
                 L.t("Maintenir le bouton une seconde.", "Hold the button for a second."),
                 new int[]{0, 1, 2}, new String[]{L.t("Éteindre", "Power off"), L.t("Menu d'arrêt", "Power menu"), L.t("Rien", "Nothing")}));
-        power.opts.add(toggle(Prefs.POWER_ANIM, L.t("Animation d'au revoir", "Goodbye animation"),
-                L.t("Une courte animation avant la veille ou l'arrêt.", "A short animation before standby or shutdown.")));
         power.opts.add(action(L.t("Mettre en veille maintenant", "Standby now"), null, () -> Bye.start(this, Bye.SLEEP)));
         power.opts.add(action(L.t("Redémarrer", "Restart"), L.t("Redémarre le téléviseur.", "Restarts the TV."), () -> Bye.start(this, Bye.REBOOT)));
         power.opts.add(action(L.t("Éteindre", "Power off"), L.t("Arrêt complet. Le bouton marche le rallume.", "Full shutdown. The power button turns it back on."), () -> Bye.start(this, Bye.OFF)));
@@ -340,6 +354,8 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
         sys.opts.add(info(L.t("Allumé depuis", "Up for"), this::uptime));
         sys.opts.add(info(L.t("Accueil", "Home"), () -> Updater.installedVersion(this)));
         sys.opts.add(info(L.t("Mise à jour", "Update"), Updater::status));
+        sys.opts.add(toggle(Prefs.AUTO_UPDATE, L.t("Mises à jour automatiques", "Automatic updates"),
+                L.t("Installe toute seule la nouvelle version de l'accueil quand elle sort.", "Installs the new version of the home by itself when it comes out.")));
         sys.opts.add(action(L.t("Vérifier les mises à jour", "Check for updates"),
                 L.t("Cherche la dernière version sur GitHub. Si elle est prête, OK l'installe.",
                         "Looks for the newest release on GitHub. If one is ready, OK installs it."),
@@ -426,6 +442,11 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
             startActivity(again);
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
             return;
+        }
+        if (Prefs.DISP_MODE.equals(o.key)) {
+            int v = Prefs.get(this, Prefs.DISP_MODE), hh = v / 1000, hz = v % 1000;
+            Bye.request(this, "mode " + (hh == 720 ? 1280 : 1920) + " " + hh + " " + hz);
+            say(Bye.serviceAlive(this) ? L.t("Affichage : ", "Display: ") + valueText(o) : L.t("Service système absent", "System service missing"));
         }
         if (Prefs.SFX_LEVEL.equals(o.key)) {
             applySound();
@@ -639,6 +660,45 @@ public class SettingsActivity extends Activity implements Choreographer.FrameCal
     }
 
     // ------------------------------------------------------------------ input
+
+    private float downX, downY;
+
+    /** Taps: a section in the sidebar opens it; an option is focused and pressed like OK. */
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) {
+            downX = e.getX();
+            downY = e.getY();
+        } else if (e.getActionMasked() == android.view.MotionEvent.ACTION_UP
+                && Math.hypot(e.getX() - downX, e.getY() - downY) < 40) {
+            float x = e.getX(), y = e.getY();
+            if (x >= SIDE_X && x <= SIDE_X + SIDE_W && y > 196) {
+                for (int i = 0; i < cats.size(); i++) {
+                    float cy = catYi(i) - catScroll;
+                    if (y >= cy && y < cy + CAT_H) {
+                        cat = i;
+                        row = 0;
+                        hlRow = 0;
+                        col = 0;
+                        swap = 0f;
+                        sfx.play(Sfx.MOVE);
+                        kick();
+                        return true;
+                    }
+                }
+            } else if (x >= OPT_X - 40 && x <= OPT_X + OPT_W) {
+                List<Opt> opts = cats.get(cat).opts;
+                int i = (int) Math.floor((y - (LIST_Y - scroll)) / OPT_H);
+                if (i >= 0 && i < opts.size() && y >= LIST_Y - 14 && y <= LIST_BOTTOM + 14) {
+                    col = 1;
+                    row = i;
+                    onKey(KeyEvent.KEYCODE_DPAD_CENTER, 0);
+                    return true;
+                }
+            }
+        }
+        return true;
+    }
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {

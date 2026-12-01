@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Accueil</string>
+    <string name="cursor_desc">Pointeur de la télécommande : la touche souris l\'active, les flèches le déplacent, OK clique.</string>
 </resources>

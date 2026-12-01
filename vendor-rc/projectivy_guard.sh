@@ -29,9 +29,10 @@ pm path $PKG >/dev/null 2>&1 || { log -t ProjectivyGuard "not installed, exiting
 
 if pm path com.tvhome.modern >/dev/null 2>&1; then
   sleep 2
-  settings delete secure enabled_accessibility_services
-  settings put secure accessibility_enabled 0
-  log -t ProjectivyGuard "console home installed: Projectivy override off, exiting"
+  # [2026-12-01] the only accessibility service is the home's remote pointer (CursorService)
+  settings put secure enabled_accessibility_services com.tvhome.modern/com.tvhome.modern.CursorService
+  settings put secure accessibility_enabled 1
+  log -t ProjectivyGuard "console home installed: Projectivy override off, remote pointer on, exiting"
   exit 0
 fi
 

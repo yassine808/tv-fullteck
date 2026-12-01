@@ -1,25 +1,27 @@
 #!/system/bin/sh
-# [2026-12-01] The remote's power button, as Reglages > Alimentation says.
+# [2026-12-01] Root helper for the console home (com.tvhome.modern).
 #
-#   power_short  one press   0 standby (default)   1 power off
-#   power_long   long press  0 power off (default) 1 power menu   2 nothing
-#   power_anim   1 (default) the goodbye animation (com.tvhome.modern/.ByeActivity) plays first
-#
-# Android's PhoneWindowManager does standby on a short press and power-off on a long press by
-# itself. It cannot shut down on a short press, and it cannot play anything first, so while
-# either is wanted this service takes the button over: it sets the global settings
-# power_button_short_press=0 (nothing) and power_button_long_press=0 or 1, watches KEY_POWER with
-# getevent, and starts the animation, which asks for the action back through
-# /data/data/com.tvhome.modern/files/power_req. Otherwise it leaves the stock behaviour alone
-# (both settings deleted, or long press set to the chosen value).
-# The press that wakes the TV from standby is ignored (mLastWakeTime < 2.5 s ago).
-#
-# Also carries out power_req written by Reglages (standby now, restart, power off) and touches
-# files/power_alive every 2 s so the app knows the service runs.
+# 1. The remote's power button, as Reglages > Alimentation says:
+#      power_short  one press   0 standby (default)   1 power off
+#      power_long   long press  0 power off (default) 1 power menu   2 nothing
+#    Android's PhoneWindowManager does standby on a press and power-off on a long press by itself
+#    (instantly); it cannot power off on a short press. Only while power_short=1 does this service
+#    take the button over: power_button_short_press=0, power_button_long_press=0|1, and it watches
+#    KEY_POWER with getevent. The press that wakes the TV (mLastWakeTime < 2.5 s) is ignored.
+#    Otherwise both settings follow the choice and the stock handling stays.
+# 2. Requests from the app, one line in /data/data/com.tvhome.modern/files/power_req, polled every s:
+#      sleep | off | reboot          standby, shutdown, restart
+#      mode <w> <h> <hz>             cmd display set-user-preferred-display-mode (Reglages > Affichage)
+#      stop <package>                am force-stop (music app left when another app opens)
+#      install                       pm install -r files/update.apk (automatic updates)
+# 3. Pref uhd=1: vendor.display-size / sys.display-size = 3840x2160, so players offer 4K video on
+#    this 4K panel although the interface is drawn at 1080p. Applied at start and on change.
+# It touches files/power_alive every 2 s so the app knows it runs.
 #
 # Control: power_key.sh status
 # Revert:  delete this file and /system/etc/init/power_key.rc, then
 #          settings delete global power_button_short_press; settings delete global power_button_long_press
+#          setprop vendor.display-size ""; setprop sys.display-size ""
 APP=com.tvhome.modern
 PREFS=/data/data/$APP/shared_prefs/settings.xml
 FILES=/data/data/$APP/files
@@ -29,16 +31,16 @@ TAG=PowerKey
 say() { log -t $TAG "$*"; }
 
 pref() {
-  v=$(grep -o "name=\"$1\" value=\"[0-9]*\"" "$PREFS" 2>/dev/null | grep -o '[0-9]*"$' | tr -d '"')
+  v=$(grep -o "name=\"$1\" value=\"[0-9]*\"" "$PREFS" 2>/dev/null | tail -1 | grep -o '[0-9]*"$' | tr -d '"')
   case "$v" in ''|*[!0-9]*) echo "$2" ;; *) echo "$v" ;; esac
 }
 
 now_ms() { awk '{printf "%d", $1*1000}' /proc/uptime; }
 
-# 1 when this service handles the button itself
+# 1 when this service handles the button itself (one press = power off)
 handling() {
   [ -f "$PREFS" ] || { echo 0; return; }
-  if [ "$(pref power_short 0)" = 1 ] || [ "$(pref power_anim 1)" = 1 ]; then echo 1; else echo 0; fi
+  [ "$(pref power_short 0)" = 1 ] && echo 1 || echo 0
 }
 
 put() {   # put <setting> <value|delete>
@@ -52,8 +54,8 @@ put() {   # put <setting> <value|delete>
 
 LAST_POLICY=
 apply_policy() {
-  h=$(handling); l=$(pref power_long 0)
-  key="$h/$l"
+  h=$(handling); l=$(pref power_long 0); u=$(pref uhd 1)
+  key="$h/$l/$u"
   [ "$key" = "$LAST_POLICY" ] && return
   LAST_POLICY=$key
   if [ "$h" = 1 ]; then
@@ -67,29 +69,33 @@ apply_policy() {
       *) put power_button_long_press delete ;;
     esac
   fi
-  say "policy handled=$h long=$l"
+  if [ "$u" = 1 ]; then size=3840x2160; else size=; fi
+  [ "$(getprop vendor.display-size)" = "$size" ] || setprop vendor.display-size "$size"
+  [ "$(getprop sys.display-size)" = "$size" ] || setprop sys.display-size "$size"
+  say "policy handled=$h long=$l uhd=$u"
 }
 
 act() {
-  say "action $1"
+  say "request: $*"
   case "$1" in
     sleep)  input keyevent KEYCODE_SLEEP ;;
     off)    svc power shutdown ;;
     reboot) svc power reboot ;;
+    mode)
+      case "$2$3$4" in *[!0-9]*|'') say "bad mode"; return ;; esac
+      cmd display set-user-preferred-display-mode "$2" "$3" "$4" ;;
+    stop)
+      case "$2" in *[!a-zA-Z0-9._]*|'') say "bad package"; return ;; esac
+      [ "$2" = $APP ] && return
+      am force-stop "$2" ;;
+    install)
+      f=$FILES/update.apk
+      [ -f "$f" ] || { say "no update.apk"; return; }
+      cp "$f" /data/local/tmp/tvhome-update.apk && chmod 644 /data/local/tmp/tvhome-update.apk
+      say "install: $(pm install -r /data/local/tmp/tvhome-update.apk 2>&1 | tail -1)"
+      rm -f /data/local/tmp/tvhome-update.apk "$f"
+      am start -n $APP/.HomeActivity >/dev/null 2>&1 ;;
   esac
-}
-
-# the animation asks for the action itself; without it (app missing) act after 3 s anyway
-bye() {
-  rm -f "$REQ"
-  if [ "$(pref power_anim 1)" = 1 ] && am start -n $APP/.ByeActivity --es mode "$1" >/dev/null 2>&1; then
-    i=0
-    while [ $i -lt 30 ]; do
-      [ -f "$REQ" ] && return 0   # the poller picks it up
-      sleep 0.1; i=$((i + 1))
-    done
-  fi
-  act "$1"
 }
 
 restore() {
@@ -100,7 +106,7 @@ restore() {
 if [ "$1" = status ]; then
   echo "power_short  : $(pref power_short 0)  (0 standby, 1 off)"
   echo "power_long   : $(pref power_long 0)  (0 off, 1 menu, 2 nothing)"
-  echo "power_anim   : $(pref power_anim 1)"
+  echo "uhd          : $(pref uhd 1)  display-size=$(getprop vendor.display-size)"
   echo "handling     : $(handling)"
   echo "short_press  : $(settings get global power_button_short_press)"
   echo "long_press   : $(settings get global power_button_long_press)"
@@ -126,8 +132,9 @@ apply_policy
   n=0
   while :; do
     if [ -f "$REQ" ]; then
-      m=$(cat "$REQ" 2>/dev/null); rm -f "$REQ"
-      case "$m" in sleep|off|reboot) act "$m" ;; esac
+      m=$(head -1 "$REQ" 2>/dev/null); rm -f "$REQ"
+      set -- $m
+      act "$@"
     fi
     n=$((n + 1))
     if [ $((n % 2)) = 0 ] && [ -d "$FILES" ]; then
@@ -146,6 +153,7 @@ getevent -l 2>/dev/null | while read -r dev type code val; do
   case "$val" in
     DOWN)
       down=$(now_ms); skip=0
+      [ "$(handling)" = 1 ] || continue
       w=$(dumpsys power | grep -m1 -oE 'mWakefulness=[A-Za-z]+')
       ago=$(dumpsys power | grep -m1 -oE 'mLastWakeTime=[0-9]+ \([0-9]+ ms ago' | grep -oE '\([0-9]+' | tr -d '(')
       [ "$w" = mWakefulness=Awake ] || skip=1
@@ -154,26 +162,18 @@ getevent -l 2>/dev/null | while read -r dev type code val; do
     UP)
       [ "$down" = 0 ] && continue
       dt=$(( $(now_ms) - down )); down=0
-      say "KEY_POWER ${dt}ms skip=$skip"
-      [ "$skip" = 1 ] && { say "press ignored (it woke the TV)"; continue; }
       [ "$(handling)" = 1 ] || continue
+      say "KEY_POWER ${dt}ms skip=$skip"
+      [ "$skip" = 1 ] && continue
       if [ "$dt" -ge 900 ]; then
-        case "$(pref power_long 0)" in
-          0) say "long press ${dt}ms: power off"; bye off ;;
-          *) ;;   # 1: Android shows its power menu; 2: nothing
-        esac
+        [ "$(pref power_long 0)" = 0 ] && act off   # 1: Android shows its menu; 2: nothing
       else
-        if [ "$(pref power_short 0)" = 1 ]; then
-          say "press ${dt}ms: power off"; bye off
-        else
-          say "press ${dt}ms: standby"; bye sleep
-        fi
+        act off
       fi
       ;;
   esac
 done
 
-# getevent ended (should not happen): give the button back to Android
 kill $POLLER 2>/dev/null
 restore
 say "getevent ended, stock power button restored"

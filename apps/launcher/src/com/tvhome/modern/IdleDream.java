@@ -1,20 +1,29 @@
 package com.tvhome.modern;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.ColorDrawable;
 import android.icu.text.DateFormat;
 import android.icu.util.IslamicCalendar;
 import android.icu.util.ULocale;
 import android.media.session.MediaController;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.service.dreams.DreamService;
 import android.text.TextPaint;
-import android.view.Gravity;
+import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.animation.DecelerateInterpolator;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -22,25 +31,25 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * The idle screen (screensaver), made of the home's own pieces: the copper light and its motes
- * behind a large clock, the date (and the Hijri date), the five Rabat-Salé prayer times with the
- * next one lit, and, while something plays or is paused, the now-playing island at the top with
- * its controls: LEFT/RIGHT pick previous / play-pause / next, OK presses it. Any other key wakes
- * the TV as usual.
+ * The idle screen, made for the panel: true black everywhere, thin light type, nothing bright for
+ * long, and the whole face shifting a few pixels every minute.
  *
- * Réglages > Écran de veille drives it (light, prayers, Hijri, brightness). The whole face drifts
- * a few pixels every minute so nothing stays still on the panel.
+ *   - a large thin clock with the date (and the Hijri date) under it;
+ *   - while music plays or is paused, the cover sits beside the clock, Samsung-ambient style, with
+ *     the title, artist, a progress line and previous / play-pause / next / open: LEFT/RIGHT pick,
+ *     OK presses, without waking the TV;
+ *   - the five Rabat-Salé prayer times along the bottom, the next one in copper with a countdown.
+ *
+ * It fades in over the home (the window is translucent) and fades out on any other key, so going
+ * idle and coming back feel like one surface dimming and lighting again.
  */
 public class IdleDream extends DreamService {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private LightStage stage;
     private Face face;
-    private Island island;
     private Usage.Playing playing;
-    private boolean islandShown;
-    private int islandSel = Island.PLAY;
-    private static final float ISL = 1.3f;
+    private int sel = Island.PLAY;
+    private boolean leaving;
 
     @Override
     public void onAttachedToWindow() {
@@ -50,92 +59,85 @@ public class IdleDream extends DreamService {
         setInteractive(true);
         setFullscreen(true);
         setScreenBright(true);
-        FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(0xFF06080D);
-        stage = new LightStage(this);
-        stage.setMotion(Prefs.on(this, Prefs.DREAM_ANIM));
-        stage.setParticles(Prefs.on(this, Prefs.DREAM_ANIM));
-        root.addView(stage, new FrameLayout.LayoutParams(-1, -1));
+        getWindow().setFormat(PixelFormat.TRANSLUCENT);
+        getWindow().setBackgroundDrawable(new ColorDrawable(0));
         face = new Face();
-        root.addView(face, new FrameLayout.LayoutParams(-1, -1));
-        island = new Island(this, ISL, true);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(Island.width(ISL), Island.height(ISL), Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        lp.topMargin = 64;
-        root.addView(island, lp);
-        island.setAlpha(0f);
-        island.setVisibility(View.INVISIBLE);
-        setContentView(root);
-        root.setAlpha(0f);
-        root.animate().alpha(1f).setDuration(1200).start();
+        setContentView(face);
+        face.setAlpha(0f);
+        face.animate().alpha(1f).setDuration(1400).setInterpolator(new DecelerateInterpolator(1.6f)).start();
     }
 
     @Override
     public void onDreamingStarted() {
         super.onDreamingStarted();
-        stage.start();
         handler.post(tick);
     }
 
     @Override
     public void onDreamingStopped() {
         handler.removeCallbacksAndMessages(null);
-        stage.stop();
         super.onDreamingStopped();
     }
 
-    /** Media once a second; the face repaints every second too (the colon, the countdown). */
+    /** Asked to wake: fade out first, then let the home show through. */
+    @Override
+    public void onWakeUp() {
+        leave();
+    }
+
+    private void leave() {
+        if (leaving) {
+            return;
+        }
+        leaving = true;
+        face.animate().cancel();
+        face.animate().alpha(0f).setDuration(450).setInterpolator(new DecelerateInterpolator(1.4f))
+                .withEndAction(this::finish).start();
+    }
+
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
             playing = Usage.nowPlaying(IdleDream.this);
-            boolean show = playing != null && playing.controller != null && playing.title != null && !playing.title.isEmpty();
-            if (show) {
-                island.set(playing, label(playing.pkg));
+            if (playing != null && (playing.controller == null || playing.title == null || playing.title.isEmpty())) {
+                playing = null;
             }
-            if (show != islandShown) {
-                islandShown = show;
-                island.animate().cancel();
-                if (show) {
-                    island.setVisibility(View.VISIBLE);
-                    island.animate().alpha(1f).setDuration(500).start();
-                    island.setFocus(islandSel);
-                } else {
-                    island.animate().alpha(0f).setDuration(400).withEndAction(() -> island.setVisibility(View.INVISIBLE)).start();
-                }
-            }
-            face.invalidate();
+            face.update(playing);
             handler.postDelayed(this, 1000);
         }
     };
 
-    private String label(String pkg) {
-        try {
-            return String.valueOf(getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(pkg, 0)));
-        } catch (Exception e) {
-            return null;
-        }
-    }
-
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
-        boolean media = islandShown && playing != null && playing.controller != null;
+        boolean media = playing != null && playing.controller != null;
         if (media && (k == KeyEvent.KEYCODE_DPAD_LEFT || k == KeyEvent.KEYCODE_DPAD_RIGHT
                 || k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER)) {
             if (e.getAction() != KeyEvent.ACTION_DOWN) {
                 return true;
             }
             if (k == KeyEvent.KEYCODE_DPAD_LEFT) {
-                islandSel = Math.max(Island.PREV, islandSel - 1);
+                sel = Math.max(Island.PREV, sel - 1);
             } else if (k == KeyEvent.KEYCODE_DPAD_RIGHT) {
-                islandSel = Math.min(Island.NEXT, islandSel + 1);
+                sel = Math.min(Island.OPEN, sel + 1);
             } else if (e.getRepeatCount() == 0) {
+                face.press(sel);
                 MediaController.TransportControls tc = playing.controller.getTransportControls();
-                island.press(islandSel);
                 try {
-                    if (islandSel == Island.PREV) {
+                    if (sel == Island.OPEN) {
+                        android.content.Intent i = getPackageManager().getLeanbackLaunchIntentForPackage(playing.pkg);
+                        if (i == null) {
+                            i = getPackageManager().getLaunchIntentForPackage(playing.pkg);
+                        }
+                        if (i != null) {
+                            i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                            startActivity(i);
+                        }
+                        leave();
+                        return true;
+                    } else if (sel == Island.PREV) {
                         tc.skipToPrevious();
-                    } else if (islandSel == Island.NEXT) {
+                    } else if (sel == Island.NEXT) {
                         tc.skipToNext();
                     } else if (playing.playing) {
                         tc.pause();
@@ -147,126 +149,255 @@ public class IdleDream extends DreamService {
                 handler.removeCallbacks(tick);
                 handler.postDelayed(tick, 300);
             }
-            island.setFocus(islandSel);
+            face.invalidate();
             return true;
         }
         if (k == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE || k == KeyEvent.KEYCODE_MEDIA_PLAY || k == KeyEvent.KEYCODE_MEDIA_PAUSE
                 || k == KeyEvent.KEYCODE_MEDIA_NEXT || k == KeyEvent.KEYCODE_MEDIA_PREVIOUS) {
-            return super.dispatchKeyEvent(e);   // the system routes these to the session; stay asleep
+            return super.dispatchKeyEvent(e);
         }
         if (e.getAction() == KeyEvent.ACTION_UP) {
-            finish();
+            leave();
         }
         return true;
     }
 
-    /** Clock, dates and prayer times, centred, drifting slowly. */
+    /** Everything on one canvas. */
     final class Face extends View {
         private final TextPaint clock = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint date = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint hijri = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint pName = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint pTime = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-        private final TextPaint pIn = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final TextPaint mTitle = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        private final TextPaint mSub = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         private final RectF r = new RectF();
+        private final Matrix m = new Matrix();
+        private Usage.Playing now;
+        private Bitmap art;
+        private BitmapShader artShader;
+        private int tint;
+        private float music;                 // 0 clock alone .. 1 clock + cover
+        private long pressAt = -1;
+        private int pressed = -1;
+        private String lastTrack;
+        private long trackAt = -1;
 
         Face() {
             super(IdleDream.this);
+            setBackgroundColor(0xFF000000);
             clock.setTypeface(Fonts.get("sans-serif-light"));
-            clock.setTextSize(236);
-            clock.setLetterSpacing(-.02f);
-            clock.setTextAlign(Paint.Align.CENTER);
-            clock.setColor(0xFFF8F4F0);
-            clock.setShadowLayer(40, 0, 6, 0x66000000);
+            clock.setLetterSpacing(-.03f);
             date.setTypeface(Fonts.get("sans-serif-medium"));
-            date.setTextSize(34);
-            date.setLetterSpacing(.12f);
-            date.setTextAlign(Paint.Align.CENTER);
-            date.setColor(0xD9F4F6FA);
-            hijri.setTextSize(32);
-            hijri.setTextAlign(Paint.Align.CENTER);
-            hijri.setColor(0xB3F2C66A);
+            date.setTextSize(30);
+            date.setLetterSpacing(.22f);
+            hijri.setTextSize(28);
             pName.setTypeface(Fonts.get("sans-serif-medium"));
-            pName.setTextSize(22);
-            pName.setLetterSpacing(.12f);
+            pName.setTextSize(19);
+            pName.setLetterSpacing(.16f);
             pName.setTextAlign(Paint.Align.CENTER);
             pTime.setTypeface(Fonts.get("sans-serif-light"));
-            pTime.setTextSize(40);
+            pTime.setTextSize(36);
             pTime.setTextAlign(Paint.Align.CENTER);
-            pIn.setTypeface(Fonts.get("sans-serif"));
-            pIn.setTextSize(20);
-            pIn.setTextAlign(Paint.Align.CENTER);
+            mTitle.setTypeface(Fonts.get("semibold"));
+            mTitle.setTextSize(38);
+            mSub.setTypeface(Fonts.get("sans-serif"));
+            mSub.setTextSize(26);
+        }
+
+        void update(Usage.Playing pl) {
+            now = pl;
+            Bitmap a = pl == null ? null : pl.art;
+            if (a != art) {
+                art = a;
+                artShader = a == null ? null : new BitmapShader(a, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+                tint = a == null ? 0xFFF2C66A : Island.average(a);
+            }
+            String key = pl == null ? null : pl.title + "|" + pl.artist;
+            if (key != null && !key.equals(lastTrack)) {
+                if (lastTrack != null) {
+                    trackAt = SystemClock.uptimeMillis();
+                }
+                lastTrack = key;
+            }
+            invalidate();
+        }
+
+        void press(int which) {
+            pressed = which;
+            pressAt = SystemClock.uptimeMillis();
+            invalidate();
+        }
+
+        private float ease(float x) {
+            x = Math.max(0f, Math.min(1f, x));
+            return x * x * (3f - 2f * x);
         }
 
         @Override
         protected void onDraw(Canvas c) {
-            long now = System.currentTimeMillis();
+            long nowMs = System.currentTimeMillis();
             float w = getWidth(), h = getHeight();
+            boolean anim = false;
+            float target = now != null ? 1f : 0f;
+            music += (target - music) * .08f;
+            if (Math.abs(target - music) < .002f) {
+                music = target;
+            } else {
+                anim = true;
+            }
             int dim = Prefs.get(IdleDream.this, Prefs.DREAM_DIM);
             int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
             boolean night = hour >= 22 || hour < 6;
-            float veil = dim == 0 ? 0f : dim == 1 ? (night ? .45f : .28f) : (night ? .65f : .5f);
-            if (veil > 0) {
-                c.drawColor(((int) (255 * veil) << 24));
-            }
-            // drift: a slow Lissajous over ten minutes, at most 26 px
-            double ph = now / 600_000.0 * Math.PI * 2;
-            float dx = (float) (Math.sin(ph) * 26), dy = (float) (Math.sin(ph * 1.7 + 1) * 14);
+            float ink = dim == 0 ? 1f : dim == 1 ? (night ? .62f : .8f) : (night ? .42f : .6f);
+            int white = Color.argb((int) (255 * ink), 236, 232, 226);
+            int soft = Color.argb((int) (150 * ink), 236, 232, 226);
+
+            // pixel shift: a slow drift, at most 22 px, one full loop in 12 minutes
+            double ph = nowMs / 720_000.0 * Math.PI * 2;
+            float dx = (float) (Math.sin(ph) * 22), dy = (float) (Math.cos(ph * 1.3) * 12);
             c.save();
             c.translate(dx, dy);
             boolean prayers = Prefs.on(IdleDream.this, Prefs.DREAM_PRAYERS);
             boolean showHijri = Prefs.on(IdleDream.this, Prefs.DREAM_HIJRI);
-            float cy = prayers ? h * .47f : h * .53f;
 
-            Calendar cal = Calendar.getInstance();
-            String t = Prefs.clock(IdleDream.this, cal);
-            c.drawText(t, w / 2, cy, clock);
-            String d = new SimpleDateFormat("EEEE d MMMM", L.locale()).format(new Date(now)).toUpperCase(L.locale());
-            c.drawText(d, w / 2, cy + 74, date);
+            // ---- clock and dates: centred alone, on the left beside a cover
+            float e = ease(music);
+            float cx = w * (.5f - .22f * e);
+            float cy = h * (prayers ? .44f : .5f) + 20 * e;
+            clock.setTextSize(300 - 70 * e);
+            clock.setTextAlign(Paint.Align.CENTER);
+            clock.setColor(white);
+            String t = Prefs.clock(IdleDream.this, Calendar.getInstance());
+            c.drawText(t, cx, cy, clock);
+            date.setTextAlign(Paint.Align.CENTER);
+            date.setColor(soft);
+            String d = new SimpleDateFormat("EEEE d MMMM", L.locale()).format(new Date(nowMs)).toUpperCase(L.locale());
+            c.drawText(d, cx, cy + 78, date);
             if (showHijri) {
-                c.drawText(hijri(now), w / 2, cy + 124, hijri);
+                hijri.setTextAlign(Paint.Align.CENTER);
+                hijri.setColor(Color.argb((int) (170 * ink), 242, 198, 106));
+                c.drawText(hijri(nowMs), cx, cy + 128, hijri);
             }
 
+            // ---- music, beside the clock
+            if (now != null && music > .01f) {
+                float a = e;
+                float size = 380;
+                float mx = w * .62f, my = h * (prayers ? .44f : .5f) - size / 2 - 60;
+                // a soft glow of the cover's colour behind it, very dim (OLED)
+                p.setShader(new RadialGradient(mx + size / 2, my + size / 2, size * .95f,
+                        Color.argb((int) (60 * a * ink), Color.red(tint), Color.green(tint), Color.blue(tint)), 0, Shader.TileMode.CLAMP));
+                c.drawRect(mx - size, my - size, mx + size * 2, my + size * 2, p);
+                p.setShader(null);
+                // new track: the cover settles in with a small scale
+                float swell = 0f;
+                if (trackAt >= 0) {
+                    float tt = (SystemClock.uptimeMillis() - trackAt) / 600f;
+                    if (tt >= 1) {
+                        trackAt = -1;
+                    } else {
+                        swell = 1f - ease(tt);
+                        anim = true;
+                    }
+                }
+                float s = size * (1f - .06f * swell);
+                float ax = mx + (size - s) / 2, ay = my + (size - s) / 2;
+                r.set(ax, ay, ax + s, ay + s);
+                if (artShader != null) {
+                    m.setScale(s / art.getWidth(), s / art.getHeight());
+                    m.postTranslate(ax, ay);
+                    artShader.setLocalMatrix(m);
+                    p.setColor(Color.argb((int) (255 * a * ink), 255, 255, 255));
+                    p.setShader(artShader);
+                    c.drawRoundRect(r, 26, 26, p);
+                    p.setShader(null);
+                } else {
+                    p.setColor(Color.argb((int) (40 * a), 255, 255, 255));
+                    c.drawRoundRect(r, 26, 26, p);
+                    Glyphs.draw(c, Glyphs.MUSIC, ax + s / 2, ay + s / 2, s * .35f, Color.argb((int) (200 * a * ink), 255, 255, 255));
+                }
+                float ty = my + size + 62;
+                mTitle.setColor(Color.argb((int) (255 * a * ink), 244, 240, 236));
+                c.drawText(TextUtils.ellipsize(now.title, mTitle, size + 260, TextUtils.TruncateAt.END).toString(), mx, ty, mTitle);
+                String sub = now.artist == null ? "" : now.artist;
+                mSub.setColor(Color.argb((int) (150 * a * ink), 236, 232, 226));
+                c.drawText(TextUtils.ellipsize(sub, mSub, size + 260, TextUtils.TruncateAt.END).toString(), mx, ty + 40, mSub);
+                // progress line
+                if (now.duration > 0) {
+                    float f = Math.max(0f, Math.min(1f, now.now() / (float) now.duration));
+                    float by = ty + 72;
+                    p.setColor(Color.argb((int) (50 * a), 255, 255, 255));
+                    c.drawRoundRect(mx, by - 1.5f, mx + size, by + 1.5f, 1.5f, 1.5f, p);
+                    p.setColor(Color.argb((int) (210 * a * ink), Color.red(tint), Color.green(tint), Color.blue(tint)));
+                    c.drawRoundRect(mx, by - 1.5f, mx + size * f, by + 1.5f, 1.5f, 1.5f, p);
+                }
+                // controls: previous, play/pause, next, open
+                float cyb = ty + 132;
+                int[] g = {Glyphs.PREV, now.playing ? Glyphs.PAUSE : Glyphs.PLAY, Glyphs.NEXT, Glyphs.APPS};
+                for (int i = 0; i < 4; i++) {
+                    float bx = mx + 34 + i * 100;
+                    float sc = 1f;
+                    if (pressed == i && pressAt >= 0) {
+                        float tt = (SystemClock.uptimeMillis() - pressAt) / 220f;
+                        if (tt >= 1) {
+                            pressAt = -1;
+                        } else {
+                            sc = 1f - .15f * (float) Math.sin(Math.PI * tt);
+                            anim = true;
+                        }
+                    }
+                    boolean foc = sel == i;
+                    if (i == 1) {
+                        p.setColor(Color.argb((int) (235 * a * ink), 240, 236, 230));
+                        c.drawCircle(bx, cyb, 34 * sc, p);
+                        Glyphs.draw(c, g[i], bx, cyb, 34 * sc, 0xFF000000);
+                    } else {
+                        Glyphs.draw(c, g[i], bx, cyb, 34 * sc, Color.argb((int) (220 * a * ink), 240, 236, 230));
+                    }
+                    if (foc) {
+                        p.setStyle(Paint.Style.STROKE);
+                        p.setStrokeWidth(3f);
+                        p.setColor(Color.argb((int) (200 * a * ink), 255, 255, 255));
+                        c.drawCircle(bx, cyb, i == 1 ? 42 : 34, p);
+                        p.setStyle(Paint.Style.FILL);
+                    }
+                }
+                if (now.playing) {
+                    postInvalidateDelayed(500);
+                }
+            }
+
+            // ---- prayer times, a quiet line along the bottom
             if (prayers) {
-                long[] pt = PrayerTimes.forDay(now);
-                int next = PrayerTimes.nextIndex(pt, now);
-                float cw = 210, gap = 26;
-                float total = 5 * cw + 4 * gap;
-                float x0 = (w - total) / 2;
-                float y0 = h * .74f;
+                long[] pt = PrayerTimes.forDay(nowMs);
+                int next = PrayerTimes.nextIndex(pt, nowMs);
+                float cw = 200, gap = 30, total = 5 * cw + 4 * gap, x0 = (w - total) / 2, y0 = h * .80f;
                 SimpleDateFormat hm = new SimpleDateFormat(Prefs.on(IdleDream.this, Prefs.CLOCK24) ? "HH:mm" : "h:mm", Locale.FRANCE);
                 for (int i = 0; i < 5; i++) {
-                    float x = x0 + i * (cw + gap);
+                    float x = x0 + i * (cw + gap) + cw / 2;
                     boolean on = i == next;
-                    r.set(x, y0, x + cw, y0 + 124);
-                    if (on) {
-                        p.setColor(0x33F2BCA6);
-                        c.drawRoundRect(r, 26, 26, p);
-                        p.setStyle(Paint.Style.STROKE);
-                        p.setStrokeWidth(2f);
-                        p.setColor(0x99F2C66A);
-                        c.drawRoundRect(r, 26, 26, p);
-                        p.setStyle(Paint.Style.FILL);
-                    } else {
-                        p.setColor(0x14FFFFFF);
-                        c.drawRoundRect(r, 26, 26, p);
-                    }
                     boolean past = next < 0 || i < next;
-                    pName.setColor(on ? 0xFFF2C66A : past ? 0x66F4F6FA : 0xA6F4F6FA);
-                    c.drawText(PrayerTimes.FR[i].toUpperCase(Locale.FRANCE), x + cw / 2, y0 + 38, pName);
-                    pTime.setColor(on ? 0xFFFFFFFF : past ? 0x73F4F6FA : 0xD9F4F6FA);
-                    c.drawText(hm.format(new Date(pt[i])), x + cw / 2, y0 + 86, pTime);
+                    pName.setColor(on ? Color.argb((int) (230 * ink), 242, 198, 106) : Color.argb((int) ((past ? 70 : 130) * ink), 236, 232, 226));
+                    c.drawText(PrayerTimes.FR[i].toUpperCase(Locale.FRANCE), x, y0, pName);
+                    pTime.setColor(on ? Color.argb((int) (255 * ink), 248, 240, 230) : Color.argb((int) ((past ? 80 : 170) * ink), 236, 232, 226));
+                    c.drawText(hm.format(new Date(pt[i])), x, y0 + 48, pTime);
                     if (on) {
-                        long mins = Math.max(0, (pt[i] - now) / 60000);
+                        long mins = Math.max(0, (pt[i] - nowMs) / 60000);
                         String in = mins >= 60 ? L.t("dans ", "in ") + mins / 60 + " h " + String.format(Locale.FRANCE, "%02d", mins % 60)
                                 : L.t("dans ", "in ") + mins + " min";
-                        pIn.setColor(0xCCF2C66A);
-                        c.drawText(in, x + cw / 2, y0 + 112, pIn);
+                        pName.setColor(Color.argb((int) (170 * ink), 242, 198, 106));
+                        c.drawText(in.toUpperCase(L.locale()), x, y0 + 84, pName);
+                        p.setColor(Color.argb((int) (200 * ink), 242, 198, 106));
+                        c.drawCircle(x, y0 - 34, 3, p);
                     }
                 }
             }
             c.restore();
+            if (anim) {
+                postInvalidateOnAnimation();
+            }
         }
 
         private String cacheHijri;

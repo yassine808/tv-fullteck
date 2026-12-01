@@ -75,6 +75,12 @@ public class LightStage extends View {
     private long introAt = -1;
     private boolean running, motion = true, particles = true;
     private float excite;
+    // music: the cover's colour washes over the light; the motes swell with the beat
+    private int tintCol = 0, tintPrev = 0;
+    private float tintAmt, tintTarget, tintMix = 1f;
+    private float pulse, pulseIn, beatGain = 1f;
+    private final Paint wash = new Paint(Paint.DITHER_FLAG);
+    private Shader washCur, washPrev;
 
     public LightStage(Context c) {
         super(c);
@@ -164,6 +170,41 @@ public class LightStage extends View {
         paletteAt = SystemClock.uptimeMillis();
         excite = Math.min(1f, excite + .35f);
         start();
+    }
+
+    /**
+     * The music's colour: the light and the motes lean towards {@code color} (amount 0 = the palette as
+     * is, 1 = fully the cover's colour). Cross-fades over about a second when either changes.
+     */
+    public void setTint(int color, float amount) {
+        color |= 0xFF000000;
+        if (amount > 0 && color != tintCol) {
+            tintPrev = tintCol == 0 ? color : tintCol;
+            washPrev = washCur;
+            tintCol = color;
+            washCur = null;
+            tintMix = 0f;
+        }
+        tintTarget = amount;
+        start();
+    }
+
+    /** One beat level from the music (0..1), called many times a second while it plays. */
+    public void beat(float level, float gain) {
+        pulseIn = Math.max(pulseIn, Math.max(0f, Math.min(1f, level)));
+        beatGain = gain;
+        if (level > .05f) {
+            start();
+        }
+    }
+
+    private Shader washShader(int col) {
+        // the cover's colour where the light falls and in the band of motes, nothing in the corners
+        RadialGradient a = new RadialGradient(w * .30f, h * .30f, w * .62f,
+                new int[]{withA(col, 0x66), withA(col, 0x26), 0}, new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP);
+        RadialGradient b = new RadialGradient(w * .68f, h * .64f, w * .45f,
+                new int[]{withA(col, 0x55), withA(col, 0x18), 0}, new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP);
+        return new android.graphics.ComposeShader(a, b, PorterDuff.Mode.SCREEN);
     }
 
     /** Plays the start-up animation once. */
@@ -315,6 +356,10 @@ public class LightStage extends View {
         return b;
     }
 
+    private static int lighten(int c, float k) {
+        return Tile.blend(c | 0xFF000000, 0xFFFFFFFF, k);
+    }
+
     private static int withA(int c, int a) {
         return (Math.max(0, Math.min(255, a)) << 24) | (c & 0xFFFFFF);
     }
@@ -380,18 +425,49 @@ public class LightStage extends View {
             c.drawBitmap(cur, null, full, quad);
         }
         c.restore();
+        // the music's colour
+        float kt = 1f - (float) Math.exp(-Math.max(dt, .016f) / .5f);
+        tintAmt += (tintTarget - tintAmt) * kt;
+        if (Math.abs(tintTarget - tintAmt) < .003f) {
+            tintAmt = tintTarget;
+        }
+        tintMix = Math.min(1f, tintMix + Math.max(dt, .016f) / 1.1f);
+        if (tintAmt > .004f && tintCol != 0 && w > 0) {
+            if (washCur == null) {
+                washCur = washShader(tintCol);
+            }
+            if (tintMix < 1f && washPrev != null) {
+                wash.setShader(washPrev);
+                wash.setAlpha((int) (255 * tintAmt * (1f - tintMix) * ground));
+                c.drawRect(full, wash);
+            }
+            wash.setShader(washCur);
+            wash.setAlpha((int) (255 * tintAmt * (washPrev == null ? 1f : tintMix) * ground));
+            c.drawRect(full, wash);
+        }
+        // the beat: quick attack, ~180 ms release
+        pulse = Math.max(pulseIn, pulse * (float) Math.exp(-Math.max(dt, .016f) / .18f));
+        pulseIn = 0f;
         if (pp < 1f) {
             applyMoteColour(pp);
-        } else if (mote[0] != PALETTES[palette][2]) {
+        } else if (mote[0] != PALETTES[palette][2] && tintAmt <= 0f) {
             prevPalette = palette;
             applyMoteColour(1f);
+        }
+        if (tintAmt > 0f) {
+            int base = PALETTES[palette][2], hot = PALETTES[palette][3];
+            int tc = Tile.blend(tintPrev == 0 ? tintCol : tintPrev, tintCol, tintMix);
+            mote[0] = Tile.blend(base, lighten(tc, .25f), .75f * tintAmt);
+            mote[1] = Tile.blend(hot, lighten(tc, .55f), .75f * tintAmt);
+            glow.setColorFilter(new PorterDuffColorFilter(mote[0], PorterDuff.Mode.MULTIPLY));
         }
 
         // --- motes
         if (particles) {
             Arrays.fill(cnt, 0);
             float relax = 1f - (float) Math.exp(-dt / .8f);
-            float lift = 1f + excite * .7f;
+            float beat = pulse * beatGain;
+            float lift = 1f + excite * .7f + beat * .9f;
             float srcX = w * .17f;
             for (int i = 0; i < N; i++) {
                 hx[i] += drift[i] * dt + vx[i] / w * dt;
@@ -403,7 +479,8 @@ public class LightStage extends View {
                 } else if (hx[i] < -.04f) {
                     hx[i] += 1.08f;
                 }
-                float px = hx[i] * w, py = hy[i] * h + 5f * (float) Math.sin(t * .28f * tw[i] + ph[i]);
+                float px = hx[i] * w, py = hy[i] * h + 5f * (float) Math.sin(t * .28f * tw[i] + ph[i])
+                        - beat * 14f * z[i];
                 float a = 1f;
                 if (introOn) {   // streaming out of the light into the band
                     float k = ease((it - .35f - delay[i]) / 1.6f);
@@ -421,12 +498,12 @@ public class LightStage extends View {
                     pts[b][cnt[b]++] = px;
                     pts[b][cnt[b]++] = py;
                 } else if (z[i] < .9f) {
-                    float s = r[i];
+                    float s = r[i] * (1f + .55f * beat * z[i]);
                     dst.set(px - s, py - s, px + s, py + s);
                     glow.setAlpha((int) (255 * Math.min(1f, (.50f + .35f * twk) * lift * a)));
                     c.drawBitmap(softBmp, null, dst, glow);
                 } else {
-                    float s = r[i];
+                    float s = r[i] * (1f + .35f * beat);
                     dst.set(px - s, py - s, px + s, py + s);
                     glow.setAlpha((int) (255 * Math.min(1f, (.26f + .10f * twk) * lift * a)));
                     c.drawBitmap(softBmp, null, dst, glow);
@@ -442,7 +519,7 @@ public class LightStage extends View {
                 c.drawPoints(pts[b], 0, cnt[b], pin);
             }
         }
-        if (running && (motion || introOn || pp < 1f || excite > .01f)) {
+        if (running && (motion || introOn || pp < 1f || excite > .01f || pulse > .01f || tintAmt != tintTarget || tintMix < 1f)) {
             postInvalidateOnAnimation();
         }
     }

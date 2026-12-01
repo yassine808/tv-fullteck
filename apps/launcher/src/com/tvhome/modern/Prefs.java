@@ -40,11 +40,20 @@ public final class Prefs {
     // power button (read by /system/bin/power_key.sh)
     public static final String POWER_SHORT = "power_short";     // one press: 0 standby, 1 power off
     public static final String POWER_LONG = "power_long";       // long press: 0 power off, 1 power menu, 2 nothing
-    public static final String POWER_ANIM = "power_anim";       // 1 = play the goodbye animation first
+    public static final String POWER_ANIM = "power_anim";       // retired (goodbye animation removed); kept off
+    // display (applied by power_key.sh as root)
+    public static final String UHD = "uhd";                     // 1 = tell players the panel is 3840x2160
+    public static final String DISP_MODE = "disp_mode";         // height * 1000 + Hz, e.g. 1080060
+    // music on the home
+    public static final String MUSIC_COLOR = "music_color";     // 1 = the light takes the cover's colour
+    public static final String MUSIC_BEAT = "music_beat";       // 0 off, 1 soft, 2 lively, 3 strong
+    public static final String MUSIC_STOP = "music_stop";       // 1 = opening another app stops the music app
+    // updates
+    public static final String AUTO_UPDATE = "auto_update";     // 1 = install new releases by itself
 
     public static final String[] KEYS = {DREAM_MIN, SLEEP_MIN, DREAM_ANIM, DREAM_PRAYERS, DREAM_HIJRI, DREAM_DIM,
             SFX, SFX_LEVEL, SFX_INTRO, CLOCK24, PARTICLES, MOTION, ART, SHOW_DATE, LANG, ADBLOCK,
-            POWER_SHORT, POWER_LONG, POWER_ANIM};
+            POWER_SHORT, POWER_LONG, POWER_ANIM, UHD, DISP_MODE, MUSIC_COLOR, MUSIC_BEAT, MUSIC_STOP, AUTO_UPDATE};
 
     private Prefs() {
     }
@@ -59,6 +68,9 @@ public final class Prefs {
             case ADBLOCK: return 1;
             case POWER_SHORT: return 0;
             case POWER_LONG: return 0;
+            case POWER_ANIM: return 0;
+            case DISP_MODE: return 1080060;
+            case MUSIC_BEAT: return 2;
             default: return 1;
         }
     }

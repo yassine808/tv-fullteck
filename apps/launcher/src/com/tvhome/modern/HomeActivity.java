@@ -40,6 +40,7 @@ import android.util.TypedValue;
 import android.view.Choreographer;
 import android.view.Gravity;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
@@ -135,6 +136,15 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     private int islandSel = Island.PLAY;
     private Island island;
     private boolean islandShown;
+    private final Beat beat = new Beat();
+    private boolean beatFailed;
+    private Bitmap tintArt;
+    private int tintColor;
+    private final Map<String, Bitmap> icons = new HashMap<>();
+    /** Apps whose music should not keep playing under another app opened from the home. */
+    private static final String[] MUSIC_APPS = {"com.spotify.tv.android", "com.spotify.music",
+            "com.google.android.apps.youtube.music", "com.google.android.youtube.tvmusic", "com.deezer.android.tv",
+            "deezer.android.app", "com.anghami", "com.soundcloud.android", "com.aspiro.tidal", "com.amazon.mp3"};
     private final List<TextView> heads = new ArrayList<>();   // Applications grid: section titles
     private final List<Float> headY = new ArrayList<>();
     private NetPanel netPanel;
@@ -172,7 +182,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         nowLine.setVisibility(View.GONE);   // replaced by the island; kept for the intro list
         island = new Island(this, 1f, false);
         root.addView(island);
-        place(island, (W - Island.width(1f)) / 2, 30, Island.width(1f), Island.height(1f));
+        place(island, (W - Island.width(1f)) / 2, 28, Island.width(1f), Island.height(1f));
         island.setAlpha(0f);
         island.setVisibility(View.INVISIBLE);
         status = new StatusView(this);
@@ -226,7 +236,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         for (View v : new View[]{tabs, nowLine, status, heroTitle, heroSub, actionBtn, hints}) {
             v.setAlpha(0f);
             v.setTranslationY(14);
-            v.animate().alpha(1f).translationY(0).setStartDelay(900).setDuration(800)
+            v.animate().alpha(1f).translationY(0).setStartDelay(200).setDuration(450)
                     .setInterpolator(new DecelerateInterpolator(2f)).start();
         }
 
@@ -258,6 +268,9 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         updateClock();
         TvApi.connect(this, inputsReady);
         kick();
+        if (Prefs.on(this, Prefs.AUTO_UPDATE)) {
+            handler.postDelayed(() -> Updater.auto(getApplicationContext()), 8000);
+        }
     }
 
     @Override
@@ -270,6 +283,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         stopNetwork();
         handler.removeCallbacks(clockTick);
         handler.removeCallbacks(nowPlayingTick);
+        beat.stop();
     }
 
     /** What is playing, refreshed every 4 s while the home is visible. */
@@ -302,8 +316,9 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         boolean show = playing != null && playing.controller != null
                 && playing.title != null && !playing.title.isEmpty() && (DBG & 16) == 0;
         if (show) {
-            island.set(playing, appLabel(playing.pkg));
+            island.set(playing, appLabel(playing.pkg), appIcon(playing.pkg));
         }
+        musicLook(show);
         if (show != islandShown) {
             islandShown = show;
             island.animate().cancel();
@@ -325,12 +340,71 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         }
     }
 
+    /** The light takes the cover's colour and the motes follow the beat while music plays. */
+    private void musicLook(boolean show) {
+        boolean color = show && Prefs.on(this, Prefs.MUSIC_COLOR) && playing.art != null;
+        if (color) {
+            if (playing.art != tintArt) {
+                tintArt = playing.art;
+                tintColor = Island.average(playing.art);
+            }
+            stage.setTint(tintColor, playing.playing ? .9f : .5f);
+        } else {
+            stage.setTint(tintColor, 0f);
+        }
+        int lvl = Prefs.get(this, Prefs.MUSIC_BEAT);
+        boolean pulse = show && playing.playing && lvl > 0 && !beatFailed;
+        if (pulse && !beat.running()) {
+            final float gain = lvl == 1 ? .55f : lvl == 2 ? 1f : 1.5f;
+            beatFailed = !beat.start(l -> stage.beat(l, gain));
+        } else if (!pulse && beat.running()) {
+            beat.stop();
+        }
+    }
+
+    private Bitmap appIcon(String pkg) {
+        if (pkg == null) {
+            return null;
+        }
+        Bitmap b = icons.get(pkg);
+        if (b == null && !icons.containsKey(pkg)) {
+            try {
+                b = render(getPackageManager().getApplicationIcon(pkg), 96, 96);
+            } catch (Exception ignored) {
+            }
+            icons.put(pkg, b);
+        }
+        return b;
+    }
+
+    private static boolean isMusicApp(String pkg) {
+        return pkg != null && Arrays.asList(MUSIC_APPS).contains(pkg);
+    }
+
+    /** Opening another app from the home ends the music app (Réglages > Musique). */
+    private void stopMusicFor(String launching) {
+        if (!Prefs.on(this, Prefs.MUSIC_STOP) || playing == null || playing.controller == null
+                || !isMusicApp(playing.pkg) || playing.pkg.equals(launching)) {
+            return;
+        }
+        try {
+            playing.controller.getTransportControls().stop();
+        } catch (Exception ignored) {
+        }
+        final String music = playing.pkg;
+        handler.postDelayed(() -> Bye.request(this, "stop " + music), 600);
+    }
+
     private void islandAction() {
         if (playing == null || playing.controller == null) {
             return;
         }
         android.media.session.MediaController.TransportControls tc = playing.controller.getTransportControls();
         island.press(islandSel);
+        if (islandSel == Island.OPEN) {
+            launch(playing.pkg);
+            return;
+        }
         try {
             if (islandSel == Island.PREV) {
                 tc.skipToPrevious();
@@ -408,7 +482,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         root.addView(t, new FrameLayout.LayoutParams(t.fw, t.fh, Gravity.TOP | Gravity.START));
         t.setTranslationY(y);
         t.setAlpha(0f);
-        t.setTag(SystemClock.uptimeMillis() + 1150 + index * 55L);   // appear time: after the light, a cascade
+        t.setTag(SystemClock.uptimeMillis() + 250 + index * 30L);   // appear time: right away, a quick cascade
     }
 
     private Tile feature(String title, String sub, int glyph, int tint, String kind) {
@@ -891,6 +965,110 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
     // ---------------------------------------------------------------- input
 
+    private float downX, downY;
+
+    /** Taps (the remote's pointer, a touch screen, a phone app) do what OK would on what they hit. */
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent e) {
+        if (netPanel != null && netPanel.isOpen()) {
+            if (e.getActionMasked() == MotionEvent.ACTION_UP && Math.hypot(e.getX() - downX, e.getY() - downY) < 40) {
+                netPanel.tap(e.getX(), e.getY());
+            } else if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                downX = e.getX();
+                downY = e.getY();
+            }
+            return netPanel.isEditing() ? super.dispatchTouchEvent(e) : true;
+        }
+        switch (e.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                downX = e.getX();
+                downY = e.getY();
+                return true;
+            case MotionEvent.ACTION_UP: {
+                float dx = e.getX() - downX, dy = e.getY() - downY;
+                if (Math.hypot(dx, dy) < 40) {
+                    tap(e.getX(), e.getY());
+                } else if (Math.abs(dx) > Math.abs(dy)) {   // a swipe across the row: move along it
+                    onKey(dx < 0 ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT, 0);
+                } else {
+                    onKey(dy < 0 ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP, 0);
+                }
+                return true;
+            }
+            default:
+                return true;
+        }
+    }
+
+    private static boolean in(View v, float x, float y) {
+        if (v == null || v.getVisibility() != View.VISIBLE || v.getAlpha() < .05f) {
+            return false;
+        }
+        float l = v.getLeft() + v.getTranslationX(), t = v.getTop() + v.getTranslationY();
+        return x >= l && y >= t && x <= l + v.getWidth() * v.getScaleX() && y <= t + v.getHeight() * v.getScaleY();
+    }
+
+    private void tap(float x, float y) {
+        // the island's buttons
+        if (islandShown && in(island, x, y)) {
+            int h = island.hit(x - island.getLeft(), y - island.getTop());
+            if (h >= 0) {
+                onPanel = true;
+                topSel = 1;
+                islandSel = h;
+                focusChanged(false);
+                sfx.play(Sfx.SELECT);
+                islandAction();
+                return;
+            }
+        }
+        // network and settings buttons
+        if (in(status, x, y)) {
+            int h = status.hit(x - status.getLeft(), y - status.getTop());
+            if (h != 0) {
+                onPanel = true;
+                topSel = h == 1 ? 2 : 3;
+                focusChanged(false);
+                onKey(KeyEvent.KEYCODE_DPAD_CENTER, 0);
+                return;
+            }
+        }
+        // line tabs
+        if (in(tabs, x, y)) {
+            int n = tabs.hit(x - tabs.getLeft());
+            if (n >= 0) {
+                if (n != line) {
+                    switchLine(n, n > line ? 1 : -1);
+                }
+                onPanel = false;
+                topSel = 0;
+                focusChanged(true);
+                return;
+            }
+        }
+        // the hero's button
+        if (line != ALL && in(actionBtn, x, y)) {
+            onPanel = false;
+            onKey(KeyEvent.KEYCODE_DPAD_CENTER, 0);
+            return;
+        }
+        // a tile of the line on screen: focus it and open it
+        List<Tile> row = lines[line];
+        for (int i = row.size() - 1; i >= 0; i--) {
+            Tile t = row.get(i);
+            if (in(t, x, y)) {
+                onPanel = false;
+                topSel = 0;
+                if (sel[line] != i) {
+                    sel[line] = i;
+                    focusChanged(true);
+                }
+                onKey(KeyEvent.KEYCODE_DPAD_CENTER, 0);
+                return;
+            }
+        }
+    }
+
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         if (netPanel != null && netPanel.isOpen()) {
@@ -927,7 +1105,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                             int n = islandSel + d;
                             if (n < Island.PREV) {
                                 to = 0;
-                            } else if (n > Island.NEXT) {
+                            } else if (n > Island.OPEN) {
                                 to = 2;
                             } else {
                                 islandSel = n;
@@ -935,7 +1113,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                         } else if (topSel == 2) {
                             to = d < 0 ? (islandShown ? 1 : 0) : 3;
                             if (to == 1) {
-                                islandSel = Island.NEXT;
+                                islandSel = Island.OPEN;
                             }
                         } else if (d < 0) {
                             to = 2;
@@ -1318,6 +1496,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     // ---------------------------------------------------------------- actions
 
     private void launch(String pkg) {
+        stopMusicFor(pkg);
         PackageManager pm = getPackageManager();
         Intent i = pm.getLeanbackLaunchIntentForPackage(pkg);
         if (i == null) {
@@ -1509,7 +1688,15 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         private boolean compact;
         private final float[] ring = new float[3];
         private final Paint ringP = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final RectF ringR = new RectF();
+        private final RectF ringR = new RectF(), netR = new RectF(), gearR = new RectF();
+
+        /** 1 network button, 2 settings button, 0 neither (view coordinates). */
+        int hit(float x, float y) {
+            if (netR.contains(x, y)) {
+                return 1;
+            }
+            return gearR.contains(x, y) ? 2 : 0;
+        }
 
         StatusView(Context c) {
             super(c);
@@ -1584,6 +1771,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             float x = right - Math.max(tw, dw) - 30;
             // settings button
             ringR.set(x - 58, base - 46, x, base + 12);
+            gearR.set(ringR);
             button(c, ringR, ring[2]);
             Glyphs.draw(c, Glyphs.GEAR, x - 29, base - 17, 32, 0xFFF4F6FA);
             x -= 58 + 14;
@@ -1592,6 +1780,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
             float nw = name.isEmpty() ? 0 : small.measureText(name) + 12;
             float pw = 58 + nw + (name.isEmpty() ? 0 : 14);
             ringR.set(x - pw, base - 46, x, base + 12);
+            netR.set(ringR);
             button(c, ringR, ring[1]);
             Glyphs.drawNet(c, state, x - pw + 29, base - 16, 32, 0xFFF4F6FA, 0x40F4F6FA);
             if (!name.isEmpty()) {
@@ -1683,6 +1872,15 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 x[i] = cx;
                 cx += w[i] + 12;
             }
+        }
+
+        int hit(float px) {
+            for (int i = 0; i < 3; i++) {
+                if (px >= x[i] && px <= x[i] + w[i]) {
+                    return i;
+                }
+            }
+            return -1;
         }
 
         void setWeights(float[] a) {

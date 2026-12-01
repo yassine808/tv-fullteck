@@ -2445,3 +2445,48 @@ app-op settings; it finds the TV on the LAN when its lease moved (it is at `.81`
     adb shell "settings put secure screensaver_default_component com.local.tvsources/.ClockDream"
     adb shell cp /data/local/tmp/apply-prev/bootvideo.mp4 /data/local/bootvideo.mp4
     adb shell cp /data/local/tmp/apply-prev/com.tvhome.modern.apk /data/local/tmp/l.apk && adb shell pm install -r -d /data/local/tmp/l.apk
+
+### Launcher 3.3 (cont.): faster start, no goodbye/hello films, music-aware home, OLED idle screen, 4K, remote pointer, recorded sounds (2026-12-01)
+
+- **Start-up.** No start-up film: `/system/etc/init/bootvideo_on.rc` removed (copy in `/data/local/tmp/apply-prev/`),
+  so the vendor player sees `service.bootop.type=bootanim` and exits; `nobootanim.rc` keeps bootanimation off. The
+  home's intro is shorter: text after 0.2 s (was 0.9 s), tiles from 0.25 s with a 30 ms cascade (was 1.15 s / 55 ms).
+- **Power.** Goodbye animation removed (`ByeActivity` deleted). `power_key.sh` takes the button over only for
+  "one press = power off"; otherwise Android's own handling (instant standby, long press off) is restored
+  (`handling: 0`, `SHORT_PRESS_POWER_GO_TO_SLEEP`, `LONG_PRESS_POWER_SHUT_OFF_NO_CONFIRM`). It also runs root
+  requests from the app: display mode, `am force-stop`, `pm install` of an update.
+- **Music on the home.** The light takes the cover's main colour (`LightStage.setTint`, cross-fade), the motes swell
+  and lift with the bass (`Beat`: Visualizer on session 0, RECORD_AUDIO granted by apply-tv), and opening another
+  app from the home stops and closes Spotify / YouTube Music (transport stop, then `am force-stop` through the
+  helper). Réglages > Musique: cover colour, particles to the beat (off/soft/lively/strong), stop on app launch.
+- **Island.** Body made of the blurred cover, round cover, a fourth button "open in the app" with the app's icon,
+  and a swell (taller, bigger cover and title) for 2 s when the track changes.
+- **Idle screen** rebuilt for the panel: true black, a large thin clock, date and Hijri date, prayer times along the
+  bottom with the next one in copper, and while music plays the cover beside the clock (title, artist, progress,
+  previous / play-pause / next / open). Translucent window: it fades in over the home and fades out on wake
+  (`onWakeUp`). Pixel shift up to 22 px.
+- **Display.** Réglages > Affichage > Résolution et fréquence (1080p/720p at 30/60/120 Hz, via
+  `cmd display set-user-preferred-display-mode`), and Vidéo 4K: `vendor.display-size` and `sys.display-size` =
+  `3840x2160` (the panel is a 4K AUO T550QVN10; the interface is drawn at 1080p, the only modes the HWC exposes),
+  which is how ExoPlayer-based players decide to offer 2160p. Verified: both props read `3840x2160`.
+- **Automatic updates** switch (Réglages > À propos): every 6 h the home checks GitHub; a newer, checksum-verified
+  APK is installed silently by the helper (`pm install -r`).
+- **Remote pointer.** The vendor cursor (`com.cvte.mouse` in the TV API) moved once per key repeat (4-7 px x up to
+  10, about 10 Hz) and clicked with an injected touchscreen event that the home ignored. `CursorService`
+  (accessibility, enabled by `projectivy_guard.sh` and apply-tv) takes the mouse key (1072) first, glides at frame
+  rate with acceleration (260 -> 1760 px/s over 0.9 s, bridging remote repeat gaps), taps with `dispatchGesture`
+  (held OK = long press), scrolls when pushed past an edge. The home, Réglages and the network drawer now act on taps.
+  Verified: `dumpsys accessibility` lists it bound and enabled.
+- **Sounds.** Recorded set from Kenney "Interface Sounds" (CC0, licence in `apps/launcher/assets/sfx/`): glass_006
+  (move), switch_005 (row), select_005 (select), back_002 (back), drop_003 (edge), maximize_006 (start-up); chosen by
+  measured length and brightness (zero crossings). The synth stays as fallback.
+
+### Revert
+
+    adb root; adb remount
+    adb shell cp /data/local/tmp/apply-prev/bootvideo_on.rc /system/etc/init/bootvideo_on.rc
+    adb shell cp /data/local/tmp/apply-prev/system_bin_projectivy_guard.sh /system/bin/projectivy_guard.sh
+    adb shell "settings delete secure enabled_accessibility_services; settings put secure accessibility_enabled 0"
+    adb shell "setprop vendor.display-size ''; setprop sys.display-size ''"
+    adb shell cp /data/local/tmp/apply-prev/system_bin_power_key.sh /system/bin/power_key.sh
+    adb reboot

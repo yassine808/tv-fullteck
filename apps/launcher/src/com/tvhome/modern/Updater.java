@@ -232,6 +232,62 @@ final class Updater {
         }, "tvhome-update-download").start();
     }
 
+    private static volatile long lastAuto;
+
+    /**
+     * Réglages > À propos > Mises à jour automatiques: at most every 6 h while the home is shown,
+     * fetch the newest release; if it is newer, download and check it, then let the root helper
+     * (power_key.sh, "install") put it in place without a confirmation screen.
+     */
+    static void auto(final Context app) {
+        if (System.currentTimeMillis() - lastAuto < 6 * 3600_000L
+                || state == CHECKING || state == DOWNLOADING || state == INSTALLING) {
+            return;
+        }
+        lastAuto = System.currentTimeMillis();
+        new Thread(() -> {
+            try {
+                if (!online(app)) {
+                    return;
+                }
+                Release r = fetchLatest();
+                latestCode = r.code;
+                latestName = r.name;
+                apkUrl = r.url;
+                sha256 = r.sha;
+                lastCheck = System.currentTimeMillis();
+                if (r.code <= installedCode(app)) {
+                    state = UPTODATE;
+                    return;
+                }
+                state = READY;
+                if (!Bye.serviceAlive(app)) {
+                    return;   // no root helper: Réglages offers the usual install
+                }
+                state = DOWNLOADING;
+                File part = new File(app.getFilesDir(), "update.apk.part");
+                download(r.url, part);
+                if (!r.sha.isEmpty() && !sha256(part).equalsIgnoreCase(r.sha)) {
+                    part.delete();
+                    throw new IOException("bad checksum");
+                }
+                File apk = new File(app.getFilesDir(), "update.apk");
+                apk.delete();
+                if (!part.renameTo(apk)) {
+                    throw new IOException("rename");
+                }
+                apk.setReadable(true, false);
+                state = INSTALLING;
+                Log.i(TAG, "auto: installing " + r.name);
+                Bye.request(app, "install");
+            } catch (Exception e) {
+                state = ERROR;
+                detail = reason(e);
+                Log.w(TAG, "auto update failed: " + e);
+            }
+        }, "tvhome-update-auto").start();
+    }
+
     // ------------------------------------------------------------------ GitHub
 
     private static final class Release {

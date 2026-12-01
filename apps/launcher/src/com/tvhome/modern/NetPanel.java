@@ -492,6 +492,25 @@ public class NetPanel extends FrameLayout {
         list.invalidate();
     }
 
+    /** A tap at screen (x, y): outside the sheet closes it; on a row, it is chosen. */
+    public void tap(float x, float y) {
+        if (editing) {
+            return;
+        }
+        if (x > W) {
+            host.playSound(Sfx.BACK);
+            hide();
+            return;
+        }
+        int i = list.rowAt(y);
+        if (i >= 0 && i < rows.size()) {
+            focus = i;
+            host.playSound(Sfx.SELECT);
+            list.invalidate();
+            activate(rows.get(i));
+        }
+    }
+
     // ------------------------------------------------------------------ keys
 
     /** Keys while the panel is open. Returns true when consumed. */
@@ -563,6 +582,17 @@ public class NetPanel extends FrameLayout {
         private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF r = new RectF();
         private static final int X = 60, ROW_H = 92;
+        private final float[] rowTop = new float[64];
+        private int rowFirst, rowCount;
+
+        int rowAt(float y) {
+            for (int k = 0; k < rowCount; k++) {
+                if (y >= rowTop[k] && y < rowTop[k] + ROW_H - 12) {
+                    return rowFirst + k;
+                }
+            }
+            return -1;
+        }
 
         ListView(Context c) {
             super(c);
@@ -673,6 +703,8 @@ public class NetPanel extends FrameLayout {
                     nNets++;
                 }
             }
+            rowFirst = first;
+            rowCount = 0;
             for (int i = first; i < rows.size() && ry + ROW_H <= bottom + 4; i++) {
                 Row row = rows.get(i);
                 if (row.type == NET && !headed) {
@@ -684,6 +716,9 @@ public class NetPanel extends FrameLayout {
                     headed = true;
                 }
                 boolean f = i == focus;
+                if (rowCount < rowTop.length && i - first == rowCount) {
+                    rowTop[rowCount++] = ry;
+                }
                 r.set(L0 - 22, ry, R0 + 6, ry + ROW_H - 12);
                 if (f) {
                     Glass.focus(c, r, 24, 1f);
