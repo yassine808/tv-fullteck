@@ -246,6 +246,7 @@ Exits 0 only when every tracked image still matches `meta\SHA256SUMS.txt`.
 | `adb devices` is empty | The TV is in standby and its Wi-Fi left the network. Wake it with the remote; the lease can also move, so let `apply-tv.ps1` / `mirror.ps1` scan, or pass `-Serial`. |
 | `device offline` after a command | Same standby. Wait for the TV to come back, then `adb connect <ip>:5555`. |
 | TV black screen, no Wi-Fi, no HOME | Do not disable the vendor `HOME` / `COMMON_HOME` component. Recover over the direct cable (`192.168.42.2:5555`), which survives the black screen. |
+| TV stays on the **fullteck** logo, never leaves it | No `HOME` activity painted a first frame, so `sys.boot_completed` never fires and Wi-Fi never auto-joins. Plug the TV's LAN port into the router (or into the PC's USB Ethernet dongle) and run `powershell -File scripts\device\recover-boot.ps1`; add `-Fix` to deploy and start the apps. |
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The TV's copy is signed with another key. Uninstall the package first (`adb uninstall com.tvhome.modern`), then apply again. App data and settings are lost. |
 | `INSTALL_FAILED_OLDER_SDK` / manifest error | The APK in the repo is stale. Run without `-NoBuild`, or `powershell -File apps\launcher\build.ps1`. |
 | `/system is not writable` | `adb remount` failed. Run `adb root` first; SELinux flips to enforcing about a minute after boot, so re-run. |
