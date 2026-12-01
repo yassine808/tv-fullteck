@@ -27,7 +27,12 @@ So the 4K call most likely persisted 3840x2160 there. Unproven: the TV cannot be
 
 ## Procedure
 
-1. FAT32 stick, root file `FAC_PID.cvt`, content `idx:2` + CRLF (7 bytes).
+1. FAT32 stick on an **MBR** partition table, root file `FAC_PID.cvt`, content
+   `idx:2` + CRLF (7 bytes). u-boot here has only the DOS partition driver (`MBR
+   sector signature`, no `EFI PART` string): a GPT stick is invisible, and Windows
+   `Format-Volume` keeps GPT. First attempt (GPT) did nothing. Make it with
+   `diskpart`: `clean`, `convert mbr`, `create partition primary`,
+   `format fs=fat32 quick`.
 2. TV unplugged at the wall (cold boot; a hot boot skips step 1).
 3. Insert stick, plug power in.
 4. Remove the stick after ~30 s. The file is read only at bootloader start; left
