@@ -30,28 +30,31 @@ that restore it.
 
 ## Screenshots
 
-The main screen is the image at the top of this page. Every other page, with what it shows:
+The home screen is the image at the top of this page. The other eighteen pages:
 
-| Screenshot | What it shows |
+### Home
+
+| | | |
+|---|---|---|
+| **Apps** — everything installed, grouped by kind<br>![Home, Apps](docs/screenshots/home-apps.jpg) | **Inputs** — HDMI 1–3, screen sharing, network<br>![Home, Inputs](docs/screenshots/home-inputs.jpg) | **Network** — signal, address, saved networks<br>![Network drawer](docs/screenshots/network-drawer.jpg) |
+
+### Idle screen
+
+| |
+|---|
+| **Idle** — clock, both calendars, prayer times, cover art<br>![Idle screen](docs/screenshots/idle-screen.jpg) |
+
+### Settings
+
+| | |
 |---|---|
-| ![Home — Apps](docs/screenshots/home-apps.jpg) | **Home → Apps** — every app on the TV grouped by kind (video and streaming, music, tools); the remote pointer works on the tiles. |
-| ![Home — Inputs](docs/screenshots/home-inputs.jpg) | **Home → Inputs** — HDMI 1–3, screen sharing and the network, each with its live state (here: no signal on the three ports). |
-| ![Network drawer](docs/screenshots/network-drawer.jpg) | **Network drawer** — signal, address and link speed, saved networks, and a shortcut to the system network page. |
-| ![Idle screen](docs/screenshots/idle-screen.jpg) | **Idle screen** — true-black clock, the date in both calendars, the prayer times with the next one in copper. |
-| ![Settings — Screensaver](docs/screenshots/settings-screensaver.jpg) | **Settings → Screensaver** — idle timeout, TV standby delay, prayer times. |
-| ![Settings — Display](docs/screenshots/settings-display.jpg) | **Settings → Display** — clock format, date under the clock, animated background, particles, resolution and refresh rate, the 4K-video switch. |
-| ![Settings — Sounds](docs/screenshots/settings-sounds.jpg) | **Settings → Sounds** — volume, key clicks, start-up sound, equaliser entry. |
-| ![Settings — Music](docs/screenshots/settings-music.jpg) | **Settings → Music** — the colour taken from the cover, particle strength with the beat, stop music on app launch. |
-| ![Settings — Language](docs/screenshots/settings-language.jpg) | **Settings → Language and input** — English or French for the whole interface, and the keyboard. |
-| ![Settings — Picture and sound](docs/screenshots/settings-picture-sound.jpg) | **Settings → Picture and sound** — picture mode, the panel's own settings, sound mode, equaliser, audio output. |
-| ![Settings — Power](docs/screenshots/settings-power.jpg) | **Settings → Power** — what the power button does (standby, power menu, nothing), and the long press. |
-| ![Settings — Bluetooth](docs/screenshots/settings-bluetooth.jpg) | **Settings → Bluetooth** — pair a remote, a soundbar or a gamepad. |
-| ![Settings — Network](docs/screenshots/settings-network.jpg) | **Settings → Network** — Wi-Fi, saved networks, cable state, system network page. |
-| ![Settings — Date and time](docs/screenshots/settings-date-time.jpg) | **Settings → Date and time** — 12/24-hour clock, time zone, automatic time from the network. |
-| ![Settings — Accounts](docs/screenshots/settings-accounts.jpg) | **Settings → Accounts** — the Google account and the app accounts, sign-in and removal. |
-| ![Settings — Privacy](docs/screenshots/settings-privacy.jpg) | **Settings → Privacy** — the system ad-blocker switch, usage access, the permissions the home relies on. |
-| ![Settings — General](docs/screenshots/settings-general.jpg) | **Settings → General** — the vendor settings the home depends on, in one place. |
-| ![Settings — About](docs/screenshots/settings-about.jpg) | **Settings → About** — installed version, update check, model, storage. |
+| **Screensaver** — idle timeout, standby, prayers<br>![Screensaver](docs/screenshots/settings-screensaver.jpg) | **Display** — clock format, background, resolution<br>![Display](docs/screenshots/settings-display.jpg) |
+| **Sounds** — volume, key clicks, start-up sound<br>![Sounds](docs/screenshots/settings-sounds.jpg) | **Music** — cover colour, beat particles, stop on launch<br>![Music](docs/screenshots/settings-music.jpg) |
+| **Language and input** — English / Français, keyboard<br>![Language](docs/screenshots/settings-language.jpg) | **Picture and sound** — picture mode, equaliser, audio out<br>![Picture and sound](docs/screenshots/settings-picture-sound.jpg) |
+| **Power** — what the power button does<br>![Power](docs/screenshots/settings-power.jpg) | **Bluetooth** — remote, soundbar or gamepad<br>![Bluetooth](docs/screenshots/settings-bluetooth.jpg) |
+| **Network** — Wi-Fi, saved networks, cable state<br>![Network](docs/screenshots/settings-network.jpg) | **Date and time** — 12/24 h, time zone, auto time<br>![Date and time](docs/screenshots/settings-date-time.jpg) |
+| **Accounts** — Google and app accounts<br>![Accounts](docs/screenshots/settings-accounts.jpg) | **Privacy** — ad-blocker switch, usage access<br>![Privacy](docs/screenshots/settings-privacy.jpg) |
+| **General** — vendor settings the home depends on<br>![General](docs/screenshots/settings-general.jpg) | **About** — version, update, model, storage<br>![About](docs/screenshots/settings-about.jpg) |
 
 ---
 
