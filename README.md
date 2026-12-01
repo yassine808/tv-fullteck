@@ -2284,6 +2284,11 @@ SHA-256 in `update.json`, which comes from the same release: it detects a
 truncated or swapped download, not a compromised GitHub account. A release
 without `update.json` is reported as an error rather than skipped.
 
+**Update feed and the ad blocker.** `vendor-rc/hosts.blocklist` holds no GitHub
+name (0 matches for `github`), so the check and the download keep working with
+the ad blocker on. If a future list adds one, the row will show an error instead
+of a version.
+
 **Revert.** `git checkout ec66d73 -- apps/launcher`, rebuild
 (`powershell -File apps\launcher\build.ps1`), then
 `adb install -r apps\launcher\tvhome.apk`; or delete the feed with
