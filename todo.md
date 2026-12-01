@@ -35,3 +35,4 @@
 - [ ] network drawer: try joining another network with a password and the Wi-Fi switch by hand (not done remotely: it would drop adb)
 - [x] particles + light matched to the second reference (ParticleStats.java, mean |dL| 7.9 -> 3.3)
 - [x] Manrope font; Réglages and the network drawer on the home's glass
+- [ ] show inputs in a panel rather than whole page
