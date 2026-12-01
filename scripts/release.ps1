@@ -36,6 +36,15 @@ $up = $null
 try { $up = (& git rev-parse '@{u}' 2>$null).Trim() } catch { }
 if (-not $up -or $up -ne $head) { throw "HEAD is not pushed to its upstream; push $branch first" }
 
+# build.ps1 takes JAVA_HOME first, then its old Adoptium path, which is gone on
+# this machine. Point it at the JDK that exists before failing.
+if (-not $env:JAVA_HOME -or -not (Test-Path (Join-Path $env:JAVA_HOME 'bin\javac.exe'))) {
+    foreach ($c in @('C:\Android\jdk-21.0.13+9', 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot')) {
+        if (Test-Path (Join-Path $c 'bin\javac.exe')) { $env:JAVA_HOME = $c; break }
+    }
+}
+if (-not $env:JAVA_HOME) { throw 'no JDK 21 found: set JAVA_HOME to one with bin\javac.exe' }
+
 Write-Host '=== build ==='
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'apps\launcher\build.ps1')
 if ($LASTEXITCODE -ne 0) { throw 'launcher build failed' }
