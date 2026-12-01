@@ -316,9 +316,10 @@ first (`adb exec-out dd if=/dev/block/by-name/<p> bs=4M > backups\pre-flash\<p>.
 
 This is the door that repairs the boot chain itself, and the only one that can
 put back a partition nothing else can write. It is also the only door that wipes
-`userdata` and rewrites everything, with no undo. Nothing in this section has
-been executed on this unit: it is reconstructed from the vendor's own strings.
-Treat every expectation below as unverified.
+`userdata` and rewrites everything, with no undo. The *lookup* is no longer
+reconstructed: the bootloader's own log shows it running on this TV, on every
+cold boot, with no key press (see Evidence). The *flash* itself has still never
+been executed on this unit, because the package has never been present.
 
 **2026-12-01: the package is not on this machine, and not in the TV's own
 `/data` either.** A full scan of the 3.4 GB `images\userdata.img` for the name,
@@ -332,6 +333,45 @@ door needs a file that has to come from CVTE or a repair shop; it cannot be
 recovered from the dumps.
 
 ### Evidence
+
+**2026-12-01: the bootloader's own log was found inside `images\userdata.img`, and
+it settles this section.** Two U-Boot runs are captured there verbatim, one hot
+and one cold. At offset `0x1FC02AA6` (`reboot_reason=AP_S_COLDBOOT`):
+
+```text
+[    3.012923][cpu0]<CVTE-AT-BOOT> <CVET-WB> check wb Upgrade File Entry
+[    3.016799][cpu0]<CVET-WB> wbImprotFlag false
+[    3.019403][cpu0]NO Such file: config_allupgrade_hisi570_an15_8G_1P5G_ref60_common.bin on usb device
+[    3.026778][cpu0]NO Such file: config_allupgrade_hisi570_an15_8G_1P5G_sos_common.bin on usb device
+[    3.033980][cpu0]NO Such file: allupgrade_hisi570_an15_8G_1P5G_ref60.bin on usb device
+[    3.040141][cpu0]NO Such file: allupgrade_hisi570_an15_8G_1P5G_sos.bin on usb device
+[    3.046128][cpu0]NO Such file: config_allupgrade_hisi570_an15_8G_1P5G_ref60_common.bin on usb device
+[    3.053504][cpu0]NO Such file: config_allupgrade_hisi570_an15_8G_1P5G_sos_common.bin on usb device
+[    3.060706][cpu0][CVTE]no upgrade file!
+[    3.073723][cpu0]get upgrade type: 0 from buttom, 0 from reg!
+```
+
+That is the whole door in eight lines: **no key press, no menu, no command.** About
+three seconds after power is applied the bootloader probes the USB stick for all
+four names, twice, and either takes the upgrade or continues to a normal boot.
+
+The hot boot in the same image (offset `0x609000`,
+`reboot_reason=POWERON_STANDBY`) shows the other half:
+
+```text
+[    5.328144][cpu0][CVTE]HOT_BOOT and not need to check Upgrade Bin
+[    5.339398][cpu0]get upgrade type: 0 from buttom, 0 from reg!
+```
+
+**A warm reboot never checks the stick at all.** Only an AC cold boot does. This
+is now measured, not inferred: an `adb reboot` or a power-key restart cannot
+start an upgrade no matter what is on the stick.
+
+The same log also shows the device probe failing with nothing inserted
+(`** Bad device specification usb 0 **`, `Couldn't find partition usb 0`), which
+confirms the bootloader addresses a USB **host** device, and
+`<AT> cvte_at_open_uart enter.` which confirms the UART console opens on every
+boot.
 
 The upgrade names are stored in the bootargs partition, which the bootloader
 parses before Android exists:
@@ -380,15 +420,34 @@ version, and only then writes. `*_sos.bin` is the second-chance package.
 
 1. Format a stick **FAT32**, MBR, no exFAT, no NTFS. The bootloader carries a FAT
    driver (`FAT32`, `No valid FAT fs found`); there is no evidence of an exFAT or
-   NTFS path in `sbl.img`.
+   NTFS path in `sbl.img`. **Do not reformat `E:`** - that Verbatim stick is the
+   only second copy of the five big images (section 7). Use a different stick.
 2. Put the package in the **root**, named exactly as `full_upgrade_name` says.
-   A mismatch is the most likely cause of a silent "no upgrade file".
-3. Power the TV off at the wall, insert the stick, power it on. Do not press
+   A mismatch is the most likely cause of a silent "no upgrade file". The log
+   above shows it looks for four names, so having both the base and the config
+   package present is the safest layout:
+
+   | Name | Env key |
+   |---|---|
+   | `allupgrade_hisi570_an15_8G_1P5G_ref60.bin` | `full_upgrade_name` |
+   | `allupgrade_hisi570_an15_8G_1P5G_sos.bin` | `full_upgrade_sos_name` |
+   | `config_allupgrade_hisi570_an15_8G_1P5G_ref60_common.bin` | `config_upgrade_name` |
+   | `config_allupgrade_hisi570_an15_8G_1P5G_sos_common.bin` | `config_upgrade_sos_name` |
+
+   The same file can be copied to both the `ref60` and the `_sos` name; the
+   bootloader reads it twice and the second name is the fallback.
+3. **Version check.** The parser compares the package's software version with the
+   running one and prints `[CVTE] Upgrade Version Is Same! sw version = 0x%x!` if
+   they match, then skips. The installed build is `base_buildtime=20251222_180437`
+   (`0x37a709d0` is the hardware version, which must be present and equal). A
+   package of exactly this build will be refused; whether the `_sos` name bypasses
+   the check is **not proven**.
+4. Power the TV off at the wall, insert the stick, power it on. Do not press
    anything on the remote, do not remove the stick, and do not cut power while
-   it runs.
-4. Wait. There is no Android log to watch; the bootloader's own output goes to
+   it runs. A warm reboot cannot start this (see Evidence: `HOT_BOOT`).
+5. Wait. There is no Android log to watch; the bootloader's own output goes to
    the serial console (`console=ttyAMA0,115200` in `meta\cmdline.txt`), not to
-   the panel or to adb.
+   the panel or to adb. A 2 GB package takes minutes, not seconds.
 
 ### Expected observation
 
