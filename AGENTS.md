@@ -59,7 +59,7 @@ in git at commit `5849890` and the guide must keep linking it.
 | SoC | HiSilicon Hi3751V570, `armeabi-v7a`, Android 15 / API 35 |
 | Storage | 7.28 GB eMMC, `mmcblk0`, **52 partitions, no GPT** (`blkdevparts`) |
 | Wi-Fi ADB | `192.168.1.45:5555` (DHCP; was `.22`) |
-| Direct-cable ADB | `192.168.42.2:5555` (~6.8 MB/s vs ~1.6 MB/s on Wi-Fi) |
+| Direct-cable ADB | **not possible on this unit** — its USB sockets are USB-A host ports (confirmed 2026-12-01), so the TV can never present itself as a USB device. `192.168.42.2:5555` is history from a board with a device port; the USB-A sockets read a FAT stick instead |
 | Shell | `adb root`; adbd comes up as root on every boot |
 
 - The Wi-Fi address is **DHCP-leased and has moved**. On 2026-11-30 the TV
@@ -279,6 +279,13 @@ passwords; do not reuse them for anything real.
   `com.tvhome.modern` is installed. That service, when on, opens Projectivy by
   itself after a burst of real-remote BACK presses; `input keyevent` does not
   reproduce it, so test that path with the physical remote.
+- **The recovery is headless and auto-wipes.** `system.img` has no
+  `Wipe data/factory reset` / `Apply update from ADB` / `Reboot system now`
+  strings, and `/system` carries `ro.recovery.autowipedata=1`. So entering
+  recovery destroys `/data` with no menu and no confirmation. Do not tell anyone
+  to "pick wipe data from the recovery menu" - there is no menu. Also do not
+  promise the USB-cable doors: the sockets are USB-A host ports, so `18D1:D001`
+  and `18D1:4EE0` cannot appear.
 - **Secrets live in `.env`, never in git.** `.env` is ignored; CI job 5 scans every
   line ever added on every branch and fails on credential shapes or a committed `.env`.
   `yt-inspect\proxy\dump*\` are raw YouTube captures: on 2026-11-30 they held no

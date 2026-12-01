@@ -239,8 +239,10 @@ other copy: keep it.
 
 ### When the TV will not boot
 
-`docs/RECOVERY.md` is the decision tree: power-cycle, then USB recovery, then fastboot, then
-the vendor USB stick upgrade, with the limits of each door stated. `flash-restore.ps1` writes
+`docs/RECOVERY.md` is the decision tree: power-cycle, then the recovery menu via a
+held remote key, then the vendor USB stick upgrade, then the UART console, with the limits of each
+door stated. The USB-cable doors (recovery adb, fastboot) do not exist on this unit: its sockets are
+USB-A host ports, so the TV can never enumerate as a USB device. `flash-restore.ps1` writes
 one sealed image over fastboot or recovery adb; it refuses a file whose size or SHA-256 does not
 match `meta/`, refuses a normal boot, and prints the exact revert before it writes.
 
@@ -266,9 +268,9 @@ Exits 0 only when every tracked image still matches `meta\SHA256SUMS.txt`.
 |---|---|
 | `adb devices` is empty | The TV is in standby and its Wi-Fi left the network. Wake it with the remote; the lease can also move, so let `apply-tv.ps1` / `mirror.ps1` scan, or pass `-Serial`. |
 | `device offline` after a command | Same standby. Wait for the TV to come back, then `adb connect <ip>:5555`. |
-| TV black screen, no Wi-Fi, no HOME | Do not disable the vendor `HOME` / `COMMON_HOME` component. Recover over the direct cable (`192.168.42.2:5555`), which survives the black screen. |
+| TV black screen, no Wi-Fi, no HOME | Do not disable the vendor `HOME` / `COMMON_HOME` component. Plug the LAN port into the router and run `recover-boot.ps1`; `eth0` DHCP does not wait for `BOOT_COMPLETED`. There is no USB-cable fallback on this unit: its sockets are USB-A host ports. |
 | TV stays on the **fullteck** logo, never leaves it | No `HOME` activity painted a first frame, so `sys.boot_completed` never fires and Wi-Fi never auto-joins. Plug the TV's LAN port into the router (or into the PC's USB Ethernet dongle) and run `powershell -File scripts\device\recover-boot.ps1`; add `-Fix` to deploy and start the apps. |
-| **fullteck** logo and **no network at all** (no ping, no ARP, `eth0` never gets a carrier) | The boot stopped before Android's `class main` services, so `eth0` and `adbd` over TCP never came up and the row above cannot work. Recovery is the only door, over USB: connect a data cable to the PC, hold the TV's power button while plugging the TV into the wall (`CVT_EN_RECOVERY_BY_LONGPRESS=1`), then run `powershell -File scripts\device\recovery-check.ps1 -Wait 300`. The TV enumerates as `18D1:D001`; `-Fix` runs `e2fsck` on every partition that is not mounted. |
+| **fullteck** logo and **no network at all** (no ping, no ARP, `eth0` never gets a carrier) | The boot stopped before Android's `class main` services, so `eth0` and `adbd` over TCP never came up and the row above cannot work. Read `docs/RECOVERY.md`. The USB-cable doors are closed on this unit (USB-A host ports only), and its recovery has no menu and auto-wipes `/data`, so the useful doors left are: the UART console at `ttyAMA0` 115200, or a FAT32 stick carrying the vendor `allupgrade_*.bin` (that file is not on this machine and not in `/data`). |
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The TV's copy is signed with another key. Uninstall the package first (`adb uninstall com.tvhome.modern`), then apply again. App data and settings are lost. |
 | `INSTALL_FAILED_OLDER_SDK` / manifest error | The APK in the repo is stale. Run without `-NoBuild`, or `powershell -File apps\launcher\build.ps1`. |
 | `/system is not writable` | `adb remount` failed. Run `adb root` first; SELinux flips to enforcing about a minute after boot, so re-run. |

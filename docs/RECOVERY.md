@@ -28,19 +28,26 @@ flowchart TD
     C --> D{"sys.boot_completed = 1?"}
     D -- yes --> Z[fixed: do not reboot again without a reason]
     D -- no --> E
-    B -- "no ARP, eth0 no carrier" --> E["USB recovery: hold the REMOTE's power key<br/>through a cold plug-in for 60 s (section 2)"]
-    E --> F{"adb devices: 18D1:D001?"}
-    F -- yes --> G[recovery-check.ps1<br/>read the pstore / last_log report]
-    G --> H{"partition damaged?"}
-    H -- yes --> I["flash-restore.ps1 -Partition ... -FromImages<br/>(only for a partition whose image exists locally)"]
-    H -- no --> J[fix the boot path, reboot, re-check]
-    F -- no --> K{"fastboot devices: 18D1:4EE0?"}
-    K -- yes --> I
-    K -- no --> L[Vendor USB stick upgrade<br/>allupgrade_*.bin on FAT32]
-    L --> M{"ro.cvte.ota.version changed and it boots?"}
-    M -- yes --> Z
-    M -- no --> N[last resort: UART console / SoC USB burn tool<br/>not in this repo, not tested]
+    B -- "no ARP, eth0 no carrier" --> E["cold boot with the REMOTE's power key<br/>held 60 s (section 2)"]
+    E --> E2{"recovery screen?"}
+    E2 -- yes --> W["headless recovery: it wipes /data by itself<br/>(ro.recovery.autowipedata=1, no menu<br/>strings exist in /system) and reboots"]
+    W --> Z
+    E2 -- no --> F["USB-A stick: allupgrade_*.bin on FAT32<br/>(section 4, the only door that can<br/>rewrite the boot chain and /system)"]
+    F -- "no package on this machine" --> N["UART console, ttyAMA0 115200<br/>(section 5.2 / 5.7), or a vendor-service reflash"]
 ```
+
+A USB-A host port cannot present the TV as a USB device, so the `18D1` adb and
+fastboot branches that older versions of this tree carried are removed: on this
+set they cannot be reached (section 0).
+
+**Recovery has no menu.** `system.img` contains zero instances of
+`Wipe data/factory reset`, `Apply update from ADB`, `Apply update from SD card` or
+`Reboot system now`; the `minui` hits are localization strings for the word
+"dynamic", and `/system/etc/res/images/` is the charging animation. Combined with
+`ro.recovery.autowipedata=1`, that means this recovery **wipes userdata and
+reboots on its own**, and the remote has nothing to navigate. Reaching it is
+therefore an action, not a menu: it will destroy `/data` whether you want that or
+not.
 
 Three doors, three different powers:
 
@@ -50,6 +57,15 @@ Three doors, three different powers:
 | USB recovery adb | `adb devices` shows `18D1:D001` | raw blocks of every partition that is **not mounted** | yes |
 | USB fastboot | `18D1:4EE0` - **never observed on this unit** (see 3) | raw blocks by partition name | yes |
 | USB stick upgrade | nothing on the panel, only the vendor logo | every partition including the boot chain | yes, and it wipes `userdata` |
+
+**Closed door, added 2026-12-01.** Yassine reports this TV has **USB-A ports
+only**. A USB-A port is a host port: the TV is the host, the stick is the device.
+It can never present itself to a PC as a USB device, so no cable, no `18D1:D001`
+and no `fastboot` device will ever appear on this unit, whatever key is held.
+Sections 2 and 3 stay in the file as the procedure for a board that *does* have a
+device port, but on this set they cannot succeed and further attempts only cost
+power cycles. The USB-A sockets are still useful in the other direction: they are
+host ports, so the bootloader can read a FAT stick from them (section 4).
 
 The LAN address is a DHCP lease and has moved before (`.22`, `.45`). Run
 `adb devices` first; pass `-Serial` where a script supports it.
@@ -92,7 +108,12 @@ serial whose model is not `SMART_TV`.
 
 ## 2. USB recovery
 
-Recovery is the only USB door this unit has been seen to open. It is enabled in
+> **Not available on this unit.** These sockets are USB-A, i.e. host ports. A
+> host port cannot enumerate as a USB device, so `18D1:D001` is unreachable by
+> construction (2026-12-01, recorded in section 0). Read this section only if a
+> device port turns up on the board.
+
+Recovery is the only USB-cable door this unit could have had. It is enabled in
 the bootargs partition, not in Android:
 
 | Evidence | Where | Value |
@@ -104,7 +125,9 @@ the bootargs partition, not in Android:
 
 ### Action
 
-1. Connect a **data** cable (charge-only cables enumerate nothing) to the PC.
+1. Connect a **data** cable to the PC. On this unit that step is theatre (section
+   0: no device port), so what matters is the panel: after the hold, does a
+   recovery menu appear on the TV?
 2. Unplug the TV at the wall and wait 30 s.
 3. **Press and keep holding** a key, then plug the power lead back in while still
    holding. Hold for **60 s** after power is applied, then let go and watch the
@@ -122,7 +145,12 @@ the bootargs partition, not in Android:
    command of the four supported remote models matches. If the set came with more
    than one remote, try the other one too - the four constants are four different
    remote custom codes (section 5.3).
-5. Run:
+5. **Watch the panel, not `adb`.** With no device port there is no `18D1:D001`
+   to wait for. A recovery *screen* is the signal - and there is no menu to
+   operate: this build wipes `/data` and reboots by itself (section 0). Treat
+   reaching it as "the TV will factory-reset itself now", because that is what
+   `ro.recovery.autowipedata=1` plus a `recovery --wipe_data` BCB means.
+6. If a device port ever turns up, this is the command set:
 
 ```powershell
 ..\tools\platform-tools\adb.exe devices
@@ -132,7 +160,7 @@ the bootargs partition, not in Android:
 ```
 
 **The key must already be down when power arrives.** The bootloader samples the
-key once, at its own start-up. A 10-second press on a TV that is already running
+key at its own start-up. A 10-second press on a TV that is already running
 never reaches that code: Android's `power_key.sh` sees it as
 `long press ... power off` and shuts the set down. That is the single most likely
 reason an earlier attempt "did nothing".
@@ -194,6 +222,10 @@ the five big images are back on disk (section 7).
 ---
 
 ## 3. Fastboot
+
+> **Not available on this unit.** Same reason as section 2: fastboot needs the TV
+> to be a USB *device*, and these sockets are USB-A host ports. `18D1:4EE0` was
+> never observed in this repo's history, and on this hardware it never will be.
 
 The bootloader advertises a fastboot pid, but no session on this unit has ever
 shown it, and the images say why:
@@ -287,6 +319,17 @@ put back a partition nothing else can write. It is also the only door that wipes
 `userdata` and rewrites everything, with no undo. Nothing in this section has
 been executed on this unit: it is reconstructed from the vendor's own strings.
 Treat every expectation below as unverified.
+
+**2026-12-01: the package is not on this machine, and not in the TV's own
+`/data` either.** A full scan of the 3.4 GB `images\userdata.img` for the name,
+the `_sos` variant, `hisi570`, `ref60` and the hardware-version constant
+`0x37a709d0` found 174 name hits and **zero package headers** — every hit is
+boot-log text, e.g. `[CVTE]no upgrade file!` and
+`get upgrade type: 0 from buttom, 0 from reg!`, which is the bootloader saying it
+looked for the file on the stick and did not find it. `cache`, `cdata`,
+`metadata`, `factorydata` and `securestore` hold no package either. So the stick
+door needs a file that has to come from CVTE or a repair shop; it cannot be
+recovered from the dumps.
 
 ### Evidence
 
@@ -613,6 +656,51 @@ then repeat with `0x1000000/0x2000000/...` offsets, adding the same `0x8000` to
 `${lba}` each time. `printenv` and `bdinfo` give the real `${loadaddr}` before
 the first write; do not guess it. `meta\partition_table.csv` has the start LBA
 for all 52 partitions.
+
+### 5.8 The one stick-only trigger that exists, and why it is a gamble
+
+There is a second path to a recovery boot that needs no package and no console:
+`cvte_pid_changed`. It is reachable from a FAT stick, and the file format is
+plain text.
+
+```text
+0x10C59018  FAC_PID.cvt handler
+    if (*(0xF8408AB4) == 0x5A5AA5A5) return -1     ; burn stage owns this
+    0x10C8AF14("FAC_PID.cvt")                      ; find it on the stick
+    read 100 bytes
+    0x10C9786C -> atoi(buf)                        ; decimal text, nothing fancy
+    if (idx - 1 > 99) return                       ; only 1..100 is accepted
+    print "[CVTE] parse pid idx: %d !"
+    0x10C99BE0(1, idx)
+```
+
+A second block near `0x10C86610` compares that number with the stored index and,
+when they differ, runs `setenv("cvte_pid_changed", "1")` then `saveenv()`. The
+boot chooser treats a non-zero `cvte_pid_changed` as boot type 1, i.e. recovery,
+and the `write_recovery_bcb` path writes `recovery\n--wipe_data` into `misc`.
+
+So a stick containing a file named `FAC_PID.cvt` with the text `2` would, on the
+next cold boot, send the TV into a recovery that **wipes `/data` and reboots**,
+with no menu and no confirmation.
+
+**Why it is not the recommendation.** Three reasons, measured:
+
+1. The wipe is silent. Recovery has no menu strings (section 0), so the remote
+   cannot drive it and there is no confirmation step.
+2. The same code sets `cvte_pid_index` to the value in the file. This unit has
+   `pid_total=1`, so any index other than `1` is outside the range the env
+   declares. The panel parameter lookup then has no matching entry, and nothing
+   in the images says what it falls back to.
+3. It only helps under one theory: that `/data` is what hangs the boot. That
+   theory rests on `userdata` having `RECOVER=True`, which is also what an
+   ordinary unclean shutdown looks like, so the evidence is weak.
+
+It is listed because it is free and it is the only stick-only action that exists.
+Treat it as a coin flip that costs the apps and settings.
+
+**Revert:** the same file with the text `1` sets the index back and triggers one
+more wipe. If the panel stops responding, only the UART console (§5.2) can put
+`cvte_pid_index` back.
 
 ---
 
