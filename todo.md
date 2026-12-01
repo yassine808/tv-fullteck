@@ -26,4 +26,5 @@
 - [x] language choice in Réglages: Français / English (Arabic needs RTL - later)
 - [ ] sound bug at power-off: no app audio at standby in the log; need a description of the sound
 - [ ] auto-updater: clarify what it means
+- [ ] block all ads in the TV, not only just youtube, but ALL ads ,everything, just like brave. then add in settings a option to turn them on/off
 
