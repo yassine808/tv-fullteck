@@ -1,0 +1,4 @@
+[xres,yres]                  	 : (1920, 1080)
+[xres_virtual,yres_virtual]  	 : (1920, 3240)
+GP0 Output                   	 : (0, 0,  3840, 2160)
+One HD Buffer Size           	 : 8294400

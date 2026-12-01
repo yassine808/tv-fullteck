@@ -1,0 +1,2 @@
+[sys.display-size]: [3840x2160]
+[vendor.display-size]: [3840x2160]

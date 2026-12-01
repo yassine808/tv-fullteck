@@ -1,0 +1,20 @@
+================================================disp0===================================================
+------------------------------------------------state---------------------------------------------------
+state       :open        |licensed    :enable      |format                   :customertiming           |
+dispmode    :2d          |pix_clk     :594000      |debug_bit_width          :max                      |
+debug_pixel_format       :null                     |                         |                         |
+----------------------------------------custom_timing_para_list-----------------------------------------
+hact        :3840        |vact        :2160        |vfreq       :60000       |                         |
+hbb         :320         |hfb         :200         |hpw         :40          |                         |
+vbb         :50          |vfb         :30          |vpw         :10          |                         |
+idv         :0           |ihs         :0           |ivs         :0           |                         |
+---------------------------------------disp_channel_setting[0]------------------------------------------
+righteyefirst            :disable                  |virtualscreen            :1920*1080                |
+offset(l/t/r/b)          :0*0*0*0                  |useraspectratiomode      :16to9                    |
+background_bitwidth      :8bit                     |background(r/g/b)        :0*0*0                    |
+background_pre_bitwidth  :8bit                     |background_pre(r/g/b)    :0*0*0                    |
+actual_disptype          :sdr                      |actual_colorspace        :bt709                    |
+actual_colortype         :rgb                      |attach_disp              :invalid  display         |
+aspectratio              :0*0                      |attach_role              :single                   |
+match_mode  :none        |disp_type   :sdr         |color_space :bt709       |                         |
+flip_h      :0           |flip_v      :0           |x_offset    :0           |y_offset    :0           |

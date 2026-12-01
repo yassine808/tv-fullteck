@@ -34,3 +34,6 @@ ci-out/
 evidence/audit-20261128/hunt/content_observers.txt
 evidence/audit-20261128/hunt/jobs.txt
 evidence/audit-20261128/raw/jobs_full.txt
+
+# device-state backups taken before risky experiments (never published)
+backups/

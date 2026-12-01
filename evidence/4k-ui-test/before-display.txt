@@ -1,0 +1,5 @@
+ mUserPreferredMode={id=-1, width=1920, height=1080, fps=120.0, vsync=120.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}
+    mActiveModeId=8
+    mUserPreferredModeId=-1
+    mSupportedModes=
+  mSupportedModesByDisplay:
