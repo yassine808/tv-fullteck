@@ -229,6 +229,14 @@ restore those from recovery, never with `dd` on a live system. Five images bigge
 limit (`userdata`, `system`, `vendor`, `product`, `cdata`) are not in git; re-dump them with
 `scripts\backup\backup.ps1 -Phase all`.
 
+**2026-12-01: those five are also missing from this machine.** `images/` holds 51 of the 56
+files, 0.72 GB instead of 7.29 GB, and `verify.ps1` reports the five `MISSING` and exits 2.
+Their manifests still carry the 2026-11-27 hashes (all `verify: local`), so the dumps were
+complete when they were taken; the files were removed afterwards and are not in
+`D:\Projects\tv-backup`, the recycle bin or `E:`. Until they are re-dumped or restored from
+wherever they were archived, `/system`, `/vendor`, `/product`, `/data` and `/cdata` have no
+image to fall back on: repair them in place, never `dd` over them.
+
 ### Check the seal
 
 ```powershell
@@ -247,6 +255,7 @@ Exits 0 only when every tracked image still matches `meta\SHA256SUMS.txt`.
 | `device offline` after a command | Same standby. Wait for the TV to come back, then `adb connect <ip>:5555`. |
 | TV black screen, no Wi-Fi, no HOME | Do not disable the vendor `HOME` / `COMMON_HOME` component. Recover over the direct cable (`192.168.42.2:5555`), which survives the black screen. |
 | TV stays on the **fullteck** logo, never leaves it | No `HOME` activity painted a first frame, so `sys.boot_completed` never fires and Wi-Fi never auto-joins. Plug the TV's LAN port into the router (or into the PC's USB Ethernet dongle) and run `powershell -File scripts\device\recover-boot.ps1`; add `-Fix` to deploy and start the apps. |
+| **fullteck** logo and **no network at all** (no ping, no ARP, `eth0` never gets a carrier) | The boot stopped before Android's `class main` services, so `eth0` and `adbd` over TCP never came up and the row above cannot work. Recovery is the only door, over USB: connect a data cable to the PC, hold the TV's power button while plugging the TV into the wall (`CVT_EN_RECOVERY_BY_LONGPRESS=1`), then run `powershell -File scripts\device\recovery-check.ps1 -Wait 300`. The TV enumerates as `18D1:D001`; `-Fix` runs `e2fsck` on every partition that is not mounted. |
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The TV's copy is signed with another key. Uninstall the package first (`adb uninstall com.tvhome.modern`), then apply again. App data and settings are lost. |
 | `INSTALL_FAILED_OLDER_SDK` / manifest error | The APK in the repo is stale. Run without `-NoBuild`, or `powershell -File apps\launcher\build.ps1`. |
 | `/system is not writable` | `adb remount` failed. Run `adb root` first; SELinux flips to enforcing about a minute after boot, so re-run. |

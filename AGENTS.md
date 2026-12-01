@@ -18,6 +18,16 @@ in git at commit `5849890` and the guide must keep linking it.
    `meta\SHA256SUMS.txt` and `meta\manifest_*.csv`. Never edit, rename, move,
    re-compress or "clean up" an image. Never delete a zero-filled one — 23 of them
    are blank on the real device, and `verify.ps1` proves it.
+   **State on 2026-12-01: 51 files, 0.72 GB.** The five that `.gitignore` tells you
+   to back up offline — `system.img` (2.0 GB), `vendor.img`, `product.img`,
+   `userdata.img` (3.2 GB) and `cdata.img` — are in `meta\SHA256SUMS.txt` and their
+   manifests were completed on 2026-11-27 (`verify: local`, exact size), but the
+   files are no longer on this machine: not in `images\`, not in the old
+   `D:\projects\tv-backup`, not in the recycle bin, not on `E:`. `verify.ps1`
+   reports them `MISSING` and exits 2. So `/system`, `/vendor`, `/product`, `/data`
+   and `/cdata` currently have **no image to fall back on**: repair them in place
+   (`scripts\device\recovery-check.ps1 -Fix`), never `dd` over them, until they are
+   re-dumped or restored from wherever they were archived.
 2. **The device is read-only by default.** `getprop`, `dumpsys`, `logcat`, `ls`,
    `pm list packages`, `ip addr` are fine. Writes — `dd`, `pm uninstall`,
    `setprop`, `cmd package`, `/system` or `/cdata` edits, `reboot` — only when the
