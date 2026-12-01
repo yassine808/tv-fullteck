@@ -58,3 +58,28 @@
   still running; parser OK on all nine `.ps1`.
 - Next: baseline bench rows (boot needs reboots — ask first). Reboot persistence
   of the display mode is documented as by-design but not yet tested.
+
+### 2026-12-01 - 4K work paused; TV bricked after a plain `adb reboot`
+
+- Goal: make the UI render in true 4K, then find why the TV stopped booting
+  after a clean `adb reboot` at 19:33:45.
+- Done: 4K closed as unreachable on this firmware - HWC offers only 1280x720 and
+  1920x1080 (20/30/60/120 Hz), `TvMw.setVirtScreen()` is inert, `wm size
+  3840x2160` is not the route, and `ro.CVT_EN_SCREEN_RESOLUTION_ADJUSTMENT` is
+  an AIDA64-only spoof. External 4K HDMI input is the honest 4K route. Record in
+  `4k-fix.md`. Then the five missing images came back from a Verbatim stick
+  (`E:\images`), so `images\` is 56 files / 7.29 GB and `verify.ps1` exits 0
+  again. Brick investigation: `misc` is clean (no BCB, so not a recovery loop),
+  `system`/`vendor` superblocks are fine, `userdata` still has RECOVER set, the
+  `boot`/`recovery` ramdisks are first-stage init only, USB never enumerated
+  (`18D1` absent over a 20-minute watch), and the bootloader was reversed from
+  `sbl.img`: the long-press check polls the IR/keypad 5 x 10 s and only four
+  32-bit IR frames map to recovery or upgrade.
+- Verified: `verify.ps1` verified 56 / corrupt 0 / missing 0, exit 0;
+  `flash-restore.ps1 -List` 52 by-name + 4 raw + 56/56 images,
+  `-VerifyOnly` 56/0/0, refusal paths exit 1/2; `check-powershell.ps1` 43 files
+  pass; `usbwatch.ps1` 20 min, 0 changes.
+- Next: the TV needs one physical action - a cold plug-in with the remote's
+  power key held (the only key family the bootloader decodes), or a UART header
+  at 115200. Until then no image can be written, because there is no channel
+  into the device.
