@@ -2351,3 +2351,38 @@ the same bytes, and every replaced file is first copied to `/data/local/tmp/appl
     adb shell cp /data/local/tmp/apply-prev/data_yt_adblock.sh /data/local/yt-adblock/yt_adblock.sh
     adb install -r -d /data/local/tmp/apply-prev/com.tvhome.modern.apk   # pull it first: adb pull ... .
     adb reboot
+
+### Spotify no longer stops when HOME is pressed; YouTube blocker starts at boot (2026-12-01)
+
+**What was wrong.** Spotify stopped the moment the home screen came up. Not the launcher: the log shows
+system_server force-stopping it 0.2 s after the HOME transition:
+
+    16:04:04.477 I ActivityManager: Force stopping com.spotify.tv.android appid=10049 user=0: from pid 2770 (system)
+
+The caller is CVTE's `CvteBlackWhiteListManager.reportEvent` (decompiled in
+`evidence\audit-home\jadx-central`): on every top-app change it force-stops the app being left when that app
+is on the `vod` list of `/cdata/project_id/1/menu_config_xml/performance_config.xml` and the next app is not on
+`nextnotkillpackagelist`. `vod` lists Spotify (twice), Wynk, Hungama and JioSaavn next to some video apps.
+A first try that added Spotify to HiSilicon's `dfp_bwl_config.json` KillWhiteList changed nothing (measured:
+still force-stopped after a reboot) and was removed again.
+
+**Change.** `/system/etc/performance_config.xml` = the vendor file with the four music apps taken off `vod`
+(5 lines); `/system/etc/init/keep_music.rc` binds it over the read-only `/cdata` copy at `post-fs-data`, before
+system_server reads it. Copies: `vendor-rc\keep_music.rc`, `vendor-rc\performance_config.xml`, original
+`vendor-rc\performance_config.xml.orig`. `/cdata` itself is not written.
+
+**Verified** after a reboot: bind in `/proc/mounts`, `grep -c spotify` on the bound file = 0. Spotify playing,
+HOME: 8 s and 23 s later `state=PLAYING`, same pid, audio focus held by Spotify, top activity
+`com.tvhome.modern/.HomeActivity`, 0 "Force stopping" lines.
+
+**YouTube blocker.** The ads were back because `yt_adblock` had not run since the last reboots
+(`/system/etc/init/yt_adblock.rc` was missing, `getprop init.svc.yt_adblock` empty). `yt-adblock.ps1 install-boot`
+put it back; after a reboot `init.svc.yt_adblock=running`, proxy answering, patched base.apk bound, and the log
+shows `ad request answered locally: 204`, `initplayback: ad hints removed`, `UMP filter applied`.
+
+### Revert
+
+    adb root; adb remount
+    adb shell rm /system/etc/init/keep_music.rc /system/etc/performance_config.xml
+    adb reboot
+    # YouTube blocker at boot: adb shell rm /system/etc/init/yt_adblock.rc

@@ -1,0 +1,947 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml>
+    <project name="HISI570_AN15" android="15" version="1">
+        <config name="cvte_white_black_list">
+            <config name="vod">
+                <item>com.hktve.viutv</item>
+                 <item>com.android.browser</item>
+                 <item>com.seraphic.openinet.cvte</item>
+                 <item>com.metax.browser.cvte</item>
+                 <item>com.zee5.aosp</item>
+                 <item>com.amazon.amazonvideo.livingroom</item>
+             </config>
+             <config name="permission">
+                 <item>com.cvte.tv.launcher.saturn</item>
+                 <item>com.cvte.tv.launcher.space</item>
+                 <item>com.cvte.tv.launcher.fall</item>
+                 <item>com.cvte.tv.launcher.mosaix</item>
+                 <item>com.stark.store</item>
+                 <item>com.cvte.industries</item>
+                 <item>com.google.android.katniss</item>
+                 <item>com.facebook.katana</item>
+                 <item>zeasn.open.technical.tv.store.cvte</item>
+                 <item>com.cvte.tvservice</item>
+                 <item>com.cvte.tv.launcher.mars</item>
+                 <item>com.cvte.tv.launcher.haumea</item>
+                 <item>com.netflix.mediaclient</item>
+                 <item>com.stark.bytelloremoteserver</item>
+                 <item>com.metax.browser.cvte</item>
+                 <item>com.cvte.ad.spider</item>
+                 <item>com.zeasn.whale.saas</item>
+                 <item>cn.zeasn.overseas.tv.store.rca.custom</item>
+                 <item>com.zeasn.services.general</item>
+                 <item>com.tvcvte.launcher</item>
+                 <item>com.tcl.appmarket2</item>
+                 <item>com.example.testfsinodesprotect</item>
+             </config>
+             <config name="startup">
+                 <item>com.cvte.tv.systemupgrade</item>
+                 <item>com.cvte.tv.notify</item>
+                 <item>com.cvte.tv.api.impl</item>
+                 <item>com.cvte.tv.globalui</item>
+                 <item>com.cvte.ad.spider</item>
+                 <item>com.cvte.tv.media</item>
+                 <item>com.cvte.tv.ucservice</item>
+                 <item>com.maxhub.screenshare.server.tv</item>
+                 <item>com.screenshare.platform</item>
+                 <item>com.cvte.industries</item>
+                 <item>com.cvte.tv.speech</item>
+                 <item>com.cvte.tv.voiceassistant</item>
+                 <item>com.cvte.tv.xwspeech</item>
+                 <item>com.vendor.vnaudiomanager</item>
+                 <item>com.hisilicon.dlna.dms</item>
+                 <item>com.hisilicon.dlna.dmr</item>
+                <item>com.zeasn.services.general</item>
+                <item>com.tvcvte.launcher</item>
+                <item>com.tcl.appmarket2</item>
+                <item>com.aispeech.tvui</item>
+            </config>
+            <config name="persistent">
+                <item>com.android.systemui</item>
+                <item>com.cvte.tv.globalui</item>
+                <item>com.cvte.tv.api.impl</item>
+                <item>com.cvte.tv.ucservice</item>
+                <item>com.huanglong.imstandbyservice</item>
+                <item>com.vendor.vnaudiomanager</item>
+                <item>com.huanglong.tv.service</item>
+            </config>
+            <config name="cache">
+                <item>com.cvte.tv.media</item>
+                <item>com.cvte.tv.api.impl</item>
+                <item>com.cvte.tv.setting</item>
+                <item>com.cvte.ad.spider</item>
+                <item>com.maxhub.screenshare.server.tv</item>
+                <item>com.screenshare.platform</item>
+                <item>com.google.process.gservices</item>
+                <item>com.aispeech.tvui</item>
+            </config>
+            <config name="keeplive">
+                <item>com.cvte.tv.api.impl</item>
+                <item>com.cvte.tv.globalui</item>
+                <item>com.android.providers.tv</item>
+                <item>com.cvte.ad.spider</item>
+                <item>com.cvte.ad.spider:schedule</item>
+                <item>com.cvte.tv.notify</item>
+                <item>com.cvte.tv.systemupgrade</item>
+                <item>com.cvte.tv.ucservice</item>
+                <item>com.cvte.tv.remotedebug</item>
+                <item>com.cvte.tv.remotedebug:iot</item>
+                <item>com.cvte.factory.at</item>
+                <item>com.cvte.factory.service</item>
+                <item>com.hkc.factory.at</item>
+                <item>com.caixun.factory.at</item>
+                <item>com.cvte.ad</item>
+                <item>com.cvte.industries</item>
+                <item>com.google.android.katniss:interactor</item>
+                <item>com.google.android.katniss:search</item>
+                <item>com.stark.bytelloremoteserver</item>
+                <item>com.huidi.factory.at</item>
+                <item>com.zeasn.services.general</item>
+                <item>com.maxhub.screenshare.server.tv</item>
+                <item>com.screenshare.platform</item>
+                <item>com.tvcvte.launcher</item>
+                <item>com.tcl.appmarket2</item>
+            </config>
+            <config name="rtcwakeupallowlist">
+                <item>com.cvte.tv.api.impl</item>
+            </config>
+            <config name="launchername">
+                <item>com.cvte.tv.launcher.space</item>
+                <item>com.cvte.tv.launcher.fall</item>
+                <item>com.tvcvte.launcher</item>
+            </config>
+            <config name="nextnotkillpackagelist">
+                <item>com.android.packageinstaller</item>
+                <item>com.android.permissioncontroller</item>
+                <item>com.google.android.gms</item>
+                <item>com.cvte.tv.pictorial</item>
+            </config>
+            <config name="alertwindow">
+                <item>com.google.android.katniss</item>
+                <item>com.cvte.tv.launcher.mars</item>
+                <item>com.cvte.tv.launcher.haumea</item>
+            </config>
+            <config name="specialdensityapp">
+                <item>com.disney.disneyplus</item>
+                <item>com.applicaster.il.ch1</item>
+                <item>com.disney.starplus</item>
+            </config>
+            <config name="force_land_scape_app">
+                <item>net.mbc.shahid</item>
+                <item>com.apowersoft.mirror</item>
+                <item>com.zing.znews</item>
+                <item>com.saavn.android</item>
+                <item>com.shabakaty.cinemana</item>
+            </config>
+            <config name="videoclass">
+                <item>com.cvte.tv.media.player.video.VideoActivity</item>
+                <item>com.cvte.tv.media.player.image.ImageActivity</item>
+                <item>com.google.android.apps.youtube.tv.activity.MainActivity</item>
+                <item>dev.cobalt.app.MainActivity</item>
+            </config>
+            <config name="low_ram_limit_persistent_app">
+                <item>com.cvte.tv.ucservice</item>
+                <item>com.cvte.industries</item>
+            </config>
+            <config name="disableVerifier">
+                <item>com.seraphic.openinet.cvte</item>
+                <item>com.metax.browser.cvte</item>
+                <item>com.google.android.youtube.tv</item>
+                <item>com.android.vending</item>
+                <item>com.cvte.tv.media</item>
+                <item>com.stark.store</item>
+                <item>com.ted.android.tv</item>
+                <item>com.cvte.tv.weather</item>
+                <item>com.netflix.mediaclient</item>
+                <item>com.facebook.katana</item>
+                <item>com.facebook.lite</item>
+                <item>com.cvte.tv.steward</item>
+                <item>com.cvte.settings</item>
+                <item>com.maxhub.screenshare.server.tv</item>
+                <item>com.metax.mt.tv.cvte</item>
+                <item>com.cvte.tv.pictorial</item>
+                <item>com.amazon.amazonvideo.livingroom</item>
+                <item>com.google.android.gms</item>
+                <item>com.tencent.qqlivei18n</item>
+            </config>
+ 
+            <!-- 以下应用走按键优化的流程 -->
+            <config name="keyOptimization">
+                <item>com.cvte.tmp.leave.blank</item>
+                <item>com.cvte.tv.media</item>
+                <item>com.google.android.youtube.tv</item>
+                <item>com.sonyliv</item>
+                <item>com.graymatrix.did</item>
+                <item>com.amazon.amazonvideo.livingroom</item>
+            </config>
+            <!-- 添加包过滤，加快第一次进 AT 开机速度 -->
+            <config name="atAllowInstallApkFileName">
+                <item>Bluetooth@AP3A.240905.015.A2</item>
+                <item>BluetoothMidiService</item>
+                <item>cvte-api-service</item>
+                <item>cvte-fac-v7-at</item>
+                <item>TvSystemUI</item>
+                <item>LiteTvGlobalUI</item>
+                <item>KeyChain</item>
+                <item>LiteTvProvision</item>
+                <item>cus-fac-v7-at-huidi</item>
+                <item>cvte-fac-v7-service</item>
+                <item>FactoryMenu</item>
+                <item>ExtServices@UP1A.231105.003.A1</item>
+                <item>CertInstaller</item>
+                <item>ExtShared</item>
+                <item>framework-res.apk</item>
+                <item>TvProvider</item>
+                <item>VnAudioManager</item>
+                <item>LiteTvSettings</item>
+                <item>InProcessNetworkStack</item>
+                <item>PackageInstaller</item>
+                <item>framework-res__tv__auto_generated_characteristics_rro.apk</item>
+                <item>PermissionController@AP3A.240905.015.A2</item>
+                <item>ServiceWifiResources@AP3A.240905.015.A2</item>
+                <item>SettingsProvider</item>
+                <item>google-android-gms</item>
+                <item>TVFrameworkResOverlay</item>
+                <item>Shell</item>
+                <item>ModuleMetadata</item>
+                <item>StorageManager</item>
+                <item>PlatformNetworkPermissionConfig</item>
+                <item>InProcessTethering</item>
+                <item>ServiceConnectivityResources@AP3A.240905.015.A2</item>
+                <item>FusedLocation</item>
+                <item>MediaProvider@AP3A.240905.015.A2</item>
+                <item>SdkSandbox@AP3A.240905.015.A2</item>
+                <item>MtpService</item>
+                <item>StarkIndustries</item>
+                <item>NetworkStack</item>
+                <item>TetheringNext@AP3A.240905.015.A2</item>
+                <item>WifiDialog@AP3A.240905.015.A2</item>
+                <item>OnDevicePersonalization@UP1A.231105.003.A1</item>
+                <item>aiqiyi-lch</item>
+                <item>direc-tboot</item>
+            </config>
+            <config name="volumekeyRepeatFreqHalf">
+            </config>
+            <config name="volumekeyRepeatFreqThird">
+            </config>
+        </config>
+ 
+        <!-- 系统配置 -->
+        <config name="system_configuration">
+            <!--<item name="led_ctrl" path="/sys/class/gpio/gpio14/value" red="1" green="0"/>-->
+        </config>
+ 
+        <scene type="foreground_app" package_name="com.cvte.tv.setting" activity_name="com.cvte.tv.setting.TvSettingActivity">
+            <condition default="true">
+                <action name="kill_process">
+                    <item>com.stark.store</item>
+                    <item>com.google.android.youtube.tv</item>
+                </action>
+                <action name="sched_other_highest_priority">
+                    <item package_name="com.cvte.tv.api.impl" process_name="com.cvte.tv.api.impl" />
+                </action>
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                    <item package_name="com.cvte.tv.voiceassistant" process_name="com.cvte.tv.voiceassistant" />
+                </action>
+            </condition>
+        </scene>
+ 
+        <!-- 桌面 start -->
+        <scene type="foreground_app" package_name="com.cvte.tv.launcher.saturn">
+            <condition default="true">
+                <action name="kill_process">
+                    <item>com.facebook.lite</item>
+                    <item>com.facebook.katana</item>
+                </action>
+                <action name="cpuset_restricted">
+                    <item package_name="com.android.vending" process_name="com.android.vending" />
+                    <item package_name="com.android.vending" process_name="com.android.vending:background" />
+                    <item package_name="com.android.vending" process_name="com.android.vending:instant_app_installer" />
+                    <item package_name="com.android.vending" process_name="com.android.vending:quick_launch" />
+                    <item package_name="com.maxhub.screenshare.server.tv" process_name="com.maxhub.screenshare.server.tv" />
+                    <item package_name="com.screenshare.platform" process_name="com.screenshare.platform" />
+                    <item package_name="com.cvte.dssshare.dlna" process_name="com.cvte.dssshare.dlna" />
+                </action>
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.voiceassistant" process_name="com.cvte.tv.voiceassistant" />
+                </action>
+            </condition>
+        </scene>
+        <!-- 桌面 end -->
+ 
+        <!-- Youtube start -->
+        <!-- 应用在前台 -->
+        <scene type="foreground_app" package_name="com.google.android.youtube.tv"
+                activity_name="com.google.android.apps.youtube.tv.activity.MainActivity">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                    <item>com.cvte.tv.burn</item>
+                    <item>com.cvte.factory.service</item>
+                    <item>com.cvte.factory.at</item>
+                </action>
+            </condition>
+        </scene>
+ 
+        <scene type="foreground_app" package_name="com.google.android.youtube.tv"
+                activity_name="dev.cobalt.app.MainActivity">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                    <item>com.cvte.tv.burn</item>
+                    <item>com.cvte.factory.service</item>
+                    <item>com.cvte.factory.at</item>
+                    <item>com.stark.bytelloremoteserver</item>
+                    <item>com.cvte.tv.ucservice</item>
+                    <item>com.cvte.industries</item>
+                    <item>com.zeasn.services.general</item>
+                </action>
+                <action name="sched_other_highest_priority">
+                    <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                </action>
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.google.android.youtube.tv" process_name="com.google.android.youtube.tv" />
+                </action>
+            </condition>
+        </scene>
+ 
+        <!-- YouTuBe应用冷启动策略 -->
+        <scene type="app_cold_start" package_name="com.google.android.youtube.tv">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.google.android.youtube.tv" process_name="com.google.android.youtube.tv" />
+                </action>
+            </condition>
+        </scene>
+        <!-- Youtube end -->
+ 
+        <!-- zee5 start -->
+        <!-- 应用在前台 -->
+        <scene type="foreground_app" package_name="com.zee5.aosp">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                     <item>com.cvte.tv.steward</item>
+                     <item>com.maxhub.screenshare.server.tv</item>
+                     <item>com.screenshare.platform</item>
+                     <item>com.cvte.dssshare.dlna</item>
+                     <item>com.cvte.tv.burn</item>
+                     <item>com.cvte.factory.service</item>
+                     <item>com.cvte.factory.at</item>
+                 </action>
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.zee5.aosp" process_name="com.zee5.aosp" />
+                     <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                 </action>
+             </condition>
+         </scene>
+ 
+         <!-- 冷启动 -->
+         <scene type="app_cold_start" package_name="com.zee5.aosp">
+             <condition default="true">
+                 <action name="cpu_governor">performance</action>
+                 <!-- 设置UI线程成为RT调度线程 -->
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.zee5.aosp" process_name="com.zee5.aosp" />
+                 </action>
+             </condition>
+         </scene>
+         <!-- zee5 end -->
+ 
+         <!-- hotstar start -->
+         <!-- 应用在前台 -->
+         <scene type="foreground_app" package_name="in.startv.hotstar">
+             <condition default="true">
+                 <action name="cpu_governor">performance</action>
+                 <action name="disable_application">
+                     <item>com.android.vending</item>
+                     <item>com.cvte.tv.steward</item>
+                     <item>com.maxhub.screenshare.server.tv</item>
+                     <item>com.screenshare.platform</item>
+                     <item>com.cvte.dssshare.dlna</item>
+                     <item>com.cvte.tv.burn</item>
+                     <item>com.cvte.factory.service</item>
+                     <item>com.cvte.factory.at</item>
+                 </action>
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                     <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:interactor" />
+                     <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:search" />
+                 </action>
+             </condition>
+         </scene>
+ 
+         <!-- 冷启动 -->
+         <scene type="app_cold_start" package_name="in.startv.hotstar">
+             <condition default="true">
+                 <action name="cpu_governor">performance</action>
+                 <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="in.startv.hotstar" process_name="in.startv.hotstar" />
+                </action>
+            </condition>
+        </scene>
+        <!-- hotstar end -->
+ 
+        <!-- 浏览器 start -->
+        <scene type="foreground_app" package_name="com.android.chrome">
+            <condition default="true">
+                <action name="disable_application">
+                    <item>com.cvte.tv.steward</item>
+                    <item>com.maxhub.screenshare.server.tv</item>
+                    <item>com.screenshare.platform</item>
+                    <item>com.cvte.dssshare.dlna</item>
+                </action>
+            </condition>
+        </scene>
+        <scene type="foreground_app" package_name="com.seraphic.openinet.cvte">
+            <condition default="true">
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                </action>
+            </condition>
+        </scene>
+        <scene type="foreground_app" package_name="com.metax.browser.cvte">
+            <condition default="true">
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                </action>
+            </condition>
+        </scene>
+        <!-- 应用冷启动策略 -->
+        <scene type="app_cold_start" package_name="com.metax.browser.cvte">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.metax.browser.cvte" process_name="com.metax.browser.cvte" />
+                </action>
+            </condition>
+        </scene>
+        <scene type="app_cold_start" package_name="com.seraphic.openinet.cvte">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.seraphic.openinet.cvte" process_name="com.seraphic.openinet.cvte" />
+                </action>
+            </condition>
+        </scene>
+        <!-- 浏览器 end -->
+ 
+        <!-- Google play start -->
+        <scene type="app_cold_start" package_name="com.android.vending">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.android.vending" process_name="com.android.vending" />
+                </action>
+            </condition>
+        </scene>
+        <!-- Google play end -->
+ 
+        <!-- Media start -->
+        <!-- 应用在前台 -->
+        <scene type="foreground_app" package_name="com.cvte.tv.media"
+                activity_name="com.cvte.tv.media.player.video.VideoActivity">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                    <item>com.cvte.tv.steward</item>
+                    <item>com.maxhub.screenshare.server.tv</item>
+                    <item>com.screenshare.platform</item>
+                    <item>com.cvte.dssshare.dlna</item>
+                    <item>com.cvte.tv.burn</item>
+                    <item>com.cvte.factory.service</item>
+                    <item>com.cvte.factory.at</item>
+                </action>
+                <!-- 提前把globalui调度优先级拉高 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                    <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:interactor" />
+                    <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:search" />
+                </action>
+            </condition>
+        </scene>
+        <scene type="foreground_app" package_name="com.cvte.tv.media"
+                activity_name="com.cvte.tv.media.player.image.ImageActivity">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 提前把globalui调度优先级拉高 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                    <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:interactor" />
+                    <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:search" />
+                </action>
+            </condition>
+        </scene>
+        <scene type="app_cold_start" package_name="com.cvte.tv.media">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.media" process_name="com.cvte.tv.media" />
+                </action>
+                <action name="forcestop_application">
+                   <item>com.netflix.mediaclient</item>
+                </action>
+            </condition>
+        </scene>
+        <!-- Media end -->
+        <!-- store start -->
+        <scene type="app_cold_start" package_name="com.stark.store">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.stark.store" process_name="com.stark.store" />
+                </action>
+            </condition>
+        </scene>
+        <!-- store end -->
+        <!-- ted start -->
+        <scene type="app_cold_start" package_name="com.ted.android.tv">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.ted.android.tv" process_name="com.ted.android.tv" />
+                </action>
+            </condition>
+        </scene>
+        <!-- ted end -->
+        <!-- weather start -->
+        <scene type="app_cold_start" package_name="com.cvte.tv.weather">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.weather" process_name="com.cvte.tv.weather" />
+                </action>
+            </condition>
+        </scene>
+        <!-- weather end -->
+ 
+        <!-- netflix start -->
+        <scene type="app_cold_start" package_name="com.netflix.mediaclient">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.netflix.mediaclient" process_name="com.netflix.mediaclient" />
+                </action>
+            </condition>
+        </scene>
+        <!-- netflix end -->
+ 
+        <scene type="foreground_app" package_name="com.netflix.mediaclient">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                    <item>com.cvte.tv.burn</item>
+                    <item>com.cvte.factory.service</item>
+                    <item>com.cvte.factory.at</item>
+                </action>
+                <!-- 提前把globalui调度优先级拉高 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                    <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:interactor" />
+                    <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:search" />
+                </action>
+            </condition>
+        </scene>
+ 
+        <!-- facebook.katana start -->
+        <!-- 应用在前台 -->
+        <scene type="foreground_app" package_name="com.facebook.katana">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                    <item>com.cvte.tv.steward</item>
+                    <item>com.maxhub.screenshare.server.tv</item>
+                    <item>com.screenshare.platform</item>
+                    <item>com.cvte.dssshare.dlna</item>
+                    <item>com.cvte.tv.burn</item>
+                    <item>com.cvte.factory.service</item>
+                    <item>com.cvte.factory.at</item>
+                </action>
+                <!-- 提前把globalui调度优先级拉高 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                    <item package_name="com.facebook.katana" process_name="com.facebook.katana" />
+                    <item package_name="com.cvte.tv.voiceassistant" process_name="com.cvte.tv.voiceassistant" />
+                </action>
+            </condition>
+        </scene>
+ 
+        <scene type="app_cold_start" package_name="com.facebook.katana">
+            <condition default="true">
+                 <action name="cpu_governor">performance</action>
+                 <!-- 设置UI线程成为RT调度线程 -->
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.facebook.katana" process_name="com.facebook.katana" />
+                 </action>
+             </condition>
+         </scene>
+         <!-- facebook.katana end -->
+ 
+         <!-- facebook.katana start -->
+         <scene type="app_cold_start" package_name="com.facebook.katana">
+             <condition default="true">
+                 <action name="cpu_governor">performance</action>
+                 <!-- 设置UI线程成为RT调度线程 -->
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.facebook.katana" process_name="com.facebook.katana" />
+                 </action>
+             </condition>
+         </scene>
+         <!-- facebook.katana end -->
+ 
+         <!-- facebook.lite start -->
+         <scene type="app_cold_start" package_name="com.facebook.lite">
+             <condition default="true">
+                 <action name="cpu_governor">performance</action>
+                 <!-- 设置UI线程成为RT调度线程 -->
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.facebook.lite" process_name="com.facebook.lite" />
+                 </action>
+             </condition>
+         </scene>
+         <!-- facebook.lite end -->
+ 
+         <!-- com.cvte.settings start -->
+         <scene type="app_cold_start" package_name="com.cvte.settings">
+             <condition default="true">
+                 <action name="cpu_governor">performance</action>
+                 <!-- 设置UI线程成为RT调度线程 -->
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.cvte.settings" process_name="com.cvte.settings" />
+                 </action>
+             </condition>
+         </scene>
+         <!-- com.cvte.settings end -->
+ 
+         <!-- com.cvte.tv.steward 管家 start -->
+         <scene type="app_cold_start" package_name="com.cvte.tv.steward">
+             <condition default="true">
+                 <action name="cpu_governor">performance</action>
+                 <!-- 设置UI线程成为RT调度线程 -->
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.cvte.tv.steward" process_name="com.cvte.tv.steward" />
+                 </action>
+             </condition>
+         </scene>
+        <!-- com.cvte.tv.steward 管家 end -->
+ 
+        <!-- maxhub start -->
+        <scene type="app_cold_start" package_name="com.maxhub.screenshare.server.tv">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.maxhub.screenshare.server.tv" process_name="com.maxhub.screenshare.server.tv" />
+                </action>
+            </condition>
+        </scene>
+        <!-- maxhub end -->
+ 
+        <!-- metax start -->
+        <scene type="app_cold_start" package_name="com.metax.mt.tv.cvte">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.metax.mt.tv.cvte" process_name="com.metax.mt.tv.cvte" />
+                </action>
+            </condition>
+        </scene>
+        <!-- metax end -->
+ 
+        <!-- pictorial start -->
+        <scene type="foreground_app" package_name="com.cvte.tv.pictorial">
+            <condition pre_package_name="com.google.android.youtube.tv">
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                </action>
+            </condition>
+        </scene>
+        <scene type="app_cold_start" package_name="com.cvte.tv.pictorial">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.pictorial" process_name="com.cvte.tv.pictorial" />
+                </action>
+            </condition>
+        </scene>
+        <!-- pictorial end -->
+ 
+        <!-- amazon livingroom start -->
+        <scene type="app_cold_start" package_name="com.amazon.amazonvideo.livingroom">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.amazon.amazonvideo.livingroom" process_name="com.amazon.amazonvideo.livingroom" />
+                </action>
+            </condition>
+        </scene>
+        <scene type="foreground_app" package_name="com.amazon.amazonvideo.livingroom">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                    <item>com.cvte.tv.steward</item>
+                    <item>com.maxhub.screenshare.server.tv</item>
+                    <item>com.screenshare.platform</item>
+                    <item>com.cvte.dssshare.dlna</item>
+                    <item>com.cvte.tv.burn</item>
+                    <item>com.cvte.factory.service</item>
+                    <item>com.cvte.factory.at</item>
+                </action>
+                <!-- 提前把globalui调度优先级拉高 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                    <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:interactor" />
+                    <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:search" />
+                </action>
+            </condition>
+        </scene>
+        <!-- amazon livingroom end -->
+ 
+        <!-- gms start -->
+        <scene type="app_cold_start" package_name="com.google.android.gms">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.google.android.gms" process_name="com.google.android.gms.ui" />
+                </action>
+            </condition>
+        </scene>
+        <!-- gms end -->
+ 
+        <!-- 前台窗口 -->
+        <scene type="foreground_window" package_name="com.cvte.tv.globalui">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                </action>
+            </condition>
+        </scene>
+ 
+        <!-- 按键场景策略配置 -->
+        <scene type="key_down">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+            </condition>
+        </scene>
+ 
+        <!-- ZEE5 -->
+        <scene type="foreground_app" package_name="com.graymatrix.did">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                    <item>com.cvte.tv.steward</item>
+                    <item>com.maxhub.screenshare.server.tv</item>
+                    <item>com.screenshare.platform</item>
+                    <item>com.cvte.dssshare.dlna</item>
+                    <item>com.cvte.tv.burn</item>
+                    <item>com.cvte.factory.service</item>
+                    <item>com.cvte.factory.at</item>
+                </action>
+            </condition>
+        </scene>
+ 
+        <!-- SonyLIV -->
+        <scene type="foreground_app" package_name="com.sonyliv">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                    <item>com.cvte.tv.steward</item>
+                    <item>com.maxhub.screenshare.server.tv</item>
+                    <item>com.screenshare.platform</item>
+                    <item>com.cvte.dssshare.dlna</item>
+                    <item>com.cvte.tv.burn</item>
+                    <item>com.cvte.factory.service</item>
+                    <item>com.cvte.factory.at</item>
+                </action>
+            </condition>
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                    <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:interactor" />
+                    <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:search" />
+                </action>
+        </scene>
+ 
+        <scene type="app_cold_start" package_name="com.sonyliv">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.sonyliv" process_name="com.sonyliv" />
+                </action>
+            </condition>
+        </scene>
+ 
+        <!-- Tencent.qqlivetv -->
+        <scene type="foreground_app" package_name="com.tencent.qqlivei18n">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                    <item>com.maxhub.screenshare.server.tv</item>
+                    <item>com.screenshare.platform</item>
+                    <item>com.cvte.dssshare.dlna</item>
+                    <item>com.cvte.tv.ucservice</item>
+                    <item>com.zeasn.services.general</item>
+                    <item>com.cvte.industries</item>
+                </action>
+            </condition>
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                    <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:interactor" />
+                    <item package_name="com.google.android.katniss" process_name="com.google.android.katniss:search" />
+                </action>
+        </scene>
+ 
+        <scene type="app_cold_start" package_name="com.tencent.qqlivei18n">
+            <condition default="true">
+                <action name="cpu_governor">performance</action>
+                <!-- 设置UI线程成为RT调度线程 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.tencent.qqlivei18n" process_name="com.tencent.qqlivei18n" />
+                </action>
+            </condition>
+        </scene>
+ 
+        <scene type="foreground_app" package_name="com.cvte.tv.voiceassistant">
+            <condition pre_package_name="com.google.android.youtube.tv">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                    <item>com.cvte.tv.steward</item>
+                    <item>com.maxhub.screenshare.server.tv</item>
+                    <item>com.screenshare.platform</item>
+                    <item>com.cvte.dssshare.dlna</item>
+                    <item>com.cvte.tv.burn</item>
+                    <item>com.cvte.factory.service</item>
+                    <item>com.cvte.factory.at</item>
+                </action>
+                <!-- 提前把globalui调度优先级拉高 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                    <item package_name="com.cvte.tv.voiceassistant" process_name="com.cvte.tv.voiceassistant" />
+                </action>
+            </condition>
+            <condition pre_package_name="com.cvte.tv.media">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                    <item>com.cvte.tv.steward</item>
+                    <item>com.maxhub.screenshare.server.tv</item>
+                    <item>com.screenshare.platform</item>
+                    <item>com.cvte.dssshare.dlna</item>
+                    <item>com.cvte.tv.burn</item>
+                    <item>com.cvte.factory.service</item>
+                    <item>com.cvte.factory.at</item>
+                </action>
+                <!-- 提前把globalui调度优先级拉高 -->
+                <action name="set_ui_rt_sched">
+                    <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                    <item package_name="com.cvte.tv.voiceassistant" process_name="com.cvte.tv.voiceassistant" />
+                </action>
+            </condition>
+            <condition pre_package_name="com.sonyliv">
+                <action name="cpu_governor">performance</action>
+                <action name="disable_application">
+                    <item>com.android.vending</item>
+                    <item>com.cvte.tv.steward</item>
+                    <item>com.maxhub.screenshare.server.tv</item>
+                    <item>com.screenshare.platform</item>
+                    <item>com.cvte.dssshare.dlna</item>
+                     <item>com.cvte.tv.burn</item>
+                     <item>com.cvte.factory.service</item>
+                     <item>com.cvte.factory.at</item>
+                 </action>
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                     <item package_name="com.cvte.tv.voiceassistant" process_name="com.cvte.tv.voiceassistant" />
+                 </action>
+             </condition>
+             <condition pre_package_name="com.graymatrix.did">
+                 <action name="cpu_governor">performance</action>
+                 <action name="disable_application">
+                     <item>com.android.vending</item>
+                     <item>com.cvte.tv.steward</item>
+                     <item>com.maxhub.screenshare.server.tv</item>
+                     <item>com.screenshare.platform</item>
+                     <item>com.cvte.dssshare.dlna</item>
+                     <item>com.cvte.tv.burn</item>
+                     <item>com.cvte.factory.service</item>
+                     <item>com.cvte.factory.at</item>
+                 </action>
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                     <item package_name="com.cvte.tv.voiceassistant" process_name="com.cvte.tv.voiceassistant" />
+                 </action>
+             </condition>
+             <condition pre_package_name="com.amazon.amazonvideo.livingroom">
+                 <action name="cpu_governor">performance</action>
+                 <action name="disable_application">
+                     <item>com.android.vending</item>
+                     <item>com.cvte.tv.steward</item>
+                     <item>com.maxhub.screenshare.server.tv</item>
+                     <item>com.screenshare.platform</item>
+                     <item>com.cvte.dssshare.dlna</item>
+                     <item>com.cvte.tv.burn</item>
+                     <item>com.cvte.factory.service</item>
+                     <item>com.cvte.factory.at</item>
+                 </action>
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                     <item package_name="com.cvte.tv.voiceassistant" process_name="com.cvte.tv.voiceassistant" />
+                 </action>
+             </condition>
+             <condition pre_package_name="com.cvte.tv.setting">
+                 <action name="disable_application">
+                     <item>com.android.vending</item>
+                     <item>com.maxhub.screenshare.server.tv</item>
+                     <item>com.screenshare.platform</item>
+                     <item>com.cvte.dssshare.dlna</item>
+                 </action>
+             </condition>
+             <condition pre_package_name="com.cvte.tv.launcher.mars">
+                 <action name="cpu_governor">performance</action>
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                     <item package_name="com.cvte.tv.voiceassistant" process_name="com.cvte.tv.voiceassistant" />
+                 </action>
+             </condition>
+             <condition pre_package_name="com.cvte.tv.launcher.haumea">
+                 <action name="cpu_governor">performance</action>
+                 <action name="set_ui_rt_sched">
+                     <item package_name="com.cvte.tv.globalui" process_name="com.cvte.tv.globalui" />
+                     <item package_name="com.cvte.tv.voiceassistant" process_name="com.cvte.tv.voiceassistant" />
+                 </action>
+             </condition>
+             <condition default="true">
+                 <action name="cpu_governor">performance</action>
+             </condition>
+         </scene>
+     </project>
+</xml>

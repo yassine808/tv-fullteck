@@ -1,0 +1,10 @@
+# [2026-12-01] Keep music playing when HOME is pressed.
+# CVTE's CvteBlackWhiteListManager force-stops the app being left when it is on the
+# "vod" list of /cdata/project_id/1/menu_config_xml/performance_config.xml and the
+# next app is not on "nextnotkillpackagelist": Spotify died every time the home came up.
+# /system/etc/performance_config.xml is that file with the music apps (Spotify, Wynk,
+# Hungama, JioSaavn) taken off "vod"; it is bound over the read-only /cdata copy before
+# system_server reads it. Original: vendor-rc/performance_config.xml.orig.
+# Revert: delete this file and /system/etc/performance_config.xml, reboot.
+on post-fs-data
+    mount none /system/etc/performance_config.xml /cdata/project_id/1/menu_config_xml/performance_config.xml bind

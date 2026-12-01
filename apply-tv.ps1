@@ -46,16 +46,46 @@ function DevHash([string]$f) { ((Sh "sha256sum $f 2>/dev/null") -split '\s+')[0]
 function Wait-Device([int]$Seconds) {
     $deadline = (Get-Date).AddSeconds($Seconds)
     do {
-        & $adb connect $Serial 2>$null | Out-Null
-        if ((((& $adb -s $Serial get-state 2>$null) -join '').Trim()) -eq 'device') { return $true }
+        # adb writes "device not found" to stderr; under 'Stop' that would throw in PS 5.1
+        $p = $ErrorActionPreference; $ErrorActionPreference = 'SilentlyContinue'
+        try {
+            & $adb connect $Serial 2>&1 | Out-Null
+            $st = ((& $adb -s $Serial get-state 2>&1 | ForEach-Object { "$_" }) -join '').Trim()
+        } finally { $ErrorActionPreference = $p }
+        if ($st -eq 'device') { return $true }
         Start-Sleep -Seconds 2
     } while ((Get-Date) -lt $deadline)
     return $false
 }
 
+# The DHCP lease moves (.22, .45, .81 so far): if the TV is not at -Serial, look for
+# the one host on the PC's /24 that answers on 5555 and is a SMART_TV.
+function Find-Tv {
+    # the adapter with the default route is the home LAN (not a VPN or the TV cable)
+    $ip = @((Get-NetIPConfiguration -ErrorAction SilentlyContinue |
+        Where-Object { $_.IPv4DefaultGateway }).IPv4Address.IPAddress) | Select-Object -First 1
+    if (-not $ip) { return $null }
+    $net = $ip -replace '\.\d+$', ''
+    $probes = foreach ($i in 1..254) {
+        $c = New-Object Net.Sockets.TcpClient
+        [pscustomobject]@{ Host = "$net.$i"; Client = $c; Task = $c.ConnectAsync("$net.$i", 5555) }
+    }
+    Start-Sleep -Milliseconds 2500
+    $open = @($probes | Where-Object { $_.Task.Status -eq 'RanToCompletion' } | ForEach-Object { $_.Host })
+    $probes | ForEach-Object { $_.Client.Close() }
+    foreach ($h in $open) {
+        $script:Serial = "${h}:5555"
+        if ((Wait-Device 6) -and (Sh 'getprop ro.product.model') -eq 'SMART_TV') { return $script:Serial }
+    }
+    return $null
+}
+
 # ---------------------------------------------------------------- connect
 Step 'connect'
-if (-not (Wait-Device 30)) { throw "no adb device at ${Serial}: is the TV on? (adb devices)" }
+if (-not (Wait-Device 15)) {
+    Write-Host "no answer at $Serial; searching the network for the TV"
+    if (-not (Find-Tv)) { throw 'TV not found on the network: is it on? (adb devices)' }
+}
 if ((Sh 'id') -notmatch 'uid=0') {
     Adb root | Out-Null
     Start-Sleep -Seconds 2
