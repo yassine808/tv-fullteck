@@ -61,7 +61,11 @@ $tag = "launcher-v$name"
 
 $sha = (Get-FileHash $apk -Algorithm SHA256).Hash.ToLowerInvariant()
 $size = (Get-Item $apk).Length
-$json = Join-Path $env:TEMP "tvhome-update-$code.json"
+# The asset name is the file name: it must be exactly update.json, which is what
+# Updater.java looks for. A uniquely named temp folder keeps reruns from clashing.
+$dir = Join-Path $env:TEMP "tvhome-release-$code"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$json = Join-Path $dir 'update.json'
 $meta = [ordered]@{ versionCode = $code; versionName = $name; apk = 'tvhome.apk'; sha256 = $sha }
 [IO.File]::WriteAllText($json, ($meta | ConvertTo-Json -Compress) + "`n", (New-Object Text.UTF8Encoding $false))
 
@@ -81,6 +85,11 @@ $ghArgs += $json
 if ($LASTEXITCODE -ne 0) { throw 'gh release create failed' }
 
 Write-Host '=== published ==='
-& gh release view $tag --json tagName,isDraft,assets --jq '.tagName + " draft=" + (.isDraft|tostring) + " " + (.assets | map(.name + " " + (.size|tostring)) | join(", "))'
-Remove-Item $json -Force
+$view = & gh release view $tag --json 'tagName,isDraft,assets' | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or -not $view) { throw 'gh release view failed' }
+$list = ($view.assets | ForEach-Object { "$($_.name) $($_.size)" }) -join ', '
+Write-Host ("{0} draft={1} {2}" -f $view.tagName, $view.isDraft, $list)
+if (-not ($view.assets | Where-Object { $_.name -eq 'update.json' })) { throw 'update.json is not an asset of the release' }
+if (-not ($view.assets | Where-Object { $_.name -eq 'tvhome.apk' })) { throw 'tvhome.apk is not an asset of the release' }
+Remove-Item $dir -Recurse -Force
 Write-Host "https://github.com/yassine808/tv-fullteck/releases/tag/$tag"
