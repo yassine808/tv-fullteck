@@ -71,7 +71,8 @@ import java.util.Map;
 public class HomeActivity extends Activity implements Choreographer.FrameCallback {
 
     private static final int W = 1920;
-    /** setprop debug.tvhome.flags N: 1 = freeze background, 2 = no focus ring, 4 = no tile redraws, 8 = hide background. */
+    /** setprop debug.tvhome.flags N: 1 = freeze background, 2 = no focus ring, 4 = no tile redraws, 8 = hide background,
+     *  16 = background only (everything else hidden: for comparing the stage with a reference). */
     static final int DBG = sysInt("debug.tvhome.flags");
 
     static int sysInt(String k) {
@@ -167,6 +168,16 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
         buildSystemRow();
         setContentView(root);
+        if ((DBG & 16) != 0) {
+            root.post(() -> {
+                for (int i = 0; i < root.getChildCount(); i++) {
+                    View v = root.getChildAt(i);
+                    if (v != stage) {
+                        v.setVisibility(View.INVISIBLE);
+                    }
+                }
+            });
+        }
         // start-up: the stage lights first, then the text, then the tiles cascade in
         stage.intro();
         for (View v : new View[]{tabs, nowLine, status, heroTitle, heroSub, actionBtn, hints}) {
@@ -962,7 +973,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
                 float past = i < sel[r] ? .22f : 1f;   // tiles that scrolled past the anchor
                 float va = e * past * rowAlpha[r];
                 t.setAlpha(va);
-                t.setVisibility(va < .004f ? View.INVISIBLE : View.VISIBLE);
+                t.setVisibility(va < .004f || (DBG & 16) != 0 ? View.INVISIBLE : View.VISIBLE);
                 if (of != t.f || or != t.ring) {
                     if ((DBG & 4) == 0) {
                         t.invalidate();

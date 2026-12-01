@@ -100,12 +100,13 @@ public class LightStage extends View {
     /** A mote's place in the band: rising from the lower left to the right, denser on the right. */
     private void place(int i) {
         float x = (float) Math.pow(rnd.nextFloat(), .75);
-        float centre = .80f - .36f * x;
-        float spread = .07f + .07f * x;
+        // centre line measured from the reference: y .80 at the left edge, .64 at 30 %, .52 at 60 %, .50 at the right
+        float centre = .80f - .62f * x + .32f * x * x;
+        float spread = .04f + .06f * x;
         float y = centre + (float) rnd.nextGaussian() * spread;
-        if (rnd.nextFloat() < .12f) {   // strays near the bottom left
-            x = rnd.nextFloat() * .45f;
-            y = .82f + rnd.nextFloat() * .16f;
+        if (rnd.nextFloat() < .08f) {   // strays near the bottom left
+            x = rnd.nextFloat() * .18f;
+            y = .80f + rnd.nextFloat() * .18f;
         }
         hx[i] = x;
         hy[i] = y;
@@ -119,8 +120,8 @@ public class LightStage extends View {
         // the large out-of-focus discs gather at the bottom left and on the right, as through a lens
         if (z[i] >= .9f && rnd.nextFloat() < .6f) {
             boolean left = rnd.nextBoolean();
-            hx[i] = left ? rnd.nextFloat() * .3f : .7f + rnd.nextFloat() * .3f;
-            hy[i] = left ? .78f + rnd.nextFloat() * .18f : .45f + rnd.nextFloat() * .25f;
+            hx[i] = left ? rnd.nextFloat() * .3f : .55f + rnd.nextFloat() * .42f;
+            hy[i] = left ? .78f + rnd.nextFloat() * .18f : .55f + rnd.nextFloat() * .25f;
         }
         drift[i] = (rnd.nextFloat() - .35f) * .005f;
         ph[i] = rnd.nextFloat() * 6.283f;
@@ -215,8 +216,8 @@ public class LightStage extends View {
         Paint q = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
 
         // ground: warm dark grey where the light falls (left), deep navy away from it (right)
-        q.setShader(new LinearGradient(0, 0, bw, 0, new int[]{0xFF17151A, 0xFF111219, 0xFF0B0E18},
-                new float[]{0f, .45f, 1f}, Shader.TileMode.CLAMP));
+        q.setShader(new LinearGradient(0, 0, bw, 0, new int[]{0xFF141318, 0xFF0C0D14, 0xFF03050C},
+                new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, bw, bh, q);
         q.setShader(new LinearGradient(0, 0, 0, bh, new int[]{0x00000000, 0x00000000, 0x33000000},
                 new float[]{0f, .6f, 1f}, Shader.TileMode.CLAMP));
@@ -224,22 +225,22 @@ public class LightStage extends View {
 
         // the light: one broad, very soft cone from just above the top edge (~18 % across), spreading
         // down and a little left, gone by two thirds of the height; no hard beams
-        float sx = bw * .18f, sy = -bh * .08f;
-        q.setMaskFilter(new BlurMaskFilter(bw * .07f, BlurMaskFilter.Blur.NORMAL));
+        float sx = bw * .14f, sy = -bh * .08f;
+        q.setMaskFilter(new BlurMaskFilter(bw * .08f, BlurMaskFilter.Blur.NORMAL));
         Path cone = new Path();
-        cone.moveTo(sx - bw * .07f, sy);
-        cone.lineTo(sx + bw * .09f, sy);
-        cone.lineTo(sx + bw * .26f, bh * .70f);
-        cone.lineTo(sx - bw * .24f, bh * .70f);
+        cone.moveTo(sx - bw * .06f, sy);
+        cone.lineTo(sx + bw * .11f, sy);
+        cone.lineTo(sx + bw * .46f, bh * .82f);
+        cone.lineTo(sx - bw * .16f, bh * .82f);
         cone.close();
-        q.setShader(new LinearGradient(0, sy, 0, bh * .7f,
-                new int[]{withA(pal[1], 0xB4), withA(pal[0], 0x5C), withA(pal[0], 0x20), withA(pal[0], 0)},
-                new float[]{0f, .3f, .66f, 1f}, Shader.TileMode.CLAMP));
+        q.setShader(new LinearGradient(0, sy, 0, bh * .82f,
+                new int[]{withA(pal[1], 0x40), withA(pal[0], 0x28), withA(pal[0], 0x10), withA(pal[0], 0)},
+                new float[]{0f, .3f, .65f, 1f}, Shader.TileMode.CLAMP));
         c.drawPath(cone, q);
 
         // inside the cone, a few faint streaks of brighter light, as through dust
         q.setMaskFilter(new BlurMaskFilter(bw * .022f, BlurMaskFilter.Blur.NORMAL));
-        float[][] streaks = {{-10f, .030f, .28f}, {-2f, .022f, .40f}, {6f, .035f, .32f}, {14f, .020f, .22f}};
+        float[][] streaks = {{-16f, .034f, .18f}, {-8f, .030f, .22f}, {-1f, .022f, .22f}, {7f, .035f, .24f}, {15f, .020f, .18f}};
         for (float[] st : streaks) {
             double a = Math.toRadians(st[0]);
             float len = bh * .62f;
@@ -261,18 +262,36 @@ public class LightStage extends View {
         q.setMaskFilter(null);
 
         // the source glow at the top edge, and the light it spills over the whole left side
-        q.setShader(new RadialGradient(sx, 0, bw * .2f,
-                new int[]{withA(pal[1], 0x70), withA(pal[0], 0x26), 0}, new float[]{0f, .4f, 1f}, Shader.TileMode.CLAMP));
+        q.setShader(new RadialGradient(sx, 0, bw * .24f,
+                new int[]{withA(pal[1], 0x22), withA(pal[0], 0x0E), 0}, new float[]{0f, .4f, 1f}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, bw, bh, q);
-        q.setShader(new RadialGradient(bw * .16f, bh * .3f, bw * .5f,
-                new int[]{withA(pal[0], 0x1C), withA(pal[0], 0x0A), 0}, new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP));
+        q.setShader(new RadialGradient(bw * .25f, bh * .55f, bw * .45f,
+                new int[]{withA(pal[0], 0x22), withA(pal[0], 0x0C), 0}, new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, bw, bh, q);
+        // light carried across the top towards the middle of the screen
+        q.setShader(new RadialGradient(bw * .42f, bh * .22f, bw * .24f,
+                new int[]{withA(pal[0], 0x12), withA(pal[0], 0x06), 0}, new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, bw, bh, q);
+        // the faint glow the band of motes gives the air around it, right of centre
+        RadialGradient band = new RadialGradient(bw * .64f, bh * .6f, bw * .36f,
+                new int[]{withA(pal[2], 0x0E), withA(pal[2], 0x05), 0}, new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP);
+        Matrix squash = new Matrix();
+        squash.setScale(1f, .55f, bw * .64f, bh * .6f);
+        band.setLocalMatrix(squash);
+        q.setShader(band);
+        c.drawRect(0, 0, bw, bh, q);
+
+        // the navy of the right side lightens towards the floor
+        q.setShader(new RadialGradient(bw * .92f, bh * 1.15f, bw * .55f,
+                new int[]{0x5A1C2848, 0x2A141C34, 0}, new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, bw, bh, q);
 
         // cool haze: a long horizontal band of blue-grey mist low on the left
-        RadialGradient haze = new RadialGradient(bw * .22f, bh * .8f, bw * .42f,
-                new int[]{withA(pal[4], 0xB0), withA(pal[4], 0x50), 0}, new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP);
+        RadialGradient haze = new RadialGradient(bw * .2f, bh * .88f, bw * .52f,
+                new int[]{withA(Tile.blend(pal[4], 0xFF8A96AC, .12f), 0xD8), withA(pal[4], 0x62), 0},
+                new float[]{0f, .5f, 1f}, Shader.TileMode.CLAMP);
         Matrix flat = new Matrix();
-        flat.setScale(1.25f, .2f, bw * .22f, bh * .8f);
+        flat.setScale(1.3f, .3f, bw * .2f, bh * .88f);
         haze.setLocalMatrix(flat);
         q.setShader(haze);
         c.drawRect(0, 0, bw, bh, q);
@@ -335,7 +354,7 @@ public class LightStage extends View {
         c.save();
         if (bloom < 1f) {
             float s = 1.1f - .1f * bloom;
-            c.scale(s, s, w * .17f, -h * .12f);
+            c.scale(s, s, w * .14f, -h * .08f);
         }
         if (pp < 1f && prev != null && prev != cur) {
             quad.setAlpha((int) (255 * ground));
@@ -361,7 +380,7 @@ public class LightStage extends View {
             Arrays.fill(cnt, 0);
             float relax = 1f - (float) Math.exp(-dt / .8f);
             float lift = 1f + excite * .7f;
-            float srcX = w * .17f;
+            float srcX = w * .14f;
             for (int i = 0; i < N; i++) {
                 hx[i] += drift[i] * dt + vx[i] / w * dt;
                 hy[i] += vy[i] / h * dt;

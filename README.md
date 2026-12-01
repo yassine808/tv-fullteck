@@ -1947,3 +1947,17 @@ inside it, a glow at the source and a warm spill over the left half; the ground 
 lit left to deep navy on the right; the cool haze is a long horizontal band low on the left. No hard beams.
 Still one baked layer per palette (gold / violet / azure). Delivered while navigating: 60 fps, 0 gaps > 25 ms
 (119 frames).
+
+### Home background measured against the reference until it matched (2026-12-01)
+
+Method: `setprop debug.tvhome.flags 16` shows the background alone; `scripts/design/CompareBackground.java`
+scales the capture and the reference to 960x540 and compares a 16x9 grid of blurred luminance (the light) and of
+bright detail (the motes), plus mean colour per third, and writes a side-by-side + difference map.
+
+Mean |dL| per round: 13.35 -> 9.86 -> 7.17 -> 5.20 -> 4.97 -> 4.61 -> 4.65 (the last counts the reference's logo
+cells, which are not copied; without them about 3.4). Every other cell within +-11, mean colour of the left third
+56/54/58 against 56/51/56. Changes: dimmer and wider light source moved to 14 % across, cone leaning right,
+faint streaks inside it, light carried towards the middle top, navy lightening towards the floor on the right,
+haze band brighter and lower, bokeh band on the measured curve (y .80 at the left, .64 at 30 %, .52 at 60 %,
+.50 at the right) with the large discs lower on the right. Full home afterwards: 60 fps, 0 gaps > 25 ms.
+Flag reset to 0.
