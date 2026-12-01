@@ -229,13 +229,26 @@ restore those from recovery, never with `dd` on a live system. Five images bigge
 limit (`userdata`, `system`, `vendor`, `product`, `cdata`) are not in git; re-dump them with
 `scripts\backup\backup.ps1 -Phase all`.
 
-**2026-12-01: those five are also missing from this machine.** `images/` holds 51 of the 56
-files, 0.72 GB instead of 7.29 GB, and `verify.ps1` reports the five `MISSING` and exits 2.
-Their manifests still carry the 2026-11-27 hashes (all `verify: local`), so the dumps were
-complete when they were taken; the files were removed afterwards and are not in
-`D:\Projects\tv-backup`, the recycle bin or `E:`. Until they are re-dumped or restored from
-wherever they were archived, `/system`, `/vendor`, `/product`, `/data` and `/cdata` have no
-image to fall back on: repair them in place, never `dd` over them.
+**2026-12-01: those five were missing for a day, then came back.** `images/` held 51 of the 56
+files, 0.72 GB instead of 7.29 GB, and `verify.ps1` reported the five `MISSING` and exited 2.
+Their manifests still carried the 2026-11-27 hashes (all `verify: local`), so the dumps had been
+complete when they were taken. They were found on a Verbatim stick (`E:\images`), copied back one
+at a time and hashed against `meta/SHA256SUMS.txt`; `verify.ps1` now reports `verified: 56`,
+`corrupt: 0`, `missing: 0` and exits 0. The five stay out of git by size, so the stick is the only
+other copy: keep it.
+
+### When the TV will not boot
+
+`docs/RECOVERY.md` is the decision tree: power-cycle, then USB recovery, then fastboot, then
+the vendor USB stick upgrade, with the limits of each door stated. `flash-restore.ps1` writes
+one sealed image over fastboot or recovery adb; it refuses a file whose size or SHA-256 does not
+match `meta/`, refuses a normal boot, and prints the exact revert before it writes.
+
+```powershell
+powershell -File scripts\device\flash-restore.ps1 -List
+powershell -File scripts\device\flash-restore.ps1 -VerifyOnly
+powershell -File scripts\device\flash-restore.ps1 -Partition recovery -FromImages
+```
 
 ### Check the seal
 

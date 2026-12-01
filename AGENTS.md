@@ -18,16 +18,14 @@ in git at commit `5849890` and the guide must keep linking it.
    `meta\SHA256SUMS.txt` and `meta\manifest_*.csv`. Never edit, rename, move,
    re-compress or "clean up" an image. Never delete a zero-filled one — 23 of them
    are blank on the real device, and `verify.ps1` proves it.
-   **State on 2026-12-01: 51 files, 0.72 GB.** The five that `.gitignore` tells you
-   to back up offline — `system.img` (2.0 GB), `vendor.img`, `product.img`,
-   `userdata.img` (3.2 GB) and `cdata.img` — are in `meta\SHA256SUMS.txt` and their
-   manifests were completed on 2026-11-27 (`verify: local`, exact size), but the
-   files are no longer on this machine: not in `images\`, not in the old
-   `D:\projects\tv-backup`, not in the recycle bin, not on `E:`. `verify.ps1`
-   reports them `MISSING` and exits 2. So `/system`, `/vendor`, `/product`, `/data`
-   and `/cdata` currently have **no image to fall back on**: repair them in place
-   (`scripts\device\recovery-check.ps1 -Fix`), never `dd` over them, until they are
-   re-dumped or restored from wherever they were archived.
+   **State on 2026-12-01 21:17: 56 files, 7.29 GB, `verify.ps1` exits 0.** The five
+   that `.gitignore` tells you to back up offline — `system.img` (2.0 GB),
+   `vendor.img`, `product.img`, `userdata.img` (3.2 GB) and `cdata.img` — had been
+   missing from this machine for a day; they were copied back from a Verbatim stick
+   (`E:\images`) on 2026-12-01 and hashed one by one against `meta\SHA256SUMS.txt`.
+   They are still outside git by size, so keep an offline copy: if they vanish
+   again, `/system`, `/vendor`, `/product`, `/data` and `/cdata` have **no image to
+   fall back on** and `verify.ps1` exits 2.
 2. **The device is read-only by default.** `getprop`, `dumpsys`, `logcat`, `ls`,
    `pm list packages`, `ip addr` are fine. Writes — `dd`, `pm uninstall`,
    `setprop`, `cmd package`, `/system` or `/cdata` edits, `reboot` — only when the
@@ -136,7 +134,7 @@ live system.
 | `meta\` | manifests, `SHA256SUMS.txt`, `partition_table.csv`, `cmdline.txt`, system dumps, `progress.json` |
 | `logs\` | one log per backup run |
 | `scripts\backup\` | backup pipeline: `backup.ps1`, `restore.ps1`, `verify.ps1`, `watch.ps1`, `progress.ps1` |
-| `scripts\device\` | device-state scripts: `home-projectivy.ps1`, `yt-adblock.ps1`, `adblock.ps1` (system hosts block), `make-blocklist.ps1` (regenerates `vendor-rc\hosts.blocklist`), `cleanup-pass2.ps1` |
+| `scripts\device\` | device-state scripts: `home-projectivy.ps1`, `yt-adblock.ps1`, `adblock.ps1` (system hosts block), `make-blocklist.ps1` (regenerates `vendor-rc\hosts.blocklist`), `cleanup-pass2.ps1`, `recover-boot.ps1` (LAN boot repair), `recovery-check.ps1` (USB recovery), `flash-restore.ps1` (writes one sealed image) |
 | `scripts\measure\` | `bootloop.ps1`, the boot-time harness |
 | `bench\` | measured results: `boot-runs.csv` (bootloop), `results.csv` |
 | `apps\launcher\` | console home `com.tvhome.modern` (the HOME screen since 2026-11-30) |
@@ -149,7 +147,7 @@ live system.
 | `apks\original\`, `apks\new\`, `apks\smarttube\` | APKs removed or replaced on the device, kept for reinstall; newer APKs installed later |
 | `wallpapers\` | wallpapers; `device-orig\` holds the TV's original wallpaper files |
 | `evidence\audit-20261128\`, `evidence\audit-home\` | raw read-only captures from the firmware and HOME audits |
-| `docs\` | `FIRMWARE-AUDIT.md`, `BOOT-AUDIT.md`, `DEEP-AUDIT.md`, `PACKAGE-AUDIT.md`, plans, progress, project story, ad-blocker write-up |
+| `docs\` | `FIRMWARE-AUDIT.md`, `BOOT-AUDIT.md`, `DEEP-AUDIT.md`, `PACKAGE-AUDIT.md`, `RECOVERY.md` (brick decision tree), plans, progress, project story, ad-blocker write-up |
 | `scripts\ci\`, `.github\workflows\ci.yml` | the six CI checks every push must pass (section 9) |
 | `apps\bootvideo\` | start-up animation generator (`BootAnim.java`, `make.ps1`) |
 | `README.md` | user guide: install, update, restore, troubleshooting; links the archived engineering log |

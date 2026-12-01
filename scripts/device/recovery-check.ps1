@@ -22,11 +22,12 @@
 # revert for a partition e2fsck cannot repair is the raw image:
 #   dd if=images\<name>.img of=/dev/block/by-name/<name>
 # with the hash in meta\SHA256SUMS.txt proving which image is which.
-#   NOTE 2026-12-01: images\ holds 51 files, 0.72 GB. system.img, vendor.img,
-#   product.img, userdata.img and cdata.img are listed in meta\SHA256SUMS.txt
-#   and meta\manifest_*.csv but are NOT on this machine. A damaged /system or
-#   /data therefore cannot be reflashed from here; the script says so when it
-#   reaches that partition.
+#   NOTE 2026-12-01 21:17: images\ holds all 56 rows of meta\manifest_*.csv,
+#   7.29 GB, and verify.ps1 exits 0. The five big ones (system, vendor,
+#   product, userdata, cdata) were copied back from E:\images and hashed
+#   against meta\SHA256SUMS.txt; they stay gitignored by size, so the stick is
+#   still the only second copy. A damaged partition can be reflashed from here
+#   with flash-restore.ps1, subject to that script's own guards.
 #
 # Refuses -Fix unless /proc/cmdline names this board
 # (androidboot.hardware=huanglong) and the TV really is in recovery: /system
