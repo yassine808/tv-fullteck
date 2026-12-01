@@ -27,3 +27,5 @@
 - [ ] sound bug at power-off: no app audio at standby in the log; need a description of the sound
 - [ ] auto-updater: clarify what it means
 
+- [x] network button on the home: drawer with cable state, Wi-Fi switch, networks, connect, password, forget
+- [ ] network drawer: try joining another network with a password and the Wi-Fi switch by hand (not done remotely: it would drop adb)

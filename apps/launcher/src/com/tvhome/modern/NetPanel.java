@@ -386,6 +386,28 @@ public class NetPanel extends FrameLayout {
         handler.postDelayed(this::refresh, 6000);
     }
 
+    /** MENU on a saved network: forget it (Android 9 only lets an app remove networks it added itself). */
+    @SuppressWarnings("deprecation")
+    private void forget(Row r) {
+        if (r.type != NET || !r.saved || r.netId == -1) {
+            host.playSound(Sfx.BUMP);
+            return;
+        }
+        if (r.current && !cableActive) {   // would leave the TV with no connection at all
+            host.playSound(Sfx.BUMP);
+            say(L.t("Connectez-vous d'abord à un autre réseau", "Connect to another network first"));
+            return;
+        }
+        host.playSound(Sfx.SELECT);
+        boolean ok = wm.removeNetwork(r.netId);
+        if (ok) {
+            wm.saveConfiguration();
+        }
+        say(ok ? L.t("Réseau oublié : ", "Forgot ") + r.ssid
+                : L.t("Le système a refusé : utilisez les paramètres avancés", "The system refused: use advanced settings"));
+        handler.postDelayed(this::refresh, 800);
+    }
+
     private void startEditing(Row r) {
         pending = r;
         editing = true;
@@ -475,6 +497,12 @@ public class NetPanel extends FrameLayout {
                 if (repeat == 0 && focus >= 0 && focus < rows.size()) {
                     host.playSound(Sfx.SELECT);
                     activate(rows.get(focus));
+                }
+                return true;
+            case KeyEvent.KEYCODE_MENU:
+            case KeyEvent.KEYCODE_INFO:
+                if (repeat == 0 && focus >= 0 && focus < rows.size()) {
+                    forget(rows.get(focus));
                 }
                 return true;
             case KeyEvent.KEYCODE_BACK:
@@ -603,7 +631,7 @@ public class NetPanel extends FrameLayout {
                 c.drawText(L.t("Activez le Wi-Fi pour voir les réseaux.", "Turn Wi-Fi on to see networks."), X, top + ROW_H + 40, small);
             }
             small.setColor(0x80F4F6FA);
-            c.drawText(L.t("OK : choisir  ·  RETOUR : fermer", "OK: choose  ·  BACK: close"), X, getHeight() - 60, small);
+            c.drawText(L.t("OK : choisir  ·  MENU : oublier  ·  RETOUR : fermer", "OK: choose  ·  MENU: forget  ·  BACK: close"), X, getHeight() - 60, small);
             drawMessage(c, w);
         }
 

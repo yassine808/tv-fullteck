@@ -1971,3 +1971,10 @@ OK opens a drawer from the left (`apps/launcher/src/com/tvhome/modern/NetPanel.j
 Verified on the TV: drawer opens, lists "TP-Link_Extender" (connected, 192.168.1.45) and "Home 2.4", cable
 "Not plugged in"; password step opens and BACK cancels; no crash in logcat. App-only change.
 Revert: `git revert` this commit, rebuild, `adb install -r apps/launcher/tvhome.apk`.
+
+### Network drawer: forget a network (2026-12-01)
+
+MENU on a saved network in the drawer forgets it (`WifiManager.removeNetwork`; on API 28 Android may refuse for
+networks the launcher did not add, which the drawer then says). Forgetting the network in use is refused while no
+cable carries the connection ("Connect to another network first"): checked on the TV, TP-Link_Extender stayed
+connected. Revert: `git revert` this commit, rebuild, reinstall `apps/launcher/tvhome.apk`.

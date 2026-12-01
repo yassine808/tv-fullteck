@@ -169,6 +169,11 @@ this hardware).
   circle (app info, also on MENU).
 - **Top bar**: "Accueil", "En cours · app · title" in amber only when the playing app is known, network icon
   and name, clock (12/24 h per Réglages) and optional date.
+- **Network button and drawer**: the network icon and name sit in a glass pill (white ring when focused,
+  reached with RIGHT past the last line card). OK slides a 720 px opaque drawer in from the left over a dimmed
+  home (300 ms in, 240 ms out): Ethernet card (plugged in / connected + address), Wi-Fi switch, "Réseaux
+  disponibles" strongest first (bars, lock, amber "Connecté"), advanced settings; OK connects, MENU forgets,
+  BACK or RIGHT closes. Messages appear as a toast above the hint line for 3.2 s.
 - **Hints**: drawn remote-button glyphs with their action, 22 px at 45 % ink.
 - **Motion**: exponential smoothing (focus 85 ms, scroll 130 ms); hero text slides 16 px out, 22 px in over
   380 ms; tiles cascade in on first show; the bokeh answers every move (push against it, relax over ~0.8 s).
