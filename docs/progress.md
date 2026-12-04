@@ -3,15 +3,13 @@
 ## Plan
 
 - [x] Identify the commits that belong to the forced-4K attempt: `11e98b8`, `f545df3`, `5849890`, `60a1fe5`, `6890b73`
-- [x] Write the pre-4K re-apply runbook: `docs\REAPPLY-PRE-4K.md`
-- [ ] Phase 0 - TV on the LAN, `adb connect`, `adb root`
-- [ ] Phase 1 - ground truth on the new firmware (build, HOME prop, display, packages)
-- [ ] Phase 2 - display baseline: no `wm` override, no `4kHighRefresh`, 1080p60
-- [ ] Phase 3 - `apply-tv.ps1 -NoBuild` (apps, homebridge, yt-adblock, boot services, hosts block)
-- [ ] Phase 4 - `ro.CVT_EN_COMMON_HOME_INTENT=0` in `/cdata`, then the boot gate
-- [ ] Phase 5 - `appPrelaunch=false`, display preference
-- [ ] Phase 6 - optional HDMI tiles
-- [ ] Phase 7 - 3-boot measurement, decide on a post-flash restore point
+- [x] Drop the 4K work from the repo: `4k-fix.md` and `docs\REAPPLY-PRE-4K.md` deleted
+- [ ] Find the TV on the LAN after the flash (`adb connect`, `adb root`)
+- [ ] Ground truth on the new firmware (build, HOME prop, display, packages)
+- [ ] `apply-tv.ps1 -NoBuild` - the README's "install everything", no 4K step in it
+- [ ] `ro.CVT_EN_COMMON_HOME_INTENT=0` in `/cdata`, then the boot gate
+- [ ] `persist.sys_im.appPrelaunch.enable=false`
+- [ ] Optional HDMI tiles, 3-boot measurement, decide on a post-flash restore point
 
 ## Log
 
@@ -106,3 +104,22 @@
   the TV is joined to the network.
 - Next: join the TV to Wi-Fi (Settings > Network, or the RJ45 port), then
   phase 0 of the runbook.
+
+### 2026-12-04 - the 4K documents are deleted; the install is the README's, minus 4K
+
+- Goal: stop carrying the forced-4K work at all, and re-apply only what the
+  README installs.
+- Done: deleted `4k-fix.md` and `docs\REAPPLY-PRE-4K.md` (both chosen by
+  Yassine). The re-apply is now just the README's `apply-tv.ps1 -NoBuild` plus
+  the `/cdata` HOME property and `persist.sys_im.appPrelaunch.enable=false`;
+  `apply-tv.ps1` contains no 4K, `wm size` or `wm density` step. The 4K-video
+  toggle stays a Settings switch in the launcher (README line 31) and is not
+  forced by the install.
+- Verified: no tracked file references either deleted document except the older
+  log entries above, which are append-only and stay.
+- Next: find the TV on the LAN. The PC sits behind a TP-Link extender
+  (`TP-Link_Extender_5GHz`, BSSID `9c:a2:f4:d4:6e:4f`, .25); the router is a
+  ZTE F6600P at .1. A /24 scan on .1, .0, .2 and .100 found no host with 5555
+  open, no SSDP or mDNS reply from any TV, and no ARP entry for the TV's CVTE
+  MAC `b4:04:29`. `.110` is a different set (AltoBeam OUI, DLNA name `TV-YP8`),
+  not this TV.
