@@ -2,16 +2,16 @@
 
 ## Plan
 
-- [x] `plan.md` written: five-agent bug-fix sweep, disjoint file sets
-- [x] `progress.md` created (this file)
-- [x] Agent A — backup pipeline scripts (agent stalled; parent finished)
-- [x] Agent B — device-state scripts
-- [x] Agent C — `Mitm.java` proxy
-- [x] Agent D — TV apps (Java + build scripts)
-- [x] Agent E — documentation consistency
-- [x] Review all reports, reconcile overlaps
-- [ ] Central verification (PS parser done, javac done, image hash done)
-- [x] Commit by group and push (`de4b240`)
+- [x] Identify the commits that belong to the forced-4K attempt: `11e98b8`, `f545df3`, `5849890`, `60a1fe5`, `6890b73`
+- [x] Write the pre-4K re-apply runbook: `docs\REAPPLY-PRE-4K.md`
+- [ ] Phase 0 - TV on the LAN, `adb connect`, `adb root`
+- [ ] Phase 1 - ground truth on the new firmware (build, HOME prop, display, packages)
+- [ ] Phase 2 - display baseline: no `wm` override, no `4kHighRefresh`, 1080p60
+- [ ] Phase 3 - `apply-tv.ps1 -NoBuild` (apps, homebridge, yt-adblock, boot services, hosts block)
+- [ ] Phase 4 - `ro.CVT_EN_COMMON_HOME_INTENT=0` in `/cdata`, then the boot gate
+- [ ] Phase 5 - `appPrelaunch=false`, display preference
+- [ ] Phase 6 - optional HDMI tiles
+- [ ] Phase 7 - 3-boot measurement, decide on a post-flash restore point
 
 ## Log
 
@@ -83,3 +83,26 @@
   power key held (the only key family the bootloader decodes), or a UART header
   at 115200. Until then no image can be written, because there is no channel
   into the device.
+
+### 2026-12-04 - pre-4K re-apply planned; the TV is off the LAN after the flash
+
+- Goal: put back what the TV had before the forced-4K session, and leave every
+  4K write out.
+- Done: traced the 4K work to five commits (`11e98b8`, `f545df3`, `5849890`,
+  `60a1fe5`, `6890b73`); only `f545df3`, `5849890`, `60a1fe5` and `6890b73`
+  touched the device, and `4k-fix.md` records those writes as reverted or inert.
+  Diffed `meta\getprop.txt` (stock, 2026-11-29) against
+  `backups\2026-12-01-pre-4k\getprop.txt`: only four properties differ -
+  `ro.CVT_EN_COMMON_HOME_INTENT` 1 -> 0, `persist.sys_im.appPrelaunch.enable`
+  true -> false, and the two volatile `display-size` props. Wrote
+  `docs\REAPPLY-PRE-4K.md`: commit inventory, pre-4K state, and phases 0-7,
+  each with a verify and a revert. It also records the gap `apply-tv.ps1` has:
+  it installs the HOME bridge but never flips the `/cdata` property the bridge
+  needs, so phase 4 is manual.
+- Verified: `adb devices` empty; a /24 ping sweep answered from 11 hosts and a
+  parallel port-5555 scan found none, so the TV is not on the LAN - the flash
+  wiped `/data`, and with it the saved Wi-Fi network. `service.adb.tcp.port=5555`
+  is in `/system/build.prop`, so adb over Wi-Fi will come back by itself once
+  the TV is joined to the network.
+- Next: join the TV to Wi-Fi (Settings > Network, or the RJ45 port), then
+  phase 0 of the runbook.
