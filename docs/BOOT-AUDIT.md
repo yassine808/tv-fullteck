@@ -438,6 +438,6 @@ Like-for-like resource changes:
 | Speculative app prelaunch | on (YouTube started in background) | **off** |
 | Vendor phone-home connections at idle | `ucservice` → Alibaba CDN | **none** (only GMS → Google) |
 | Pending silent install sessions | 23 | **0** |
-| SELinux | permissive | **enforcing** (from 60 s after boot) |
+| SELinux | permissive | **permissive** (unchanged; the enforcing trial came later and was reverted, FIRMWARE-AUDIT round 10) |
 | Process kills in first 2 min after boot | — | 12 |
 | Memory pressure (PSI full) at 2 min | — | 0 |

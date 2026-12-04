@@ -275,8 +275,8 @@ Exits 0 only when every manifest row and every `meta\SHA256SUMS.txt` entry is pr
 | **fullteck** logo and **no network at all** (no ping, no ARP, `eth0` never gets a carrier) | The boot stopped before Android's `class main` services, so `eth0` and `adbd` over TCP never came up and the row above cannot work. Read `docs/RECOVERY.md`. The USB-cable doors are closed on this unit (USB-A host ports only), and its recovery has no menu and auto-wipes `/data`, so the useful doors left are: the UART console at `ttyAMA0` 115200, or a FAT32 stick carrying the vendor `allupgrade_*.bin` (that file is not on this machine and not in `/data`). |
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The TV's copy is signed with another key. Uninstall the package first (`adb uninstall com.tvhome.modern`), then apply again. App data and settings are lost. |
 | `INSTALL_FAILED_OLDER_SDK` / manifest error | The APK in the repo is stale. Run without `-NoBuild`, or `powershell -File apps\launcher\build.ps1`. |
-| `/system is not writable` | `adb remount` failed. Run `adb root` first; SELinux flips to enforcing about a minute after boot, so re-run. |
-| Mirror window is slow or blocky | Wi-Fi carries about 2 Mbit/s. Use `-BitRate 2`, or the direct cable and `-BitRate 8`. |
+| `/system is not writable` | `adb remount` failed. Run `adb root` first and remount early: the vendor `selinux_enforce` service remounts `/` read-only about a minute after boot. |
+| Mirror window is slow or blocky | Wi-Fi carries about 2 Mbit/s. Use `-BitRate 2`, or the TV's wired LAN port and `-BitRate 8`. |
 | `Filename too long` on clone | `git config core.longpaths true` inside the repo, then `git restore --source=HEAD :/`. |
 | No picture from an HDMI tile | The tile opens the input; a device that is off shows `No signal`. Not a launcher fault. |
 | Settings does not open | `adb shell am start -n com.tvhome.modern/.SettingsActivity`; if that works, the remote focus, not the app, is stuck. |

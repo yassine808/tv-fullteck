@@ -278,8 +278,9 @@ passwords; do not reuse them for anything real.
   disabled at component level and its hosts are in `/system/etc/hosts`.
 - **Stark Store's fake-APK path** is an immutable directory
   (`chattr +i /data/media/0/StarkStore/download/...`). `chattr -i` before touching it.
-- **ADB over the direct cable** needs the `ip rule ... pref 14000` on the TV, or
-  replies leave via `wlan0` and the connection dies.
+- **ADB over a direct cable** (only a board with a device port has one; not this
+  unit) needs the `ip rule ... pref 14000` on the TV, or replies leave via `wlan0`
+  and the connection dies.
 - **Device shell scripts must be LF.** `/system/bin/sh` reads a CR as part of the
   command. `.gitattributes` now forces `*.sh` and `*.rc` to LF on checkout; still
   compare `sha256sum` on the TV with the repo copy before and after a push.

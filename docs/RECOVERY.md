@@ -8,7 +8,7 @@ This file is the map. The tools it names are already in the repo:
 
 | Tool | What it reads/writes |
 |---|---|
-| `scripts\device\recover-boot.ps1` | Android over the LAN or the direct cable: display overrides, HOME components, `boot_completed` |
+| `scripts\device\recover-boot.ps1` | Android over the LAN (this unit has no USB device port): display overrides, HOME components, `boot_completed` |
 | `scripts\device\recovery-check.ps1` | read-only diagnosis in USB recovery, plus `-Fix` (`e2fsck`) |
 | `scripts\device\flash-restore.ps1` | **writes** one sealed partition image (fastboot or recovery adb) |
 | `scripts\backup\verify.ps1` | re-hashes every image on disk against `meta\` |
@@ -801,9 +801,11 @@ is not available (`NO_FASTBOOT_VERSION`), so a fastboot write cannot be hashed
 from fastboot itself. The script exits 3 and prints the recovery command instead
 of claiming success.
 
-**USB recovery is USB 2.0.** The direct cable measured ~6.8 MB/s, Wi-Fi ~1.6
-MB/s. `userdata` is 3.4 GB: about 8.5 minutes on the cable, about 36 minutes
-over Wi-Fi - and recovery does not start a Wi-Fi stack, so use the cable.
+**USB recovery is USB 2.0.** On the earlier board that had a device port, the
+direct cable measured ~6.8 MB/s, Wi-Fi ~1.6 MB/s. `userdata` is 3.4 GB: about
+8.5 minutes on the cable, about 36 minutes over Wi-Fi - and recovery does not
+start a Wi-Fi stack. **This unit has no device port** (USB-A host sockets,
+AGENTS.md section 2), so neither figure applies to it.
 
 **UART is the only channel that shows the bootloader's own log.** The kernel
 command line sets `console=ttyAMA0,115200`. Opening the case for that console is
@@ -841,6 +843,10 @@ and `verify.ps1` exited 2 with five `MISSING`. The manifests still carried their
 2026-12-01 a stick was found with all 56 images, the five were copied back and
 hashed one by one (`system` 67 s to copy, `userdata` 107 s), and the set verified
 again in full. The five are still gitignored: 7.29 GB does not belong in git.
+
+**2026-12-04: the five are missing again.** `images\` holds 51 files (0.72 GB);
+`verify.ps1` prints `verified: 51   corrupt: 0   missing: 5` and exits 2. Copy
+them back from the stick before trusting this section.
 
 Before flashing after any re-dump, prove the file first:
 
