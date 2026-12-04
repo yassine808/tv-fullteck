@@ -4,12 +4,12 @@
 
 - [x] Identify the commits that belong to the forced-4K attempt: `11e98b8`, `f545df3`, `5849890`, `60a1fe5`, `6890b73`
 - [x] Drop the 4K work from the repo: `4k-fix.md` and `docs\REAPPLY-PRE-4K.md` deleted
-- [ ] Find the TV on the LAN after the flash (`adb connect`, `adb root`)
-- [ ] Ground truth on the new firmware (build, HOME prop, display, packages)
-- [ ] `apply-tv.ps1 -NoBuild` - the README's "install everything", no 4K step in it
-- [ ] `ro.CVT_EN_COMMON_HOME_INTENT=0` in `/cdata`, then the boot gate
-- [ ] `persist.sys_im.appPrelaunch.enable=false`
-- [ ] Optional HDMI tiles, 3-boot measurement, decide on a post-flash restore point
+- [x] Find the TV on the LAN after the flash (`adb connect`, `adb root`)
+- [x] Ground truth on the new firmware (build, HOME prop, display, packages)
+- [x] `apply-tv.ps1 -NoBuild` - the README's "install everything", no 4K step in it
+- [x] `ro.CVT_EN_COMMON_HOME_INTENT=0` in `/cdata` (already 0), then the boot gate
+- [x] `persist.sys_im.appPrelaunch.enable=false`
+- [ ] Optional HDMI tiles, 3-boot measurement (post-flash dump dropped by Yassine)
 
 ## Log
 
@@ -123,3 +123,39 @@
   open, no SSDP or mDNS reply from any TV, and no ARP entry for the TV's CVTE
   MAC `b4:04:29`. `.110` is a different set (AltoBeam OUI, DLNA name `TV-YP8`),
   not this TV.
+
+### 2026-12-04 - pre-4K design re-applied to the flashed TV, plus Spotify
+
+- Goal: put the README install back on the TV that was re-flashed to escape the
+  forced-4K boot loop, keep every 4K change out, and install Spotify.
+- Correction to the previous entry: `.110` is this TV after all. Its Cast ID
+  `afb6aaa2a6fc6271afb6aaa2a6fc6271` matches the TV-E6W record in
+  `evidence/audit-20261128/raw/logcat_main.txt:634`; the AltoBeam OUI was a
+  red herring. adb came back at `192.168.1.110:5555` once network debugging was
+  turned on in the factory menu.
+- Ground truth: build `20251222_180437_20251224_163014`, `SMART_TV`, Android 15,
+  root shell. `/data` was wiped (`ro.boot.bootreason=reboot,factory_reset`) but
+  `/system` and `/cdata` survived: every `power_key.sh`, `yt_adblock.sh`,
+  `adblock.sh`, `projectivy_guard.sh`, rc and `HomeBridge.apk` still hashed
+  identical to the repo, and `ro.CVT_EN_COMMON_HOME_INTENT` was already `0`.
+  The forced-4K props were gone: `wm size` 1920x1080, `wm density` 240, no
+  `persist.vendor.hwc.4kHighRefresh.*`, `ro.CVT_EN_SCREEN_RESOLUTION_ADJUSTMENT=0`.
+- Done: `apply-tv.ps1 -NoBuild` installed `com.tvhome.modern` 3.3 and
+  `com.local.tvsources` 1.3, kept the identical homebridge, pushed
+  `performance_config.xml` and `yt_adblock.rc` (the device copies had CRLF; the
+  repo copies are LF), deployed the hosts blocker (9,890 names, mounted) and the
+  settings block. `persist.sys_im.appPrelaunch.enable=false`.
+  Spotify TV `com.spotify.tv.android` 9.2.4.2658 (Spotify-signed,
+  armeabi-v7a, from the APKPure XAPK) installed with `install-multiple`; it
+  opens to the login QR. The XAPK is kept in
+  `apks\new\spotify-tv-9.2.4.2658.xapk` and the README has the install and the
+  uninstall.
+- Verified: after `adb reboot` - `sys.boot_completed=1`,
+  `topResumedActivity=com.tvhome.modern/.HomeActivity`, HOME resolves to
+  `com.halah.homebridge/.BootHomeActivity`, `wlan0` 192.168.1.110/24,
+  `init.svc.power_key/adblock/yt_adblock=running`, adblock `mounted: yes`.
+  Screenshot of the home and of the Spotify login both taken.
+- Next: YouTube is still absent - it lived in `/data/app` and the wipe removed
+  it, so the per-uid ad blocker has no target until a YouTube APK is installed
+  and `yt-adblock.ps1 deploy` runs. Optional: the five HDMI tiles, a 3-boot
+  `bootloop.ps1` run.

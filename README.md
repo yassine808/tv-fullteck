@@ -204,6 +204,25 @@ or the previous APK), then reboot. To go back to the stock home only, uninstall 
 adb -s 192.168.1.81:5555 uninstall com.tvhome.modern
 ```
 
+### Spotify
+
+The TV build (`com.spotify.tv.android` 9.2.4.2658, Spotify-signed, armeabi-v7a) is not
+installed by `apply-tv.ps1`; the `/data` wipe removed the copy that was on the TV. The
+bundle is kept in `apks\new\spotify-tv-9.2.4.2658.xapk`; extract it and install the base
+with its ABI and language splits:
+
+```powershell
+7z x apks\new\spotify-tv-9.2.4.2658.xapk -oapks\new\spotify-tv
+adb -s 192.168.1.81:5555 install-multiple apks\new\spotify-tv\com.spotify.tv.android.apk `
+    apks\new\spotify-tv\config.armeabi_v7a.apk apks\new\spotify-tv\config.xhdpi.apk `
+    apks\new\spotify-tv\config.fr.apk apks\new\spotify-tv\config.en.apk
+```
+
+The first screen is a QR code: log in with the Spotify app on a phone. The launcher's
+now-playing island and idle screen pick the track up once it plays.
+
+Revert: `adb -s 192.168.1.81:5555 uninstall com.spotify.tv.android`.
+
 ### Remove the system ad blocker
 
 ```powershell
