@@ -24,6 +24,11 @@ param(
 $ErrorActionPreference = 'Stop'
 $root   = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path   # repo root: scripts live in scripts\<group>\
 $adb    = Join-Path $root '..\tools\platform-tools\adb.exe'
+if (-not (Test-Path $adb)) {
+    $adbSdk = Join-Path $root '..\tools\android-sdk\platform-tools\adb.exe'
+    if (Test-Path $adbSdk) { $adb = $adbSdk }
+    else { throw "adb not found at $adb or $adbSdk" }
+}
 $serial = $Serial
 $imgDir = Join-Path $root 'images'
 $metaDir= Join-Path $root 'meta'
@@ -208,6 +213,9 @@ function Dump-Partition {
         $psi.CreateNoWindow         = $true
 
         $p  = [System.Diagnostics.Process]::Start($psi)
+        # Drain stderr too: a full pipe would block dd and stall the copy, the
+        # same deadlock Invoke-GptBackup and restore.ps1 already avoid.
+        $null = $p.StandardError.ReadToEndAsync()
         $fs = if ($startAt -gt 0) {
             [System.IO.FileStream]::new($out, [System.IO.FileMode]::Append, [System.IO.FileAccess]::Write)
         } else {
@@ -382,7 +390,15 @@ function Invoke-PartitionSet {
 
     $map = Get-PartitionMap
     $present = @($Names | Where-Object { $map.ContainsKey($_) })
-    foreach ($n in $Names) { if (-not $map.ContainsKey($n)) { Log "MISSING partition $n" } }
+    foreach ($n in $Names) {
+        if (-not $map.ContainsKey($n)) {
+            # A missing by-name link means an incomplete phase, not a skip: an
+            # empty map (ls format change, dead adb) used to log 52 MISSING
+            # lines and still exit 0 with no images and no manifest.
+            Log "MISSING partition $n"
+            $script:failed += $n
+        }
+    }
 
     $script:P.plan       = $present
     $script:P.count      = $present.Count
@@ -439,13 +455,19 @@ function Invoke-GptBackup {
 
     $totalSectors = [int64]((& $adb -s $serial shell 'cat /sys/class/block/mmcblk0/size') -join '').Trim()
 
+    # The sealed restore point calls these disk_head_34sectors.img and
+    # disk_tail_33sectors.img (meta\manifest_raw.csv, meta\SHA256SUMS.txt).
+    # The old gpt_primary/gpt_backup names wrote two unsealed extras and left
+    # the sealed head/tail images stale on every re-run.
     $jobs = @(
-        @{ Name = 'gpt_primary';  Skip = 0;                          Count = 34 },
-        @{ Name = 'gpt_backup';   Skip = ($totalSectors - 33);        Count = 33 },
+        @{ Name = 'disk_head_34sectors'; Skip = 0;                    Count = 34 },
+        @{ Name = 'disk_tail_33sectors'; Skip = ($totalSectors - 33);  Count = 33 },
         @{ Name = 'mmcblk0boot0'; Skip = 0;                          Count = 8192; Dev = '/dev/block/mmcblk0boot0' },
         @{ Name = 'mmcblk0boot1'; Skip = 0;                          Count = 8192; Dev = '/dev/block/mmcblk0boot1' }
     )
 
+    $rows = @()
+    $gptFailed = 0
     foreach ($j in $jobs) {
         $dev  = if ($j.Dev) { $j.Dev } else { '/dev/block/mmcblk0' }
         $out  = Join-Path $imgDir "$($j.Name).img"
@@ -473,9 +495,30 @@ function Invoke-GptBackup {
             # a 0-byte or truncated dd used to be logged as OK
             Log ("SHORT {0}  {1}/{2} bytes  dd exit {3}" -f $j.Name, $len, $want, $p.ExitCode)
             $script:failed += $j.Name
+            $gptFailed++
         } else {
-            Log ("OK    {0}  {1} bytes" -f $j.Name, $len)
+            $hash = (Get-FileHash -Path $out -Algorithm SHA256).Hash.ToLower()
+            $rows += [pscustomobject]@{
+                partition = $j.Name
+                node      = ''
+                bytes     = $want
+                actual    = $len
+                sha256    = $hash
+                verify    = 'local'
+            }
+            Log ("OK    {0}  {1} bytes  sha256 {2}" -f $j.Name, $len, $hash.Substring(0, 12))
         }
+    }
+
+    # Same rule as Invoke-PartitionSet: never replace a good manifest with a
+    # partial one. On a failure the old rows stay, so verify.ps1 reports the
+    # truncated file as CORRUPT instead of skipping it.
+    $mf = Join-Path $metaDir 'manifest_raw.csv'
+    if ($gptFailed -gt 0) {
+        Log "WARN  $gptFailed raw image(s) failed; $mf left untouched"
+    } else {
+        $rows | Export-Csv -Path $mf -NoTypeInformation -Encoding UTF8
+        Log "manifest written: $mf"
     }
 }
 
@@ -589,7 +632,7 @@ switch ($Phase) {
     'all'      { Invoke-GptBackup; Invoke-PartitionSet -Names $criticalNames -Manifest 'critical'
                  Invoke-PartitionSet -Names $systemNames -Manifest 'system'
                  Invoke-PartitionSet -Names $userdataNames -Manifest 'userdata'
-                 Invoke-Meta }
+                 Invoke-Meta; $script:P.state = 'complete'; Save-Progress }
 }
 
 if ($script:failed.Count -gt 0) {

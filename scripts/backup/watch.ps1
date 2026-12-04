@@ -136,7 +136,9 @@ try {
                 'mismatch' { 'HASH MISMATCH' }
                 default    { [string]$c.verify }
             }
-            $line = "  {0,-10} {1,9:N1} MB   sha256 {2}...   {3}" -f $c.partition, $c.mb, $c.sha256.Substring(0, 16), $tag
+            $sha = [string]$c.sha256
+            $shaTxt = if ($sha.Length -ge 16) { $sha.Substring(0, 16) + '...' } else { $sha }
+            $line = "  {0,-10} {1,9:N1} MB   sha256 {2}   {3}" -f $c.partition, $c.mb, $shaTxt, $tag
             $col  = if ($c.verify -eq 'mismatch') { 'Red' } else { 'Green' }
             Write-Host (Fit $line $w) -ForegroundColor $col
         }

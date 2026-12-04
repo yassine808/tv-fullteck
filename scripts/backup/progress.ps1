@@ -339,7 +339,9 @@ $form.Add_Paint({
                 'mismatch' { $dotCol = $cRed;   $stateTxt = 'HASH MISMATCH';     $stateCol2 = $cRed }
                 default    { $dotCol = $cAmber; $stateTxt = 'hashed, size exact'; $stateCol2 = $cAmber }
             }
-            $hashTxt = '{0}  {1:N0} MB' -f $hit.sha256.Substring(0, 10), $hit.mb
+            $sha = [string]$hit.sha256
+            if ($sha.Length -gt 10) { $sha = $sha.Substring(0, 10) }
+            $hashTxt = '{0}  {1:N0} MB' -f $sha, $hit.mb
             $hashCol = if ($hit.verify -eq 'mismatch') { $cRed } else { $cDim }
         } elseif ($name -eq $script:S.current) {
             $dotCol    = $cAccent

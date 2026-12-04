@@ -4,7 +4,9 @@
 #   powershell -File scripts\backup\restore.ps1 -Partition panel -Image images\panel.img -Force
 #
 # DANGER: writing the wrong image to the wrong partition bricks the TV.
-# The script refuses on size mismatch and on mounted partitions.
+# The script refuses on size mismatch, on a mounted partition, and on an image
+# under images\ whose sha256 does not match meta\manifest_*.csv and the
+# meta\SHA256SUMS.txt seal.
 
 param(
     [Parameter(Mandatory=$true)][string]$Partition,
@@ -20,7 +22,59 @@ $serial = $Serial
 
 function Fail($msg) { Write-Host "REFUSED: $msg" -ForegroundColor Red; exit 1 }
 
+if (-not (Test-Path $adb)) {
+    $adbSdk = Join-Path $root '..\tools\android-sdk\platform-tools\adb.exe'
+    if (Test-Path $adbSdk) { $adb = $adbSdk }
+    else { Fail "adb not found at $adb or $adbSdk" }
+}
+
 if (-not (Test-Path $Image)) { Fail "image not found: $Image" }
+$imgPath  = (Resolve-Path $Image).Path
+$imgBytes = (Get-Item $imgPath).Length
+
+# Class B partitions are mounted through device-mapper while Android runs, so
+# their mmcblk node may not appear in /proc/mounts at all. Refuse them outright:
+# gating this on sys.boot_completed failed open, because that property is empty
+# during boot - exactly when a write does the most damage.
+$classB = @('system','vendor','product','odm','cdata','userdata')
+if ($classB -contains $Partition) {
+    Fail "$Partition is a Class B partition; restore it from recovery, never with dd on a live system"
+}
+
+# A sealed image must match its manifest and meta\SHA256SUMS.txt. boot,
+# recovery and recoverybak are all 62,914,560 bytes, so the size check alone
+# cannot tell them apart; without this, -Partition boot -Image images\recovery.img
+# passed every guard and then reported VERIFIED against the wrong image. Only
+# files under images\ are sealed; -Image may name a dump elsewhere.
+$locHash = (Get-FileHash -Path $imgPath -Algorithm SHA256).Hash.ToLower()
+$imgDir  = (Join-Path $root 'images') + [IO.Path]::DirectorySeparatorChar
+if ($imgPath.StartsWith($imgDir, [System.StringComparison]::OrdinalIgnoreCase)) {
+    $sumsPath = Join-Path $root 'meta\SHA256SUMS.txt'
+    if (-not (Test-Path $sumsPath)) { Fail 'meta\SHA256SUMS.txt is missing; cannot prove the sealed image' }
+    $sums = @{}
+    foreach ($line in Get-Content -Path $sumsPath) {
+        if ($line -match '^\s*([0-9a-fA-F]{64})\s+\*?(\S+)\s*$') { $sums[$Matches[2]] = $Matches[1].ToLower() }
+    }
+    $seal = $sums["$Partition.img"]
+    if (-not $seal) { Fail "meta\SHA256SUMS.txt has no entry for $Partition.img" }
+
+    $rows = @()
+    Get-ChildItem -Path (Join-Path $root 'meta') -Filter 'manifest_*.csv' -ErrorAction SilentlyContinue |
+        ForEach-Object { $rows += @(Import-Csv $_.FullName | Where-Object { $_.partition -eq $Partition }) }
+    if (-not $rows) { Fail "no manifest row for $Partition; refusing to write an unsealed image from images\" }
+    foreach ($r in $rows) {
+        if ("$($r.bytes)".Trim() -ne [string]$imgBytes) {
+            Fail "manifest size for $Partition is $($r.bytes) bytes, image is $imgBytes bytes"
+        }
+        $expect = "$($r.sha256)".Trim().ToLower()
+        if ($expect -ne $seal) {
+            Fail "manifest and meta\SHA256SUMS.txt disagree for ${Partition}: manifest $expect, seal $seal"
+        }
+        if ($expect -ne $locHash) {
+            Fail "image $imgPath does not match the sealed sha256 for ${Partition}: seal $seal, file $locHash"
+        }
+    }
+}
 
 & $adb -s $serial connect $serial | Out-Null
 & $adb -s $serial root | Out-Null
@@ -42,7 +96,6 @@ if (-not $node) { Fail "no such partition: $Partition" }
 
 $sectors = [int64]((& $adb -s $serial shell "cat /sys/class/block/$node/size") -join '').Trim()
 $devBytes = $sectors * 512
-$imgBytes = (Get-Item $Image).Length
 
 Write-Host "partition : $Partition ($node)"
 Write-Host "device    : $devBytes bytes"
@@ -60,15 +113,6 @@ $nodePat = '(^|/)' + [regex]::Escape($node) + '(\s|$)'
 $namePat = '/dev/block/by-name/' + [regex]::Escape($Partition) + '(\s|$)'
 $isMounted = $mounts | Where-Object { $_ -match $nodePat -or $_ -match $namePat }
 
-# Class B partitions are mounted through device-mapper while Android runs, so
-# their mmcblk node may not appear in /proc/mounts at all. Refuse them outright:
-# gating this on sys.boot_completed failed open, because that property is empty
-# during boot - exactly when a write does the most damage.
-$classB = @('system','vendor','product','odm','cdata','userdata')
-if ($classB -contains $Partition) {
-    Fail "$Partition is a Class B partition; restore it from recovery, never with dd on a live system"
-}
-
 if ($isMounted) {
     Write-Host ""
     Write-Host "This partition is currently mounted:" -ForegroundColor Yellow
@@ -82,6 +126,8 @@ if ($isMounted) {
 if (-not $Force) {
     Write-Host ""
     Write-Host "About to overwrite $Partition on the TV." -ForegroundColor Red
+    Write-Host "  image  : $imgPath"
+    Write-Host "  sha256 : $locHash"
     $answer = Read-Host "Type RESTORE $Partition to continue"
     if ($answer -ne "RESTORE $Partition") { Fail "confirmation not given" }
 }
@@ -103,7 +149,7 @@ $p = [System.Diagnostics.Process]::Start($psi)
 # stderr buffer and deadlock the write.
 $outTask = $p.StandardOutput.ReadToEndAsync()
 $errTask = $p.StandardError.ReadToEndAsync()
-$fs = [System.IO.File]::OpenRead((Resolve-Path $Image))
+$fs = [System.IO.File]::OpenRead($imgPath)
 $pipeErr = $null
 try {
     $fs.CopyTo($p.StandardInput.BaseStream)
@@ -127,12 +173,14 @@ if ($p.ExitCode -ne 0 -or $pipeErr) {
     exit 2
 }
 
+# dd returns before the eMMC write is durable; sync before hashing so the
+# read-back cannot match a page cache that a power loss would lose.
+& $adb -s $serial shell sync | Out-Null
 Write-Host ("written in {0:N1}s" -f $sw.Elapsed.TotalSeconds)
 
 # read back and compare hashes
 Write-Host "verifying..."
 $devHash = (((& $adb -s $serial shell "sha256sum /dev/block/by-name/$Partition") -join '').Trim() -split '\s+' | Select-Object -First 1)
-$locHash = (Get-FileHash -Path $Image -Algorithm SHA256).Hash.ToLower()
 
 if ($devHash -eq $locHash) {
     Write-Host "VERIFIED: $Partition matches image" -ForegroundColor Green
