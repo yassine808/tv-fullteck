@@ -133,7 +133,9 @@ public class CursorService extends AccessibilityService implements Choreographer
         if (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_NUMPAD_ENTER) {
             if (down && e.getRepeatCount() == 0) {
                 okDown = now;
-                view.press = now;
+                if (view != null) {
+                    view.press = now;
+                }
                 kick();
             } else if (!down && okDown >= 0) {
                 long held = now - okDown;

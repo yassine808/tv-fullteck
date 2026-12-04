@@ -244,12 +244,12 @@ final class Updater {
                 || state == CHECKING || state == DOWNLOADING || state == INSTALLING) {
             return;
         }
+        if (!online(app)) {
+            return;   // offline: do not spend the 6 h window, try again at the next start
+        }
         lastAuto = System.currentTimeMillis();
         new Thread(() -> {
             try {
-                if (!online(app)) {
-                    return;
-                }
                 Release r = fetchLatest();
                 latestCode = r.code;
                 latestName = r.name;

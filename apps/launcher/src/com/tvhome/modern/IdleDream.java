@@ -54,6 +54,10 @@ public class IdleDream extends DreamService {
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
+        if (leaving) {   // woken before the window existed: do not fade in a dream that is leaving
+            finish();
+            return;
+        }
         Fonts.init(this);
         L.load(this);
         setInteractive(true);
@@ -90,6 +94,10 @@ public class IdleDream extends DreamService {
             return;
         }
         leaving = true;
+        if (face == null) {   // woken before the window existed: nothing to fade
+            finish();
+            return;
+        }
         face.animate().cancel();
         face.animate().alpha(0f).setDuration(450).setInterpolator(new DecelerateInterpolator(1.4f))
                 .withEndAction(this::finish).start();

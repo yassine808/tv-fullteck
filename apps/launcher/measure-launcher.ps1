@@ -7,7 +7,11 @@ param(
 
 $ErrorActionPreference = "Continue"
 $adb = Join-Path $PSScriptRoot '..\..\..\tools\platform-tools\adb.exe'
-if (-not (Test-Path $adb)) { Write-Host "adb not found at $adb"; exit 1 }
+if (-not (Test-Path $adb)) {
+    $adbSdk = Join-Path $PSScriptRoot '..\..\..\tools\android-sdk\platform-tools\adb.exe'
+    if (Test-Path $adbSdk) { $adb = $adbSdk }
+    else { Write-Host "adb not found at $adb or $adbSdk"; exit 1 }
+}
 $s   = $Serial
 $pkg = "com.tvhome.modern"
 $act = "$pkg/.HomeActivity"
