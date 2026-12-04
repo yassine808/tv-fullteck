@@ -159,3 +159,37 @@
   it, so the per-uid ad blocker has no target until a YouTube APK is installed
   and `yt-adblock.ps1 deploy` runs. Optional: the five HDMI tiles, a 3-boot
   `bootloop.ps1` run.
+
+### 2026-12-04 - YouTube back, Play Store pinned in the launcher
+
+- Goal: install YouTube after the flash, and make the Play Store reachable from
+  the home screen.
+- Crash found: the first install used `yt-patch\base-signed.apk`, which is
+  re-signed with `ytpatch.jks` (SHA-1 90916756...). YouTube opened, but every
+  sign-in died with
+  `java.lang.SecurityException: GoogleCertificatesRslt: not whitelisted:
+  pkg=com.google.android.youtube.tv, sha1=90916756e6fbbbd61c45f6c9a81e74bcc29bf44e`.
+  GMS only grants the account APIs to Google's own signature. The ad-block
+  design never re-signed the installed copy: it installs the Google-signed base
+  and bind-mounts `base-labca.apk` over it, so PackageManager keeps reporting
+  the Google signature from install time.
+- Done: uninstalled the re-signed build, installed `yt-inspect\apk\base.apk`
+  (8,262,729 bytes, CN=ytandroidtv, SHA-1 61226bdb...) plus
+  `yt-inspect\apk\split_config.armeabi_v7a.apk` with `install-multiple`.
+  `pm path` + `stat` confirm 8,262,729 bytes, versionCode 530340320, 5.30.340.
+  The sign-in flow now reaches the GMS account screen and no
+  `GoogleCertificatesRslt` line appears in logcat. `yt_adblock.sh` STOCK_SIZE is
+  back to 8262729.
+- Launcher fix: Play Store was never missing, but it sat in the TOOLS section,
+  below the fold and dim until the line was shown; after YouTube and Spotify
+  were used it also fell off the first screen of Recents. `FAVOURITES` is now a
+  real first section (`G_FAV = -1`, "Favoris" / "Favourites") and those apps no
+  longer repeat in their old section. Launcher rebuilt (3.3, versionCode 6) and
+  installed; the Recents row now opens with Play Store in view.
+- Still blocked: the per-uid ad blocker has no working certificate. The CA and
+  leaf private keys were never committed (`*.key` is in `.gitignore`) and are
+  not on this PC, so `yt-adblock.ps1 deploy` fails pushing
+  `yt-inspect\proxy\certs3\leaf.key` and the proxy cannot start. A new CA + leaf
+  and a rebuilt `base-labca.apk` are needed before the blocker can run.
+- Next: verify the FAVOURITES row on the TV, then either rebuild the CA or leave
+  the blocker off.

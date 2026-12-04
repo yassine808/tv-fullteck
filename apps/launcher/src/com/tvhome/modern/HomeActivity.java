@@ -94,7 +94,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
     private static final int[] HDMI_IDS = {9, 10, 11};   // CVTE ids for HDMI 1..3 (see TvApi)
 
     /** Applications grid: sections, most useful first. */
-    static final int G_VIDEO = 0, G_MUSIC = 1, G_GAMES = 2, G_TOOLS = 3, G_SYSTEM = 4;
+    static final int G_FAV = -1, G_VIDEO = 0, G_MUSIC = 1, G_GAMES = 2, G_TOOLS = 3, G_SYSTEM = 4;
     private static final int GRID_COLS = 5, GRID_W = 300, GRID_GAP = 36, GRID_ROW = 169 + 64, GRID_HEAD = 64, GRID_Y = 168;
     private static final String[] VIDEO_HINTS = {"youtube.tv", "smarttube", "videomanager", "stremio", "netflix", "amazonvideo",
             "disney", "shahid", "iptv", "tivimate", "kodi", "vlc", "plex", "mxtech", "bein", "osn", "starz", "twitch",
@@ -715,10 +715,10 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
         heads.clear();
         headY.clear();
         float y = GRID_Y;
-        int g = -1, col = 0;
+        int g = Integer.MIN_VALUE, col = 0;
         for (Tile t : apps) {
             if (t.group != g) {
-                if (g >= 0) {
+                if (g != Integer.MIN_VALUE) {
                     y += GRID_ROW;   // close the previous section's last row
                 }
                 g = t.group;
@@ -909,6 +909,9 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
     /** Which section of the Applications grid an app belongs to (useful first). */
     private static int group(String pkg, ApplicationInfo ai) {
+        if (Arrays.asList(FAVOURITES).contains(pkg)) {
+            return G_FAV;   // pinned first: Play Store, YouTube, Spotify must not need a scroll
+        }
         String p = pkg.toLowerCase(Locale.ROOT);
         int cat = Build.VERSION.SDK_INT >= 26 && ai != null ? ai.category : -1;
         if (hasAny(p, MUSIC_HINTS) || cat == ApplicationInfo.CATEGORY_AUDIO) {
@@ -932,6 +935,7 @@ public class HomeActivity extends Activity implements Choreographer.FrameCallbac
 
     private static String groupName(int g) {
         switch (g) {
+            case G_FAV: return L.t("Favoris", "Favourites");
             case G_VIDEO: return L.t("Vidéo et streaming", "Video and streaming");
             case G_MUSIC: return L.t("Musique", "Music");
             case G_GAMES: return L.t("Jeux", "Games");
