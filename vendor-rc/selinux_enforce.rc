@@ -1,10 +1,10 @@
 # [fw-audit 2026-11-28] Kernel cmdline forces androidboot.selinux=permissive.
-# Switch to enforcing 60 s after boot completes (after vendor boot scripts,
-# battery_fix and playstore_guard have started). Tested: home, volume, input
-# menu, picture settings, YouTube playback, scrcpy, adb root all work.
-# Known denials: system_app read factorydata (block_device), search sysfs_net.
-# Revert: delete this file + /system/bin/selinux_enforce.sh and reboot,
-# or `adb shell setenforce 0` (until next reboot).
+# Enforcing was tried on 2026-11-28 and reverted the same day: the vendor policy
+# is incomplete (Bluetooth hal_bluetooth denied /dev/atbm_ioctl, TV-API
+# crash-loop), so this service keeps SELinux permissive and only remounts /
+# read-only and fixes the /data/hoteldata label. See docs/FIRMWARE-AUDIT.md,
+# round 10.
+# Revert: delete this file + /system/bin/selinux_enforce.sh and reboot.
 service selinux_enforce /system/bin/sh /system/bin/selinux_enforce.sh
     class late_start
     user root

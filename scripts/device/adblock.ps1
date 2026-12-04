@@ -102,6 +102,12 @@ function Unmount-Hosts {
 }
 
 function Do-Status {
+    $prev = $ErrorActionPreference; $ErrorActionPreference = 'SilentlyContinue'
+    try { $state = ((& $Adb -s $Serial get-state 2>&1) -join ' ').Trim() } finally { $ErrorActionPreference = $prev }
+    if ($state -ne 'device') {
+        Write-Host "adblock: TV not reachable at $Serial (adb state '$state')"
+        exit 2
+    }
     if (-not (Sh "ls $Bin 2>/dev/null")) {
         Write-Host 'adblock: not installed on the TV'
         Write-Host ("hosts.adblock: " + (Sh "ls -l $On 2>/dev/null"))

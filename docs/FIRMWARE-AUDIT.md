@@ -69,8 +69,9 @@ an accident. Options, least to most disruptive:
 - When work on the TV is done: `adb shell setprop persist.adb.tcp.port ""` and
   turn off network debugging in Developer options (re-enable from the TV menu
   when needed).
-- Keep ADB but only on the direct cable: the TV already accepts the static
-  `192.168.42.2` link from the README; ADB over Wi-Fi can then be dropped.
+- Keep ADB but only while working, from a trusted LAN: this unit's USB sockets
+  are host-only (USB-A), so there is no direct-cable ADB link (AGENTS.md section 2);
+  ADB is Wi-Fi only.
 - Put the TV on an isolated SSID / guest VLAN on the router.
 
 ## 2. `cvte.at_sudo` — root command service — high

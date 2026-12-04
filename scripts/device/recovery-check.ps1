@@ -6,7 +6,13 @@
 #   powershell -File scripts\device\recovery-check.ps1 -Fix -IncludeData
 #   powershell -File scripts\device\recovery-check.ps1 -Serial 18D1:D001
 #
-# Why USB and not the network: in recovery the TV's own gadget comes up as
+# NOT REACHABLE ON THIS UNIT (2026-12-01): the TV's USB sockets are USB-A host
+# ports, so it can never enumerate as a USB device and 18D1:D001 cannot appear.
+# docs\RECOVERY.md section 0 records the measurement. This script is kept as
+# procedure for a board that has a device port; on this set the remaining doors
+# are the FAT32 vendor upgrade stick and the UART console (RECOVERY.md 4/5).
+#
+# Why USB and not the network: in recovery a USB device port comes up as
 # Google 18D1:D001 for adb and 18D1:4EE0 for fastboot, both taken from
 # ro.recovery.usb.vid / adb.pid / fastboot.pid inside images\recovery.img.
 # No DHCP, no Wi-Fi, no cable to a router. On a normal boot the vendor sets
@@ -45,9 +51,17 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path   # repo root: scripts live in scripts\<group>\
-$adb = Join-Path $root '..\tools\platform-tools\adb.exe'        # D:\Projects\tools, one level above the repo
-$fastboot = Join-Path $root '..\tools\platform-tools\fastboot.exe'
-if (-not (Test-Path $adb)) { throw "adb not found at $adb" }
+$adbCandidates = @(
+    (Join-Path $root '..\tools\platform-tools\adb.exe'),        # D:\Projects\tools, one level above the repo
+    (Join-Path $root '..\tools\android-sdk\platform-tools\adb.exe')
+)
+$adb = $adbCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $adb) { throw "adb not found (looked in: $($adbCandidates -join ', '))" }
+$fastbootCandidates = @(
+    (Join-Path $root '..\tools\platform-tools\fastboot.exe'),
+    (Join-Path $root '..\tools\android-sdk\platform-tools\fastboot.exe')
+)
+$fastboot = $fastbootCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
 
 function Sh {
     param([string]$Cmd)
@@ -80,7 +94,9 @@ if (-not $Serial) {
     & $adb devices
     Write-Host ''
     Write-Host 'no adb device.' -ForegroundColor Yellow
-    if (Test-Path $fastboot) {
+    Write-Host 'On this unit that is expected: its USB sockets are USB-A host ports, so' -ForegroundColor Yellow
+    Write-Host '18D1:D001 cannot appear however the TV is started (docs\RECOVERY.md section 0).' -ForegroundColor Yellow
+    if ($fastboot -and (Test-Path $fastboot)) {
         $fb = (& $fastboot devices 2>&1 | Out-String).Trim()
         if ($fb) {
             Write-Host 'fastboot sees:' -ForegroundColor Cyan
@@ -93,8 +109,9 @@ if (-not $Serial) {
             Write-Host 'Nothing is flashed by this script. Reboot the TV (power-cycle) after choosing.'
         } else {
             Write-Host 'fastboot sees nothing either.'
-            Write-Host 'Plug the TV into the PC with a data cable, then hold its power button'
-            Write-Host 'while plugging the TV into the wall (CVT_EN_RECOVERY_BY_LONGPRESS=1).'
+            Write-Host 'On this unit 18D1:4EE0 cannot appear either: USB-A host ports, not a device port.'
+            Write-Host 'docs\RECOVERY.md section 4 lists the doors that remain: a FAT32 stick with the'
+            Write-Host 'vendor allupgrade_*.bin, or the UART console at ttyAMA0 115200 (section 5).'
         }
     }
     exit 2

@@ -15,8 +15,12 @@ param(
 )
 
 $ErrorActionPreference = "Continue"
-$adb = Join-Path $PSScriptRoot '..\..\..\tools\platform-tools\adb.exe'
-if (-not (Test-Path $adb)) { Write-Host "adb not found at $adb"; exit 1 }
+$adbCandidates = @(
+    (Join-Path $PSScriptRoot '..\..\..\tools\platform-tools\adb.exe'),
+    (Join-Path $PSScriptRoot '..\..\..\tools\android-sdk\platform-tools\adb.exe')
+)
+$adb = $adbCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $adb) { throw "adb not found (looked in: $($adbCandidates -join ', '))" }
 
 function Dev([string]$cmd) {
     & $adb -s $Serial shell $cmd 2>&1

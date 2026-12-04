@@ -21,6 +21,9 @@
 #   3. otherwise it prints what both tools see and exits 2.
 # A cable into a normally-booted TV gives no adb: the vendor sets
 # sys.usb.adb.disabled=1 (meta\getprop.txt), so recovery is the USB door.
+# On this unit the USB sockets are USB-A host ports, so neither USB door can
+# appear (docs\RECOVERY.md section 0); -List, -VerifyOnly and the sealed-image
+# checks are the parts that still apply here.
 #
 # Verification limits, stated so nobody reads a green line into a fastboot write:
 #   adb    : dd, sync, then sha256sum of the partition node (by-name, or the
@@ -65,8 +68,16 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root     = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path   # repo root: scripts live in scripts\<group>\
-$adb      = Join-Path $root '..\tools\platform-tools\adb.exe'
-$fastboot = Join-Path $root '..\tools\platform-tools\fastboot.exe'
+$adbCandidates = @(
+    (Join-Path $root '..\tools\platform-tools\adb.exe'),        # D:\Projects\tools, one level above the repo
+    (Join-Path $root '..\tools\android-sdk\platform-tools\adb.exe')
+)
+$adb = $adbCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+$fastbootCandidates = @(
+    (Join-Path $root '..\tools\platform-tools\fastboot.exe'),
+    (Join-Path $root '..\tools\android-sdk\platform-tools\fastboot.exe')
+)
+$fastboot = $fastbootCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
 $metaDir  = Join-Path $root 'meta'
 $imgDir   = Join-Path $root 'images'
 $classB   = @('system', 'vendor', 'product', 'odm', 'cdata', 'userdata')
@@ -75,7 +86,7 @@ $mountPoint = @{
     cdata = '/cdata'; cache = '/cache'; metadata = '/metadata'; userdata = '/data'
 }
 
-if (-not (Test-Path $adb)) { throw "adb not found at $adb" }
+if (-not $adb) { throw "adb not found (looked in: $($adbCandidates -join ', '))" }
 
 $script:logPath = $null
 $script:manifests = @()
@@ -366,6 +377,7 @@ function Invoke-VerifyOnly {
 
 # ------------------------------------------------------------- transports ----
 function Get-AdbDevices {
+    $ErrorActionPreference = 'Continue'   # adb writes warnings to stderr; Stop would abort on them
     & $adb start-server 2>&1 | Out-Null
     $raw = (& $adb devices 2>&1 | Out-String)
     $list = @()
@@ -378,7 +390,8 @@ function Get-AdbDevices {
 }
 
 function Get-FastbootRaw {
-    if (-not (Test-Path $fastboot)) { return @() }
+    $ErrorActionPreference = 'Continue'   # fastboot writes warnings to stderr; Stop would abort on them
+    if (-not $fastboot -or -not (Test-Path $fastboot)) { return @() }
     $raw = (& $fastboot devices -l 2>&1 | Out-String)
     $lines = @()
     foreach ($line in ($raw -split "`r?`n")) {
@@ -454,6 +467,7 @@ function Get-AdbTarget {
 
 function Adb-Sh {
     param([string]$SerialArg, [string]$Command)
+    $ErrorActionPreference = 'Continue'   # adb writes warnings to stderr; Stop would abort on them
     $out = & $adb -s $SerialArg shell $Command 2>&1
     return (($out | Out-String).TrimEnd())
 }
@@ -518,6 +532,7 @@ function Get-DeviceBytes {
 
 function Get-FastbootBytes {
     param([string]$SerialArg, [string]$Name)
+    $ErrorActionPreference = 'Continue'   # fastboot writes warnings to stderr; Stop would abort on them
     $out = (& $fastboot -s $SerialArg "getvar:partition-size:$Name" 2>&1 | Out-String)
     if ($out -match '(?im)partition-size(?::[^:\r\n]+)?:\s*(0x[0-9a-fA-F]+|\d+)') {
         $v = $Matches[1]
@@ -529,6 +544,7 @@ function Get-FastbootBytes {
 
 function Assert-FastbootBoard {
     param([string]$SerialArg)
+    $ErrorActionPreference = 'Continue'   # fastboot writes warnings to stderr; Stop would abort on them
     $out = (& $fastboot -s $SerialArg 'getvar:product' 2>&1 | Out-String)
     if ($out -notmatch '(?im)^\s*product:\s*(\S+)') {
         Fail "fastboot getvar:product returned no product; refusing to flash a device that does not identify itself. Output: $($out.Trim())"
@@ -672,6 +688,7 @@ function Write-AdbImage {
 
 function Write-FastbootImage {
     param([string]$SerialArg, [string]$Name, [string]$Path)
+    $ErrorActionPreference = 'Continue'   # fastboot writes progress to stderr; Stop would abort on it
     Say "flash $Name with fastboot..." 'Cyan'
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
     $out = (& $fastboot -s $SerialArg flash $Name $Path 2>&1 | Out-String)
@@ -770,7 +787,7 @@ $localHash = (Get-FileHash -Path $imgPath -Algorithm SHA256).Hash.ToLower()
 $sw.Stop()
 
 if ($AllowUnsealed) {
-    $preDir = (Join-Path $root 'backups\pre-flash').ToLower()
+    $preDir = (Join-Path $root 'backups\pre-flash').ToLower() + '\'
     if (-not $imgPath.ToLower().StartsWith($preDir)) {
         Fail "-AllowUnsealed only accepts a file under backups\pre-flash\; got $imgPath"
     }
@@ -812,14 +829,15 @@ if (-not $fbSerial -and -not $adbSerial) {
     Say ''
     Say 'adb devices:' 'Cyan'
     Say ((& $adb devices 2>&1 | Out-String).TrimEnd())
-    if (Test-Path $fastboot) {
+    if ($fastboot -and (Test-Path $fastboot)) {
         Say 'fastboot devices -l:' 'Cyan'
         Say ((& $fastboot devices -l 2>&1 | Out-String).TrimEnd())
     }
     Say ''
     Say 'Expected: 18D1:D001 (adb, recovery) or 18D1:4EE0 (fastboot).'
-    Say 'Connect a data cable, then hold the TV power button while plugging the TV into the wall.'
-    Say 'If neither appears, docs\RECOVERY.md has the next door (vendor USB upgrade).'
+    Say 'On this unit neither can appear: its USB sockets are USB-A host ports, so it can'
+    Say 'never enumerate as a USB device (docs\RECOVERY.md section 0). A data cable cannot'
+    Say 'reach recovery here; section 4 lists the vendor USB-stick upgrade and the UART console.'
     exit 2
 }
 
@@ -907,17 +925,18 @@ if (-not $devHash) {
     if ($transport -eq 'fastboot') {
         Say 'WRITTEN, NOT VERIFIED.' 'Yellow'
         Say 'fastboot cannot read a partition back and no recovery adb is present.'
-        Say 'Get into recovery (power-cycle, hold the power button) until adb sees 18D1:D001, then run:'
+        Say 'On a board with a USB device port: get into recovery until adb sees 18D1:D001, then run:'
         Say ("  adb -s 18D1:D001 shell sha256sum /dev/block/by-name/{0}" -f $rec.Partition)
         if ($rec.Node) {
             Say ("  # if by-name is absent: adb -s 18D1:D001 shell sha256sum /dev/block/{0}" -f $rec.Node)
         }
-        Say ("  expected: {0}" -f $rec.Sha)
+        Say ("  expected: {0}" -f $localHash)
+        Say 'This unit has USB-A host ports, so that door cannot open (docs\RECOVERY.md section 0).'
         Say 'Exit 0 is the only result that means verified; this run switched the partition and nothing more.'
     } else {
         Say 'WRITTEN, NOT VERIFIED: sha256sum is missing in this recovery.' 'Yellow'
         Say ("Run from another shell: adb -s {0} shell sha256sum {1}" -f $adbSerial, $devPath)
-        Say ("expected: {0}" -f $rec.Sha)
+        Say ("expected: {0}" -f $localHash)
     }
     Say ''
     Show-Revert $rec $dump $transport $fbSerial
@@ -925,8 +944,8 @@ if (-not $devHash) {
 }
 
 Say ("device sha256: {0}" -f $devHash)
-if ($devHash -eq $rec.Sha) {
-    Say "VERIFIED: $($rec.Partition) matches the sealed image $($rec.Sha)" 'Green'
+if ($devHash -eq $localHash) {
+    Say "VERIFIED: $($rec.Partition) read back matches $localHash" 'Green'
     Say ''
     Show-Revert $rec $dump $transport $fbSerial
     Say ''
@@ -934,7 +953,7 @@ if ($devHash -eq $rec.Sha) {
     exit 0
 }
 
-Say ("MISMATCH: device {0}, expected {1}" -f $devHash, $rec.Sha) 'Red'
+Say ("MISMATCH: device {0}, expected {1}" -f $devHash, $localHash) 'Red'
 Say 'The write did not land as sealed. Re-run the same command; if it fails again, stop and read docs\RECOVERY.md.'
 Show-Revert $rec $dump $transport $fbSerial
 exit 2

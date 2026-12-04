@@ -31,7 +31,11 @@ $ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
 $adb  = Join-Path $root '..\tools\platform-tools\adb.exe'
-if (-not (Test-Path $adb)) { throw "adb not found at $adb" }
+if (-not (Test-Path $adb)) {
+    $adbSdk = Join-Path $root '..\tools\android-sdk\platform-tools\adb.exe'
+    if (Test-Path $adbSdk) { $adb = $adbSdk }
+    else { throw "adb not found at $adb or $adbSdk" }
+}
 $prevDir = '/data/local/tmp/apply-prev'
 
 function Sh([string]$Cmd) {
@@ -223,10 +227,12 @@ if ($Reboot) {
     Adb reboot | Out-Null
     Start-Sleep -Seconds 20
     $deadline = (Get-Date).AddSeconds(180)
+    $booted = $false
     while ((Get-Date) -lt $deadline) {
-        if ((Wait-Device 10) -and (Sh 'getprop sys.boot_completed') -eq '1') { break }
+        if ((Wait-Device 10) -and (Sh 'getprop sys.boot_completed') -eq '1') { $booted = $true; break }
         Start-Sleep -Seconds 3
     }
+    if (-not $booted) { throw "TV did not finish booting within 180 s after the reboot (adb $Serial); check it before re-running" }
     Start-Sleep -Seconds 15
     $needReboot = $false
 }

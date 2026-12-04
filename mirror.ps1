@@ -29,7 +29,11 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $adb = Join-Path $root '..\tools\platform-tools\adb.exe'
-if (-not (Test-Path $adb)) { throw "adb not found at $adb (expected D:\Projects\tools\platform-tools\adb.exe)" }
+if (-not (Test-Path $adb)) {
+    $adbSdk = Join-Path $root '..\tools\android-sdk\platform-tools\adb.exe'
+    if (Test-Path $adbSdk) { $adb = $adbSdk }
+    else { throw "adb not found at $adb or $adbSdk" }
+}
 
 function Sh([string]$Cmd) {
     $p = $ErrorActionPreference; $ErrorActionPreference = 'SilentlyContinue'
@@ -40,8 +44,13 @@ function Sh([string]$Cmd) {
 function Wait-Device([string]$Id, [int]$Seconds) {
     $deadline = (Get-Date).AddSeconds($Seconds)
     do {
-        & $adb connect $Id 2>&1 | Out-Null
-        $st = ((& $adb -s $Id get-state 2>&1 | ForEach-Object { "$_" }) -join '').Trim()
+        # adb writes "device not found" to stderr; under 'Stop' that would throw
+        # in PS 5.1, aborting the LAN search before it ever scans.
+        $p = $ErrorActionPreference; $ErrorActionPreference = 'SilentlyContinue'
+        try {
+            & $adb connect $Id 2>&1 | Out-Null
+            $st = ((& $adb -s $Id get-state 2>&1 | ForEach-Object { "$_" }) -join '').Trim()
+        } finally { $ErrorActionPreference = $p }
         if ($st -eq 'device') { return $true }
         Start-Sleep -Seconds 2
     } while ((Get-Date) -lt $deadline)
@@ -65,7 +74,8 @@ function Find-Tv {
     $probes | ForEach-Object { $_.Client.Close() }
     foreach ($h in $open) {
         $id = "${h}:5555"
-        if ((Wait-Device $id 6) -and ((& $adb -s $id shell getprop ro.product.model 2>&1 | ForEach-Object { "$_" }) -join '').Trim() -eq 'SMART_TV') {
+        $script:device = $id
+        if ((Wait-Device $id 6) -and (Sh 'getprop ro.product.model') -eq 'SMART_TV') {
             return $id
         }
     }

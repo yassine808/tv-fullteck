@@ -44,8 +44,12 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path   # repo root: scripts live in scripts\<group>\
 
-$adb = Join-Path $root '..\tools\platform-tools\adb.exe'
-if (-not (Test-Path $adb)) { Write-Host "adb not found at $adb" -ForegroundColor Red; exit 1 }
+$adbCandidates = @(
+    (Join-Path $root '..\tools\platform-tools\adb.exe'),
+    (Join-Path $root '..\tools\android-sdk\platform-tools\adb.exe')
+)
+$adb = $adbCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $adb) { throw "adb not found (looked in: $($adbCandidates -join ', '))" }
 
 $projPkg     = 'com.spocky.projengmenu'
 $projHome    = 'com.spocky.projengmenu/.ui.home.MainActivity'
@@ -108,7 +112,7 @@ function Show-Status {
     $state = Get-BridgeState
     Write-Host ("bridge {0} ({1})" -f $bridgePkg, $state)
     if ($state -ne 'absent') {
-        $prio = (Sh "cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | grep -B1 '$bridgeHome' | head -1").Trim()
+        $prio = (Sh "cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.HOME | grep -B1 '$bridgeHome' | head -1").Trim()
         if ($prio) { Write-Host ("       {0}" -f $prio) }
     }
 

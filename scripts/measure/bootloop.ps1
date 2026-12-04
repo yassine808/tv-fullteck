@@ -9,7 +9,11 @@ param(
 )
 $ErrorActionPreference = 'Continue'
 $adb = Join-Path $PSScriptRoot '..\..\..\tools\platform-tools\adb.exe'
-if (-not (Test-Path $adb)) { Write-Host "adb not found at $adb"; exit 1 }
+if (-not (Test-Path $adb)) {
+    $adbSdk = Join-Path $PSScriptRoot '..\..\..\tools\android-sdk\platform-tools\adb.exe'
+    if (Test-Path $adbSdk) { $adb = $adbSdk }
+    else { Write-Host "adb not found at $adb or $adbSdk"; exit 1 }
+}
 $s   = $Serial
 $out = Join-Path $PSScriptRoot '..\..\bench\boot-runs.csv'
 $header = 'tag,run,start,preload_end,pms_ready,ams_ready,enable_screen,anim_done,launcher_ms'
@@ -18,6 +22,16 @@ if ((-not (Test-Path $out)) -or ((Get-Item $out).Length -eq 0)) {
 }
 
 function Csv([string]$v) { '"' + $v.Replace('"', '""') + '"' }
+
+# adb -s host:port does not auto-connect. Without this check the first reboot
+# fails, the poll below connects to the TV still running its previous boot,
+# sees boot_completed=1 and records a run that never happened.
+& $adb connect $s 2>$null | Out-Null
+$state = ((& $adb -s $s get-state 2>$null) -join '').Trim()
+if ($state -ne 'device') {
+    Write-Host "ERROR: no adb device at $s (get-state: '$state'); connect the TV before measuring"
+    exit 1
+}
 
 $good = 0   # runs that returned a wm_boot_animation_done mark
 for ($i = 1; $i -le $Count; $i++) {

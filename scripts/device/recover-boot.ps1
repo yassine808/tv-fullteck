@@ -41,8 +41,12 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path   # repo root: scripts live in scripts\<group>\
-$adb = Join-Path $root '..\tools\platform-tools\adb.exe'   # D:\Projects\tools, one level above the repo
-if (-not (Test-Path $adb)) { throw "adb not found at $adb" }
+$adbCandidates = @(
+    (Join-Path $root '..\tools\platform-tools\adb.exe'),          # D:\Projects\tools, one level above the repo
+    (Join-Path $root '..\tools\android-sdk\platform-tools\adb.exe')
+)
+$adb = $adbCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $adb) { throw "adb not found (looked in: $($adbCandidates -join ', '))" }
 
 $script:Serial = $Serial
 
