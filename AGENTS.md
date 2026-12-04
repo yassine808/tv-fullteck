@@ -25,7 +25,10 @@ in git at commit `5849890` and the guide must keep linking it.
    (`E:\images`) on 2026-12-01 and hashed one by one against `meta\SHA256SUMS.txt`.
    They are still outside git by size, so keep an offline copy: if they vanish
    again, `/system`, `/vendor`, `/product`, `/data` and `/cdata` have **no image to
-   fall back on** and `verify.ps1` exits 2.
+   fall back on** and `verify.ps1` exits 2. **They vanished again: on 2026-12-04
+   `images\` held 51 files (0.72 GB) and `verify.ps1` printed `verified: 51
+   corrupt: 0 missing: 5`, exit 2.** Copy the five back from the stick before
+   trusting a restore.
 2. **The device is read-only by default.** `getprop`, `dumpsys`, `logcat`, `ls`,
    `pm list packages`, `ip addr` are fine. Writes — `dd`, `pm uninstall`,
    `setprop`, `cmd package`, `/system` or `/cdata` edits, `reboot` — only when the
@@ -67,12 +70,17 @@ in git at commit `5849890` and the guide must keep linking it.
   Run `adb devices` first, then pass `-Serial` where the script supports it. Do
   not assume either address; the lease can change again.
 - The adb binary is `..\tools\platform-tools\adb.exe`
-  (`D:\Projects\tools\platform-tools\adb.exe`). The fallback several scripts
-  hardcode, `C:\Tools\android-re\sdk\platform-tools\adb.exe`, **does not exist on
-  this machine** — `C:\Tools` is absent entirely. Trust `..\tools`.
-- `adb root` is needed for `dd`, `/system`, `/cdata`. SELinux is permissive at
-  boot and flips to **enforcing 60 s later** (`vendor-rc\selinux_enforce.*`) —
-  do privileged work early, or account for the flip.
+  (`D:\Projects\tools\platform-tools\adb.exe`); **that folder is absent on this
+  machine**, where the copy is `..\tools\android-sdk\platform-tools\adb.exe`
+  (`D:\Projects\tools\android-sdk\platform-tools\adb.exe`). `apply-tv.ps1` and
+  `mirror.ps1` try both. The old fallback
+  `C:\Tools\android-re\sdk\platform-tools\adb.exe` **does not exist either** —
+  `C:\Tools` is absent entirely. Trust `..\tools`.
+- `adb root` is needed for `dd`, `/system`, `/cdata`. SELinux stays
+  **permissive** (vendor default; enforcing was tried on 2026-11-28 and reverted
+  the same day, see `docs\FIRMWARE-AUDIT.md` round 10). The
+  `vendor-rc\selinux_enforce.*` service only remounts `/` read-only 60 s after
+  boot and fixes the `/data/hoteldata` label.
 - `/system` (`mmcblk0p42`) is **ext4, mounted rw**, and `adb remount` works. Edits
   persist across reboot; a firmware flash wipes them.
 
@@ -88,7 +96,7 @@ but every usage line below is written relative to the root.
 # Backup / integrity
 powershell -File scripts\backup\backup.ps1 -Phase critical   # critical | system | userdata | meta | all
 powershell -File scripts\backup\backup.ps1 -Phase critical -Only misc
-powershell -File scripts\backup\backup.ps1 -Phase system -Serial 192.168.42.2:5555
+powershell -File scripts\backup\backup.ps1 -Phase system -Serial 192.168.1.45:5555
 powershell -File scripts\backup\verify.ps1                   # re-hash all 56 images vs manifests
 powershell -File scripts\backup\watch.ps1                    # live TUI progress (read-only)
 powershell -File scripts\backup\progress.ps1                 # same data as a GUI window
@@ -174,9 +182,9 @@ No Gradle anywhere. Every app builds with `javac --release 8` → `d8` → `aapt
 
 | Tool | Path |
 |---|---|
-| JDK 21 | `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot` — installed (every app built with it on 2026-11-30). Each `build.ps1` uses `JAVA_HOME` first and falls back to this path. |
+| JDK 21 | `C:\Android\jdk-21.0.13+9` - installed, and the JDK every app builds with here. Each `build.ps1` tries `JAVA_HOME` first, then this path, then the old `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot`, which is **absent** on this machine; no exported `JAVA_HOME` is needed. |
 | build-tools | `D:\Projects\tools\android-sdk\build-tools\35.0.0` (34.0.0 also present). The `C:\Tools\android-re\sdk\...` path the scripts hardcode is dead. |
-| `android.jar` | `D:\Projects\tools\android-sdk\platforms\android-34\android.jar` — android-34 is the only platform installed, so `homebridge` has no android-35 jar to compile against on this machine. |
+| `android.jar` | `D:\Projects\tools\android-sdk\platforms\android-34\android.jar` — every `build.ps1` compiles against android-34; `android-37.0` is also installed but unused. |
 
 | App | Build | Notes |
 |---|---|---|
@@ -205,10 +213,11 @@ passwords; do not reuse them for anything real.
 - `param(...)` block next, with defaults for `-Serial`.
 - `$ErrorActionPreference = 'Stop'` for scripts that must not half-run,
   `'Continue'` for audit/measurement scripts that should keep going.
-- Resolve adb as `Join-Path $PSScriptRoot '..\tools\platform-tools\adb.exe'`. Do
-  not reintroduce the old `C:\Tools\android-re\sdk\platform-tools\adb.exe`
-  fallback — `C:\Tools` does not exist on this machine, so the fallback silently
-  points `$adb` at nothing.
+- Resolve adb as `Join-Path $PSScriptRoot '..\tools\platform-tools\adb.exe'`,
+  falling back to `..\tools\android-sdk\platform-tools\adb.exe` when the first is
+  absent (the case on this machine). Do not reintroduce the old
+  `C:\Tools\android-re\sdk\platform-tools\adb.exe` fallback — `C:\Tools` does not
+  exist on this machine, so the fallback silently points `$adb` at nothing.
 - Keep `.ps1` files ASCII, or UTF-8 **with BOM** when a script must carry French UI
   strings (Windows PowerShell 5.1 reads a BOM-less file as ANSI). CI enforces this.
   Formerly: "Keep `.ps1` files ASCII." `cleanup-pass2.ps1` already has mojibake from a
@@ -322,9 +331,9 @@ names are the plain words below; run the same script locally before pushing:
 |---|---|---|---|
 | 1 | `apps` | `ANDROID_HOME=D:/Projects/tools/android-sdk bash scripts/ci/build-apps.sh` | launcher, homebridge or the screensaver no longer compiles/links/signs, or a manifest names an activity/service/provider/receiver class that was not compiled (an install that would crash on launch) |
 | 2 | `updater` | `python scripts\ci\check-updater.py` | the launcher self-update stops working: `Updater.java` and `release.ps1` disagree on the repo slug, tag prefix, asset names or `update.json` keys; `tvhome.apk` is not signed by `debug.keystore` (the update would fail `INSTALL_FAILED_UPDATE_INCOMPATIBLE`); the committed APK is not the version `build.ps1` links; the APK is over `MAX_APK`; the receiver, its action or `REQUEST_INSTALL_PACKAGES` is gone; `vendor-rc/hosts.blocklist` blocks a GitHub host |
-| 3 | `powershell` | `powershell -File scripts\ci\check-powershell.ps1` | a `.ps1` does not parse; has non-ASCII without a UTF-8 BOM; a script under `scripts\` or `apps\` lacks its header comment or uses the dead `C:\Tools\android-re` path |
+| 3 | `powershell` | `powershell -File scripts\ci\check-powershell.ps1` | a `.ps1` does not parse; has non-ASCII without a UTF-8 BOM; a maintained script (`scripts\`, `apps\`, `wallpapers\`, the repo root) lacks its header comment or uses the dead `C:\Tools\android-re` path |
 | 4 | `device` | `bash scripts/ci/check-device-scripts.sh` | a device `.sh`/`.rc` has CRLF; a `vendor-rc` script lacks `#!/system/bin/sh` or fails `sh -n` / shellcheck errors; an init service runs a script with no copy in the repo |
-| 5 | `hygiene` | `BASE=<old commit> bash scripts/ci/check-hygiene.sh` | a tracked file is over 95 MB; a private key or a held-back credential dump is tracked; README.md no longer links the archived engineering log; a tracked `images\` file no longer matches `meta\SHA256SUMS.txt` |
+| 5 | `hygiene` | `bash scripts/ci/check-hygiene.sh` | a tracked file is over 95 MB; a private key or a held-back credential dump is tracked; README.md no longer links the archived engineering log; a tracked `images\` file no longer matches `meta\SHA256SUMS.txt` |
 | 6 | `secrets` | `bash scripts/ci/check-secrets.sh` | any line ever added, on any branch, matches a private key, Google OAuth token or session cookie, GitHub/AWS/Slack/Stripe/OpenAI-style key or Wi-Fi key; or any commit ever added a `.env` |
 
 The builds in CI are signed with a throwaway key generated per run; the lab

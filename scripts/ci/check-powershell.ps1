@@ -7,10 +7,13 @@ Set-Location $root
 
 # Known, documented exception (AGENTS.md section 6): mojibake from an old cp1252 round trip.
 $asciiExempt = @('scripts/device/cleanup-pass2.ps1')
-# The rules on headers and adb paths apply to maintained scripts; yt-patch\ holds scratch probes.
-$maintained = '^(scripts|apps)/'
+# The rules on headers and adb paths apply to maintained scripts; yt-patch\ and
+# yt-inspect\probe hold scratch probes. The repo-root entry points (apply-tv.ps1,
+# mirror.ps1) are maintained too, so they are covered.
+$maintained = '^(scripts|apps|wallpapers)/|^[^/]+\.ps1$'
 
 $files = @(git ls-files '*.ps1')
+if (-not $files.Count) { 'FAIL git ls-files found no .ps1 files (sparse checkout or wrong repo?)'; exit 1 }
 $fail = New-Object System.Collections.Generic.List[string]
 foreach ($f in $files) {
     $path = Join-Path $root $f
@@ -40,7 +43,7 @@ foreach ($f in $files) {
         }
         # this checker itself names the rule, so it is the one file allowed to contain the text
         if ($f -ne 'scripts/ci/check-powershell.ps1' -and $text -match 'C:\\Tools\\android-re') {
-            $fail.Add("$f : uses the dead C:\Tools\android-re path; resolve adb as ..\tools\platform-tools\adb.exe")
+            $fail.Add("$f : uses the dead C:\Tools\android-re path; resolve adb as ..\tools\platform-tools\adb.exe (or ..\tools\android-sdk\platform-tools\adb.exe)")
         }
     }
 }

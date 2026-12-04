@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# CI check 1 (apps): build every app with the same chain as its build.ps1 (aapt2 -> javac -> d8 ->
-# zipalign -> apksigner), then prove each manifest component exists in the compiled code.
+# CI check 1 (apps): build the shipped apps with the same chain as their build.ps1
+# (aapt2 -> javac -> d8 -> zipalign -> apksigner), then prove each manifest component
+# exists in the compiled code. Covers launcher, homebridge, tv-sources-app and the
+# bootvideo generator; apps/tv-hdmi-tiles has its own build.ps1 and is not built here.
 # Signs with a throwaway CI key; nothing here touches the TV or the lab keys.
 # Usage: ANDROID_HOME=/path/to/sdk scripts/ci/build-apps.sh        (Linux or Git Bash)
 set -euo pipefail

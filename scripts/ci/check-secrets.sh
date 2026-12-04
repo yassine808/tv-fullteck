@@ -9,6 +9,13 @@ ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT"
 fail=0
 
+# A shallow checkout silently scans only the fetched commits, so the scan would
+# pass without ever looking at the history it exists to protect.
+if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = "true" ]; then
+  echo "FAIL shallow clone: the history scan needs full history (actions/checkout fetch-depth: 0)"
+  exit 1
+fi
+
 # name|regex  (POSIX ERE). Google API keys (AIza...) are not listed: YouTube ships its public
 # web keys inside its own JavaScript, which the traffic dumps contain by design.
 RULES='private key|-----BEGIN (RSA |EC |DSA |OPENSSH |ENCRYPTED |PGP )?PRIVATE KEY( BLOCK)?-----
@@ -33,6 +40,7 @@ fi
 
 echo "== credential shapes in every added line of every commit"
 commits=$(git rev-list --all | wc -l)
+[ "$commits" -gt 0 ] || { echo "FAIL no commits found to scan (shallow clone? the checkout needs fetch-depth 0)"; exit 1; }
 alt=$(printf '%s\n' "$RULES" | cut -d'|' -f2- | paste -sd'|' -)
 # -U0: only the changed lines; binary files (APKs, images, dex) are skipped by git as "Binary files differ"
 # -m: without it `git log -p` prints no diff at all for a merge commit, so a secret

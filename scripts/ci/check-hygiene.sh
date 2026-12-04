@@ -4,7 +4,7 @@
 #  - no private keys and none of the device credential dumps .gitignore holds back
 #  - README.md still links the archived engineering log (the pre-rewrite README)
 #  - the tracked partition images still match their seals in meta/SHA256SUMS.txt
-# Usage: BASE=<commit before the push> scripts/ci/check-hygiene.sh     (BASE defaults to HEAD~1)
+# Usage: scripts/ci/check-hygiene.sh        (read-only; scans the current tree)
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT"

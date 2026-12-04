@@ -12,7 +12,7 @@ This file is the map. The tools it names are already in the repo:
 | `scripts\device\recovery-check.ps1` | read-only diagnosis in USB recovery, plus `-Fix` (`e2fsck`) |
 | `scripts\device\flash-restore.ps1` | **writes** one sealed partition image (fastboot or recovery adb) |
 | `scripts\backup\verify.ps1` | re-hashes every image on disk against `meta\` |
-| `D:\Projects\tools\platform-tools\adb.exe`, `fastboot.exe` | the transports |
+| `D:\Projects\tools\android-sdk\platform-tools\adb.exe` + `fastboot.exe` | the transports (scripts also look in `..\tools\platform-tools`, absent on this machine) |
 
 Read the state of the restore point before you need it: `flash-restore.ps1 -List`
 and `-VerifyOnly` (section 7).
@@ -150,7 +150,9 @@ the bootargs partition, not in Android:
    operate: this build wipes `/data` and reboots by itself (section 0). Treat
    reaching it as "the TV will factory-reset itself now", because that is what
    `ro.recovery.autowipedata=1` plus a `recovery --wipe_data` BCB means.
-6. If a device port ever turns up, this is the command set:
+6. If a device port ever turns up, this is the command set (on this machine
+   `..\tools\platform-tools\` is absent; the binaries are under
+   `..\tools\android-sdk\platform-tools\`):
 
 ```powershell
 ..\tools\platform-tools\adb.exe devices
@@ -241,6 +243,8 @@ the strongest door available, because it writes the partitions that recovery
 cannot unmount (`/system` included).
 
 ### Action
+
+(On this machine use `..\tools\android-sdk\platform-tools\fastboot.exe`.)
 
 ```powershell
 ..\tools\platform-tools\fastboot.exe devices

@@ -13,6 +13,9 @@ bad() { echo "FAIL $*"; fail=1; }
 
 mapfile -t sh_files < <(git ls-files 'vendor-rc/*.sh' 'vendor-rc/*.sh.orig' 'yt-inspect/device/*.sh')
 mapfile -t rc_files < <(git ls-files 'vendor-rc/*.rc' 'yt-inspect/device/*.rc')
+if [ "${#sh_files[@]}" -eq 0 ] || [ "${#rc_files[@]}" -eq 0 ]; then
+  bad "git ls-files found no device scripts (sparse checkout or wrong repo?)"
+fi
 
 for f in "${sh_files[@]}" "${rc_files[@]}"; do
   if grep -q $'\r' "$f"; then bad "$f: CRLF line endings (the TV's sh would break)"; fi

@@ -76,20 +76,20 @@ is first copied to `/data/local/tmp/apply-prev/` on the TV, so the change can be
 |---|---|
 | **The TV** | Same model: `SMART_TV` / TV-E6W, Hi3751V570, Android 15, adb on port 5555 with root (`adb root` works, no prompt). Stock adbd on this model is already root. |
 | **A PC** | Windows, on the same LAN as the TV. |
-| **adb** | `D:\Projects\tools\platform-tools\adb.exe`. Every script in this repo expects that path. |
-| **Build tools** | JDK 21 (`C:\Program Files\Eclipse Adoptium\jdk-21...`) and Android build-tools 35.0.0 (`D:\Projects\tools\android-sdk\build-tools\35.0.0`). Only needed when the script builds the APKs; `-NoBuild` uses the ones already in the repo. |
+| **adb** | `D:\Projects\tools\platform-tools\adb.exe` is what the scripts look for first; on this machine that folder is absent and the copy is `D:\Projects\tools\android-sdk\platform-tools\adb.exe`. `apply-tv.ps1` and `mirror.ps1` try both. |
+| **Build tools** | JDK 21 at `C:\Android\jdk-21.0.13+9` (the build scripts try `JAVA_HOME` first, then this path, then the old Adoptium path, absent here) and Android build-tools 35.0.0 (`D:\Projects\tools\android-sdk\build-tools\35.0.0`). Only needed when the script builds the APKs; `-NoBuild` uses the ones already in the repo. |
 
 ### Step 1 — find the TV
 
 ```powershell
-D:\Projects\tools\platform-tools\adb.exe devices
+D:\Projects\tools\android-sdk\platform-tools\adb.exe devices
 ```
 
 If the list is empty, connect to the lease it currently has (the address moves):
 
 ```powershell
-D:\Projects\tools\platform-tools\adb.exe connect 192.168.1.81:5555
-D:\Projects\tools\platform-tools\adb.exe devices
+D:\Projects\tools\android-sdk\platform-tools\adb.exe connect 192.168.1.81:5555
+D:\Projects\tools\android-sdk\platform-tools\adb.exe devices
 ```
 
 You want one line ending in `device`. `unauthorized` means the TV is asking for permission;
@@ -127,13 +127,13 @@ Useful switches:
 ```powershell
 powershell -File apply-tv.ps1 -NoBuild          # use the APKs already in the repo
 powershell -File apply-tv.ps1 -Reboot           # apply, reboot, then check the boot
-powershell -File apply-tv.ps1 -Serial 192.168.42.2:5555   # direct cable
+powershell -File apply-tv.ps1 -Serial 192.168.1.81:5555   # pin the lease adb devices shows
 ```
 
 ### Step 4 — reboot and look
 
 ```powershell
-D:\Projects\tools\platform-tools\adb.exe reboot
+D:\Projects\tools\android-sdk\platform-tools\adb.exe reboot
 ```
 
 After the boot: the console home is the start screen, `HOME` returns to it, the idle screen
@@ -160,9 +160,9 @@ and installs scrcpy by itself if it is missing.
 
 ```powershell
 powershell -File mirror.ps1
-powershell -File mirror.ps1 -BitRate 8          # sharper (direct cable)
+powershell -File mirror.ps1 -BitRate 8          # sharper picture (higher bitrate)
 powershell -File mirror.ps1 -NoAudio            # video only
-powershell -File mirror.ps1 -Serial 192.168.42.2:5555
+powershell -File mirror.ps1 -Serial 192.168.1.81:5555
 ```
 
 It looks for scrcpy at `..\tools\scrcpy\scrcpy.exe` or on `PATH`, and otherwise downloads the
@@ -233,9 +233,11 @@ limit (`userdata`, `system`, `vendor`, `product`, `cdata`) are not in git; re-du
 files, 0.72 GB instead of 7.29 GB, and `verify.ps1` reported the five `MISSING` and exited 2.
 Their manifests still carried the 2026-11-27 hashes (all `verify: local`), so the dumps had been
 complete when they were taken. They were found on a Verbatim stick (`E:\images`), copied back one
-at a time and hashed against `meta/SHA256SUMS.txt`; `verify.ps1` now reports `verified: 56`,
-`corrupt: 0`, `missing: 0` and exits 0. The five stay out of git by size, so the stick is the only
-other copy: keep it.
+at a time and hashed against `meta/SHA256SUMS.txt`; `verify.ps1` then reported `verified: 56`,
+`corrupt: 0`, `missing: 0` and exited 0. The five stay out of git by size, so the stick is the only
+other copy: keep it. **2026-12-04: they are absent again** — `images/` holds 51 files (0.72 GB) and
+`verify.ps1` prints `verified: 51 corrupt: 0 missing: 5`, exit 2. Copy the five back before
+restoring anything.
 
 ### When the TV will not boot
 
@@ -258,7 +260,7 @@ powershell -File scripts\device\flash-restore.ps1 -Partition recovery -FromImage
 powershell -File scripts\backup\verify.ps1
 ```
 
-Exits 0 only when every tracked image still matches `meta\SHA256SUMS.txt`.
+Exits 0 only when every manifest row and every `meta\SHA256SUMS.txt` entry is present and matches its sealed SHA-256.
 
 ---
 

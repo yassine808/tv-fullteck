@@ -2,16 +2,11 @@
 
 ## Plan
 
-- [x] `plan.md` written: five-agent bug-fix sweep, disjoint file sets
-- [x] `progress.md` created (this file)
-- [x] Agent A — backup pipeline scripts (agent stalled; parent finished)
-- [x] Agent B — device-state scripts
-- [x] Agent C — `Mitm.java` proxy
-- [x] Agent D — TV apps (Java + build scripts)
-- [x] Agent E — documentation consistency
-- [x] Review all reports, reconcile overlaps
-- [ ] Central verification (PS parser done, javac done, image hash done)
-- [x] Commit by group and push (`de4b240`)
+- [x] Branch `bugs` fast-forwarded to `main` (`d1f4618`)
+- [x] Six-agent sweep launched, disjoint file sets: A backup/restore, B device scripts, C launcher, D companion apps, E adblock stack, F CI/docs
+- [x] Review all six reports, reconcile overlaps
+- [x] Central verification: six CI jobs, app builds, `verify.ps1`, image hash
+- [x] Commit by area and push `bugs`
 
 ## Log
 
@@ -83,3 +78,43 @@
   power key held (the only key family the bootloader decodes), or a UART header
   at 115200. Until then no image can be written, because there is no channel
   into the device.
+
+### 2026-12-04 - six-agent bug sweep: backup, device, launcher, adblock, CI
+
+- Goal: fix real defects across the whole repo on branch `bugs`, verify on the
+  host only, commit by area and push.
+- Done: A (backup/restore) 11 fixes: adb fallback in five scripts, sealed
+  `disk_head_34sectors`/`disk_tail_33sectors` raw dumps plus `manifest_raw.csv`,
+  `-Phase all` progress state, stderr drain in `Dump-Partition`, missing
+  partition now fails the phase, `restore.ps1` refuses a same-size wrong image
+  (seal + manifest + `sync` before read-back), `verify.ps1` checks
+  `SHA256SUMS.txt` and seal-only entries, `bootloop.ps1` connects before the
+  first reboot, `apply-tv.ps1 -Reboot` throws on a boot timeout, `mirror.ps1`
+  LAN discovery no longer dies on `get-state` stderr. B (device) fixed the adb
+  fallback in `adblock.ps1`, `cleanup-pass2.ps1`, `home-projectivy.ps1`,
+  `recover-boot.ps1`, `recovery-check.ps1`, `flash-restore.ps1` (plus its
+  read-back compared the sealed hash instead of the written file), and the
+  USB-A-only recovery wording. C (launcher) fixed the `CursorService` null
+  dereference, `IdleDream` pre-attach wake, the `Updater` offline 6 h window,
+  and the measurement adb path; `tvhome.apk` rebuilt (3.3/6). E (adblock) 19
+  fixes: `TestFilter` compile error, guarded accept loop, 10 s upstream
+  connect timeout, 300 s client read bound, bounded ad-session cache, sole
+  `?oad=` strip, request-body cap with 413, bounded UMP parsing, fail-open
+  signal trap in `yt_adblock.sh`, `off` now sets the disabled flag,
+  `install-ca.sh` fail-fast and read-only trap, `yt-adblock.ps1` preflights,
+  dex hash check and verified stop/start. F (CI/docs) hardened the six CI
+  scripts against empty checkouts, extended the PowerShell header rule to root
+  scripts, removed the stale `BASE` contract, and corrected the adb/JDK/recovery
+  paths in `AGENTS.md`, `README.md` and `docs/RECOVERY.md`.
+- Verified: `check-powershell.ps1` 44 files pass; `check-device-scripts.sh`
+  12 scripts + 19 init files pass; `check-updater.py` 30 facts pass;
+  `build-apps.sh` builds launcher, homebridge, tvsources and bootvideo, exit 0;
+  `check-hygiene.sh` 51 images pass, exit 0; `check-secrets.sh` 75 commits,
+  no secrets; `javac --release 8` on every `yt-inspect` source, exit 0.
+  `verify.ps1` reports `verified: 51 corrupt: 0 missing: 5`, exit 2 - the five
+  large images (`system`, `vendor`, `product`, `userdata`, `cdata`) are absent
+  again; copy them from the Verbatim stick before trusting a restore.
+  `certs3\leaf.key` is still absent, so `yt-adblock.ps1 deploy` fails fast with
+  an actionable message.
+- Next: copy the five images back and re-run `verify.ps1` (expect 56/0/0); no
+  device write was attempted in this sweep.
