@@ -224,3 +224,24 @@
 - Next: Kindlink (IPTV remote) freeze - the DLNA service crashed at 23:39 with
   a Cling `getHardwareAddress` NPE right after a Wi-Fi reconnect; needs a
   reproduction.
+
+### 2026-12-05 - Kindlink freeze: Wi-Fi Direct churn, not the app
+
+- Goal: find why the TV freezes when the phone connects with KINDLINK TV
+  (`tv.remote.control`, an IPTV remote with screen mirroring).
+- Evidence: `dumpsys wifi` shows P2P `CONNECTING/CONNECTED` at 23:37:09,
+  `DISCONNECTED` at 23:37:53, `CONNECTED` at 23:38:01, `DISCONNECTED` at
+  23:39:12 - three group setups in three minutes. The infra link dropped at
+  23:36:52 (`reasonCode: 3 locallyGenerated: true`), which is why `adb` and the
+  deploy went offline for ~2.5 minutes. `com.huanglong.miracast` is the P2P
+  caller (`API_P2P_START_LISTENING`/`REMOVE_GROUP`, uid 1000), and
+  `DisplayActivity` was open at 23:42:04 before the process died.
+- Side effect: `com.cvte.dssshare.dlna` crashed at 23:39:19 with a Cling
+  `NetworkAddressFactory.getHardwareAddress` NPE on the interface change
+  (one crash, self-restarted as pid 6385).
+- Not the app: SSDP discovery answers correctly (`Cling/2.0`,
+  `http://192.168.1.110:32811/upnp/dev/...`), ports 8008/8009 (maxhub cast)
+  and 32811 (DLNA) listen, and the TV stayed healthy through a probe.
+- Next: needs a live reproduction with the phone, or a decision - disable the
+  Miracast sink (`com.huanglong.miracast`) for a stable TV, or keep it and put
+  the TV on Ethernet (`eth0` is present but NO-CARRIER).
