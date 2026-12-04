@@ -10,6 +10,11 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $jdkHome = $env:JAVA_HOME
+if (-not $jdkHome) {
+    foreach ($c in @('C:\Android\jdk-21.0.13+9', 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot')) {
+        if (Test-Path (Join-Path $c 'bin\java.exe')) { $jdkHome = $c; break }
+    }
+}
 if (-not $jdkHome) { $jdkHome = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot' }
 $java = Join-Path $jdkHome 'bin\java.exe'
 if (-not (Test-Path $java)) { throw "No JDK found: set JAVA_HOME to a JDK 21 ('$jdkHome' has no bin\java.exe)." }

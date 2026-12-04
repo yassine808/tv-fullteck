@@ -4,6 +4,11 @@
 # and a JDK 21 in JAVA_HOME. Writes tv-sources-app\tv-sources.apk; does not touch the TV.
 $ErrorActionPreference = 'Stop'
 $jdkHome = $env:JAVA_HOME
+if (-not $jdkHome) {
+    foreach ($c in @('C:\Android\jdk-21.0.13+9', 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot')) {
+        if (Test-Path (Join-Path $c 'bin\javac.exe')) { $jdkHome = $c; break }
+    }
+}
 if (-not $jdkHome) { $jdkHome = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot' }
 $jdk  = Join-Path $jdkHome 'bin'
 if (-not (Test-Path (Join-Path $jdk 'javac.exe'))) {

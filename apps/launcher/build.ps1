@@ -12,6 +12,11 @@ $bt   = "$sdk\build-tools\35.0.0"
 $aj   = "$sdk\platforms\android-34\android.jar"
 
 $jdkHome = $env:JAVA_HOME
+if (-not $jdkHome) {
+    foreach ($c in @("C:\Android\jdk-21.0.13+9", "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot")) {
+        if (Test-Path (Join-Path $c "bin\javac.exe")) { $jdkHome = $c; break }
+    }
+}
 if (-not $jdkHome) { $jdkHome = "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot" }
 $jdk  = Join-Path $jdkHome "bin"
 $out  = Join-Path $root "build"
