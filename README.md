@@ -233,6 +233,59 @@ powershell -File scripts\device\adblock.ps1 revert
 Revert stops the service, unmounts the blocklist and deletes its files. The stock
 `/system/etc/hosts` is never touched.
 
+### YouTube ad blocker
+
+The per-app blocker sends only YouTube's uid (10044) through a local MITM proxy and strips
+the ad fields out of the player and media responses; everything else on the TV keeps its
+normal route. `status` shows the proxy pid, the ip rule and the two iptables counters.
+
+```powershell
+powershell -File scripts\device\yt-adblock.ps1 status
+powershell -File scripts\device\yt-adblock.ps1 deploy     # rebuild, push, restart
+powershell -File scripts\device\yt-adblock.ps1 stop       # rules off, YouTube stock
+```
+
+`deploy` writes the supervisor to the file init actually runs (`/system/bin/yt_adblock.sh`,
+falling back to `/data/local/yt-adblock/yt_adblock.sh`), pushes the current
+`yt-patch\base-labca.apk`, and restarts the service. The patched APK is the stock
+Google-signed base with the lab root added under `assets/ssl/certs/`; it is bind-mounted
+over the installed `base.apk`, so PackageManager keeps reporting Google's signature and GMS
+sign-in keeps working. Rebuild it with `python yt-patch\swapca.py yt-patch\base-labca.apk
+yt-inspect\proxy\certs3\ca.pem yt-patch\base-labca.apk`; the script preserves every other
+zip entry byte-for-byte (the dex and `resources.arsc` alignment matters).
+
+The lab CA must be in the proxy and in the Android trust store. The same PEM lives at
+`/system/etc/security/cacerts/084b60e2.0` and `/system/apex/com.android.conscrypt/cacerts/084b60e2.0`
+(plus the `ea752baa.0` old-hash twin of each): Android 14+ reads the APEX copy, older code
+reads the `/system` copy. `certs3\ca.key` is gitignored - back it up, or the next reinstall
+needs a fresh CA and a rebuilt `base-labca.apk`.
+
+**2026-12-04 - why YouTube still showed ads after the flash.** Two certificate faults, both
+in `proxy.log`/logcat, not in the filter. First the TV's CA stores still held the pre-flash
+root while the proxy served a leaf from a new root, so Cobalt aborted every handshake with
+`SSLV3_ALERT_CERTIFICATE_UNKNOWN` and fell back to direct playback. After that was aligned,
+Cronet rejected the leaf with `net::ERR_CERT_VALIDITY_TOO_LONG` (it refuses leaves valid for
+more than 398 days). Fixed by minting the new root with the old subject (`CN=TV Lab Root CA`,
+so the hash filenames stay `084b60e2.0`/`ea752baa.0`), a 365-day leaf, replacing the CA in
+both stores, and rebuilding `base-labca.apk`. Proof from `proxy.log`: `UMP filter applied:
+1453497 -> 144896B`, `media UMP filtered: 885374 -> 142B`, 11 x `ad SABR served from cache`,
+and `rewrote response: 410769 bytes removed`.
+
+Revert (restores the pre-flash CA and leaves YouTube stock):
+
+```powershell
+powershell -File scripts\device\yt-adblock.ps1 stop
+adb -s 192.168.1.110:5555 remount
+adb -s 192.168.1.110:5555 push vendor-rc\cacerts-084b60e2.0.orig /system/etc/security/cacerts/084b60e2.0
+adb -s 192.168.1.110:5555 push vendor-rc\cacerts-ea752baa.0.orig /system/etc/security/cacerts/ea752baa.0
+adb -s 192.168.1.110:5555 push vendor-rc\apex-cacerts-084b60e2.0.orig /system/apex/com.android.conscrypt/cacerts/084b60e2.0
+adb -s 192.168.1.110:5555 push vendor-rc\apex-cacerts-ea752baa.0.orig /system/apex/com.android.conscrypt/cacerts/ea752baa.0
+adb -s 192.168.1.110:5555 shell 'chmod 644 /system/etc/security/cacerts/084b60e2.0 /system/etc/security/cacerts/ea752baa.0 /system/apex/com.android.conscrypt/cacerts/084b60e2.0 /system/apex/com.android.conscrypt/cacerts/ea752baa.0'
+```
+
+To remove the blocker from the boot path as well, delete `/system/bin/yt_adblock.sh` and
+`/system/etc/init/yt_adblock.rc`; `deploy` puts them back.
+
 ### Restore partitions
 
 `images/` is the restore point. `restore.ps1` refuses to run on a size mismatch or a mounted

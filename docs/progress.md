@@ -193,3 +193,34 @@
   and a rebuilt `base-labca.apk` are needed before the blocker can run.
 - Next: verify the FAVOURITES row on the TV, then either rebuild the CA or leave
   the blocker off.
+
+### 2026-12-05 - YouTube ads: the certificate, not the filter
+
+- Goal: find out why YouTube still showed ads although the blocker was deployed,
+  and prove the fix on the TV.
+- Root cause 1: after the flash the blocker had never run (disabled flag, no ip
+  rule, no proxy). Deploying it exposed the real fault: the TV's CA stores still
+  held the pre-flash root while the proxy served a leaf from a new root, so
+  Cobalt answered every handshake with `SSLV3_ALERT_CERTIFICATE_UNKNOWN` and
+  YouTube fell back to direct playback.
+- Root cause 2: once both stores carried the new root, Cronet rejected the leaf
+  with `net::ERR_CERT_VALIDITY_TOO_LONG` - it refuses leaves valid over 398
+  days, and the leaf was minted for 825.
+- Done: new root with the old subject (`CN=TV Lab Root CA`, hashes
+  `084b60e2`/`ea752baa` so the existing filenames stay valid), 365-day leaf,
+  CA replaced in `/system/etc/security/cacerts` and
+  `/system/apex/com.android.conscrypt/cacerts` (Android 14 reads the APEX
+  copy), `base-labca.apk` rebuilt with `yt-patch\swapca.py` (1010 entries, no
+  bad data, dex/arsc offsets unchanged).
+- Fixed the deploy footgun: `yt-adblock.ps1 deploy` started
+  `/system/bin/yt_adblock.sh` but pushed the new script to
+  `/data/local/yt-adblock/`, so the boot service kept the old `STOCK_SIZE`
+  and refused to mount the APK. Deploy now writes the file init runs and always
+  pushes `yt-patch\base-labca.apk`.
+- Verified: `proxy.log` shows `UMP filter applied: 1453497 -> 144896B`,
+  `media UMP filtered: 885374 -> 142B`, 11 x `ad SABR served from cache`,
+  `rewrote response: 410769 bytes removed`, and a playing video
+  (`vOZniIGahU4`) with no `CERTIFICATE_UNKNOWN` and no `ERR_CERT_*` in logcat.
+- Next: Kindlink (IPTV remote) freeze - the DLNA service crashed at 23:39 with
+  a Cling `getHardwareAddress` NPE right after a Wi-Fi reconnect; needs a
+  reproduction.

@@ -65,15 +65,23 @@ function Stop-Supervisor {
     Start-Sleep -Seconds 1
 }
 
+function Script-Path {
+    # the init service runs /system/bin/yt_adblock.sh when it exists; the
+    # /data/local copy is only the fallback. Deploy must write the file that
+    # will actually run, or the supervisor keeps the old constants.
+    if ((Sh 'ls /system/bin/yt_adblock.sh 2>/dev/null')) { return '/system/bin/yt_adblock.sh' }
+    return "$Remote/yt_adblock.sh"
+}
+
 function Start-Service {
     if (Service-Running) { Write-Host 'service: already running'; Start-Sleep -Seconds 10; return }
-    $script = if ((Sh 'ls /system/bin/yt_adblock.sh 2>/dev/null')) { '/system/bin/yt_adblock.sh' } else { "$Remote/yt_adblock.sh" }
+    $script = Script-Path
     Sh "nohup setsid /system/bin/sh $script >/dev/null 2>&1 < /dev/null &" | Out-Null
     Start-Sleep -Seconds 10
     Write-Host "service: started ($script)"
 }
 
-function Do-Status { Write-Host (Sh "sh $Remote/yt_adblock.sh status") }
+function Do-Status { Write-Host (Sh "sh $(Script-Path) status") }
 
 function Do-Deploy {
     Connect-Device
@@ -102,9 +110,18 @@ function Do-Deploy {
     Push "$ProxyDir\certs3\chain.pem" "$Remote/certs/chain.pem"
     Push "$ProxyDir\certs3\leaf.key" "$Remote/certs/leaf.key"
     Push "$DevDir\yt_adblock.sh" "$Remote/yt_adblock.sh"
-    if (-not (Sh "ls $Remote/base-labca.apk 2>/dev/null")) {
-        Sh "cp /data/local/tmp/base-labca.apk $Remote/base-labca.apk" | Out-Null
+    # init runs /system/bin/yt_adblock.sh when it exists; writing only the
+    # /data/local copy leaves the boot service on stale constants.
+    $script = Script-Path
+    if ($script -ne "$Remote/yt_adblock.sh") {
+        Sh 'true' | Out-Null; $prev = $ErrorActionPreference; $ErrorActionPreference = 'SilentlyContinue'
+        & $Adb -s $Serial remount 2>&1 | Out-Null
+        $ErrorActionPreference = $prev
+        Push "$DevDir\yt_adblock.sh" $script
+        Sh "chmod 755 $script; chown root:shell $script; chcon u:object_r:system_file:s0 $script" | Out-Null
     }
+    # the patched base is the only copy with the current lab CA; always replace it
+    Push (Join-Path $root 'yt-patch\base-labca.apk') "$Remote/base-labca.apk"
     Sh "chmod 755 $Remote/yt_adblock.sh; chown system:system $Remote/base-labca.apk; chmod 644 $Remote/base-labca.apk; chcon u:object_r:apk_data_file:s0 $Remote/base-labca.apk" | Out-Null
     # restart the supervisor so it runs the new script and the new dex
     Sh "rm -f $Remote/disabled" | Out-Null
@@ -125,7 +142,7 @@ function Do-Stop {
     Start-Sleep -Seconds 7
     # the flag is only read by a live supervisor: clean up directly too, or the
     # redirect keeps sending YouTube to a dead proxy when the supervisor is gone
-    Sh "sh $Remote/yt_adblock.sh off" | Out-Null
+    Sh "sh $(Script-Path) off" | Out-Null
     Write-Host 'blocker off - YouTube runs stock'
     Do-Status
 }
