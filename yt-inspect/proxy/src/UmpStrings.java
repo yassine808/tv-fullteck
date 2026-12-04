@@ -12,8 +12,18 @@ public class UmpStrings {
         int[] p = {0};
         int idx = 0;
         while (p[0] < body.length) {
-            long type = Mitm.umpVarint(body, p);
-            long size = Mitm.umpVarint(body, p);
+            long type, size;
+            try {
+                type = Mitm.umpVarint(body, p);
+                size = Mitm.umpVarint(body, p);
+            } catch (RuntimeException e) {
+                System.out.println("parse end at " + p[0] + ": " + e.getMessage());
+                break;
+            }
+            if (size < 0 || size > body.length - p[0]) {
+                System.out.println("bad part size " + size + " at " + p[0]);
+                break;
+            }
             int pay = p[0];
             StringBuilder sb = new StringBuilder();
             int i = pay, end = pay + (int) size;

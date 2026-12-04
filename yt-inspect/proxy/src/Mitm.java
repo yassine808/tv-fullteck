@@ -63,10 +63,15 @@ public class Mitm {
     static String stripAdParams(String s) {
         String out = s.replaceAll("&(oad|ovd|oaad|oavd)=[0-9]+", "");
         out = out.replaceAll("\\?(oad|ovd|oaad|oavd)=[0-9]+&", "?");
+        // Sole query parameter: no leading '&' and no trailing '&' to match.
+        out = out.replaceAll("\\?(oad|ovd|oaad|oavd)=[0-9]+$", "");
         return out;
     }
 
     static final boolean INTERCEPT_ALL = Boolean.getBoolean("interceptall");
+
+    /** Cap on a buffered request body; Cobalt's SABR requests are a few KB. */
+    static final int MAX_REQUEST_BODY = 16 * 1024 * 1024;
 
     static boolean intercept(String h) {
         if (INTERCEPT.contains(h)) return true;
@@ -92,8 +97,24 @@ public class Mitm {
         ss.setReuseAddress(true);
         ss.bind(new InetSocketAddress(InetAddress.getByName("127.0.0.1"), port), 200);
         while (true) {
-            final Socket c = ss.accept();
-            pool.submit(() -> handle(c));
+            Socket c;
+            try {
+                c = ss.accept();
+            } catch (IOException e) {
+                // A transient accept failure (fd exhaustion, aborted handshake)
+                // must not kill the listener: the supervisor would only notice
+                // a dead proxy after its next probe.
+                log("accept failed: " + e);
+                try { Thread.sleep(200); } catch (InterruptedException ie) { Thread.currentThread().interrupt(); }
+                continue;
+            }
+            final Socket fc = c;
+            try {
+                pool.submit(() -> handle(fc));
+            } catch (RuntimeException e) {
+                closeQuietly(fc);
+                log("submit failed: " + e);
+            }
         }
     }
 
@@ -229,7 +250,16 @@ public class Mitm {
         int local = sss.getLocalPort();
         Future<SSLSocket> accepted = pool.submit(() -> (SSLSocket) sss.accept());
 
-        Socket bridge = new Socket(InetAddress.getLoopbackAddress(), local);
+        Socket bridge;
+        try {
+            bridge = new Socket(InetAddress.getLoopbackAddress(), local);
+        } catch (IOException e) {
+            // The accept task is parked in sss.accept(): closing the listener
+            // releases it, and the future would otherwise leak the socket.
+            accepted.cancel(true);
+            closeQuietly(sss);
+            throw e;
+        }
         OutputStream bOut = bridge.getOutputStream();
         InputStream bIn = bridge.getInputStream();
         if (pre.length > 0) { bOut.write(pre); bOut.flush(); }
@@ -313,6 +343,18 @@ public class Mitm {
                 + " remain=" + (body.length - p[0]) + extra;
     }
 
+    /** Opens the upstream TLS socket with a bounded TCP connect. */
+    static SSLSocket connectUpstream(String host) throws IOException {
+        Socket raw = new Socket();
+        try {
+            raw.connect(new InetSocketAddress(host, 443), 10000);
+        } catch (IOException e) {
+            closeQuietly(raw);
+            throw e;
+        }
+        return (SSLSocket) clientCtx.getSocketFactory().createSocket(raw, host, 443, true);
+    }
+
     /** Buffering variant of relayMedia: needed to inspect/rewrite UMP responses. */
     static void relayUmpMedia(SSLSocket tls, InputStream tin, OutputStream tout,
                               String host, String reqLine, Map<String, String> h, byte[] body)
@@ -337,7 +379,7 @@ public class Mitm {
             }
         }
 
-        SSLSocket up = (SSLSocket) clientCtx.getSocketFactory().createSocket(host, 443);
+        SSLSocket up = connectUpstream(host);
         String statusLine;
         Map<String, String> rh;
         byte[] rbody;
@@ -394,6 +436,10 @@ public class Mitm {
                     log("  ** media UMP filtered: " + rbody.length + " -> " + filtered.length + "B");
                     rbody = filtered;
                     if (LAST_UMP_AD_ONLY.get() && sid != null) {
+                        if (AD_SESSIONS.size() >= MAX_AD_SESSIONS) {
+                            AD_SESSIONS.clear();
+                            log("  ** ad SABR cache full, cleared");
+                        }
                         AD_SESSIONS.put(sid, filtered);
                         log("  ** ad SABR session remembered: " + sid);
                     }
@@ -419,7 +465,7 @@ public class Mitm {
     static void relayMedia(SSLSocket tls, InputStream tin, OutputStream tout,
                            String host, String reqLine, Map<String, String> h, byte[] body)
             throws Exception {
-        SSLSocket up = (SSLSocket) clientCtx.getSocketFactory().createSocket(host, 443);
+        SSLSocket up = connectUpstream(host);
         up.setSoTimeout(30000);
         InputStream uin = up.getInputStream();
         OutputStream uout = up.getOutputStream();
@@ -456,6 +502,11 @@ public class Mitm {
         up2down.setDaemon(true);
         up2down.start();
 
+        // The client is only receiving while it downloads: its 30 s read timeout
+        // would cut a slow segment short. Five minutes still bounds a client that
+        // vanished; the upstream read timeout closes both sockets on a stall.
+        try { tls.setSoTimeout(300000); } catch (SocketException ignored) { }
+
         byte[] buf = new byte[65536];
         try {
             int n;
@@ -477,14 +528,23 @@ public class Mitm {
         boolean reqChunked = h.getOrDefault("transfer-encoding", "").toLowerCase(Locale.ROOT).contains("chunked");
         int cl = parseInt(h.get("content-length"), 0);
         byte[] body;
-        if (reqChunked) {
-            // A chunked request has no Content-Length; without this it would be
-            // forwarded header-only and the upstream would wait for chunks.
-            body = readBody(tin, h);
-            h.remove("transfer-encoding");
-            h.put("content-length", Integer.toString(body.length));
-        } else {
-            body = cl > 0 ? readN(tin, cl) : new byte[0];
+        try {
+            if (cl > MAX_REQUEST_BODY) throw new IOException("content-length " + cl + " exceeds " + MAX_REQUEST_BODY);
+            if (reqChunked) {
+                // A chunked request has no Content-Length; without this it would be
+                // forwarded header-only and the upstream would wait for chunks.
+                body = readBody(tin, h, MAX_REQUEST_BODY);
+                h.remove("transfer-encoding");
+                h.put("content-length", Integer.toString(body.length));
+            } else {
+                body = cl > 0 ? readN(tin, cl) : new byte[0];
+            }
+        } catch (IOException e) {
+            log("  ** request body refused: " + e.getMessage());
+            tout.write(("HTTP/1.1 413 Payload Too Large\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+                    .getBytes(StandardCharsets.ISO_8859_1));
+            tout.flush();
+            return;
         }
 
         boolean initPlayback = host.endsWith("googlevideo.com") && reqLine.contains("/initplayback");
@@ -531,7 +591,7 @@ public class Mitm {
             return;
         }
 
-        SSLSocket up = (SSLSocket) clientCtx.getSocketFactory().createSocket(host, 443);
+        SSLSocket up = connectUpstream(host);
         String statusLine;
         Map<String, String> rh;
         byte[] rbody;
@@ -776,6 +836,9 @@ public class Mitm {
 
     /** Onesie session id -> the tiny body we answered an ad-only request with. */
     static final Map<String, byte[]> AD_SESSIONS = new ConcurrentHashMap<>();
+
+    /** Bound on the ad-session cache; a miss only costs one extra upstream fetch. */
+    static final int MAX_AD_SESSIONS = 64;
 
     /** Pulls the {@code id=} query parameter out of a request line. */
     static String onesieId(String reqLine) {
@@ -1109,6 +1172,11 @@ public class Mitm {
 
     /** Reads a response body honouring chunked framing / Content-Length. */
     static byte[] readBody(InputStream in, Map<String, String> h) throws IOException {
+        return readBody(in, h, Integer.MAX_VALUE);
+    }
+
+    /** Same, refusing to buffer more than {@code max} bytes. */
+    static byte[] readBody(InputStream in, Map<String, String> h, int max) throws IOException {
         String te = h.getOrDefault("transfer-encoding", "").toLowerCase(Locale.ROOT);
         int cl = parseInt(h.get("content-length"), -1);
         if (te.contains("chunked")) {
@@ -1120,6 +1188,7 @@ public class Mitm {
                 String sz = (semi >= 0 ? line.substring(0, semi) : line).trim();
                 int n;
                 try { n = Integer.parseInt(sz, 16); } catch (Exception e) { break; }
+                if (n < 0 || (long) out.size() + n > max) throw new IOException("chunked body exceeds " + max);
                 if (n == 0) { readLine(in); break; }
                 byte[] chunk = readN(in, n);
                 out.write(chunk);
@@ -1128,6 +1197,7 @@ public class Mitm {
             }
             return out.toByteArray();
         }
+        if (cl > max) throw new IOException("content-length " + cl + " exceeds " + max);
         if (cl >= 0) return readN(in, cl);
         return readToEof(in);
     }

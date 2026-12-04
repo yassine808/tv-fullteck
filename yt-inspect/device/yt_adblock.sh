@@ -15,6 +15,7 @@
 #
 # Control:  touch /data/local/yt-adblock/disabled   -> blocker off (stock YouTube)
 #           rm    /data/local/yt-adblock/disabled   -> blocker on again (within 5 s)
+#           yt_adblock.sh off                       -> same as touch, and clean up now
 #           yt_adblock.sh status
 # Revert:   delete this file and /system/etc/init/yt_adblock.rc, reboot.
 
@@ -148,8 +149,10 @@ if [ "$1" = "status" ]; then
 fi
 
 # off: remove everything without starting the supervisor. yt-adblock.ps1 stop
-# uses it because the disabled flag is only read by a live supervisor.
+# uses it because the disabled flag is only read by a live supervisor. The flag
+# is set here too: otherwise a running supervisor puts the redirect back in 5 s.
 if [ "$1" = "off" ]; then
+  : > $D/disabled
   rules_off; stop_proxy; apk_off; exit 0
 fi
 if [ -n "$1" ]; then
@@ -163,6 +166,16 @@ for p in $(pidof sh 2>/dev/null); do
   [ "$p" = "$$" ] && continue
   tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | grep -q 'yt_adblock\.sh $' && { say "already running (pid $p) - exit"; exit 0; }
 done
+
+# fail-open: init stop, a manual kill or a hangup must not leave YouTube
+# redirected to a dead proxy. The duplicate exit above is deliberately before
+# this trap: it must not tear down the rules of the supervisor that owns them.
+cleanup() {
+  rules_off
+  stop_proxy
+  apk_off
+}
+trap 'cleanup; exit 0' INT TERM HUP
 
 say "service start"
 echo $$ > $D/service.pid
