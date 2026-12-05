@@ -69,26 +69,27 @@ The rules exist **only** while both of these are true: the proxy answers and the
 
 ### 2026-12-05 - current build re-verified on the TV
 
-The proxy was rebuilt with the scalar-key fix (`classes.dex` SHA-256 `f41ac14d3448a8963ef5e3eec37b797747a786d15f30af9b3d4694246ac5337a`) and deployed. The dex read back from the TV matches the local build.
+The proxy was rebuilt twice. First with the scalar-key fix (`classes.dex` SHA-256 `f41ac14d3448a8963ef5e3eec37b797747a786d15f30af9b3d4694246ac5337a`); then with the ad-session fail-fast and `adThrottled:true` (`fafb44dacd13093d05fc2c64967badc1c332fc1f65d58c13901dcfbb07b0af0c`). The dex read back from the TV matches the local build each time.
 
 | Surface | Evidence |
 |---|---|
 | Home | Screenshot has no masthead or sponsored tile. Proxy log: `** rewrote response: 178281 bytes removed` and `209198 bytes removed` on `/youtubei/v1/browse`. |
 | Search | `best tv deals` results show only organic videos, no sponsored row. `/youtubei/v1/search` request in the log. |
-| Mid-roll | `zMqIWPo58AE&t=600`: `** media UMP filtered: 1329245 -> 140B`, ad session `o-AJ9q...` answered from cache, then content UMP `ids=[zMqIWPo58AE#0, zMqIWPo58AE#1]`; video plays. |
-| Pre-roll | `dQw4w9WgXcQ` on the current build: 05 s black while the ad was filtered, 30 s video playing; log `** media UMP filtered: 1308530 -> 140B`, `state=PLAYING(3)`. The 19:25 run showed the video at `0:02` with no ad. |
+| Mid-roll | `fJ9rUzIMcZQ&t=240`: content UMP `ids=[fJ9rUzIMcZQ#0..4]` at `20:37:07.310`, then the ad UMP `1308530 -> 140B` at `07.889`; the ad session got `403` at `08.140` and playback kept going (`state=PLAYING(3), position=241672`). |
+| Pre-roll | `kJQP7kiw5Fk`: ad media at `20:36:07.417` filtered `1308530 -> 140B`, refused `403` at `08.136`, content UMP at `08.246` (0.83 s from the ad request); `state=PLAYING(3), position=2022`. |
+| No-ad control | `aqz-KE-bpKQ&t=300`: no ad request at all; content UMP `ids=[aqz-KE-bpKQ#0..3]`, `position=302609`. |
 | Boot service | `init.svc.yt_adblock=running`, pid 965, ppid 1, `ro.boottime.yt_adblock=18692098091`. Init started it on the current boot. |
 
-Caveat: in the mid-roll test the screen stayed black for ~16 s while Cobalt retried the ad SABR session (19:27:27 to 19:27:39), then the content UMP arrived at 19:27:49 and the video played. The pre-roll retest at 21:22 showed the same pattern: black at 05 s, content by 30 s. No ad is shown.
+Caveat, fixed in the second build. On `f41ac14d` Cobalt retried the ad SABR session for ~16 s (19:27:27 to 19:27:39) before the content UMP at 19:27:49. On `fafb44da` a known ad session is answered `403` instead of a 140 B `200`: the pre-roll content UMP follows the ad request in 0.83 s, and in the mid-roll test the content arrived before the ad request and was not interrupted. The screen can still be black for ~15 s after a cold launch with a seek, but that is app start plus decoder/seek time on this SoC, not ad negotiation: the ad was refused at 08 s and the first frame appeared around 24 s in the same run. No ad is shown.
 
 ## 6. How to control it (from `D:\Projects\tv-fullteck`)
 
 ```
-.\yt-adblock.ps1 status        # show state
-.\yt-adblock.ps1 start         # turn the blocker on
-.\yt-adblock.ps1 stop          # turn it off; YouTube runs stock
-.\yt-adblock.ps1 deploy        # rebuild the proxy, push the files, restart
-.\yt-adblock.ps1 install-boot  # start it automatically at every boot
+powershell -File scripts\device\yt-adblock.ps1 status        # show state
+powershell -File scripts\device\yt-adblock.ps1 start         # turn the blocker on
+powershell -File scripts\device\yt-adblock.ps1 stop          # turn it off; YouTube runs stock
+powershell -File scripts\device\yt-adblock.ps1 deploy        # rebuild the proxy, push the files, restart
+powershell -File scripts\device\yt-adblock.ps1 install-boot  # start it automatically at every boot
 ```
 
 On the TV itself: `touch /data/local/yt-adblock/disabled` turns it off, and `rm` of that file turns it back on.
@@ -96,7 +97,7 @@ On the TV itself: `touch /data/local/yt-adblock/disabled` turns it off, and `rm`
 ## 7. Still to do
 
 - **Boot start is installed and working.** `/system/bin/yt_adblock.sh` and `/system/etc/init/yt_adblock.rc` are on the TV, and the rc matches the repo copy. `init.svc.yt_adblock=running`, pid 965, ppid 1, `ro.boottime.yt_adblock=18692098091`: init started it on the current boot (files installed 22:53, TV booted 22:55). No manual `start` is needed after a reboot.
-- **Mid-roll ad skip is not instant.** In the 2026-12-05 test Cobalt retried the ad SABR session for ~16 s (19:27:27 to 19:27:39) with a black screen; the first content UMP arrived at 19:27:49. `dropmedia` was worse (playback aborted after ~9 s), so `dropstream` stays.
+- **Mid-roll ad skip is fast now.** The `403` fail-fast cut the 16 s retry to 0.83 s on pre-roll, and mid-roll content was served before the ad session was refused. `dropmedia` was worse (playback aborted after ~9 s), so `dropstream` stays.
 - If YouTube updates itself, the blocker goes idle and YouTube shows ads. The new apk would need patching again.
 - The old test scripts are still in `/data/local/tmp` (`proxy-only.sh`, `noquic.sh`, ...). They're harmless and can be deleted.
 
@@ -108,4 +109,6 @@ On the TV itself: `touch /data/local/yt-adblock/disabled` turns it off, and `rm`
 - `D:\Projects\tv-fullteck\yt-adblock.ps1`: rewritten control script
 - `D:\Projects\tv-fullteck\README.md`: documentation updated
 
-2026-12-05: `yt-inspect/proxy/src/Mitm.java` (scalar ad keys), `yt-inspect/proxy/ao2/classes.dex` and `ac2/Mitm.class` (rebuilt), `yt-inspect/proxy/certs3/chain.pem` (synced with the deployed leaf, serial `1BE87C17...`; the old tracked copy was the previous leaf `6D64E745...` and no longer matched the deployed key).
+2026-12-05: `yt-inspect/proxy/src/Mitm.java` (scalar ad keys; then `403` for a known ad SABR session and `adThrottled:true`), `yt-inspect/proxy/ao2/classes.dex` and `ac2/Mitm.class` (rebuilt), `yt-inspect/proxy/certs3/chain.pem` (synced with the deployed leaf, serial `1BE87C17...`; the old tracked copy was the previous leaf `6D64E745...` and no longer matched the deployed key).
+
+Revert of the second build: restore the `f41ac14d...` dex (or `git checkout` the source at commit `14bc831`), then `powershell -File scripts\device\yt-adblock.ps1 deploy -Serial 192.168.1.110:5555`. To stop the blocker entirely, use `stop` and remove the two boot files as in the README.

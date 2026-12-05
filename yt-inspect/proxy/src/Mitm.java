@@ -366,14 +366,14 @@ public class Mitm {
         if (sid != null && Boolean.getBoolean("umpfilter")) {
             byte[] cached = AD_SESSIONS.get(sid);
             if (cached != null) {
-                log("  ** ad SABR served from cache: " + sid + " " + cached.length + "B");
+                // Fail fast instead of replaying a 140 B body with no ad media:
+                // Cobalt treated that as a stalled ad and retried for ~16 s.
+                log("  ** ad SABR refused: 403 " + sid + " " + cached.length + "B");
                 StringBuilder resp = new StringBuilder();
-                resp.append("HTTP/1.1 200 OK\r\n");
-                resp.append("Content-Type: application/vnd.yt-ump\r\n");
-                resp.append("Content-Length: ").append(cached.length).append("\r\n");
+                resp.append("HTTP/1.1 403 Forbidden\r\n");
+                resp.append("Content-Length: 0\r\n");
                 resp.append("Connection: close\r\n\r\n");
                 tout.write(resp.toString().getBytes(StandardCharsets.ISO_8859_1));
-                tout.write(cached);
                 tout.flush();
                 return;
             }
@@ -1013,6 +1013,9 @@ public class Mitm {
         for (String key : new String[]{"adPlacements", "playerAds", "adSlots", "adBreakHeartbeatParams"}) {
             out = removeKey(out, key);
         }
+        // A stripped ad break with adThrottled:false still makes Cobalt open an
+        // ad SABR session and poll it. Flip the flag so the break reads declined.
+        out = setBool(out, "adThrottled", true);
         for (String marker : new String[]{"\"adSlotRenderer\":", "\"inFeedAdLayoutRenderer\":"}) {
             out = removeAdItems(out, marker);
         }
@@ -1081,6 +1084,24 @@ public class Mitm {
             }
             s = s.substring(0, start) + s.substring(end);
             i = s.indexOf(marker);
+        }
+        return s;
+    }
+
+    /** Replace a boolean member's value in place, leaving the member present. */
+    static String setBool(String s, String key, boolean value) {
+        String needle = "\"" + key + "\":";
+        int i = s.indexOf(needle);
+        while (i >= 0) {
+            int j = i + needle.length();
+            while (j < s.length() && Character.isWhitespace(s.charAt(j))) j++;
+            int end = j;
+            while (end < s.length() && Character.isLetter(s.charAt(end))) end++;
+            String cur = s.substring(j, end);
+            if (cur.equals("true") || cur.equals("false")) {
+                return s.substring(0, j) + value + s.substring(end);
+            }
+            i = s.indexOf(needle, i + needle.length());
         }
         return s;
     }
