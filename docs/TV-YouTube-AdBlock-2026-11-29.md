@@ -76,10 +76,10 @@ The proxy was rebuilt with the scalar-key fix (`classes.dex` SHA-256 `f41ac14d34
 | Home | Screenshot has no masthead or sponsored tile. Proxy log: `** rewrote response: 178281 bytes removed` and `209198 bytes removed` on `/youtubei/v1/browse`. |
 | Search | `best tv deals` results show only organic videos, no sponsored row. `/youtubei/v1/search` request in the log. |
 | Mid-roll | `zMqIWPo58AE&t=600`: `** media UMP filtered: 1329245 -> 140B`, ad session `o-AJ9q...` answered from cache, then content UMP `ids=[zMqIWPo58AE#0, zMqIWPo58AE#1]`; video plays. |
-| Pre-roll | `dQw4w9WgXcQ` played at `0:02` with no ad (earlier build; the player-response strip is unchanged by the scalar fix). |
+| Pre-roll | `dQw4w9WgXcQ` on the current build: 05 s black while the ad was filtered, 30 s video playing; log `** media UMP filtered: 1308530 -> 140B`, `state=PLAYING(3)`. The 19:25 run showed the video at `0:02` with no ad. |
 | Boot service | `init.svc.yt_adblock=running`, pid 965, ppid 1, `ro.boottime.yt_adblock=18692098091`. Init started it on the current boot. |
 
-Caveat: in the mid-roll test the screen stayed black for ~16 s while Cobalt retried the ad SABR session (19:27:27 to 19:27:39), then the content UMP arrived at 19:27:49 and the video played. No ad is shown. The TV also drops Wi-Fi in standby, which interrupted the last pre-roll retest.
+Caveat: in the mid-roll test the screen stayed black for ~16 s while Cobalt retried the ad SABR session (19:27:27 to 19:27:39), then the content UMP arrived at 19:27:49 and the video played. The pre-roll retest at 21:22 showed the same pattern: black at 05 s, content by 30 s. No ad is shown.
 
 ## 6. How to control it (from `D:\Projects\tv-fullteck`)
 
