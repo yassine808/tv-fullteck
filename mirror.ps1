@@ -136,6 +136,9 @@ $scrcpyArgs = @(
     "--max-fps=$MaxFps"
 )
 if ($NoAudio) { $scrcpyArgs += '--no-audio' }
+# This TV (Android 15) has no opus encoder; the default opus attempt kills the
+# server. It exposes OMX.google.aac.encoder, so ask for aac instead.
+else { $scrcpyArgs += '--audio-codec=aac' }
 Write-Host "mirroring at ${BitRate} Mbit/s, up to $MaxFps fps; close the window to stop"
 & $scrcpy @scrcpyArgs
 exit $LASTEXITCODE
