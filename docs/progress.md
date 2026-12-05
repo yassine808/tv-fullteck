@@ -118,3 +118,21 @@
   an actionable message.
 - Next: copy the five images back and re-run `verify.ps1` (expect 56/0/0); no
   device write was attempted in this sweep.
+
+### 2026-12-05 — YouTube ad block: fail-fast ad SABR, five-review comparison
+
+- Goal: block YouTube ads on the TV and remove the 16 s mid-roll stall; compare
+  five independent reviews of the whole approach.
+- Done: `Mitm.java` now answers a known ad SABR session with `403` instead of a
+  140 B `200`, and flips `adThrottled` to `true` in stripped player JSON. Dex
+  `fafb44da...` deployed; docs updated with the numbers.
+- Verified: pre-roll `kJQP7kiw5Fk` ad request `20:36:07.417` -> content UMP
+  `08.246` (0.83 s), `state=PLAYING(3)`; mid-roll `fJ9rUzIMcZQ&t=240` content
+  UMP at `20:37:07.310` before the ad request, `403` at `08.140`, playback
+  uninterrupted (`position=241672`); control `aqz-KE-bpKQ&t=300` had no ad
+  request and played (`position=302609`). All three videos were new; each run
+  used a different video. Dex hash on the TV matches the local build. Commit
+  `89b9680` pushed.
+- Next: none blocking. SmartTube remains the fallback if the official app is not
+  required; the remaining cold-start black is app start + seek, not ad
+  negotiation.
