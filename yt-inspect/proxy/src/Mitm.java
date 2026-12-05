@@ -1094,23 +1094,45 @@ public class Mitm {
             if (j >= s.length()) break;
             char open = s.charAt(j);
             char close = open == '[' ? ']' : open == '{' ? '}' : 0;
-            if (close == 0) break;
-            int depth = 0;
-            boolean inStr = false, esc = false;
-            int k = j;
-            for (; k < s.length(); k++) {
-                char ch = s.charAt(k);
-                if (inStr) {
+            int end;
+            if (close != 0) {
+                int depth = 0;
+                boolean inStr = false, esc = false;
+                int k = j;
+                for (; k < s.length(); k++) {
+                    char ch = s.charAt(k);
+                    if (inStr) {
+                        if (esc) esc = false;
+                        else if (ch == '\\') esc = true;
+                        else if (ch == '"') inStr = false;
+                        continue;
+                    }
+                    if (ch == '"') { inStr = true; continue; }
+                    if (ch == open) depth++;
+                    else if (ch == close) { depth--; if (depth == 0) { k++; break; } }
+                }
+                end = k;
+            } else if (open == '"') {
+                // Scalar string value (adBreakHeartbeatParams is one). Removing
+                // the member needs the closing quote, not just the next brace.
+                boolean esc = false;
+                int k = j + 1;
+                for (; k < s.length(); k++) {
+                    char ch = s.charAt(k);
                     if (esc) esc = false;
                     else if (ch == '\\') esc = true;
-                    else if (ch == '"') inStr = false;
-                    continue;
+                    else if (ch == '"') { k++; break; }
                 }
-                if (ch == '"') { inStr = true; continue; }
-                if (ch == open) depth++;
-                else if (ch == close) { depth--; if (depth == 0) { k++; break; } }
+                end = k;
+            } else if (Character.isDigit(open) || open == '-' || open == 't'
+                    || open == 'f' || open == 'n') {
+                int k = j;
+                while (k < s.length() && s.charAt(k) != ',' && s.charAt(k) != '}'
+                        && s.charAt(k) != ']' && !Character.isWhitespace(s.charAt(k))) k++;
+                end = k;
+            } else {
+                break;
             }
-            int end = k;
             int e2 = end;
             while (e2 < s.length() && Character.isWhitespace(s.charAt(e2))) e2++;
             int start = i;
