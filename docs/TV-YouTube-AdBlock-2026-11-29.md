@@ -47,7 +47,7 @@ The rules exist **only** while both of these are true: the proxy answers and the
 1. **Responses cut off at about 224 KiB:** the client socket was closed while data was still being sent. The fix waits for the upload pump (`pumpUp.join`) before closing. This caused YouTube's "Impossible de se connecter" error and the grey screen.
 2. **Ad removal produced invalid JSON:** `removeKey` deleted the commas on both sides of the removed key. It now removes only one.
 3. **Safety net:** if the cleaned JSON doesn't parse (checked with `org.json`), YouTube gets the original response unchanged.
-4. **String-valued ad keys survived (fixed 2026-12-05):** `adBreakHeartbeatParams` is a JSON string, and `removeKey` only removed object/array values. It now removes scalars too (string, number, boolean, null). Re-audited on 16 real ad-bearing responses: all still parse, and no `adPlacements`, `playerAds`, `adSlots`, `adSlotRenderer` or `inFeedAdLayoutRenderer` remains. The live player response for the mid-roll test dropped 620,946 bytes.
+4. **String-valued ad keys survived (fixed 2026-12-05):** `adBreakHeartbeatParams` is a JSON string, and `removeKey` only removed object/array values. It now removes scalars too (string, number, boolean, null). Re-audited on 16 real ad-bearing responses: all still parse, and no `adPlacements`, `playerAds`, `adSlots`, `adSlotRenderer` or `inFeedAdLayoutRenderer` remains. In the live mid-roll test the ad media response went from 1,329,245 B to 140 B.
 
 ## 4. Other problems along the way
 
