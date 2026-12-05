@@ -117,7 +117,7 @@ That is the whole install. It prints one line per step and stops on the first fa
 | connect | Tries `-Serial`, then scans the LAN for the host that answers on 5555 as `SMART_TV`. Gets `adb root`. |
 | apps | `com.tvhome.modern` (home) and `com.local.tvsources` (wallpapers, HDMI tiles, prayer reminder), each skipped when the TV already has the same bytes. |
 | homebridge | Puts a tiny `HOME` resolver in `/system/priv-app/HomeBridge` so the console home survives direct boot. Needs a reboot. |
-| YouTube ad block | `yt_adblock.sh` into `/system/bin` and `/data/local/yt-adblock`, supervisor started. |
+| YouTube ad block | `yt_adblock.sh` into `/system/bin`, then the proxy deploy (dex, certs, supervisor) through `scripts\device\yt-adblock.ps1 deploy`. Skipped with a warning if `certs3\leaf.key` or the patched `base-labca.apk` is missing. |
 | boot services | Keeps music alive on HOME, hands the power key to Settings → Power, restores the idle screen and the remote pointer, grants the permissions the home needs. |
 | ad block | Deploys the hosts blocker (stock hosts is bind-mounted over, never edited). |
 | verify | Reads every file back from the TV and compares SHA-256. |

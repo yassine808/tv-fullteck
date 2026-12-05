@@ -5,8 +5,10 @@
 #   1. launcher   apps\launcher\tvhome.apk        -> adb install -r  (com.tvhome.modern)
 #   2. screensaver apps\tv-sources-app\tv-sources.apk -> adb install -r (com.local.tvsources)
 #   3. homebridge apps\homebridge\homebridge.apk  -> /system/priv-app/HomeBridge (takes effect at reboot)
-#   4. YouTube ad blocker script yt-inspect\device\yt_adblock.sh -> /system/bin and
-#      /data/local/yt-adblock, supervisor restarted
+#   4. YouTube ad blocker: yt-inspect\device\yt_adblock.sh -> /system/bin and
+#      /data/local/yt-adblock, then scripts\device\yt-adblock.ps1 deploy (proxy
+#      dex, certs, supervisor). The proxy step is skipped with a warning when
+#      certs3\leaf.key or the patched base-labca.apk is absent.
 #   5. boot services: keep_music (Spotify keeps playing on HOME), power_key (Reglages >
 #      Alimentation), yt_adblock.rc; then the TV settings the home relies on: idle screen
 #      com.tvhome.modern/.IdleDream, media-session listener, usage stats
@@ -170,6 +172,18 @@ if ($ytNew) {
     Write-Host 'supervisor restarted'
 }
 Write-Host (Sh 'sh /system/bin/yt_adblock.sh status')
+
+# The supervisor alone does not block ads: it needs the MITM dex, the lab CA and
+# the patched base.apk. deploy builds the dex from src\Mitm.java and pushes all
+# three, then verifies the dex hash read back from the TV.
+$ytKey = Join-Path $root 'yt-inspect\proxy\certs3\leaf.key'
+$ytApk = Sh 'ls /data/local/yt-adblock/base-labca.apk /data/local/tmp/base-labca.apk 2>/dev/null'
+if ((Test-Path $ytKey) -and $ytApk) {
+    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'scripts\device\yt-adblock.ps1') deploy -Serial $Serial
+    if ($LASTEXITCODE -ne 0) { throw 'yt-adblock deploy failed' }
+} else {
+    Write-Warning 'YouTube proxy not deployed: need yt-inspect\proxy\certs3\leaf.key and a patched base-labca.apk on the TV. YouTube shows ads until then.'
+}
 
 # ---------------------------------------------------------------- boot services
 Step 'boot services'
